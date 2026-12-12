@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đã chặn giờ đóng trước giờ mở trên mẫu. Còn kiểm tra xung đột và lịch sử. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C1 chuẩn bị kiểm tra xung đột hai phiên và đối chiếu lịch sử, người ghi, giờ và thời gian dừng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C1 thử F10–F13 trên hai phiên, đối chiếu lịch sử và thời gian dừng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -340,6 +340,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1 | 2b4553a đã đẩy main. Bắt đầu F07–F09. | Giữ T05. | Kiểm tra -1, 0, +1 ms và lịch liên kết. |
 | 13/12/2026 | B6-C1 | F07–F09 f5f11710236b đạt, từ chối -1 ms, chấp nhận 0 và +1 ms. F01–F06 và J11–J14 đạt lại. Bàn giao 7/7. | H2 24/24. | Rà độc lập và ghi phần còn thiếu. |
 | 13/12/2026 | B6-C1 | F07–F09 [kết quả](../docs/reviews/B6/close_time/RESULT.md) và [rà độc lập](../docs/reviews/B6/close_time/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Thử xung đột hai phiên và lịch sử B6-C1. |
+| 13/12/2026 | B6-C1 | 44e8fad đã đẩy main. Mở F10–F13 kiểm tra xung đột hai phiên và lịch sử sau tải lại. | Đối chiếu T04, T05. | Rà B1 và quyền xem lịch sử. |
+| 13/12/2026 | B6-C1 | F10–F13 [phạm vi](../docs/specs/B6_HISTORY.md) kiểm tra trước giao, chờ liên kết rà độc lập. | T04 cắt theo ngày, T05 giữ nguyên. | Rà độc lập. |
+| 13/12/2026 | B6-C1 | F10–F13 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

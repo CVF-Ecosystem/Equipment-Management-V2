@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B6-C1 local two-session conflict and history checks for steps 3 and 5, actors, timestamps and downtime per B1 before B7-C1. Physical devices pending. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -871,3 +871,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW
 B6_CLOSE_TIME_LOCAL F07-F09 · Reviewed server-side close time and Chrome guidance. See docs/reviews/B6/close_time/RESULT.md and REVIEW.md. B6-C1 open for UI conflict and history evidence. B6-C2/C3 physical device evidence pending. No deployment.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C1 local two-session conflict and history checks for steps 3 and 5, actors, timestamps and downtime per B1 before B7-C1. Physical devices pending. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept F07-F09 after independent 8/8. Keep B6 open. Commit push V2 main. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C1 local two-session conflict and history checks for steps 3 and 5, actors, timestamps and downtime per B1 before B7-C1. Physical devices pending. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C1 F10-F13 two-session conflict and history, local only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C1 local two-session conflict and history checks for steps 3 and 5, actors, timestamps and downtime per B1 before B7-C1. Physical devices pending. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. B6_HISTORY_LOCAL preparation.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C1 local two-session conflict and history checks for steps 3 and 5, actors, timestamps and downtime per B1 before B7-C1. Physical devices pending. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Bind independently reviewed F10-F13. Core main verified 29/29.
+B6_HISTORY_LOCAL F10-F13 · Preparation only. Manager scoped history, two independent sessions, local samples only. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Commit F10-F13 reviewed scope only. Core main verified 29/29.

@@ -913,6 +913,27 @@
       "path": "docs/reviews/B6/close_time/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập giờ đóng phiếu"
+    },
+    {
+      "id": "b6-history-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_HISTORY.md",
+      "status": "ACTIVE",
+      "description": "B6 · Xung đột và lịch sử sửa chữa"
+    },
+    {
+      "id": "b6-history-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_HISTORY_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử F10–F13 tại máy"
+    },
+    {
+      "id": "b6-history-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/history/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi F10–F13"
     }
   ]
 }
