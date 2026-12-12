@@ -18,6 +18,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B3 · Dự thảo phạm vi, chưa giao triển khai: `docs/work_orders/B3_LOCAL.md`
 - B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
+- B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`

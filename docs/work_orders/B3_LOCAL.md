@@ -199,11 +199,24 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     },
     {
       "id": "B4-C1",
-      "state": "NOT_STARTED",
-      "gap": "Ưu tiên thao tác tại hiện trường.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "UX",
-      "destination": "Có thể dựng mẫu sau B0-C3, nối API sau B3",
-      "evidence": []
+      "destination": "Mẫu độc lập. Nối API sau B3.",
+      "evidence": [
+        {
+          "path": "docs/specs/B4_PREVIEW.html",
+          "sha256": "8032bc40ced8d99bdfba53159b56828dc0ed7d96ab0e767f53d3363c9516edf8"
+        },
+        {
+          "path": "tests/b4/check_ui.py",
+          "sha256": "ee60a6bec92d754fbf434c23e1674948e0048f9ef48b8fa87bdf511a6ed250a1"
+        },
+        {
+          "path": "docs/reviews/B4/RESULT.md",
+          "sha256": "0ca496d14d24c271f69716fbd4226b8ce07446110854c53979e340e17cff9a75"
+        }
+      ]
     },
     {
       "id": "B5-C1",

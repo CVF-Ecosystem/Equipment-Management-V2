@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2.",
+  "nextAllowedMove": "B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

@@ -49,7 +49,7 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 

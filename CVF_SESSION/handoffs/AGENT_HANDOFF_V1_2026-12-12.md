@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2.
+- Next allowed move: B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -410,3 +410,14 @@ WORK_ORDER_AUTHOR → ORCHESTRATOR. B0-C3, B1-C1 VERIFIED independent V2. B4_PRE
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2. B4_PREVIEW candidate pre-dispatch assessment only. No activation or BUILD.
 Orchestrator reviewed six independent assessments and supplemental independence by Astra, initial and independent ACT_ACTION_MISSING retained. Accept B4-C1 local-only prototype under roadmap B0-C3 prerequisite. Bind these existing reviewed records; no scope beyond B4_PREVIEW.
 ORCHESTRATOR → COMMIT_STEWARD. B4_PREVIEW checked 7/7, owner permits push after review. Preserve initial failures. B3 remains draft.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | COMMIT_STEWARD → IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2. B4_PREVIEW acknowledged. B4_PREVIEW acknowledged. Dispatch 3a3a119fa53f7c1f8140e7569a3fc860c8a4de2a. Self-authored local role prototype U1-U5 only.
+IMPLEMENTATION_WORKER → ORCHESTRATOR. B4 U1–U5 implementation handed to independent reviewer. Chrome 4/4 after replacing inaccurate mobile window measurement with explicit frames, no API.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2. B4_PREVIEW acknowledged. Synchronize B4 independent local preview and test evidence. No API or Docker.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2. B4_PREVIEW independent final review U1-U5.
+Reviewer-local repair permitted: U3/U4 clear filters must preserve offline mode. Same HTML and test paths, no change to authority, effects, design or commit owner. Preserve first review receipt.
+SESSION_SYNC_STEWARD → ORCHESTRATOR. B4-C1 VERIFIED local prototype only after reviewer-local repair and repeat Chrome checks. B3 remains draft pending dependency rights and environment. REVIEW retained. No operational acceptance or release.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment. B4_PREVIEW acknowledged. Push reviewed B4 prototype only to V2 main. No deployment.

@@ -8,11 +8,15 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ## Xem thử trong trình duyệt
 
-1. Mở thư mục dự án trên máy. Nếu đang xem trên GitHub, tải và giải nén mã nguồn trước.
-2. Mở [docs/specs/B0_PREVIEW.html](docs/specs/B0_PREVIEW.html) bằng trình duyệt.
-3. Chọn ca 01 để xem một phiếu đi qua ba vai trò. Chọn ca 02 để xem vì sao gửi lại sau khi mất phản hồi vẫn chỉ tạo một phiếu.
+[Ảnh máy tính](docs/reviews/B4/home-1366.png) · [Ảnh màn hình nhỏ](docs/reviews/B4/home-390.png) · [Kết quả kiểm tra giao diện](docs/reviews/B4/RESULT.md)
 
-Bản mô phỏng dùng dữ liệu tự tạo trong bộ nhớ. Phần thử API chạy riêng bằng Python và SQLite. [Nền tảng dự kiến](docs/specs/B3_PLATFORM.md) dùng React, NestJS và PostgreSQL trên máy chủ nội bộ, hiện chưa có bản cài.
+1. Mở [B4_PREVIEW.html](docs/specs/B4_PREVIEW.html) trên máy bằng trình duyệt. Nếu đang xem trên GitHub, tải riêng tệp HTML rồi mở tệp đã tải.
+2. Ở vai **Vận hành · An**, chọn **Phương tiện**, tìm **XN-01**, vào **Hồ sơ** rồi chọn **Báo hỏng xe này**. Nhập mô tả và gửi.
+3. Đổi sang **Quản lý · Chi**, mở phiếu vừa tạo và chọn **Giao cho Duy**. Đổi sang **Kỹ thuật · Duy**, mở phiếu, ghi việc đã làm rồi đóng. Vào lại hồ sơ để xem lịch sử.
+
+Chọn **Mất mạng** ở cuối trang để thử giữ nháp. Đổi về **Bình thường** rồi mở lại đúng xe bằng cùng người dùng. Nháp và phiếu chỉ ở trong bộ nhớ của trang. Tải lại sẽ đưa mẫu về ban đầu. Có thể mở [bản mô phỏng B0](docs/specs/B0_PREVIEW.html) để xem riêng bảy tình huống theo từng bước.
+
+Mẫu B4 chưa kết nối API. Bộ thử API chạy riêng bằng Python và SQLite. [Nền tảng dự kiến](docs/specs/B3_PLATFORM.md) dùng React, NestJS và PostgreSQL trên máy chủ nội bộ, hiện chưa có bản cài.
 
 ## Cấu trúc thư mục chính
 
@@ -33,7 +37,7 @@ Equipment-Management-V2/
 
 ## Kiểm tra tại máy
 
-Chạy từ thư mục gốc với Python có SQLite. Các lệnh dưới đây đã được thử với Python 3.13. Bộ thử dùng địa chỉ vòng lặp trên máy và bản sao dữ liệu mẫu có sẵn trong V2.
+Chạy từ thư mục gốc với Python có SQLite và jsonschema. Các lệnh dưới đây đã được thử với Python 3.13. Bộ thử dùng địa chỉ vòng lặp trên máy và bản sao dữ liệu mẫu có sẵn trong V2.
 
 ```sh
 python -B -m unittest discover -s tests

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Ca bảo trì · V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192e43;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+:root{--ink:#102b44;--accent:#006a60;--line:#d9e3eb}
+.wrap{width:min(1120px,94%);margin:auto}
+header{background:var(--ink);color:white}
+.flex,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}
+header .wrap{padding:15px 0}.brand{font-size:20px;font-weight:750;letter-spacing:-.5px}
+.logo{color:#102b44;background:#72ebcd;border-radius:11px;padding:7px;width:42px;height:42px}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid #c9d6e1;border-radius:9px;padding:10px 14px;background:white;min-height:46px}
+button,select{cursor:pointer}button{font-weight:600}button:hover{background:#edf6f5;border-color:var(--accent)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #e88a15;outline-offset:3px}
+button.primary{background:var(--accent);color:white;border-color:transparent}button.primary:hover{background:#00534b}
+header select{color:white;background:#1a3b56;border:1px solid #476078}
+header label{font-size:14px;color:#cbdbe9}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-1px;margin:6px 0}
+h2{font-size:21px;line-height:1.3}h3{font-size:17px}
+main{padding:26px 0 40px}.muted,small,footer{color:#52677a;font-size:14px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+#stats button{position:relative;text-align:left;padding:16px 20px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #1232}
+#stats button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -4px var(--accent);background:#f5fffc}
+#stats strong{display:block;font-size:30px;line-height:1.25;font-weight:700;margin-top:4px}
+.dot{width:10px;height:10px;background:currentColor;border-radius:50%;display:inline-block;margin-right:7px}
+.box,dialog{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 4px 12px #183c6008}
+.tools{padding:16px}.tabs{background:#edf2f6;padding:4px;border-radius:10px;display:flex;gap:2px}
+.tabs button{font-size:15px;border:none;background:transparent;color:#436079;min-height:42px;padding:7px 15px}
+.tabs button[aria-pressed=true]{background:white;color:#124241;box-shadow:0 2px 5px #102b441c}
+#search{flex:1 1 220px;width:100%}.filters{flex:1;justify-content:flex-end;max-width:590px}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th,td{padding:13px 18px;border-top:1px solid #e4ebf0;overflow-wrap:anywhere}
+th{background:#f7f9fc;font-size:13px;color:#456079;font-weight:650}
+th:first-child{width:23%}th:nth-child(2){width:39%}th:last-child{width:16%;text-align:right}td:last-child{text-align:right}
+td small{display:block;margin-top:2px}tr:hover td{background:#f8fbfc}
+.tag{padding:5px 10px;border-radius:7px;display:inline-block;font-size:14px;font-weight:650}
+.s0{color:#934700;background:#fff2da}.s1{color:#215796;background:#e7f1ff}.s2{color:#036457;background:#ddf6ed}
+.link{border:0;color:var(--accent);background:transparent;padding:8px 4px}
+.unit{display:flex;align-items:center;gap:11px}.vehicle{background:#eef3f8;color:#264969;border-radius:10px;width:48px;height:44px;padding:6px;flex-shrink:0}
+#pages{padding:12px 18px;border-top:1px solid var(--line)}.center{padding:36px 16px;text-align:center}.center p{margin:8px 0 16px}
+#notice:not(:empty){padding:12px 15px;border-radius:10px;background:#e1f6f0;color:#04574e;margin:12px 0;overflow-wrap:anywhere}
+#notice.warn:not(:empty){background:#fff0d8;color:#824300}
+footer{padding:18px 0}footer select{font-size:14px;padding:8px}
+dialog{width:min(550px,96vw);max-height:92dvh;color:inherit;padding:0;overflow:auto}
+dialog::backdrop{background:#0a213d8c}dialog .bar{padding:15px 20px;border-bottom:1px solid var(--line)}
+#detail{padding:18px 20px;overflow-wrap:anywhere}#detail p{margin:5px 0 12px;white-space:pre-wrap}
+#detail section{padding:12px 0;border-top:1px solid var(--line)}#detail label{font-weight:600;display:block;margin-top:10px}
+textarea{display:block;resize:vertical;width:100%;margin:8px 0;min-height:98px}
+#detail .primary{width:100%;margin:12px 0 3px}
+#problem{color:#903b00;font-weight:600}#dismiss{padding:6px 14px;font-size:20px}
+[hidden]{display:none!important}button:disabled{cursor:default;opacity:.5}
+@media(max-width:850px){
+.tools{align-items:stretch;flex-direction:column}.filters{max-width:none;justify-content:flex-start}.tabs button{flex:1}
+th,td{padding:12px 8px}.vehicle{display:none}header .flex{gap:7px}
+}
+@media(max-width:650px){
+header .wrap{gap:8px}header .flex:last-child{width:100%;justify-content:space-between}header select{flex:1}
+main{padding-top:18px}.brand{font-size:18px}.logo{width:34px;height:34px}
+#stats{gap:6px;margin:14px 0}#stats button{padding:10px 6px;font-size:13px}#stats strong{font-size:23px}.dot{width:7px;height:7px;margin-right:4px}
+.tools{padding:12px;gap:8px}.filters{gap:8px}.filters select{width:100%}
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;border-top:1px solid var(--line);align-items:center;gap:6px}
+td{border:0;padding:0}td:nth-child(2){grid-area:2/1/3/3}td:nth-child(3){grid-area:1/2;text-align:right}td:last-child{grid-area:3/1/4/3}
+td:last-child button{width:100%;background:#edf7f5}td .vehicle{display:block;width:40px}.unit{gap:7px}.tag{font-size:13px}
+#pages,footer{gap:8px}#pages{padding:12px}#pages button{padding:8px 12px}
+#detail{padding:14px}.tabs button{padding:8px 5px}dialog .bar{padding:12px}
+}
+</style>
+<header><div class="wrap bar">
+<div class="brand flex"><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 22V12l12-7 12 7v10l-12 6Z M4 12l12 7 12-7M16 19v9M10 9l12 7"/></svg> Bảo trì thiết bị</div>
+<div class="flex"><label for="account">Vai trò mẫu</label><select id="account"><option value="o">Vận hành · An</option><option value="p">Vận hành · Bình</option><option value="m">Quản lý · Chi</option><option value="t">Kỹ thuật · Duy</option></select></div>
+</div></header>
+<main class="wrap">
+<div class="bar"><div><p class="kicker">Bến A &nbsp; / &nbsp; Ca sáng</p><h1 id="heading">Công việc của tôi</h1><p id="intro" class="muted"></p></div><button id="add" class="primary">＋ Báo hỏng</button></div>
+<div id="notice" role="status"></div>
+<div id="stats" aria-label="Lọc phiếu theo trạng thái"></div>
+<div class="box">
+<div class="bar tools">
+<div class="tabs"><button id="jobs">Phiếu sửa chữa</button><button id="units">Phương tiện</button></div>
+<div class="flex filters"><input id="search" type="search" aria-label="Tìm kiếm" placeholder="Tìm mã xe, tên xe hoặc phiếu…" aria-keyshortcuts="/" title="Nhấn / để tìm, Enter để mở kết quả đầu"><select id="filter" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="0">Chờ giao</option><option value="1">Đang sửa</option><option value="2">Đã đóng</option></select></div>
+</div>
+<div id="list" aria-live="polite"></div><div class="bar" id="pages"></div>
+</div>
+<footer class="bar"><span>Mẫu B4 · Chỉ dùng dữ liệu giả. Tải lại trang sẽ xóa các thay đổi.</span>
+<label>Chế độ thử <select id="mode"><option value="ok">Bình thường</option><option value="loading">Đang tải</option><option value="empty">Danh sách rỗng</option><option value="error">Lỗi tải</option><option value="offline">Mất mạng</option></select></label></footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button id="dismiss" aria-label="Đóng hộp thoại">×</button></div><div id="detail"></div></dialog>
+
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim()
+const statusName=['Chờ giao','Đang sửa','Đã đóng']
+const vehicles=Array.from({length:32},(_,i)=>({
+ id:(i%2?'ĐK':'XN')+'-'+String(i+1).padStart(2,'0'),
+ name:i%2?'Đầu kéo':'Xe nâng',zone:'Bãi '+(1+i%4),owner:i%4===3?'p':'o'
+}))
+const faults=['Rò dầu tại xy lanh nâng','Đèn cảnh báo không sáng','Còi lùi chập chờn','Lốp trước mòn','Điều hòa không mát','Đèn pha bên trái yếu']
+const tickets=Array.from({length:58},(_,i)=>{
+ const v=vehicles[i%32],state=(i%5===0?0:i%5===1?1:2)
+ return {id:'P-'+(1058-i),v,state,note:faults[i%faults.length],by:v.owner,tech:state?'t':'',work:state===2?'Đã xử lý và kiểm tra lại.':''}
+})
+const drafts=new Map(), panel=el('panel'),detail=el('detail'),query=el('search'),filter=el('filter'),mode=el('mode')
+let user='o',tab='jobs',page=0,opener,returnScroll=0,serial=1059
+const operator=()=>['o','p'].includes(user)
+const allowed=t=>user==='m'||(operator()?t.by===user:t.tech===user)
+const fleet=()=>vehicles.filter(v=>user==='m'||(operator()?v.owner===user:tickets.some(t=>t.v===v&&allowed(t))))
+const badge=i=>'<span class="tag s'+i+'">'+statusName[i]+'</span>'
+const truck='<svg aria-hidden="true" class="vehicle" viewBox="0 0 40 32" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round"><path d="M3 24V13h7V5h12l4 10v9H3M10 13l5 4h10M29 3v21h9M10 6h12M18 15V6"/><g fill="white"><circle cx="9" cy="25" r="4"/><circle cx="23" cy="25" r="4"/></g></svg>'
+const vehicleLabel=v=>'<div class="unit">'+truck+'<div><b>'+v.id+'</b><small>'+v.name+'</small></div></div>'
+function notice(text,warn=false){el('notice').className=warn?'warn':'';el('notice').textContent=text}
+function changeTab(next){tab=next;page=0;filter.value='';query.value='';render()}
+function render(){
+ const empty=mode.value==='empty'
+ const jobs=empty?[]:tickets.filter(allowed),units=empty?[]:fleet(),isJobs=tab==='jobs'
+ el('heading').textContent=operator()?'Công việc của tôi':user==='m'?'Điều phối bảo trì':'Phiếu được giao'
+ el('intro').textContent=units.length+' phương tiện · '+jobs.length+' phiếu trong phạm vi xem'
+ el('add').hidden=!operator()
+ el('add').disabled=['error','loading'].includes(mode.value)
+ el('jobs').setAttribute('aria-pressed',isJobs)
+ el('units').setAttribute('aria-pressed',!isJobs)
+ filter.hidden=!isJobs
+ const totals=statusName.map((_,i)=>jobs.filter(t=>t.state===i).length)
+ el('stats').innerHTML=statusName.map((s,i)=>'<button data-state="'+i+'" aria-pressed="'+(isJobs&&filter.value===String(i))+'"><span class="dot" style="color:'+['#c7780b','#3174c6','#12977e'][i]+'"></span>'+s+'<strong>'+totals[i]+'</strong></button>').join('')
+ const text=normalize(query.value)
+ const rows=(isJobs?jobs:units).filter(item=>{
+   const v=isJobs?item.v:item
+   return (!isJobs||!filter.value||filter.value===String(item.state))&&normalize([v.id,v.name,v.zone,item.id,item.note].join(' ')).includes(text)
+ })
+ const count=rows.length, last=Math.max(0,Math.ceil(count/10)-1)
+ page=Math.min(last,page)
+ el('pages').hidden=true
+ const msg={loading:'Đang tải dữ liệu…',empty:'Danh sách trống',error:'Không tải được danh sách'}[mode.value]
+ if(msg||!count){
+  el('list').innerHTML='<div class="center"><h2>'+(msg||'Không có kết quả')+'</h2><p class="muted">'+(msg?'Đang mô phỏng trạng thái màn hình.':'Thử từ khóa khác hoặc bỏ bộ lọc.')+'</p><button id="retry">'+(msg?'Trở lại bình thường':'Bỏ bộ lọc')+'</button></div>'
+  el('retry').onclick=()=>{
+   if(msg){mode.value='ok';notice('')}
+   changeTab(tab);query.focus()
+  }
+  return
+ }
+ const body=rows.slice(page*10,page*10+10).map(item=>{
+  const v=isJobs?item.v:item
+  const open=jobs.filter(t=>t.v===v&&t.state!==2).length
+  const desc=isJobs?'<b>'+esc(item.note)+'</b><small>'+item.id+' · '+v.zone+'</small>':v.zone
+  const state=isJobs?badge(item.state):open+' phiếu mở'
+  return '<tr><td>'+vehicleLabel(v)+'</td><td>'+desc+'</td><td>'+state+'</td><td><button class="link" data-open="'+item.id+'" aria-label="'+(isJobs?'Xem phiếu ':'Hồ sơ ')+item.id+'">'+(isJobs?'Xem phiếu':'Hồ sơ')+' →</button></td></tr>'
+ }).join('')
+ el('list').innerHTML='<table><thead><tr><th>Phương tiện</th><th>'+(isJobs?'Nội dung báo hỏng':'Khu vực')+'</th><th>'+(isJobs?'Trạng thái':'Công việc')+'</th><th>Chi tiết</th></tr></thead><tbody>'+body+'</tbody></table>'
+ el('pages').hidden=false
+ el('pages').innerHTML='<small>'+(page*10+1)+'–'+Math.min(count,page*10+10)+' / '+count+'</small><div class="flex"><button id="prev" '+(!page?'disabled':'')+'>← Trước</button><button id="next" '+(page===last?'disabled':'')+'>Sau →</button></div>'
+ for(const key of ['prev','next'])el(key).onclick=()=>{page+=key==='prev'?-1:1;render();query.focus()}
+}
+function show(title,html){
+ if(!panel.open){opener=document.activeElement;returnScroll=scrollY}
+ el('title').textContent=title
+ detail.innerHTML=html+'<div role="alert" id="problem"></div>'
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+ el('dismiss').focus()
+}
+function back(){
+ panel.close()
+ detail.replaceChildren()
+ if(opener?.isConnected){opener.focus({preventScroll:true});scrollTo(0,returnScroll)}
+ else query.focus()
+}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return
+ if(panel.open){
+  if(e.key==='Escape'){e.preventDefault();back()}
+  return
+ }
+ if(e.target===query&&e.key==='Enter'){
+  e.preventDefault()
+  const first=el('list').querySelector('[data-open]')
+  if(first){first.focus();first.click()}
+ }else if(e.key==='/'&&!e.target.matches?.('input,textarea,select')){
+  e.preventDefault();query.focus();query.select()
+ }
+})
+panel.oncancel=e=>{e.preventDefault();back()}
+el('dismiss').onclick=back
+function done(text){
+ back();notice(text);changeTab('jobs');el('jobs').focus({preventScroll:true});scrollTo(0,0)
+}
+function profile(v){
+ if(!fleet().includes(v))return
+ const history=tickets.filter(t=>t.v===v&&allowed(t))
+ show('Hồ sơ '+v.id,vehicleLabel(v)+'<p>'+v.zone+' · Bến A</p>'+
+ (operator()?'<button class="primary" id="report">Báo hỏng xe này</button>':'')+
+ '<h3>Lịch sử phiếu</h3>'+(history.map(t=>'<section>'+badge(t.state)+' <b>'+t.id+'</b><p>'+esc(t.note)+'</p><button class="link" data-ticket="'+t.id+'">Xem phiếu '+t.id+' →</button></section>').join('')||'<p>Chưa có phiếu trong phạm vi xem.</p>'))
+ if(operator())el('report').onclick=()=>report(v)
+}
+function report(v){
+ if(!operator()||v.owner!==user)return
+ const key=user+'/'+v.id
+ show('Báo hỏng','<label for="vehicle">Phương tiện</label><select id="vehicle" style="width:100%">'+fleet().map(x=>'<option '+(x===v?'selected':'')+' value="'+x.id+'">'+x.id+' · '+x.name+' · '+x.zone+'</option>').join('')+'</select>'+
+ '<label for="note">Mô tả hư hỏng</label><textarea id="note" maxlength="500" placeholder="Ghi vị trí và dấu hiệu bất thường"></textarea><small id="saved"></small><button class="primary" id="send">Gửi báo hỏng</button>')
+ const note=el('note')
+ note.value=drafts.get(key)||''
+ const save=()=>{drafts.set(key,note.value);el('saved').textContent=note.value?'Đã giữ nháp trong trang này.':'Tối đa 500 ký tự.'}
+ save()
+ note.oninput=save
+ el('vehicle').onchange=e=>report(fleet().find(x=>x.id===e.target.value))
+ el('send').onclick=()=>{
+  const text=note.value.trim()
+  if(!text){el('problem').textContent='Hãy mô tả hư hỏng trước khi gửi.';note.focus();return}
+  if(mode.value==='offline'){save();el('problem').textContent='Mất mạng. Đã giữ nháp. Đóng hộp thoại và chọn Bình thường để gửi lại.';return}
+  el('send').disabled=true
+  const id='P-'+serial++
+  tickets.unshift({id,v,state:0,note:text,by:user,tech:'',work:''})
+  drafts.delete(key);done('Đã tạo '+id+' cho '+v.id+'. Đang chờ quản lý giao việc.')
+ }
+ note.focus()
+}
+function ticket(t){
+ if(!t||!allowed(t))return
+ const assign=user==='m'&&t.state===0,close=user==='t'&&t.tech===user&&t.state===1
+ show('Phiếu '+t.id,badge(t.state)+'<p><b>'+esc(t.note)+'</b></p><button id="asset" class="link">Hồ sơ '+t.v.id+' →</button><p>Người báo · '+(t.by==='o'?'An':'Bình')+(t.tech?'<br>Kỹ thuật viên · Duy':'')+'</p>'+
+ (t.work?'<section><h3>Kết quả sửa chữa</h3><p>'+esc(t.work)+'</p></section>':'')+
+ (assign?'<button id="assign" class="primary">Giao cho Duy</button>':'')+
+ (close?'<label for="work">Việc đã làm</label><textarea id="work" maxlength="500"></textarea><button id="finish" class="primary">Đóng phiếu</button>':''))
+ el('asset').onclick=()=>profile(t.v)
+ if(assign)el('assign').onclick=()=>{
+  if(mode.value==='offline'){el('problem').textContent='Mất mạng. Chưa giao việc.';return}
+  t.tech='t';t.state=1;done('Đã giao '+t.id+' cho Duy.')
+ }
+ if(close){
+  const key=user+'/work/'+t.id
+  el('work').value=drafts.get(key)||''
+  el('work').oninput=e=>drafts.set(key,e.target.value)
+  el('finish').onclick=()=>{
+   const work=el('work').value.trim()
+   if(!work){el('problem').textContent='Hãy ghi việc đã làm.';el('work').focus();return}
+   if(mode.value==='offline'){el('problem').textContent='Mất mạng. Chưa đóng phiếu. Đã giữ nháp.';return}
+   t.work=work;t.state=2;drafts.delete(key);done('Đã đóng '+t.id+'. Kết quả đã lưu trong lịch sử mẫu.')
+  }
+ }
+}
+el('stats').onclick=e=>{
+ const btn=e.target.closest('[data-state]');if(!btn)return
+ const val=btn.dataset.state
+ filter.value=tab==='jobs'&&filter.value===val?'':val
+ tab='jobs';page=0;render();el('stats').children[Number(val)].focus()
+}
+el('list').onclick=e=>{
+ const id=e.target.closest('[data-open]')?.dataset.open
+ if(id)tab==='jobs'?ticket(tickets.find(x=>x.id===id)):profile(vehicles.find(x=>x.id===id))
+}
+detail.onclick=e=>{if(e.target.dataset.ticket)ticket(tickets.find(t=>t.id===e.target.dataset.ticket))}
+el('add').onclick=()=>report(fleet()[0])
+el('jobs').onclick=()=>changeTab('jobs')
+el('units').onclick=()=>changeTab('units')
+query.oninput=filter.onchange=()=>{page=0;render()}
+el('account').onchange=e=>{user=e.target.value;notice(mode.value==='offline'?'Đang thử mất mạng. Nháp chỉ giữ trong trang này.':'',true);changeTab('jobs')}
+mode.onchange=()=>{notice(mode.value==='offline'?'Đang thử mất mạng. Chỉ giữ nháp, chưa thể ghi phiếu.':'',true);render()}
+render()
+</script>
+</html>
