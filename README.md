@@ -13,6 +13,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 [Kết quả](docs/reviews/B6/device/RESULT.md) · [Kế hoạch thử điện thoại](docs/specs/B6_DEVICE.md) · [Đầu vào Checklist](docs/specs/B7_CHECKLIST_INPUTS.md)
 
+## Thử hai phiên cùng xử lý phiếu và đổi người phụ trách xe
+
+1. Dừng các lượt thử khác. Trên máy thử đã chuẩn bị, chạy `python -B tests/b5/conflict_lab.py` từ thư mục gốc V2.
+2. Chờ dòng bắt đầu bằng `G09-G12` và kết thúc bằng `45 min, isolated resolution OK`. Kỹ thuật viên và nội dung được ghi có thể khác giữa các lượt. Chỉ một phân công và một lần đóng được chấp nhận.
+
+[Ca thử](docs/specs/B6_CONFLICT.md) · [Kết quả trên hai hồ sơ Chrome](docs/reviews/B6/conflict/RESULT.md)
+
 ## Thử bàn giao phiếu kế hoạch gắn lịch bảo dưỡng
 
 1. Trên máy thử đã chuẩn bị, dừng các lượt thử khác và chạy `python -B tests/b5/linked_lab.py` từ thư mục gốc V2.

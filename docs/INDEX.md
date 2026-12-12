@@ -62,6 +62,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kiểm tra giờ đóng phiếu: `docs/specs/B6_CLOSE_TIME.md`
 - B6 · Thử G09–G12 tại máy: `docs/work_orders/B6_CONFLICT_LOCAL.md`
 - B6 · Rà độc lập phạm vi G09–G12: `docs/reviews/B6/conflict/PREPARATION.md`
+- B6 · Kết quả xung đột và đối soát tại máy: `docs/reviews/B6/conflict/RESULT.md`
+- B6 · Rà độc lập xung đột và đối soát tại máy: `docs/reviews/B6/conflict/REVIEW.md`
 - B6 · Hai phiên và nháp sau đổi người: `docs/specs/B6_CONFLICT.md`
 - B6 · Thử J11–J14 tại máy: `docs/work_orders/B6_CYCLE_LOCAL.md`
 - B6 · Rà độc lập phạm vi J11–J14: `docs/reviews/B6/cycle/PREPARATION.md`

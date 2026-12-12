@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B6_CONFLICT_LOCAL G09-G12 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Review B6 local coverage and remaining physical checks P01-P04, then prepare B7-C1 design against B1/H2. No device or private network access until separately authorized. No B7 implementation yet. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -937,3 +937,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Prepare B6_CONFLICT_LOCAL existing synthetic loopback scope only. Require independent evidence before binding. Core main verified 29/29.
 B6_CONFLICT_LOCAL G09-G12 · Preparation only. Two local profiles only. Owner reserves real device and network approval. Concurrent repair and draft reassignment tests only. No implementation evidence yet.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_CONFLICT_LOCAL G09-G12 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Acknowledge B6_CONFLICT_LOCAL 38b12284d332fd751c88dbd9547249a02ae2d0d8 G09-G12 synthetic tests only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_CONFLICT_LOCAL G09-G12 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Record G09-G12 synthetic only, pending independent verification. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_CONFLICT_LOCAL G09-G12 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. Independent final B6_CONFLICT_LOCAL 38b1228.
+B6_CONFLICT_LOCAL G09-G12 · Reviewed isolated profile rehearsal on one machine only. B7 inputs only. See docs/reviews/B6/conflict/RESULT.md and REVIEW.md. B6 physical-device evidence pending. No deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B6 local coverage and remaining physical checks P01-P04, then prepare B7-C1 design against B1/H2. No device or private network access until separately authorized. No B7 implementation yet. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept G09-G12 local only after independent repeat 0db344ae6a6f and 8/8 review. Physical checks P01-P04 and B7 implementation remain open. Commit push main. Core main verified 29/29.

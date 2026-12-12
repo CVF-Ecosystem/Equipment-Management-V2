@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "conflict") {
+  const { runConflict } = await import("/conflict-probe.js");
+  return runConflict(accounts);
+ }
  if (accounts.catalogJourney === "linked") {
   const { runLinked } = await import("/linked-probe.js");
   return runLinked(accounts);

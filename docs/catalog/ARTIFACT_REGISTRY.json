@@ -1046,6 +1046,20 @@
       "path": "docs/reviews/B6/conflict/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi G09–G12"
+    },
+    {
+      "id": "b6-conflict-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/conflict/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả xung đột và đối soát tại máy"
+    },
+    {
+      "id": "b6-conflict-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/conflict/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập xung đột và đối soát tại máy"
     }
   ]
 }
