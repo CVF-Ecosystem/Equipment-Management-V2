@@ -120,6 +120,7 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Sau đồng bộ đạt 29/29. Đủ liên kết, 7 ca và điều kiện máy sạch. B3_LOCAL không thuộc danh sách đang chạy. | H2 draft.2 giữ nguyên. | Tiếp tục B2-C1 trên mẫu V2. |
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Chủ dự án yêu cầu commit và push hiện trạng V2. Đã xác minh origin V2 trống, nhánh main, kiểm tra danh sách tệp và hai ZIP mẫu. Bỏ chỉ mục sinh riêng cho máy. | Không thay đổi dữ liệu H2. | Lưu mốc hiện tại, giữ B2 mở và B3 ở dự thảo. |
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Kiểm tra trước commit trên đủ 159 tệp đạt, 36/36 bài thử và 24/24 ca H2. Git báo dòng trắng cuối 6 tệp khởi tạo, giữ nguyên bản mẫu. | H2 draft.2 không đổi. | Commit mốc V2 và đẩy lên origin/main theo yêu cầu. Tiếp tục B2-C1 sau đó. |
+| 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Đã xác minh mốc đầu 787ebf9 trên origin/main. Chạy thử quy trình GitHub tại máy với mốc trước là cây trống báo COV_REPAIR_BASE_REQUIRED. [Ghi nhận nguyên nhân](../docs/reviews/learnings/V2-INITIAL-BASE.json). Không sửa bộ kiểm tra. | Không thay đổi H2. | Đối chiếu lần ghi nhật ký với mốc đầu. B2 vẫn mở. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

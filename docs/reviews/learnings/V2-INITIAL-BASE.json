@@ -1,0 +1,16 @@
+{
+  "findingId": "V2-INITIAL-BASE",
+  "title": "First push supplies an empty tree where repair history expects a commit",
+  "sourceProject": "QLBT_TBI_V2",
+  "sourceSha": "787ebf930a65898495b11b283b98fd5b1b086abe",
+  "observed": "Local replay of the pinned push workflow with forty zeroes for CVF_DG_BASE selected RANGE_INITIAL_ALL_FILES (159 files) then failed CVF-DG-COV-01 with COV_REPAIR_BASE_REQUIRED. Earlier invocation without workflow pins refused at stage zero.",
+  "expected": "For a verified initial range, inspect every file against empty prior history. Reject missing or invalid ordinary commit bases.",
+  "negativeEvidence": [{"locator":"scripts/cvf_gates/cvf_repair_convergence.py:190-194","description":"rev-parse verifies a commit but the first range base is the empty tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904."}],
+  "chainJoins": [{"join":"RANGE_INITIAL to repair history","gap":"The synthetic empty tree cannot resolve as a commit.","earliestControlPoint":"Validate initial push provenance and pass an explicit initial-range indicator before history validation."}],
+  "defectClass": "MACHINE_GATE_GAP",
+  "learningLane": "GOVERNANCE_CONTROL_PLANE",
+  "proposedDisposition": "MACHINE_CHECK_CANDIDATE",
+  "candidateControl": "Parent regression test for the first push plus invalid ordinary base, non-ancestor and missing enrollment cases. Preserve checks for existing histories.",
+  "claimLimits": "Local reproduction only. No hosted result verified, no parent decision or returned version. No project checker changes.",
+  "dedupCandidates": ["scripts/lib/downstream_governance/cvf_repair_convergence.py"]
+}

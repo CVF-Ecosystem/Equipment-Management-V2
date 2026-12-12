@@ -1,0 +1,42 @@
+{
+  "acceptance": "NOT_ACCEPTED_GENERATION_ONLY",
+  "candidateControl": "Parent regression test for the first push plus invalid ordinary base, non-ancestor and missing enrollment cases. Preserve checks for existing histories.",
+  "chainJoins": [
+    {
+      "earliestControlPoint": "Validate initial push provenance and pass an explicit initial-range indicator before history validation.",
+      "gap": "The synthetic empty tree cannot resolve as a commit.",
+      "join": "RANGE_INITIAL to repair history"
+    }
+  ],
+  "claimLimits": "Local reproduction only. No hosted result verified, no parent decision or returned version. No project checker changes.",
+  "contentSha256": "35f80b0dab1b3fa6a799e22e2de2d0333398d5111428c4cab1c12ce790ec3d27",
+  "dedupCandidates": [
+    "scripts/lib/downstream_governance/cvf_repair_convergence.py"
+  ],
+  "defectClass": "MACHINE_GATE_GAP",
+  "expected": "For a verified initial range, inspect every file against empty prior history. Reject missing or invalid ordinary commit bases.",
+  "findingId": "V2-INITIAL-BASE",
+  "learningLane": "GOVERNANCE_CONTROL_PLANE",
+  "negativeEvidence": [
+    {
+      "description": "rev-parse verifies a commit but the first range base is the empty tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904.",
+      "locator": "scripts/cvf_gates/cvf_repair_convergence.py:190-194"
+    }
+  ],
+  "observed": "Local replay of the pinned push workflow with forty zeroes for CVF_DG_BASE selected RANGE_INITIAL_ALL_FILES (159 files) then failed CVF-DG-COV-01 with COV_REPAIR_BASE_REQUIRED. Earlier invocation without workflow pins refused at stage zero.",
+  "parentDisposition": "PENDING_PARENT_ADMISSION",
+  "parentLinks": {
+    "admissionRecord": null,
+    "checker": null,
+    "goldenProof": null,
+    "workOrder": null
+  },
+  "parentOwner": "docs/reference/CVF_FINDING_TO_GOVERNANCE_LEARNING_TRIGGER_STANDARD.md",
+  "profileId": "cvf.downstreamGateProfile@1.4.0",
+  "proposedDisposition": "MACHINE_CHECK_CANDIDATE",
+  "schemaVersion": "cvf.downstreamFindingIntake@1.0.0",
+  "sourceClaimStatus": "UNVERIFIED_UNTIL_PROJECT_EVIDENCE_IS_SEPARATELY_ADMITTED",
+  "sourceProject": "QLBT_TBI_V2",
+  "sourceSha": "787ebf930a65898495b11b283b98fd5b1b086abe",
+  "title": "First push supplies an empty tree where repair history expects a commit"
+}
