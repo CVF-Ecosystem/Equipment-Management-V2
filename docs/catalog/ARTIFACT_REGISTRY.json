@@ -996,7 +996,7 @@
       "family": "policy",
       "path": "docs/specs/B6_LINKED.md",
       "status": "ACTIVE",
-      "description": "B6 · Chuẩn bị thử trên thiết bị riêng"
+      "description": "B6 · Bàn giao phiếu kế hoạch gắn lịch"
     },
     {
       "id": "b6-linked-local",
@@ -1011,6 +1011,20 @@
       "path": "docs/reviews/B6/linked/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi G05–G08"
+    },
+    {
+      "id": "b6-linked-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/linked/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả hai hồ sơ tại máy"
+    },
+    {
+      "id": "b6-linked-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/linked/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập hai hồ sơ tại máy"
     }
   ]
 }

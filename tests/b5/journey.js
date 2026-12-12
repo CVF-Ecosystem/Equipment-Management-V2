@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "linked") {
+  const { runLinked } = await import("/linked-probe.js");
+  return runLinked(accounts);
+ }
  if (accounts.catalogJourney === "device") {
   const { runDevice } = await import("/device-probe.js");
   return runDevice(accounts);

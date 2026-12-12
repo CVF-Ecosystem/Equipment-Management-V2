@@ -13,6 +13,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 [Kết quả](docs/reviews/B6/device/RESULT.md) · [Kế hoạch thử điện thoại](docs/specs/B6_DEVICE.md) · [Đầu vào Checklist](docs/specs/B7_CHECKLIST_INPUTS.md)
 
+## Thử bàn giao phiếu kế hoạch gắn lịch bảo dưỡng
+
+1. Trên máy thử đã chuẩn bị, dừng các lượt thử khác và chạy `python -B tests/b5/linked_lab.py` từ thư mục gốc V2.
+2. Chờ dòng `G05-G08 planned repair, linked service and isolated overhaul OK`. Bài thử tự mở Chrome bốn lần trên cùng máy. Sau khi đóng phiếu, kỳ bảo dưỡng mới phải tính từ ngày hoàn tất và lịch đại tu phải giữ nguyên.
+
+[Ca thử](docs/specs/B6_LINKED.md) · [Kết quả đối chiếu](docs/reviews/B6/linked/RESULT.md)
+
 ## Xem lịch sử xe và thời gian dừng theo phiếu
 
 1. Trong lượt thử sửa chữa bên dưới, đăng nhập bằng **A-M**, mở một phiếu và chọn **Xem lịch sử sửa chữa**.
