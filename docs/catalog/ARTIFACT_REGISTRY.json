@@ -773,6 +773,27 @@
       "path": "docs/reviews/B6/shell/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập trang khi mất mạng"
+    },
+    {
+      "id": "b6-reconnect-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_RECONNECT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Đối soát nháp khi xe đổi người phụ trách"
+    },
+    {
+      "id": "b6-reconnect-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_RECONNECT_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D13–D16 tại máy"
+    },
+    {
+      "id": "b6-reconnect-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/reconnect/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D13–D16"
     }
   ]
 }

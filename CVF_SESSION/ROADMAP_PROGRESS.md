@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 chuẩn bị thử đối soát nháp khi xe đổi người phụ trách lúc mất mạng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 thử D13–D16 đối soát nháp khi xe đổi người phụ trách. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -313,6 +313,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | 9762257 đã đẩy main. Bắt đầu D09–D12 với máy chủ và hồ sơ Chrome thử riêng. | Giữ H2. | Thử ngắt và khôi phục kết nối. |
 | 13/12/2026 | B6-C3 | D09–D12 hai lần đầu dừng khi dọn đăng ký từ trang cũ. Dùng trang điều khiển còn mở, Chrome 084059440aa2 đạt sau ngắt máy chủ và khởi động lại. Bàn giao 7/7. | H2 draft.2 24/24. | Rà độc lập. |
 | 13/12/2026 | B6-C3 | D09–D12 [kết quả](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Thử đối soát khi xe đổi người phụ trách. |
+| 13/12/2026 | B6-C3 | ca23255 đã đẩy main. Mở D13–D16 đối soát nháp khi xe đổi người phụ trách. | Giữ T05, không chuyển nháp cho người mới. | Rà quyền và các bước ghi. |
+| 13/12/2026 | B6-C3 | D13–D16 [phạm vi](../docs/specs/B6_RECONNECT.md) đạt 6/7 trước giao, chờ liên kết rà độc lập. | Giữ B5 và T05. | Rà thời điểm kiểm tra quyền. |
+| 13/12/2026 | B6-C3 | D13–D16 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
