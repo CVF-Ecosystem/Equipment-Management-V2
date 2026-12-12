@@ -6,6 +6,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Kiểm tra giờ đóng phiếu
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/close_time_lab.py`. Bài thử dùng thời gian riêng của dịch vụ mẫu.
+2. Chờ dòng `F08-F09 0 and +1 ms, replay, linked completion and logs OK`. [Báo cáo B6](docs/reviews/B6/close_time/RESULT.md) ghi kết quả kiểm tra phiếu sửa chữa và lịch bảo dưỡng liên kết.
+
+Nếu trang báo **Giờ đóng trước giờ mở phiếu**, phiếu chưa hoàn thành. Nhờ quản lý kiểm tra giờ máy chủ rồi bấm **Tải lại** để xem trạng thái hiện tại.
+
 ## Kiểm tra nháp tạo từ V2 phiên bản cũ
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/legacy_lab.py`. Kho Git trên máy cần có phiên bản `ca23255`.

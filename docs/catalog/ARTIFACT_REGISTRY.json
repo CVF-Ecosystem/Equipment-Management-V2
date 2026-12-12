@@ -899,6 +899,20 @@
       "path": "docs/reviews/B6/close_time/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi F07–F09"
+    },
+    {
+      "id": "b6-close-time-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/close_time/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kiểm tra giờ đóng và đối chiếu B6"
+    },
+    {
+      "id": "b6-close-time-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/close_time/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập giờ đóng phiếu"
     }
   ]
 }

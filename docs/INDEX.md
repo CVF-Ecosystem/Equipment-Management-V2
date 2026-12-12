@@ -57,6 +57,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Mẫu chu kỳ và nhập lịch theo lô: `docs/specs/B6_BATCH.md`
 - B6 · Thử F07–F09 tại máy: `docs/work_orders/B6_CLOSE_TIME_LOCAL.md`
 - B6 · Rà độc lập phạm vi F07–F09: `docs/reviews/B6/close_time/PREPARATION.md`
+- B6 · Kiểm tra giờ đóng và đối chiếu B6: `docs/reviews/B6/close_time/RESULT.md`
+- B6 · Rà độc lập giờ đóng phiếu: `docs/reviews/B6/close_time/REVIEW.md`
 - B6 · Kiểm tra giờ đóng phiếu: `docs/specs/B6_CLOSE_TIME.md`
 - B6 · Thử J11–J14 tại máy: `docs/work_orders/B6_CYCLE_LOCAL.md`
 - B6 · Rà độc lập phạm vi J11–J14: `docs/reviews/B6/cycle/PREPARATION.md`

@@ -398,8 +398,10 @@ async function changeRepair(
   }
   requireInput(note(data.work));
   requireInput(repair.state === 'ASSIGNED', 409, 'STATE');
+  // The row is locked and authorized. Compare the exact timestamp being stored.
   const { rows: [updated] } = await db.query<Repair>(`UPDATE repair SET work = $3, closed_ms = $4, state = 'CLOSED', version = version + 1
-    WHERE site = $1 AND id = $2 RETURNING id, state, version`, [user.site, repair.id, data.work, timestamp]);
+    WHERE site = $1 AND id = $2 AND opened_ms <= $4 RETURNING id, state, version`, [user.site, repair.id, data.work, timestamp]);
+  requireInput(updated, 409, 'TIME_ORDER');
   return updated;
 }
 

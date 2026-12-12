@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "closeTime") {
+  const { runCloseTime } = await import("/close-time-probe.js");
+  return runCloseTime(accounts);
+ }
  if (accounts.catalogJourney === "legacy") {
   const { runLegacy } = await import("/legacy-probe.js");
   return runLegacy(accounts);

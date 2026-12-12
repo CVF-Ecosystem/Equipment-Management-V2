@@ -17,7 +17,9 @@ type Workshop={items:Ticket[];assets:Asset[];technicians:string[]};
 type Pending={equipmentId:string;description:string;photoKey:string;reportKey:string;photoId?:string;bytes:Uint8Array<ArrayBuffer>};
 const empty:Workshop={items:[],assets:[],technicians:[]};
 const labels:Record<string,string>={REPORTED:'Chờ phân công',ASSIGNED:'Đang xử lý',CLOSED:'Đã hoàn thành',OPEN:'Còn phiếu mở',CHECK_RELEASE:'Cần kiểm tra trước khi vận hành'};
-const errors:Record<string,string>={SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền thực hiện.',NOT_FOUND:'Không tìm thấy dữ liệu được phép xem.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Phiếu không còn ở trạng thái phù hợp.',TECH:'Không tìm thấy kỹ thuật viên hợp lệ.',PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng. Cần đối soát trước khi tiếp tục.',KEY_REUSED:'Nội dung không khớp lần gửi trước. Cần đối soát.',RETRY_EXPIRED:'Đã hết thời hạn gửi lại. Cần đối soát.',ASSIGNEE:'Phiếu không được giao cho tài khoản này.',TYPE:'Ảnh mẫu không hợp lệ.'};
+const errors:Record<string,string>={
+ TIME_ORDER:'Giờ đóng trước giờ mở phiếu. Chưa hoàn thành. Hãy nhờ quản lý kiểm tra giờ máy chủ.',
+ SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền thực hiện.',NOT_FOUND:'Không tìm thấy dữ liệu được phép xem.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Phiếu không còn ở trạng thái phù hợp.',TECH:'Không tìm thấy kỹ thuật viên hợp lệ.',PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng. Cần đối soát trước khi tiếp tục.',KEY_REUSED:'Nội dung không khớp lần gửi trước. Cần đối soát.',RETRY_EXPIRED:'Đã hết thời hạn gửi lại. Cần đối soát.',ASSIGNEE:'Phiếu không được giao cho tài khoản này.',TYPE:'Ảnh mẫu không hợp lệ.'};
 const makeKey=()=>crypto.randomUUID();
 const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
 
