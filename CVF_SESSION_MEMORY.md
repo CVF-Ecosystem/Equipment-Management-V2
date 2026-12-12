@@ -49,7 +49,7 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Run B7_HOURS_LOCAL L01-L04 synthetic isolated calculation only, then independent review. B6 P01-P04 require separate device and private network permission. No B7 integration. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Prepare independent local B7-C1 source-window and versioned form checks K03-K05 and K09, synthetic only. B6 P01-P04 require separate device and private network permission. No B7 integration. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 

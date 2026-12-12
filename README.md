@@ -11,10 +11,15 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 [Phụ lục lộ trình 1.1](docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md) cho phép thử riêng phép tính giờ máy trên dữ liệu tự tạo trong khi chờ thiết bị B6. Các điều kiện nghiệm thu giữ nguyên.
 
 - [B6 đã thử trên máy](docs/reviews/B6/LOCAL_COVERAGE.md) với hai hồ sơ Chrome. Bốn ca P01–P04 còn chờ điện thoại thử và mạng riêng.
-- [B7 đang thiết kế](docs/specs/B7_CHECKLIST_DESIGN.md). Người vận hành ghi Checklist cho xe được giao. Quản lý xử lý chỉ số mâu thuẫn và duyệt chênh lệch của kỳ đã chốt. Chưa có chức năng nhập Checklist để sử dụng.
+- [B7 đã thử riêng phép tính giờ](docs/reviews/B7/hours/RESULT.md). [Thiết kế Checklist](docs/specs/B7_CHECKLIST_DESIGN.md) dành cho người vận hành ghi lượt và quản lý đối soát. Chưa có màn hình nhập để sử dụng.
 - [Quy tắc chốt giờ máy](docs/specs/B7_CHECKLIST_DATA.md) và [mẫu hai lượt muộn](docs/specs/B7_K06B.json) minh họa khi nào cần ẩn tổng và đối soát lại.
 - [Bảng quyền Checklist](docs/specs/B7_CHECKLIST_API.md) và [31 ví dụ giao tiếp](docs/specs/B7_CHECKLIST_API.json) mô tả quyền theo xe, gửi lại và duyệt điều chỉnh.
 - [Bản vẽ màn hình Checklist](docs/specs/B7_CHECKLIST_SCREENS.md) mô tả cách ghi một lượt, xử lý chỉ số bất thường và xem hai kỳ lệch mốc. Đây là tài liệu thiết kế.
+
+## Thử tính giờ máy độc lập
+
+1. Từ thư mục gốc V2 với Node 24.19.0, chạy `node --test tests/b7/hours.test.mjs`.
+2. Kiểm tra 12 ca đạt và 0 lỗi. Bộ thử dùng dữ liệu mẫu, không cần máy chủ hoặc cơ sở dữ liệu.
 
 ## Thử bàn giao phiếu qua hai hồ sơ Chrome
 
@@ -225,6 +230,7 @@ Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfi
 Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
 ├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
+├── platform/b7/                Phép tính giờ máy độc lập
 │   └── web/
 │       ├── batch/              Mẫu chu kỳ và nhập lịch theo nhóm xe
 │       ├── cycle/              Lịch bảo dưỡng, đại tu và xác nhận giờ máy

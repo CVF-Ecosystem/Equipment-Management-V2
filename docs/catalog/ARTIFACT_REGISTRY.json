@@ -1179,6 +1179,20 @@
       "path": "docs/reviews/B7/hours/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi và phụ lục"
+    },
+    {
+      "id": "b7-hours-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/hours/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả tính giờ tại máy"
+    },
+    {
+      "id": "b7-hours-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/hours/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập phép tính giờ"
     }
   ]
 }

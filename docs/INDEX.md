@@ -143,6 +143,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`
 - B7 · L01–L04 tại máy: `docs/work_orders/B7_HOURS_LOCAL.md`
 - B7 · Rà phạm vi và phụ lục: `docs/reviews/B7/hours/PREPARATION.md`
+- B7 · Kết quả tính giờ tại máy: `docs/reviews/B7/hours/RESULT.md`
+- B7 · Rà độc lập phép tính giờ: `docs/reviews/B7/hours/REVIEW.md`
 - B7 · Thử tính giờ độc lập: `docs/specs/B7_HOURS.md`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
 - B7 · Dữ liệu hiển thị theo quyền: `docs/specs/B7_SCREEN_FIELDS.json`
