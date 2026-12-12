@@ -80,6 +80,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả lập kế hoạch, chuyển loại và gia hạn: `docs/reviews/B6/plan/RESULT.md`
 - B6 · Rà độc lập thay đổi kế hoạch: `docs/reviews/B6/plan/REVIEW.md`
 - B6 · Lập phiếu kế hoạch và gia hạn: `docs/specs/B6_PLAN.md`
+- B6 · Thử D05–D08 tại máy: `docs/work_orders/B6_QUEUE_LOCAL.md`
+- B6 · Rà độc lập phạm vi D05–D08: `docs/reviews/B6/queue/PREPARATION.md`
+- B6 · Hàng đợi trong luồng sửa chữa: `docs/specs/B6_QUEUE.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

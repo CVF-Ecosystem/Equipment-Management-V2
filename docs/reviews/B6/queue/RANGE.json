@@ -1,0 +1,57 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_QUEUE_LOCAL.md",
+    "sha256": "9d4861d7ef36273251eb94245e8ac9c4983599596552ad920025a9b3f976e21e",
+    "criteria": [
+      "B6-C3"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "D05-D08 local synthetic operator queue in flow, manual retries for individual assignments and closures only in page memory. No SQL change, real accounts, real photos, installation, camera, V1 changes, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/queue/independent/pre-dispatch.json",
+    "sha256": "0c9750c581e5f221fb1357bd518d391db102f5db25b5e6083eae10e56aae76ad"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_QUEUE.md",
+    "sha256": "6f7a645caa7031e245959d0d1ff4668e2a29d433570ae490b13c110b35787dd0"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/queue/prepared/pre-dispatch.json",
+    "sha256": "3351a11262693ca4c5bdd753a0db064f1c0359b49d045c0f34611cd6dc10291b"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_QUEUE.md",
+      "sha256": "6f7a645caa7031e245959d0d1ff4668e2a29d433570ae490b13c110b35787dd0"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/specs/B6_OFFLINE.md",
+      "sha256": "aba51198f77497e14147b64354d887cb125e594c471c900465c4b564a4a68d46"
+    },
+    {
+      "path": "docs/specs/B6_FLOW.md",
+      "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+    },
+    {
+      "path": "docs/specs/B6_JOURNAL.md",
+      "sha256": "2b1800f40d4c2d801a97ea3ed11c67e75ea7f46e746cc83870e441065c3ee9eb"
+    },
+    {
+      "path": "docs/reviews/B6/offline/REVIEW.md",
+      "sha256": "fd668bc2929f7893d0caf5cf10c9bd8fb5e3dc93e4b027f12a3b499d89358324"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "decision": "ACCEPTED",
+  "reason": "Independent worktree receipt at e5d7d78 shows five candidates and no deletions. Only queue preparation and continuity records observed. Recheck implementation range at return."
+}

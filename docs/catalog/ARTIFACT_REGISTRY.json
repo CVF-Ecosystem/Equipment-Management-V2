@@ -703,6 +703,27 @@
       "path": "docs/reviews/B6/offline/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập nháp báo hỏng"
+    },
+    {
+      "id": "b6-queue-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_QUEUE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Hàng đợi trong luồng sửa chữa"
+    },
+    {
+      "id": "b6-queue-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_QUEUE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D05–D08 tại máy"
+    },
+    {
+      "id": "b6-queue-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/queue/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D05–D08"
     }
   ]
 }

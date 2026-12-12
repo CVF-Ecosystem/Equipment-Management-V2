@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 chuẩn bị tích hợp hàng đợi vào luồng sửa chữa và rà giới hạn từng thao tác mất mạng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 thử D05–D08 hàng đợi trong luồng sửa chữa và gửi lại theo vai trò. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -301,6 +301,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | Chrome a81a3088061a và 81c31a18f41c đạt sau khi đồng bộ đồng hồ ảo với tác vụ thật. Thử lỗi lưu, hủy, hai thẻ, đổi tài khoản, mất phản hồi ảnh và phiếu, 401. 81c31a18f41c kiểm tra thêm mất quyền xe và giữ trạng thái đối soát. | T05 giữ đúng một ảnh, một phiếu. | Rà độc lập bản bb0a81b3. |
 | 13/12/2026 | B6-C3 | Rà độc lập API 5bd954d05f08 và Chrome 584ccfe087b7 đạt. Phát hiện nếu ghi xong mà đọc lại lỗi thì giao diện có thể gây lưu lặp. Sửa cập nhật theo giao dịch đã xong, thêm ca chặn đọc danh sách. | Không đổi máy chủ. | Rà lại bản c81293d6. |
 | 13/12/2026 | B6-C3 | D01–D04 [kết quả](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên mẫu tại máy. | T05 quyền và hạn giữ nguyên, H2 draft.2 khớp 24/24. | Frontend và API chuẩn bị tích hợp hàng đợi vào luồng chính. |
+| 13/12/2026 | B6-C3 | e5d7d78 đã đẩy main. Chuẩn bị D05–D08 tích hợp hàng đợi vào trang sửa chữa, kiểm tra quyền và hành vi khi mất mạng theo vai trò. | Giữ T05 và quyền B5. | Đối chiếu luồng đang dùng và phạm vi từng thao tác. |
+| 13/12/2026 | B6-C3 | D05–D08 [quy tắc](../docs/specs/B6_QUEUE.md) kiểm tra trước giao 6/7, chờ liên kết. Giới hạn thao tác phân công và hoàn thành trong phiên hiện tại. | Không đổi H1–H3. | Rà độc lập trước khi ghi Git. |
+| 13/12/2026 | B6-C3 | D05–D08 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
