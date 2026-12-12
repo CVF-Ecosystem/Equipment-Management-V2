@@ -990,6 +990,27 @@
       "path": "docs/reviews/B6/device/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập hai hồ sơ tại máy"
+    },
+    {
+      "id": "b6-linked-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_LINKED.md",
+      "status": "ACTIVE",
+      "description": "B6 · Chuẩn bị thử trên thiết bị riêng"
+    },
+    {
+      "id": "b6-linked-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_LINKED_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử G05–G08 tại máy"
+    },
+    {
+      "id": "b6-linked-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/linked/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi G05–G08"
     }
   ]
 }

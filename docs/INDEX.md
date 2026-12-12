@@ -90,6 +90,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả đọc nháp cũ: `docs/reviews/B6/legacy/RESULT.md`
 - B6 · Rà độc lập nháp cũ: `docs/reviews/B6/legacy/REVIEW.md`
 - B6 · Kiểm tra nháp từ phiên bản cũ: `docs/specs/B6_LEGACY.md`
+- B6 · Thử G05–G08 tại máy: `docs/work_orders/B6_LINKED_LOCAL.md`
+- B6 · Rà độc lập phạm vi G05–G08: `docs/reviews/B6/linked/PREPARATION.md`
+- B6 · Chuẩn bị thử trên thiết bị riêng: `docs/specs/B6_LINKED.md`
 - B6 · Thử D01–D04 tại máy: `docs/work_orders/B6_OFFLINE_LOCAL.md`
 - B6 · Rà độc lập phạm vi D01–D04: `docs/reviews/B6/offline/PREPARATION.md`
 - B6 · Kết quả thử nháp báo hỏng: `docs/reviews/B6/offline/RESULT.md`

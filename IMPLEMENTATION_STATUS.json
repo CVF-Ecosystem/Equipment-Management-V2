@@ -6,6 +6,7 @@
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
   "activeWorkOrders": [
     "docs/work_orders/B6_DEVICE_LOCAL.md",
+    "docs/work_orders/B6_LINKED_LOCAL.md",
     "docs/work_orders/B6_HISTORY_LOCAL.md",
     "docs/work_orders/B6_CLOSE_TIME_LOCAL.md",
     "docs/work_orders/B6_LEGACY_LOCAL.md",
@@ -65,6 +66,7 @@
     "docs/reviews/B6/device/RESULT.md", "docs/reviews/B6/device/REVIEW.md", "tests/b5/device_lab.py",
     "docs/reviews/B6/device/returned/worker-return.json", "docs/reviews/B6/device/final/reviewer-fast.json",
     "docs/specs/B7_CHECKLIST_INPUTS.md", "docs/specs/B6_DEVICE.md", "docs/reviews/B6/device/PREPARATION.md", "docs/reviews/B6/device/checked/pre-dispatch.json",
+    "docs/specs/B7_CHECKLIST_INPUTS.md", "docs/specs/B6_LINKED.md", "docs/reviews/B6/linked/PREPARATION.md", "docs/reviews/B6/linked/checked/pre-dispatch.json",
     "docs/specs/B6_HISTORY.md", "docs/reviews/B6/history/PREPARATION.md", "docs/reviews/B6/history/checked/pre-dispatch.json",
     "docs/specs/B6_CLOSE_TIME.md", "docs/reviews/B6/close_time/PREPARATION.md", "docs/reviews/B6/close_time/checked/pre-dispatch.json",
     "docs/specs/B6_LEGACY.md", "docs/reviews/B6/legacy/PREPARATION.md", "docs/reviews/B6/legacy/checked/pre-dispatch.json",

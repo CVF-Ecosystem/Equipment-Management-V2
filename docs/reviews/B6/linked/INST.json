@@ -1,0 +1,57 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_LINKED_LOCAL.md",
+    "sha256": "2b318dc1d40057e85e93e6df60b0b7cdfea27d097037ce8f6cb31ba51c8ed14a",
+    "criteria": [
+      "B6-C2"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "G05-G08 synthetic loopback two-profile Chrome rehearsal only. B7 intake only. No offline login, real data, system-level network changes, camera, V1 changes, installation, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs\\reviews\\B6\\linked/independent-rechecked/pre-dispatch.json",
+    "sha256": "5913ac969aab530a0ebf2b1c45a48c2e0a274d17f1f116f5156fefcfd1407300"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_LINKED.md",
+    "sha256": "133f8d176331d7ea483c0156115684efb3341c0c92fd260943cd8b2fca492cd8"
+  },
+  "initialReceipt": {
+    "path": "docs\\reviews\\B6\\linked/prepared/pre-dispatch.json",
+    "sha256": "71801ce182996c84e6242ff06fd3f143da3b31872f91e5af3cceb059f4091873"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_LINKED.md",
+      "sha256": "133f8d176331d7ea483c0156115684efb3341c0c92fd260943cd8b2fca492cd8"
+    },
+    {
+      "path": "docs/specs/B6_DEVICE.md",
+      "sha256": "96a8b8bc9bc688a1e6fc52c247b02533a78eabde011fe8602576840f0d055b3d"
+    },
+    {
+      "path": "docs/reviews/B6/device/RESULT.md",
+      "sha256": "fc22559d5d898607fc7278b4f0d349ae7e9e82c308d1a193b6be9dec15b8b1cf"
+    },
+    {
+      "path": "docs/specs/B6_JOURNAL.md",
+      "sha256": "2b1800f40d4c2d801a97ea3ed11c67e75ea7f46e746cc83870e441065c3ee9eb"
+    },
+    {
+      "path": "docs/specs/B6_PLAN.md",
+      "sha256": "f3513aed5efeea9ee54d76ec9a9f2a7679eb1c00738c7e67bf15656bc07b7b5b"
+    },
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "decision": "ACCEPTED",
+  "reason": "Project doctor 29/29. Public pinned 0daaeb87 matches origin/main. Trusted 1.4.0 invoked. Upgrade parked. No AI or hosted claim."
+}

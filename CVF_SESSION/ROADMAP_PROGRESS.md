@@ -353,6 +353,8 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | d703a94 đã đẩy main. Bắt đầu G01–G04, hai hồ sơ, một máy, một máy chủ thử. | B7 chưa xây dựng. | Kiểm tra nháp khi mở lại và giao việc. |
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | G01–G04 350800e37d35 đạt cả 7 lần mở Chrome. Một phiếu đóng, một ảnh, một nhật ký. Bàn giao 7/7. | Python 45/45 và H2 24/24. | Rà độc lập trên hai hồ sơ mới. |
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | G01–G04 [kết quả](../docs/reviews/B6/device/RESULT.md) và [rà độc lập](../docs/reviews/B6/device/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị thử lịch bảo dưỡng trên hai hồ sơ cục bộ. |
+| 13/12/2026 | B6-C2 | Bắt đầu G05–G08 trên hai hồ sơ Chrome. | Giữ nguyên H2, không đổi luật. | Rà phạm vi trước khi thử. |
+| 13/12/2026 | B6-C2 | G05–G08 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
