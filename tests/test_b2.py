@@ -730,3 +730,116 @@ class Contract(unittest.TestCase):
             db.execute(
                 "INSERT INTO repair VALUES ('A','P','X','O','D','Bad','ASSIGNED',2,100,NULL,NULL)"
             )
+
+    def test_transfer_same_ids_no_history_or_replay_leak(self):
+        self.sessions["Bearer BO"] = ("B", "O")
+        history = "equipment/X/repairs"
+        with fixture(self.path, self.sessions) as self.port:
+            old = self.call("O", "repairs", 201, self.body, "shared")
+            with closing(sqlite3.connect(self.path)) as db:
+                db.executescript("""
+                    PRAGMA foreign_keys=ON;
+                    BEGIN;
+                    UPDATE equipment SET lifecycle='TRANSFERRED' WHERE site='A' AND id='X';
+                    UPDATE equipment SET id='X' WHERE site='B' AND id='Z';
+                    INSERT INTO member VALUES ('B','O','1','OPERATOR',1);
+                    INSERT INTO operator_equipment VALUES ('B','O','X');
+                    COMMIT;
+                """)
+            # The original operator still has a historical grant, not write access.
+            self.assertEqual(self.call("O", history, 200)["items"], [old])
+            for key in ("shared", "another"):
+                self.assertEqual(
+                    self.call("O", "repairs", 404, self.body, key)["code"], "NOT_FOUND"
+                )
+            self.assertEqual(self.call("B", history, 200)["items"], [])
+            new = self.call("BO", "repairs", 201, self.body, "shared")
+            self.assertNotEqual(old["id"], new["id"])
+            self.assertEqual(self.call("BO", "repairs", 200, self.body, "shared"), new)
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute(
+                    "DELETE FROM operator_equipment WHERE site='A' AND actor='O'"
+                )
+            self.assertEqual(self.call("O", history, 404)["code"], "NOT_FOUND")
+            for actor, expected in (("M", old), ("B", new), ("BO", new)):
+                self.assertEqual(self.call(actor, history, 200)["items"], [expected])
+            for actor in ("M", "B"):
+                self.assertEqual(
+                    self.call(actor, "reports/summary", 200), {"open": 1, "closed": 0}
+                )
+
+    def test_two_managers_assign_same_version(self):
+        self.sessions["Bearer N"] = ("A", "N")
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT INTO member VALUES ('A','N','6','MANAGER',1)")
+        with fixture(self.path, self.sessions) as self.port:
+            ticket = self.call("O", "repairs", 201, self.body, "open")
+            path = "repairs/" + ticket["id"] + "/assign"
+            barrier = Barrier(2)
+
+            def assign(pair):
+                manager, tech = pair
+                barrier.wait(timeout=5)
+                return self.call(
+                    manager,
+                    path,
+                    (200, 409),
+                    {"assignee": tech, "version": 1},
+                    "assign",
+                    with_status=True,
+                )
+
+            pairs = [("M", "T"), ("N", "U")]
+            with ThreadPoolExecutor(2) as pool:
+                replies = list(pool.map(assign, pairs))
+            self.assertCountEqual([s for s, _ in replies], [200, 409])
+            win = next(i for i, (status, _) in enumerate(replies) if status == 200)
+            manager, tech = pairs[win]
+            self.assertEqual(replies[1 - win][1]["code"], "STALE")
+            self.assertEqual(
+                self.call(
+                    manager, path, 200, {"assignee": tech, "version": 1}, "assign"
+                ),
+                replies[win][1],
+            )
+            with closing(sqlite3.connect(self.path)) as db:
+                self.assertEqual(
+                    db.execute("SELECT assignee,version,state FROM repair").fetchall(),
+                    [(tech, 2, "ASSIGNED")],
+                )
+                self.assertEqual(
+                    db.execute(
+                        "SELECT actor,version FROM event WHERE action='ASSIGN'"
+                    ).fetchall(),
+                    [(manager, 2)],
+                )
+                self.assertEqual(
+                    db.execute(
+                        "SELECT actor FROM request_result WHERE version=2"
+                    ).fetchall(),
+                    [(manager,)],
+                )
+                self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_disabled_session_cannot_replay_or_read(self):
+        with fixture(self.path, self.sessions) as self.port:
+            ticket = self.call("O", "repairs", 201, self.body, "retry")
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute("UPDATE member SET active=0 WHERE site='A' AND id='O'")
+            errors = [
+                self.call("O", "session", 401),
+                self.call("O", "equipment/X/repairs", 401),
+                self.call("O", "repairs", 401, self.body, "retry"),
+                self.call("O", "repairs", 401, self.body, "new"),
+            ]
+            self.assertEqual({e["code"] for e in errors}, {"INACTIVE"})
+            self.assertEqual(len({e["requestId"] for e in errors}), len(errors))
+            self.assertNotIn(ticket["id"], json.dumps(errors))
+            self.assertEqual(
+                self.call("M", "equipment/X/repairs", 200)["items"], [ticket]
+            )
+            with closing(sqlite3.connect(self.path)) as db:
+                for table in ("repair", "event", "request_result"):
+                    self.assertEqual(
+                        db.execute(f"SELECT count(*) FROM {table}").fetchone(), (1,)
+                    )

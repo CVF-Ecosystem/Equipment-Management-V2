@@ -178,7 +178,7 @@ Astra kiểm tra độc lập 10 bảng, 53 trường, 16 liên kết, hai khóa
 
 ## 12/12/2026 · B2-C1 và B2-C2 · Mã nguồn, lịch sử và phiên bản
 
-[Đặc tả](../../specs/B2_SOURCE_MAPPING.md) · [Bài thử](../../tests/test_source_mapping.py) · [Trước khi chạy](source-mapping/pre-dispatch.json) · [Trả việc](source-mapping/worker-return.json).
+[Đặc tả](../../specs/B2_SOURCE_MAPPING.md) · [Bài thử](../../../tests/test_source_mapping.py) · [Trước khi chạy](source-mapping/pre-dispatch.json) · [Trả việc](source-mapping/worker-return.json).
 
 Đợt đầu 6/6. Sau khi bổ sung kiểm tra riêng xe, đơn vị, thời điểm, năm UTC+7 và hoàn tác trong giao dịch ngoài, đạt 8/8. Tổng cộng 36/36, Ruff đạt. Kiểm tra 21 ví dụ B1, 10 ví dụ API trên 8 đường dẫn và 24/24 ca H2 bản 2. Trước phân công cả hai lần đóng T05c bị từ chối (403, 403). Sau phân công chỉ một lần thành công (200, 409). Phiên bản nguồn giữ ở 1 trong khi V2 tới 3. Giữ nguyên phân quyền và 10 bảng nền. Sáu bảng phụ chỉ dùng để đối chiếu trong bộ nhớ. Còn phải kiểm tra tính duy nhất của khóa qua nhiều đợt với H3. Chưa có bộ nhập vận hành.
 Astra chạy lại độc lập 36/36, 21 mẫu B1, 10 mẫu API và 24/24 H2. [Rà soát](source-mapping/reviewer-fast.json) có 7 mục đạt, 1 không áp dụng. Không phát hiện lỗi cản trở trong phạm vi một bản chụp. Giữ B2 mở.
@@ -190,3 +190,22 @@ Mức INVOKED theo từng mã xuất hiện trong ba biên bản của đợt n�
 
 Sáu bài mới đạt, đã sửa tám cảnh báo cách viết từ điển trong bài thử. Tổng 42/42, 21 ví dụ B1, 10 ví dụ API và 24/24 H2 đạt. T05c vẫn chặn cả hai lần trước giao và chỉ đóng một lần sau giao. Đối chiếu một loại lỗi, hai phiếu, hai yêu cầu, năm chỉ số, hai câu hỏi, một lượt nộp và hai câu trả lời. Không ghi vào dịch vụ. Không nhập dữ liệu vận hành.
 Astra xác minh 42/42 và 24/24, không phát hiện lỗi trong phạm vi thử. [Biên bản](h2-keys/reviewer-fast.json) ghi 7 mục đạt, 1 không áp dụng. Các mục đã chạy ở mức INVOKED. Chưa kiểm tra liên đợt.
+
+## 12/12/2026 · Rà soát theo tiêu chí B2-C1 và B2-C2
+
+[Tiêu chí gốc](../../roadmaps/V2_PRODUCT_MASTER_ROADMAP.md) · [Hợp đồng B1 và B2](../../specs/B1_B2_CONTRACT.md) · [Bộ thử HTTP](../../../tests/test_b2.py) · [Trước giao](acceptance/pre-dispatch.json) · [Trả việc](acceptance/worker-return.json).
+
+Bản nền Git 3f0b0a5, mã Git của tệp test_b2.py sau bổ sung là 0d7b51204c7990a70cb8e5c33cb7995807e25b5c. Mã dịch vụ và quyền giữ nguyên. Windows, Python 3.13.12, SQLite 3.50.4, jsonschema 4.26.0. Mỗi bài HTTP tạo cơ sở dữ liệu mới trong vùng tạm của V2, chỉ nghe trên máy hiện tại.
+
+| Yêu cầu và người nhận | Đối chứng | Kết quả thực tế |
+|---|---|---|
+| B2-C1 · Kiến trúc dữ liệu | [Từ điển](../../specs/B2_DATA_DICTIONARY.md), [khóa H2](../../specs/B2_SOURCE_MAPPING.md) và [kiểm tra ví dụ](../../specs/check_examples.py) | 10 bảng chính, 53 trường. Tạo từ rỗng, 8 lần ghi sai bị từ chối. Hoàn tác và phục hồi đúng. Thời gian UTC, tính năm theo UTC+7, không tự xóa khi hết hạn. |
+| B2-C1 · Quyền khi xe chuyển nơi | test_transfer_same_ids_no_history_or_replay_leak dùng hai đơn vị trùng mã xe, tên tài khoản và khóa gửi | Xe đã chuyển không nhận báo mới hoặc trả lại kết quả ghi cũ. Khi còn quyền lịch sử, người báo vẫn xem được phiếu cũ. Khi rút quyền trả 404. Nơi nhận chưa có lịch sử, tạo phiếu riêng. Mỗi quản lý chỉ thấy đúng một phiếu tại nơi mình. |
+| B2-C1/C2 · Phân công đồng thời | test_two_managers_assign_same_version dùng hai quản lý, hai kỹ thuật viên, cùng phiên bản 1 | Một phản hồi 200, một 409 STALE. Đúng một sự kiện ASSIGN và một kết quả phân công ở phiên bản 2, kể cả sau gửi lại. Kiểm tra khóa ngoại sạch. Lặp riêng 10 lần, đạt cả 10. |
+| B2-C2 · Phiên và phản hồi lỗi | test_disabled_session_cannot_replay_or_read khóa tài khoản sau khi báo thành công | Đọc phiên, đọc lịch sử, gửi lại và tạo mới đều nhận 401 INACTIVE với bốn mã yêu cầu khác nhau. Số phiếu, sự kiện và kết quả ghi đều giữ ở một. |
+| B2-C2 · Backend | [OpenAPI 0.1.3](../../specs/B2_OPENAPI.json), test_lifecycle, test_reassignment_between_pages_and_replay và [ảnh tự tạo](../../../tests/test_photos.py) | 8 đường dẫn, 10 ví dụ. Kiểm tra bên gọi với phản hồi HTTP thật tại máy. Thiếu trường trả 400, sai quyền 403, ngoài phạm vi 404, phiên bản cũ 409. Gửi lại đúng khóa không nhân đôi. Phân trang xét lại quyền. |
+| B1 liên quan · Nghiệp vụ | [21 ví dụ bản 1](../../specs/B1_CASES.json), T04–T06 và [mô phỏng B0](../../specs/B0_DESIGN.md) | 21/21 ví dụ và 24/24 H2 draft.2. T05c trước giao 403/403, sau giao 200/409 và đúng một lần đóng. Kế thừa ghi nhận 7 kịch bản B0, không chạy lại trình duyệt trong đợt này. |
+
+Chạy từ gốc V2 bằng python -B -m unittest discover -s tests, python -B docs/specs/check_examples.py và python -B docs/specs/B2_h2_review.py draft.2. Đạt 45/45 bài V2, Ruff đạt. Ba bài mới mô phỏng thay đổi dữ liệu mẫu trong SQLite giữa các lần gọi. Chưa xây chức năng điều chuyển, khóa tài khoản thật, xác thực vận hành, dịch vụ PostgreSQL hay nhập nhiều đợt. Không kết luận tương thích toàn bộ V1 khi H1 chưa đủ và H3 chưa xuất.
+
+**Kết luận ngày 12/12/2026.** Astra rà soát độc lập và chạy lại 45/45 V2, 21 mẫu B1, 10 ví dụ API và 24/24 H2. [Biên bản](acceptance/reviewer-fast.json) có 7 mục đạt và 1 không áp dụng. Mức INVOKED cho các mục đã chạy. Không phát hiện lỗi cản trở. Orchestrator ghi VERIFIED cho B2-C1 và B2-C2 theo đúng tiêu chí gốc. Các luật độc lập liên quan của B1 đủ cho hai tiêu chí này. Không thay đổi trạng thái toàn B1, quyền cài đặt, triển khai hoặc kết luận phát hành.

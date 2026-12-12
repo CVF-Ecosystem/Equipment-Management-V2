@@ -127,27 +127,43 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     },
     {
       "id": "B2-C1",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Đã thử khóa trong một bản chụp H2. Chờ kết luận theo tiêu chí B2-C1.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "Kiến trúc dữ liệu",
-      "destination": "Sau B1 cho từng nhóm dữ liệu",
+      "destination": "Đối chứng trên nền tảng B3 khi được giao",
       "evidence": [
         {
           "path": "docs/reviews/B2/READINESS.md",
-          "sha256": "eb26e1a504acd48bccb872dc218b47930bb6f3998e2e5c35d527fd2c9ba0ad6f"
+          "sha256": "3764f492acba9ce7b1bca3926ad8888c18bd681136f2a5eb514fdd57639a9e86"
+        },
+        {
+          "path": "docs/reviews/B2/RESULT.md",
+          "sha256": "b78ad1db8e252cb8fc7b4ecb3a01d6371ed4c0bbdd1ddfee045c33337b5efc89"
+        },
+        {
+          "path": "tests/test_b2.py",
+          "sha256": "cc2d51fce1841f2d24873c2d38f043cc94fd2884a2e0343d653db2537304bf3f"
         }
       ]
     },
     {
       "id": "B2-C2",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Đã thử hợp đồng tại máy, chưa kết luận toàn tiêu chí.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "Backend",
-      "destination": "Sau B0-C3 và luật B1 liên quan",
+      "destination": "Đối chứng trên nền tảng B3 khi được giao",
       "evidence": [
         {
           "path": "docs/specs/B2_OPENAPI.json",
           "sha256": "17133cdefe69ce77a3e82867439d4182286fdbe976b98e9af6269f7cd254494b"
+        },
+        {
+          "path": "docs/reviews/B2/RESULT.md",
+          "sha256": "b78ad1db8e252cb8fc7b4ecb3a01d6371ed4c0bbdd1ddfee045c33337b5efc89"
+        },
+        {
+          "path": "tests/test_b2.py",
+          "sha256": "cc2d51fce1841f2d24873c2d38f043cc94fd2884a2e0343d653db2537304bf3f"
         }
       ]
     },

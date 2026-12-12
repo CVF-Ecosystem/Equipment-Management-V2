@@ -40,3 +40,14 @@ Kho đã có phiên bản 787ebf9 và nhật ký ea818e9 trên main. Chưa dựn
 B2-C1 đã bổ sung [đối chiếu khóa ngoài phiếu](../../specs/B2_SOURCE_MAPPING.md) cho loại lỗi, chỉ số, yêu cầu và Checklist. Sáu bài mới đưa tổng số lên 42/42. Một mã sự kiện có thể dùng ở hai bảng khác nhau. Một câu trả lời phải thuộc đúng mẫu và phiên bản khi nộp. Không suy ra người gửi. Đã thử một bản chụp, còn kiểm tra liên đợt ở B10.
 
 Trước khi kết luận B2-C1/C2, nhóm dữ liệu và API rà lại kết quả theo tiêu chí gốc, gồm phạm vi các luật B1 liên quan, quyền sau điều chuyển, giao dịch, phiên bản và phản hồi lỗi. Tách phần đã thử khỏi phần cần chạy với PostgreSQL ở B3. Chưa giao triển khai B3.
+
+## Kết luận theo tiêu chí ngày 12/12/2026
+
+Kết luận này cập nhật các nhận định tạm thời ở trên. [Bằng chứng, phiên bản và kết quả đối chiếu độc lập](RESULT.md) · [Ba bài thử bổ sung](../../../tests/test_b2.py).
+
+| Tiêu chí | Quyết định | Phạm vi và việc kế tiếp |
+|---|---|---|
+| B2-C1 | VERIFIED | Mô hình dữ liệu, khóa nguồn H2 bản 2, lịch sử, chính sách lưu, giao dịch và quyền giữa hai đơn vị đạt trên mẫu. Kiến trúc dữ liệu kiểm chứng lại khi chuyển sang PostgreSQL ở B3. B10 kiểm tra nhiều đợt xuất. |
+| B2-C2 | VERIFIED | Hợp đồng OpenAPI 0.1.3 và các lần gọi HTTP tại máy đạt, gồm tranh chấp khi giao và đóng. Backend dùng làm đối chứng khi thử NestJS ở B3. |
+
+Tổng cộng 45/45 bài V2. Căn cứ B1 là luật độc lập và đáp án mẫu cho phần liên quan. Thiếu H1 giới hạn xác nhận tương thích V1. B3-C1 vẫn chưa chạy. Trước khi giao, rà nguồn và quyền dùng từng thành phần, giới hạn phiên giả, môi trường thử và quyền tải, cài đặt. Không suy ra quyền triển khai từ kết quả B2.

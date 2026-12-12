@@ -49,6 +49,8 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Review B2-C1 and B2-C2 against original criteria, checking B1 dependencies, rights after transfers, concurrency and API error responses. Keep B3_LOCAL in draft. No installs, migration or deployment.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
+
+12/12/2026 · Chủ dự án cho phép tự commit và push lên main của V2 sau mỗi đợt đã rà soát đạt trong phạm vi được giao. Không tự phát hành hoặc triển khai. Quyết định này thay việc giữ commit ở các đợt trước, không mở rộng quyền thực hiện công việc.
