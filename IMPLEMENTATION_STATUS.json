@@ -11,12 +11,14 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
+    "B3 synthetic role matrix 48/48 and revocation checks at 174d228 only. No B5 identity evidence. Workspace update deferred by owner.",
     "Clean-host instructions rehearsed at aac2fbd on existing PC only. B5-C1 proposed matrix and I01-I10 are design only, policy choices pending.",
     "B3 synthetic React/NestJS/PostgreSQL loopback trial and separate B4 browser preview. No persistent offline drafts. No production identity or release.",
     "B3 target selected for internal server: React, NestJS and PostgreSQL. B3_LOCAL admitted for isolated loopback tests with official packages and existing Docker. B0-C1 verified at c910d39. B0-C2 dependencies and B5-C1 operational identity remain open. P01-P07 reproduced on clean copies of tree 801fc334 on this machine. B3-C1 IMPLEMENTED_UNPROVED pending clean host evidence. Six additional checks cover non-ticket source keys in one synthetic snapshot. Cross-export stability remains unverified.",
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/reviews/B3/ROLE_MATRIX.md",
     "docs/reviews/B3/CLEAN_HOST.md", "docs/specs/B5_IDENTITY.md", "docs/reviews/B3/PREPARATION_REVIEW.md",
     "docs/reviews/B3/RESULT.md", "docs/reviews/B3/REVIEW.md", "tests/b3/run.py", "tests/b3/journey.js",
     "docs/reviews/B3/return/worker-return.json", "docs/reviews/B3/final/reviewer-fast.json",

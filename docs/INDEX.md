@@ -23,6 +23,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B3 · Kết quả thử trên bản sao sạch: `docs/reviews/B3/RESULT.md`
 - B3 · Đánh giá độc lập nền tảng tại máy: `docs/reviews/B3/REVIEW.md`
 - B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`
+- B3 · Quyền ba vai trò mẫu và thu hồi khi chuyển trang: `docs/reviews/B3/ROLE_MATRIX.md`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`

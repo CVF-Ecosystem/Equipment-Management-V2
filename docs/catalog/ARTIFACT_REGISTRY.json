@@ -332,6 +332,13 @@
       "path": "docs/reviews/B3/PREPARATION_REVIEW.md",
       "status": "ACTIVE",
       "description": "B3 và B5 · Rà soát hồ sơ chuẩn bị"
+    },
+    {
+      "id": "b3-role-matrix",
+      "family": "policy",
+      "path": "docs/reviews/B3/ROLE_MATRIX.md",
+      "status": "ACTIVE",
+      "description": "B3 · Quyền ba vai trò mẫu và thu hồi khi chuyển trang"
     }
   ]
 }

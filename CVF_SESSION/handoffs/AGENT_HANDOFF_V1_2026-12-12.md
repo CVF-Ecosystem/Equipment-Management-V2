@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access.
+- Next allowed move: Confirm B5-C1 business choices and arrange authorized B3-C1 clean host evidence. Preserve tested B3 role restrictions. Workspace update PARKED_BY_OPERATOR. No B5 build, production access or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -465,3 +465,17 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) 
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access. B3-C1/B5-C1 documentation only acknowledged at aac2fbd.
 Workspace-wide ../Test-CVF-Workspace.ps1 reports REPAIR_REQUIRED (operator-local unsupported, version, source and artifact drift). Project enforcement passes 29/29 with pinned public core matching origin/main. No workspace changes authorized. Keep broader profile repair separate.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → REVIEWER (finite verification) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access. B3-C1/B5-C1 finite verification against existing synthetic B3 at 174d228. No product edits. Workspace update PARKED_BY_OPERATOR.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | REVIEWER (finite verification) → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access. B3-C1/B5-C1 finite verification against existing synthetic B3 at 174d228. No product edits. Workspace update PARKED_BY_OPERATOR.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Review only existing synthetic B3 role evidence at 174d228. No B5 build, deployment, real accounts or production access. Workspace update PARKED_BY_OPERATOR.
+
+## B3-C1 / B5-C1 · Finite verification at 174d228
+
+[Role evidence](../../docs/reviews/B3/ROLE_MATRIX.md) 6b67ae438571 and 559c83cb1c5f. 48/48 cells for existing synthetic users plus 25 related requests, 11 pagination requests separately. No change to source, API, work orders, acceptance criteria, V1 or permissions. B3-C1 remains IMPLEMENTED_UNPROVED pending a clean host. B5-C1 UNKNOWN pending decisions, no real sessions or temporary assignments. Workspace update PARKED_BY_OPERATOR per owner 2026-12-12. Do not conflate the separate workspace profile with project checks.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Confirm B5-C1 business choices and arrange authorized B3-C1 clean host evidence. Preserve tested B3 role restrictions. Workspace update PARKED_BY_OPERATOR. No B5 build, production access or deployment. B3-C1/B5-C1 finite verification against existing synthetic B3 at 174d228. No product edits. Workspace update PARKED_BY_OPERATOR.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Confirm B5-C1 business choices and arrange authorized B3-C1 clean host evidence. Preserve tested B3 role restrictions. Workspace update PARKED_BY_OPERATOR. No B5 build, production access or deployment. Review supplement d3b0acc2a769 only.
