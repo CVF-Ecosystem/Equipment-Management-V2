@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+    "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+    "criteria": [
+      "V2-P0"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "reviewer": "Sol 6.2 High, independent reviewer",
+  "authority": "Independent REVIEWER assigned in the QLBT_TBI_V2 active handoff for the owner-authorized local PLAN-V2 review",
+  "decision": "ACCEPTED",
+  "reason": "The trusted-Core pre-dispatch receipt reports PASS for WORKTREE_SCOPE on an unborn Git branch. PLAN_SCOPE records the explicit project-relative roadmap packet and the command and receipt path for this project. The receipt has no packet digest by schema; this reviewed artifact supplies the exact action binding. No Git or hosted-range proof is inferred.",
+  "sourceReceipt": {
+    "path": "docs/reviews/PLAN/pre-dispatch.json",
+    "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+  }
+}

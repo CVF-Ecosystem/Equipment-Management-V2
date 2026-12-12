@@ -1,0 +1,21 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B2_LOCAL.md",
+    "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+    "criteria": [
+      "B1-C1",
+      "B2-C1",
+      "B2-C2"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "reviewer": "Sol, independent reviewer",
+  "authority": "Independent REVIEWER assigned in the QLBT_TBI_V2 active handoff for the owner-authorized B2 local synthetic design and admission review",
+  "decision": "ACCEPTED",
+  "reason": "Independent pre-dispatch rerun checked B2_LOCAL.md and returned PASS. INITIAL matches the first proposed local implementation, after local diagnostics and independent design review. The earlier dependency-error receipt predates dispatch and confers no prior implementation or repair authority.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B2/pre-dispatch.json",
+    "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>V2 · Diễn tập báo hỏng</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:#102d43;font:17px/1.5 "Segoe UI",sans-serif}
+main{max-width:850px;margin:auto;padding:24px 16px}header,article{padding:24px;border-radius:20px;background:white}
+header{background:#102d43;color:white}small{font-weight:700;letter-spacing:1.5px;color:#85e6d1}
+h1{font-size:clamp(24px,5vw,34px);margin:6px 0 14px}h2,p{margin:6px 0}h2{font-size:22px}
+button,select{font:inherit;border-radius:10px;padding:11px 16px;border:1px solid #bacee0;background:white;color:#102d43;cursor:pointer}
+select{display:block;width:100%;margin-top:6px}button:first-child{background:#05685e;color:white;border-color:#05685e;font-weight:bold}
+:focus-visible{outline:4px solid #e99920;outline-offset:3px}section,nav{display:flex;gap:12px;margin:14px 0;flex-wrap:wrap}
+section div{background:#dce9f4;border-radius:12px;padding:12px 16px;flex:1 1 135px}
+b{display:block}#role{color:#066859;font-weight:bold}#result{background:#e4f6f0;padding:14px;border-radius:10px}
+ol{padding-left:23px}li{margin:10px 0}footer{color:#425f73;font-size:15px}button:disabled{opacity:.6;cursor:default}
+@media(max-width:520px){main{padding:12px}header,article{padding:16px}section div{padding:10px;font-size:15px;flex-basis:120px}nav button{flex:auto}select{font-size:15px;padding:10px 4px}}
+</style>
+<main>
+<header><small>BẾN MẪU · V2 / MÔ PHỎNG</small><h1>Ca sửa chữa tại bến</h1>
+<label>Tình huống<select id="scenario"></select></label></header>
+<section><div>Xe nâng 01<b id="one"></b></div><div>Xe nâng 02<b id="two"></b></div><div>Phiếu đang mở<b id="count"></b></div></section>
+<article><div aria-live="polite"><p id="role"></p><h2 id="task"></h2><p id="result"></p></div>
+<nav><button id="step"></button><button id="reset">Làm lại</button></nav>
+<details open><summary>Nhật ký mô phỏng</summary><ol id="log"></ol></details></article>
+<footer>Dữ liệu giả lập · Không gửi thông tin ra ngoài · Tải lại để bắt đầu lại</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const actions={
+ report:['Người vận hành','Xe nâng 01 bị rò dầu. Đã có ảnh mẫu.','Gửi báo hỏng'],
+ lost:['Người vận hành','Gửi báo hỏng xe 01 khi mạng chập chờn.','Gửi báo hỏng'],
+ retry:['Người vận hành','Chưa nhận được mã phiếu. Dùng lại yêu cầu cũ.','Gửi lại'],
+ assign:['Quản lý','Phiếu P02 cần người xử lý.','Giao cho kỹ thuật'],
+ close:['Kỹ thuật viên','Đã thay gioăng và kiểm tra lại xe 01.','Đóng P02'],
+ deny:['Người vận hành','Thử tự đóng phiếu P02.','Thử đóng phiếu'],
+ race:['Kỹ thuật viên','Cửa sổ thứ hai vẫn giữ phiên bản cũ của P02.','Thử đóng lần nữa'],
+ other:['Người vận hành','Xe 01 còn một lỗi đèn, khác với lỗi rò dầu.','Báo lỗi đèn'],
+ changed:['Người vận hành','Dùng lại mã yêu cầu cũ nhưng đổi sang lỗi đèn.','Thử gửi'],
+ mismatch:['Quản lý','Danh mục ghi xe 02 sẵn sàng dù P01 còn mở.','Đối chiếu nhật ký'],
+ history:['Quản lý','Kiểm tra kết quả cuối ca.','Xem lịch sử']
+}
+const cases=[
+ ['01 · Ca sửa chữa đầy đủ','report assign close history'],
+ ['02 · Mất phản hồi','lost retry assign close history'],
+ ['03 · Thao tác ngoài quyền','report deny assign close history'],
+ ['04 · Hai lần đóng đồng thời','report assign close race history'],
+ ['05 · Còn phiếu khác','report other assign close history'],
+ ['06 · Đổi nội dung khi gửi lại','report changed history'],
+ ['07 · Danh mục lệch nhật ký','mismatch history']
+]
+let rows,index,steps,warning
+function act(key){
+ const p=rows.find(x=>x.id==='P02')
+ if(key==='history')return rows.map(x=>x.id+' · '+x.state).join(' / ')
+ if(key==='mismatch'){warning=true;return 'Cần đối soát xe 02. Giữ P01, chưa cho xe trở lại làm việc.'}
+ if(key==='deny')return '403 · Chỉ kỹ thuật viên được giao mới có thể đóng phiếu.'
+ if(key==='other'){rows.push({id:'P03',unit:1,state:'Chờ giao'});return 'Đã tạo P03 riêng cho lỗi đèn.'}
+ if(['report','lost','retry','changed'].includes(key)){
+  if(p)return key==='changed'?'409 · Nội dung khác. P02 không thay đổi.':'Đã tìm thấy P02. Không tạo phiếu mới.'
+  rows.push({id:'P02',unit:1,state:'Chờ giao'})
+  return key==='lost'?'Mất phản hồi sau khi lưu. Số phiếu trên bảng phản ánh phía máy chủ.':'Đã ghi nhận P02 cho xe 01.'
+ }
+ if(key==='assign'){p.state='Đang sửa';return 'Kỹ thuật viên đã nhận P02.'}
+ if(p.state==='Đã đóng')return '409 · P02 đã đóng. Tải lại trạng thái, không ghi thêm lần hoàn thành.'
+ p.state='Đã đóng'
+ return 'Đã đóng P02. '+(active(1)?'Xe 01 còn phiếu mở.':'Xe 01 đã hết phiếu mở.')
+}
+function active(unit){return rows.filter(r=>(!unit||r.unit===unit)&&r.state!=='Đã đóng').length}
+function show(msg){
+ $('one').textContent=active(1)?active(1)+' phiếu mở':'Hết phiếu mở'
+ $('two').textContent=warning?'Cần đối soát':'1 phiếu mở'
+ $('count').textContent=active()
+ const next=actions[steps[index]]
+ $('role').textContent=next?'Bước '+(index+1)+' / '+steps.length+' · '+next[0]:'Kết thúc mô phỏng'
+ $('task').textContent=next?next[1]:'Đã đi hết tình huống'
+ $('step').textContent=next?next[2]:'Đã xong'
+ $('step').disabled=!next
+ $('result').textContent=msg
+}
+function reset(){
+ rows=[{id:'P01',unit:2,state:'Đang sửa'}];index=0;warning=false
+ steps=cases[$('scenario').selectedIndex][1].split(' ')
+ $('log').replaceChildren()
+ show('Đầu ca có một phiếu P01 đang sửa trên xe nâng 02.')
+}
+cases.forEach(c=>$('scenario').add(new Option(c[0])))
+$('scenario').onchange=reset
+$('reset').onclick=reset
+$('step').onclick=()=>{
+ const key=steps[index++],msg=act(key),li=document.createElement('li')
+ li.textContent=actions[key][0]+' · '+msg
+ $('log').append(li);show(msg)
+}
+reset()
+</script></html>

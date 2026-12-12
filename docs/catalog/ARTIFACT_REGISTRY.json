@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0",
+  "projectName": "QLBT_TBI_V2",
+  "updatedAt": "2026-12-12",
+  "claimBoundary": "Project and planning authorities only. No runtime or product acceptance claim.",
+  "artifacts": [
+    {
+      "id": "schema-artifact-registry",
+      "family": "schema",
+      "path": "docs/catalog/schemas/ARTIFACT_REGISTRY.schema.json",
+      "status": "ACTIVE",
+      "description": "Closed schema reference for the Artifact Registry."
+    },
+    {
+      "id": "schema-module-registry",
+      "family": "schema",
+      "path": "docs/catalog/schemas/MODULE_REGISTRY.schema.json",
+      "status": "ACTIVE",
+      "description": "Closed schema reference for the Module Registry."
+    },
+    {
+      "id": "tool-catalog-manager",
+      "family": "tool",
+      "path": "scripts/manage_cvf_downstream_catalog.ps1",
+      "status": "ACTIVE",
+      "description": "Executable catalog manager (--check / --write)."
+    },
+    {
+      "id": "tool-catalog-library",
+      "family": "tool",
+      "path": "scripts/lib/downstream_catalog/CvfDownstreamCatalogLib.ps1",
+      "status": "ACTIVE",
+      "description": "Standard-library catalog validation and rendering functions."
+    },
+    {
+      "id": "manifest-cvf",
+      "family": "manifest",
+      "path": ".cvf/manifest.json",
+      "status": "ACTIVE",
+      "description": "CVF enforcement manifest."
+    },
+    {
+      "id": "policy-cvf",
+      "family": "policy",
+      "path": ".cvf/policy.json",
+      "status": "ACTIVE",
+      "description": "CVF governance policy."
+    },
+    {
+      "id": "continuity-session-memory",
+      "family": "continuity",
+      "path": "CVF_SESSION_MEMORY.md",
+      "status": "ACTIVE",
+      "description": "Project continuity front door."
+    },
+    {
+      "id": "continuity-active-session-state",
+      "family": "continuity",
+      "path": "CVF_SESSION/ACTIVE_SESSION_STATE.json",
+      "status": "ACTIVE",
+      "description": "Active session/phase/role state."
+    },
+    {
+      "id": "continuity-initial-handoff",
+      "family": "continuity",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
+      "status": "ACTIVE",
+      "description": "Initial agent handoff."
+    },
+    {
+      "id": "truth-implementation-status",
+      "family": "implementation_truth",
+      "path": "IMPLEMENTATION_STATUS.json",
+      "status": "ACTIVE",
+      "description": "Machine implementation-truth surface."
+    },
+    {
+      "id": "view-docs-index",
+      "family": "generated_view",
+      "path": "docs/INDEX.md",
+      "status": "ACTIVE",
+      "description": "Generated documentation index."
+    },
+    {
+      "id": "view-module-catalog",
+      "family": "generated_view",
+      "path": "docs/catalog/MODULE_CATALOG.md",
+      "status": "ACTIVE",
+      "description": "Generated human module catalog."
+    },
+    {
+      "id": "family-decisions",
+      "family": "governed_artifact_family",
+      "path": "docs/decisions",
+      "status": "ACTIVE",
+      "description": "Decisions."
+    },
+    {
+      "id": "family-roadmaps",
+      "family": "governed_artifact_family",
+      "path": "docs/roadmaps",
+      "status": "ACTIVE",
+      "description": "Roadmaps."
+    },
+    {
+      "id": "family-specs",
+      "family": "governed_artifact_family",
+      "path": "docs/specs",
+      "status": "ACTIVE",
+      "description": "Specifications."
+    },
+    {
+      "id": "family-work-orders",
+      "family": "governed_artifact_family",
+      "path": "docs/work_orders",
+      "status": "ACTIVE",
+      "description": "Work orders."
+    },
+    {
+      "id": "family-reviews",
+      "family": "governed_artifact_family",
+      "path": "docs/reviews",
+      "status": "ACTIVE",
+      "description": "Reviews and evidence."
+    },
+    {
+      "id": "family-learnings",
+      "family": "governed_artifact_family",
+      "path": "docs/reviews/learnings",
+      "status": "ACTIVE",
+      "description": "Shared project learning, value-filtered parent intake and returned adoption."
+    },
+    {
+      "id": "roadmap-v2",
+      "family": "policy",
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "status": "ACTIVE",
+      "description": "Phát triển V2, đóng gói và chuyển đổi dữ liệu"
+    },
+    {
+      "id": "inventory-v2",
+      "family": "manifest",
+      "path": "docs/reviews/B0_ENVIRONMENT.md",
+      "status": "ACTIVE",
+      "description": "B0-C1 · Kiểm kê môi trường V2"
+    },
+    {
+      "id": "intake-details-v2",
+      "family": "policy",
+      "path": "docs/specs/B0_DESIGN.md",
+      "status": "ACTIVE",
+      "description": "B0-C3 · Mô phỏng ca sửa chữa"
+    },
+    {
+      "id": "spec-evidence-v2",
+      "family": "policy",
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "status": "ACTIVE",
+      "description": "B1 và B2 · Quy tắc, SQL và OpenAPI"
+    },
+    {
+      "id": "b3-design",
+      "family": "policy",
+      "path": "docs/specs/B3_PLATFORM.md",
+      "status": "ACTIVE",
+      "description": "B3 · Thiết kế và bảy ca thử dự kiến"
+    },
+    {
+      "id": "b3-draft",
+      "family": "policy",
+      "path": "docs/work_orders/B3_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B3 · Dự thảo phạm vi, chưa giao triển khai"
+    },
+    {
+      "id": "b2-source-mapping",
+      "family": "policy",
+      "path": "docs/specs/B2_SOURCE_MAPPING.md",
+      "status": "ACTIVE",
+      "description": "B2 · Đối chiếu mã nguồn, phiên bản và lịch sử điều chuyển H2 trên mẫu"
+    },
+    {
+      "id": "b2-dictionary",
+      "family": "policy",
+      "path": "docs/specs/B2_DATA_DICTIONARY.md",
+      "status": "ACTIVE",
+      "description": "B2 · Từ điển SQLite, liên kết H2 và chính sách lưu"
+    },
+    {
+      "id": "b2-retention",
+      "family": "policy",
+      "path": "docs/specs/B2_RETENTION_DEFAULTS.json",
+      "status": "ACTIVE",
+      "description": "B2 · Mặc định lưu trữ để cấu hình khi cài"
+    },
+    {
+      "id": "b2-readiness",
+      "family": "implementation_truth",
+      "path": "docs/reviews/B2/READINESS.md",
+      "status": "ACTIVE",
+      "description": "B2 · Tiêu chí còn mở và hướng B3 trên máy chủ nội bộ"
+    },
+    {
+      "id": "b2-local-review",
+      "family": "implementation_truth",
+      "path": "docs/reviews/B2/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B2 · Kết quả kiểm tra tại máy và phạm vi còn mở"
+    },
+    {
+      "id": "b2-h2-review-2",
+      "family": "implementation_truth",
+      "path": "docs/reviews/B2/h2-draft2/results.txt",
+      "status": "ACTIVE",
+      "description": "H2-V1-20261212-01 · 24 ca bản 0.1.0-draft.2 và hai nhánh T05c"
+    },
+    {
+      "id": "b2-h2-review",
+      "family": "implementation_truth",
+      "path": "docs/reviews/B2/h2-draft/results.txt",
+      "status": "ACTIVE",
+      "description": "H2-V1-20261212-01 · Đối chiếu 24 ca mẫu bản 0.1.0-draft.1"
+    },
+    {
+      "id": "b2-photo-order",
+      "family": "policy",
+      "path": "docs/work_orders/B2_PHOTO.md",
+      "status": "ACTIVE",
+      "description": "B2 · Phạm vi thử ảnh PNG tự tạo tại máy"
+    },
+    {
+      "id": "b2-local-order",
+      "family": "policy",
+      "path": "docs/work_orders/B2_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B2 · Kiểm tra HTTP và SQLite tại máy"
+    },
+    {
+      "id": "roadmap-progress-v2",
+      "family": "continuity",
+      "path": "CVF_SESSION/ROADMAP_PROGRESS.md",
+      "status": "ACTIVE",
+      "description": "Tiến độ V2 và nhật ký chuyển giao H1–H3"
+    },
+    {
+      "id": "coverage-v2",
+      "family": "manifest",
+      "path": "docs/milestone-coverage-authority.json",
+      "status": "ACTIVE",
+      "description": "Nguồn tiêu chí V2-RELEASE"
+    }
+  ]
+}

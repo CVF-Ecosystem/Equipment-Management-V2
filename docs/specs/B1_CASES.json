@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "examples": [
+    {"id":"H06","rule":"hours","input":{"readings":[["2026-12-01T05:59",99]]},"expected":null},
+    {"id":"H07","rule":"hours","input":{"readings":[["2026-12-01T06:01",101],["2026-12-01T06:00",100]]},"expected":["2026-12-01T06:00",100]},
+    {"id":"H08","rule":"delta","input":{"first":125,"last":null},"expected":[null,"MISSING"]},
+    {
+      "id": "H01",
+      "rule": "hours",
+      "input": {
+        "readings": [
+          [
+            "2026-12-01T05:59",
+            99
+          ],
+          [
+            "2026-12-01T06:05",
+            100
+          ],
+          [
+            "2026-12-01T07:00",
+            101
+          ]
+        ]
+      },
+      "expected": [
+        "2026-12-01T06:05",
+        100
+      ]
+    },
+    {
+      "id": "H02",
+      "rule": "delta",
+      "input": {
+        "first": 100,
+        "last": 125,
+        "days": 2
+      },
+      "expected": [
+        25,
+        "OK"
+      ]
+    },
+    {
+      "id": "H03",
+      "rule": "delta",
+      "input": {
+        "first": 100,
+        "last": 126,
+        "days": 2
+      },
+      "expected": [
+        26,
+        "REVIEW"
+      ]
+    },
+    {
+      "id": "H04",
+      "rule": "delta",
+      "input": {
+        "first": 125,
+        "last": 4,
+        "days": 1
+      },
+      "expected": [
+        null,
+        "RESET"
+      ]
+    },
+    {
+      "id": "H05",
+      "rule": "delta",
+      "input": {
+        "first": null,
+        "last": 4,
+        "days": 1
+      },
+      "expected": [
+        null,
+        "MISSING"
+      ]
+    },
+    {
+      "id": "R01",
+      "rule": "downtime",
+      "input": {
+        "start": "2026-12-31T20:00",
+        "end": "2027-01-01T03:00",
+        "day": "2027-01-01"
+      },
+      "expected": 180
+    },
+    {
+      "id": "R02",
+      "rule": "downtime",
+      "input": {
+        "start": "2026-12-31T20:00",
+        "end": "2027-01-01T03:00",
+        "day": "2026-12-31"
+      },
+      "expected": 240
+    },
+    {
+      "id": "R03",
+      "rule": "merge",
+      "input": {
+        "keys": [
+          "x",
+          "x"
+        ],
+        "values": [
+          3,
+          3
+        ]
+      },
+      "expected": "ONCE"
+    },
+    {
+      "id": "R04",
+      "rule": "merge",
+      "input": {
+        "keys": [
+          "x",
+          "x"
+        ],
+        "values": [
+          3,
+          4
+        ]
+      },
+      "expected": "RECONCILE"
+    },
+    {
+      "id": "R05",
+      "rule": "merge",
+      "input": {
+        "keys": [
+          "x",
+          "y"
+        ],
+        "values": [
+          3,
+          3
+        ]
+      },
+      "expected": "BOTH"
+    },
+    {
+      "id": "R06",
+      "rule": "convert",
+      "input": {
+        "state": "ASSIGNED",
+        "from": "PLANNED",
+        "to": "BREAKDOWN"
+      },
+      "expected": "KEEP_ID_APPEND_EVENT"
+    },
+    {
+      "id": "R07",
+      "rule": "convert",
+      "input": {
+        "state": "CLOSED",
+        "from": "PLANNED",
+        "to": "BREAKDOWN"
+      },
+      "expected": "REJECT"
+    },
+    {
+      "id": "M01",
+      "rule": "availability",
+      "input": {
+        "asset": "RETIRED",
+        "open": 0
+      },
+      "expected": "HISTORY_ONLY"
+    },
+    {
+      "id": "M02",
+      "rule": "availability",
+      "input": {
+        "asset": "TRANSFERRED",
+        "open": 0
+      },
+      "expected": "HISTORY_ONLY"
+    },
+    {
+      "id": "M03",
+      "rule": "availability",
+      "input": {
+        "asset": "ACTIVE",
+        "open": 1
+      },
+      "expected": "OPEN"
+    },
+    {
+      "id": "M04",
+      "rule": "availability",
+      "input": {
+        "asset": "ACTIVE",
+        "open": 0
+      },
+      "expected": "CHECK_RELEASE"
+    },
+    {
+      "id": "C01",
+      "rule": "answer",
+      "input": {
+        "question": true,
+        "value": "   "
+      },
+      "expected": "FLAG"
+    },
+    {
+      "id": "C02",
+      "rule": "answer",
+      "input": {
+        "question": false,
+        "value": ""
+      },
+      "expected": "SKIP"
+    }
+  ]
+}

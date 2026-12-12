@@ -1,0 +1,10 @@
+﻿{
+    "terminal.integrated.cwd":  "${workspaceFolder}",
+    "terminal.integrated.defaultProfile.windows":  "PowerShell",
+    "window.title": "Equipment Management V2 · Web + API — ${activeEditorShort}",
+    "git.openRepositoryInParentFolders": "never",
+    "workbench.colorCustomizations": {
+        "titleBar.activeBackground": "#174978",
+        "titleBar.activeForeground": "#FFFFFF"
+    }
+}

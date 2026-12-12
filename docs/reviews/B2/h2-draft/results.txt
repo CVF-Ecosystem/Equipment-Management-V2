@@ -1,0 +1,27 @@
+tables, fields, rows: 12 62 28
+T01 MATCH {'pick': 'L-2', 'value': '100.000'}
+T01b MATCH {'pick': 'L-3'}
+T02 MATCH {'hours': '25.000', 'alert': False, 'periods': 1, 'from': '2026-01-01', 'to': '2026-01-03'}
+T02b MATCH {'hours': '26.000', 'alert': True}
+T03 MATCH {'code': 'RESET_REVIEW', 'hours': None}
+T03b MATCH {'code': 'MISSING_START', 'hours': None}
+T04 MATCH {'accepted': 1, 'duplicates': 1, 'quarantined': 0, 'seconds': 10800}
+T04b MATCH {'code': 'CONTENT_CONFLICT', 'accepted': 0, 'duplicates': 0, 'quarantined': 2, 'seconds': None}
+T05 MATCH {'results': ['CREATED', 'REPLAY', 'CREATED'], 'unique': 2}
+T05b MATCH {'code': 'KEY_REUSED', 'writes': 0}
+T05c DIFF {'results': ['ASSIGNEE', 'ASSIGNEE'], 'revision': 1}
+V2 assigned control (outside 24 cases) {'results': ['UPDATED', 'STALE'], 'revision': 3}
+T06 MATCH {'history': True, 'current': False, 'abnormal': ['Q-1']}
+T06b MATCH {'history': False}
+T06c MATCH {'partial_writes': 0, 'cursor_advanced_on_error': False, 'submissions_after_retry': 1}
+N01 MATCH {'code': 'HEADER_MISMATCH'}
+N02 MATCH {'code': 'DUPLICATE_KEY'}
+N03 MATCH {'code': 'UNSUPPORTED_VERSION'}
+N04 MATCH {'code': 'ORPHAN'}
+N05 MATCH {'code': 'INVALID_HOURS'}
+N06 MATCH {'code': 'INVALID_TIME'}
+N07 MATCH {'code': 'INCOMPLETE_SOURCE'}
+N08 MATCH {'code': 'MISSING_FIELD'}
+N09 MATCH {'code': 'UNKNOWN_FORM'}
+N10 MATCH {'code': 'HEADER_MISMATCH'}
+Differences: ['T05c']

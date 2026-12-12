@@ -1,0 +1,47 @@
+﻿# Project Documentation Index
+
+Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
+
+## Start Here
+
+- B2 · Từ điển SQLite, liên kết H2 và chính sách lưu: `docs/specs/B2_DATA_DICTIONARY.md`
+- H2-V1-20261212-01 · Đối chiếu 24 ca mẫu bản 0.1.0-draft.1: `docs/reviews/B2/h2-draft/results.txt`
+- H2-V1-20261212-01 · 24 ca bản 0.1.0-draft.2 và hai nhánh T05c: `docs/reviews/B2/h2-draft2/results.txt`
+- B2 · Kiểm tra HTTP và SQLite tại máy: `docs/work_orders/B2_LOCAL.md`
+- B2 · Kết quả kiểm tra tại máy và phạm vi còn mở: `docs/reviews/B2/RESULT.md`
+- B2 · Phạm vi thử ảnh PNG tự tạo tại máy: `docs/work_orders/B2_PHOTO.md`
+- B2 · Tiêu chí còn mở và hướng B3 trên máy chủ nội bộ: `docs/reviews/B2/READINESS.md`
+- B2 · Mặc định lưu trữ để cấu hình khi cài: `docs/specs/B2_RETENTION_DEFAULTS.json`
+- B2 · Đối chiếu mã nguồn, phiên bản và lịch sử điều chuyển H2 trên mẫu: `docs/specs/B2_SOURCE_MAPPING.md`
+- B3 · Thiết kế và bảy ca thử dự kiến: `docs/specs/B3_PLATFORM.md`
+- B3 · Dự thảo phạm vi, chưa giao triển khai: `docs/work_orders/B3_LOCAL.md`
+- Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
+- Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
+- Project continuity front door.: `CVF_SESSION_MEMORY.md`
+- Nguồn tiêu chí V2-RELEASE: `docs/milestone-coverage-authority.json`
+- B0-C3 · Mô phỏng ca sửa chữa: `docs/specs/B0_DESIGN.md`
+- B0-C1 · Kiểm kê môi trường V2: `docs/reviews/B0_ENVIRONMENT.md`
+- CVF enforcement manifest.: `.cvf/manifest.json`
+- CVF governance policy.: `.cvf/policy.json`
+- Tiến độ V2 và nhật ký chuyển giao H1–H3: `CVF_SESSION/ROADMAP_PROGRESS.md`
+- Phát triển V2, đóng gói và chuyển đổi dữ liệu: `docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md`
+- Closed schema reference for the Artifact Registry.: `docs/catalog/schemas/ARTIFACT_REGISTRY.schema.json`
+- Closed schema reference for the Module Registry.: `docs/catalog/schemas/MODULE_REGISTRY.schema.json`
+- B1 và B2 · Quy tắc, SQL và OpenAPI: `docs/specs/B1_B2_CONTRACT.md`
+- Standard-library catalog validation and rendering functions.: `scripts/lib/downstream_catalog/CvfDownstreamCatalogLib.ps1`
+- Executable catalog manager (--check / --write).: `scripts/manage_cvf_downstream_catalog.ps1`
+- Machine implementation-truth surface.: `IMPLEMENTATION_STATUS.json`
+- Generated documentation index.: `docs/INDEX.md`
+- Generated human module catalog.: `docs/catalog/MODULE_CATALOG.md`
+
+## Governed Artifact Families
+
+- Decisions.: `docs/decisions/`
+- Shared project learning, value-filtered parent intake and returned adoption.: `docs/reviews/learnings/`
+- Reviews and evidence.: `docs/reviews/`
+- Roadmaps.: `docs/roadmaps/`
+- Specifications.: `docs/specs/`
+- Work orders.: `docs/work_orders/`
+
+Plans describe intended work. `IMPLEMENTATION_STATUS.json`, source, tests, and
+review evidence determine what is actually implemented.

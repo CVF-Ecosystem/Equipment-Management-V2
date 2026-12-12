@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+    "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+    "criteria": [
+      "V2-P0"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "reviewer": "Sol 6.2 High, independent reviewer",
+  "authority": "Independent REVIEWER assigned in the QLBT_TBI_V2 active handoff for the owner-authorized local PLAN-V2 review",
+  "decision": "ACCEPTED",
+  "reason": "The trusted-Core pre-dispatch receipt reports PASS. Current project memory, state, handoff, implementation status and index agree on INTAKE, the active handoff, and separate admission before implementation. The handoff records independent review and no product work order is active.",
+  "sourceReceipt": {
+    "path": "docs/reviews/PLAN/pre-dispatch.json",
+    "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+  }
+}

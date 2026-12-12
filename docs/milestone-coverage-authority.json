@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "cvf.milestoneAuthority@1.1.0",
+  "milestones": {
+    "V2-RELEASE": {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "heading": "## V2-RELEASE — Bảng tiêu chí nghiệm thu"
+    }
+  },
+  "repairControls": {}
+}

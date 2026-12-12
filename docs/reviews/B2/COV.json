@@ -1,0 +1,21 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B2_LOCAL.md",
+    "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+    "criteria": [
+      "B1-C1",
+      "B2-C1",
+      "B2-C2"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-COV-01",
+  "reviewer": "Sol, independent reviewer",
+  "authority": "Independent REVIEWER assigned in the QLBT_TBI_V2 active handoff for the owner-authorized B2 local synthetic design and admission review",
+  "decision": "ACCEPTED",
+  "reason": "Independent pre-dispatch rerun checked the roadmap and B2_LOCAL.md and returned PASS. B1-C1/B2-C1/B2-C2 have bounded synthetic cases, file SQLite and loopback HTTP evidence requirements, a 60-minute ceiling and stop conditions. DESIGN.md substantiates independence from B0-C2 and B5-C1. No uploads permits staged-photo metadata and retry fixtures only. The packet grants no B3 acceptance, real identity, external input or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B2/pre-dispatch.json",
+    "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+  }
+}

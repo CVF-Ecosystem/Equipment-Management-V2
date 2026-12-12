@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "continuityContract": "cvf.downstreamContinuityContract@1.0.0",
+  "projectName": "QLBT_TBI_V2",
+  "currentMode": "REVIEW",
+  "activePhase": "REVIEW",
+  "phaseModel": [
+    "INTAKE",
+    "DESIGN",
+    "SPEC",
+    "WORK_ORDER",
+    "BUILD",
+    "REVIEW",
+    "FREEZE"
+  ],
+  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
+  "nextAllowedMove": "Complete B2-C1 synthetic key mapping for faults, readings, requests and checklist records using the pinned H2 draft.2 V2 copy. Keep B3_LOCAL in draft. No installs, live data, migration or deployment.",
+  "parkedOperatorCheckpoint": null,
+  "activeRole": "ORCHESTRATOR",
+  "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
+  "updatedAt": "2026-12-12"
+}

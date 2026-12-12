@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "cvf.workspaceActivation@1.0.0",
+  "identity": {
+    "projectRootSha256": "db794882087998fc814f8c7562519bb7fb4449821ef54b45134a7f5c9c12939c",
+    "manifestSha256": "ab5ffbb16dccf1e0ef2c1f849bcff73da668264130e9e78d6259421bb632a258",
+    "policySha256": "9cdac0bb42f5ffa6128512c92e34fcfa54f448c5b9636c6eaac0055de904e042",
+    "lockSha256": "c916d099cf5edcef6e4a153e8fbce10f37ad7c5ac246093d8c8bd5f742c7046c",
+    "coreCommit": "0daaeb87f48f6599177a0a0b7b35ae61cf378623",
+    "profileId": "cvf.downstreamGateProfile@1.4.0",
+    "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+    "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",
+    "sourceRoute": "PINNED_CORE"
+  },
+  "sourcePolicy": "CORE_ONLY",
+  "reviewer": "Sol 6.2 High, independent reviewer",
+  "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+  "actions": [
+    {
+      "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+      "criteria": [
+        "V2-P0"
+      ]
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "SUPPLEMENTAL_ASSESSMENT",
+      "mode": "NOT_INSPECTED",
+      "sourceSha256": null,
+      "owner": "Orchestrator",
+      "actions": [
+        "Execution of supplemental tooling or policy upgrade"
+      ],
+      "disposition": "HELD",
+      "independenceEvidence": [
+        {
+          "path": "docs/reviews/PLAN/INDEPENDENCE.json",
+          "sha256": "0dcd4551a50228bdcb181fafe5c5cd1fa8ac1a481f9ed5d25a7e5ef660c195fb"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CVF-DG-INST-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "Installed bytes and pins matched Core.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/PLAN_SCOPE.md",
+        "sha256": "b51fc1dc2055e2602d802ae3e8b57f6a7486d92f1a2767ba0de707cd4c500e4a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/PLAN/INST.json",
+          "sha256": "b74eb253cbc55d44c30b53a21b9c36e5c4761c8b2e8d5a6b195023a8cf66b33f"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-CONT-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "INTAKE state and active records agreed.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/PLAN_SCOPE.md",
+        "sha256": "b51fc1dc2055e2602d802ae3e8b57f6a7486d92f1a2767ba0de707cd4c500e4a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/PLAN/CONT.json",
+          "sha256": "918cdfc7a9b8c0ba381242ce02d0109bb6bc134674296f9853d3419a56428522"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-COV-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "One planning action, full release table and criterion bindings verified.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/PLAN_SCOPE.md",
+        "sha256": "b51fc1dc2055e2602d802ae3e8b57f6a7486d92f1a2767ba0de707cd4c500e4a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/PLAN/COV.json",
+          "sha256": "371e68bc4f4482af98621e17417636cc7516b5827c772e28c5b9f665c420dfb9"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-RANGE-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "Uncommitted local worktree, no Git history or CI range asserted.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/PLAN_SCOPE.md",
+        "sha256": "b51fc1dc2055e2602d802ae3e8b57f6a7486d92f1a2767ba0de707cd4c500e4a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/PLAN/RANGE.json",
+          "sha256": "fe7cc261ba0ff99382cc0c5c3a184edefa2278b7aa13a3fa929e5cf0c29edc35"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-APPL-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "Only the work order index exists; no active work order.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    },
+    {
+      "id": "CVF-DG-ROUTE-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request for a detailed roadmap. Local PLAN/VERIFY review of V2-P0 only.",
+      "reason": "No dispatchKind or rework request in roadmap scope.",
+      "actions": [
+        "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md"
+      ],
+      "criteria": [
+        "V2-P0"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+          "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d",
+          "criteria": [
+            "V2-P0"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/PLAN/pre-dispatch.json",
+        "sha256": "52bf733a8a63fc510cd7104ecfbffec796d60c3be08ceb9cfa26bdba97d1b755"
+      },
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    }
+  ]
+}

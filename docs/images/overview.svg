@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Từ báo hỏng đến lịch sử sửa chữa</title>
+  <desc id="desc">Người vận hành — Báo hỏng kèm ảnh. Quản lý — Phân công. Kỹ thuật viên — Sửa và đóng phiếu. Quản lý — Tra cứu lịch sử. Web trên điện thoại và máy tính • API nghiệp vụ • Cơ sở dữ liệu.</desc>
+  <rect width="960" height="420" rx="22" fill="#f5f9fc"/>
+  <path fill="#0c263e" d="M0 22Q0 0 22 0H938Q960 0 960 22V120H0Z"/>
+  <text x="37" y="43" fill="#83ccff" font-size="17" letter-spacing="2.4" font-weight="700">V2  /  ỨNG DỤNG ĐỘC LẬP</text>
+  <text x="35" y="91" fill="#fff" font-size="34" font-weight="700">Từ báo hỏng đến lịch sử sửa chữa</text>
+  <g aria-hidden="true">
+    <circle cx="847" cy="51" r="28" fill="#ffd28a"/>
+    <path d="M678 112h249M698 119h45m101 0h62" stroke="#5499af" stroke-width="2"/>
+    <g fill="none" stroke="#83ccff" stroke-width="3" stroke-linejoin="round">
+      <path d="M699 110l24-64V17l31 93m-43-32h32m-49-31h115l-86-30-25 30M725 47h-32v8h116v-8m-27 8v16m12-16v16"/>
+      <path d="M701 107l42-29m-31 0 38 29" stroke-width="1.6"/>
+    </g>
+    <path fill="#ffa868" d="M774 70h28v12h-28zM825 77h25v12h-25z"/>
+    <path fill="#83ccff" d="M793 84h29v9h-29zM825 91h25v2h-25zM853 81h26v12h-26zM884 75h15v18h-15zM881 71h21v5h-21z"/>
+    <path d="M765 90l16 19h120l15-19h-13l-6 5H781l-5-5z" fill="#e7f3fc"/>
+  </g>
+  <g text-anchor="middle">
+    <g stroke="#1759a2" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M188 195h116m-9-8 9 8-9 8M420 195h116m-9-8 9 8-9 8M652 195h116m-9-8 9 8-9 8"/>
+    </g>
+  <g transform="translate(132 195)">
+    <circle r="43" fill="#e0efff" stroke="#1759a2" stroke-width="1.5"/>
+    <g transform="translate(-24 -24)" fill="none" stroke="#1759a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="3" width="28" height="42" rx="5"/><path d="M20 8h8M21 40h6M10 31l9-9 6 6 5-5 8 8"/><circle cx="28" cy="17" r="2.5"/></g>
+    <text y="79" font-size="18" fill="#475d74">Người vận hành</text>
+    <text y="109" font-size="22" font-weight="700" fill="#0b253c">Báo hỏng kèm ảnh</text>
+  </g>
+  <g transform="translate(364 195)">
+    <circle r="43" fill="#e0efff" stroke="#1759a2" stroke-width="1.5"/>
+    <g transform="translate(-24 -24)" fill="none" stroke="#1759a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="8"/><path d="M3 40v-3a14 11 0 0 1 28 0v3M31 8a8 8 0 0 1 0 15m4 4a11 10 0 0 1 9 10v3"/></g>
+    <text y="79" font-size="18" fill="#475d74">Quản lý</text>
+    <text y="109" font-size="22" font-weight="700" fill="#0b253c">Phân công</text>
+  </g>
+  <g transform="translate(596 195)">
+    <circle r="43" fill="#e0efff" stroke="#1759a2" stroke-width="1.5"/>
+    <g transform="translate(-24 -24)" fill="none" stroke="#1759a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M41 14l-9 9-7-7 9-9a13 13 0 0 0-17 16L6 34a5.7 5.7 0 0 0 8 8l11-11a13 13 0 0 0 16-17Z"/><path d="M10 38h.2"/></g>
+    <text y="79" font-size="18" fill="#475d74">Kỹ thuật viên</text>
+    <text y="109" font-size="22" font-weight="700" fill="#0b253c">Sửa và đóng phiếu</text>
+  </g>
+  <g transform="translate(828 195)">
+    <circle r="43" fill="#e0efff" stroke="#1759a2" stroke-width="1.5"/>
+    <g transform="translate(-24 -24)" fill="none" stroke="#1759a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v12h12M7 18a18 18 0 1 1 0 13M25 14v11l8 4"/></g>
+    <text y="79" font-size="18" fill="#475d74">Quản lý</text>
+    <text y="109" font-size="22" font-weight="700" fill="#0b253c">Tra cứu lịch sử</text>
+  </g>
+    <rect x="23" y="339" width="914" height="59" rx="13" fill="#132f48"/>
+    <path d="M347 368h33m-7-6 7 6-7 6m221-6h33m-7-6 7 6-7 6" stroke="#83ccff" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <g fill="#fff" font-size="19" font-weight="600">
+      <text x="187" y="375">Web trên điện thoại và máy tính</text>
+      <text x="487" y="375">API nghiệp vụ</text>
+      <text x="777" y="375">Cơ sở dữ liệu</text>
+    </g>
+  </g>
+</svg>

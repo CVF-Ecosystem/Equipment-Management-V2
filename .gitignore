@@ -1,0 +1,8 @@
+﻿.cvf/local-binding.json
+.cvf/runtime/
+
+# Generated locally by knowledge ingestion and Python tooling
+knowledge/_index.json
+__pycache__/
+*.py[cod]
+.ruff_cache/

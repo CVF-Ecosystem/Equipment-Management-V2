@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "cvf.workspaceActivation@1.0.0",
+  "identity": {
+    "projectRootSha256": "db794882087998fc814f8c7562519bb7fb4449821ef54b45134a7f5c9c12939c",
+    "manifestSha256": "ab5ffbb16dccf1e0ef2c1f849bcff73da668264130e9e78d6259421bb632a258",
+    "policySha256": "9cdac0bb42f5ffa6128512c92e34fcfa54f448c5b9636c6eaac0055de904e042",
+    "lockSha256": "c916d099cf5edcef6e4a153e8fbce10f37ad7c5ac246093d8c8bd5f742c7046c",
+    "coreCommit": "0daaeb87f48f6599177a0a0b7b35ae61cf378623",
+    "profileId": "cvf.downstreamGateProfile@1.4.0",
+    "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+    "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",
+    "sourceRoute": "PINNED_CORE"
+  },
+  "sourcePolicy": "CORE_ONLY",
+  "reviewer": "Independent Sol reviewer (B2_LOCAL) and independent Astra reviewer (B2_PHOTO)",
+  "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+  "actions": [
+    {
+      "packet": "docs/work_orders/B2_LOCAL.md",
+      "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ]
+    },
+    {
+      "packet": "docs/work_orders/B2_PHOTO.md",
+      "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+      "criteria": [
+        "B2-C1",
+        "B2-C2"
+      ]
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "SUPPLEMENTAL_ASSESSMENT",
+      "mode": "NOT_INSPECTED",
+      "sourceSha256": null,
+      "owner": "Orchestrator",
+      "actions": [
+        "Execution of supplemental tooling or policy upgrade"
+      ],
+      "disposition": "HELD",
+      "independenceEvidence": [
+        {
+          "path": "docs/reviews/B2/INDEPENDENCE.json",
+          "sha256": "b8061ec14f91f31d5b3583234688c0b48b342b141458619ba1554dc0343ef6cd"
+        },
+        {
+          "path": "docs/reviews/B2/photo/INDEPENDENCE.json",
+          "sha256": "3bbeda462f8ff70ccf10842efe22fe46369c48cced001f7c840915b72fa9bf63"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CVF-DG-INST-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS. The clean pinned Core matches local origin/main. The Core-only comparison found the same project identity and install inventory, and the saved receipt matches the installed lock's bundle, runner and profile pins. B2_PHOTO: The independent workspace check returned 29/29 including the public remote, clean pinned core at 0daaeb87f48f6599177a0a0b7b35ae61cf378623 and origin/main alignment. Trusted invocation passed INST against profile 1.4.0.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/INST.json",
+          "sha256": "791ec984a4b95ab78895beb984b5af2449ba92c7cf8a795f77cb29b8bccf5f1f"
+        },
+        {
+          "path": "docs/reviews/B2/photo/INST.json",
+          "sha256": "dec102f604e6ec8a1e358e0fdda25898e6ada5dce2cee04029e4d14c64532a2a"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-CONT-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS. Project memory, state, active handoff and implementation status agree on INTAKE. The handoff assigns independent review for local V2 scope. This work order is a proposed transition and no implementation order is active. B2_PHOTO: Memory, state, handoff and implementation status agree on REVIEW. The authorized next move names the separate synthetic image check. B2_LOCAL remains unchanged and B2_PHOTO awaits dispatch. Independent CONT passed.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/CONT.json",
+          "sha256": "86cc204e1b3785b5f2b4ecd397b2ccf414696804a1e623e4828c12bc29903d8a"
+        },
+        {
+          "path": "docs/reviews/B2/photo/CONT.json",
+          "sha256": "5140cbfa8dabc75d29c37b8411c97ce36d20d564808359c092c6d0bb10c922ae"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-COV-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun checked the roadmap and B2_LOCAL.md and returned PASS. B1-C1/B2-C1/B2-C2 have bounded synthetic cases, file SQLite and loopback HTTP evidence requirements, a 60-minute ceiling and stop conditions. DESIGN.md substantiates independence from B0-C2 and B5-C1. No uploads permits staged-photo metadata and retry fixtures only. The packet grants no B3 acceptance, real identity, external input or deployment. B2_PHOTO: Independent COV passed against the roadmap and both packets. B2-C1 covers atomic storage, restoration and ownership. B2-C2 covers multipart validation, retry conflicts, 24-hour boundaries and rejection without writes. The bounded PNG subset, fixture roles, no deletion and explicit restart checks support local evidence only. Remaining product criteria retain owners and destinations. No full milestone acceptance.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/COV.json",
+          "sha256": "2910c1a3d2424f08b02265b32b16323d9577651d6aed83e119eabc98a76a59c9"
+        },
+        {
+          "path": "docs/reviews/B2/photo/COV.json",
+          "sha256": "ccadd783677775c9751d3d12b89661aff042f36377342859c654ebb5ac20a17a"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-RANGE-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS for WORKTREE_SCOPE. The project branch has no HEAD. B2_SCOPE.md records the trusted command and explicit B2_LOCAL.md packet. This record supplies the exact packet binding. Git commit, hosted range, and CI proof remain outside scope. B2_PHOTO: Independent RANGE passed on the 126-candidate worktree, no HEAD and no deletions. The explicit packet limits this assessment to synthetic local tests. No committed range or CI claim.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/RANGE.json",
+          "sha256": "4ec5070547385ca82b0939e35db2397afe8c315c3c440e1d2a9fefa90d853bef"
+        },
+        {
+          "path": "docs/reviews/B2/photo/RANGE.json",
+          "sha256": "f6bb7c27d9c3d6c5567996f240dce5ae8163c01bed15588d573fcde424540a79"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-APPL-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun checked work-order status grammar and closeability on B2_LOCAL.md. The packet has a single DISPATCH_READY status and enumerates the allowed path families and control owners. Commit stages in the contract describe future responsibilities. The work order explicitly holds commits. B2_PHOTO: Independent APPL checked both work orders. B2_PHOTO has one DISPATCH_READY status, named responsibility for bounded backend, tests and specification paths and separate review. Commit stages carry no authority to commit.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/APPL.json",
+          "sha256": "59d91ce96ee566922ae0094d66d5f2aee49a740294a3e9038612e77705074429"
+        },
+        {
+          "path": "docs/reviews/B2/photo/APPL.json",
+          "sha256": "369d008cf88a14a852edcf780aae39b9c579607cd6d1ade48027cc977d47f80d"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-ROUTE-01",
+      "owner": "Orchestrator",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+      "reason": "Independent pre-dispatch rerun checked B2_LOCAL.md and returned PASS. INITIAL matches the first proposed local implementation, after local diagnostics and independent design review. The earlier dependency-error receipt predates dispatch and confers no prior implementation or repair authority. B2_PHOTO: Independent ROUTE passed. This is an INITIAL verification of generated PNG bytes rather than a repair of B2_LOCAL metadata. The 60-minute stop and nonlocal-access stop apply. No expansion into B3.",
+      "actions": [
+        "docs/work_orders/B2_LOCAL.md",
+        "docs/work_orders/B2_PHOTO.md"
+      ],
+      "criteria": [
+        "B1-C1",
+        "B2-C1",
+        "B2-C2"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/B2_LOCAL.md",
+          "sha256": "901b3bbdbd5f32e6b0ddaccd95ecf6f3336edb3394a77020b55640a178dd9a35",
+          "criteria": [
+            "B1-C1",
+            "B2-C1",
+            "B2-C2"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B2_PHOTO.md",
+          "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+          "criteria": [
+            "B2-C1",
+            "B2-C2"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/B2/pre-dispatch.json",
+        "sha256": "b04ea925ad69ed4fcf466e88fe4ebee86f295c485af824348f5935b0e861a5ee"
+      },
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/decisions/B2_SCOPE.md",
+        "sha256": "11a3ed69322897e3c94ccdd892e8e338873266a02c01631fb105a771e39828b1"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/B2/ROUTE.json",
+          "sha256": "d68a0ba358cfc3db827bc5e93992f925b3c20adb35eedbc33047c9e7c9836065"
+        },
+        {
+          "path": "docs/reviews/B2/photo/ROUTE.json",
+          "sha256": "4b634587746a157cebb4716bdc22420a8585fcb49e86e2a7d9a2b7753b8a387c"
+        }
+      ]
+    }
+  ]
+}

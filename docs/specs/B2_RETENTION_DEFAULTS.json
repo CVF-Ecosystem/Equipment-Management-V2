@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "scope": "installation",
+  "reviewRequired": true,
+  "automaticDeletion": false,
+  "defaults": {
+    "closedRepair": {"years": 10},
+    "maintenanceHistory": {"until": "equipment_end_of_life"},
+    "linkedPhoto": {"years": 5},
+    "draftPhoto": {"hours": 24},
+    "requestRetry": {"hours": 24},
+    "activityLog": {"years": 3},
+    "backup": {"days": 30}
+  }
+}

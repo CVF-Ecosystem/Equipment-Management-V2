@@ -1,0 +1,28 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B2_PHOTO.md",
+    "sha256": "a2a5121e82f412fc97675776970cb0b60a574f02169cbc4270a3a6cd44799801",
+    "criteria": [
+      "B2-C1",
+      "B2-C2"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12.",
+  "decision": "ACCEPTED",
+  "reason": "Independent RANGE passed on the 126-candidate worktree, no HEAD and no deletions. The explicit packet limits this assessment to synthetic local tests. No committed range or CI claim.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B2/photo/independent/pre-dispatch.json",
+    "sha256": "11d02297de44aabfcc9e4d42f8293778fa2907c5da9958fafb6845f8d912c3ba"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B2_PHOTO_SCOPE.md",
+    "sha256": "d9a6f956a6c045daf4b9fc891693848ac13d0b3c401ac024975a01d3519cfbcc"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B2/photo/initial/pre-dispatch.json",
+    "sha256": "1d9b6016cf4218af39fdd726ae86213c73694f84c3ea80f1bd675d6b2a652f66"
+  }
+}
