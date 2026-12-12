@@ -346,6 +346,13 @@
       "path": "docs/reviews/B5/SESSION_COMPATIBILITY.md",
       "status": "ACTIVE",
       "description": "B5 · Tương thích phiên quản trị tài khoản"
+    },
+    {
+      "id": "b3-linux-host",
+      "family": "policy",
+      "path": "docs/reviews/B3/LINUX.md",
+      "status": "ACTIVE",
+      "description": "B3 · Xác minh trên máy Linux mới của GitHub Actions"
     }
   ]
 }

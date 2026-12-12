@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 đã thử trên hai bản sao sạch cùng máy. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Thử B3 trên [máy sạch được cấp](../docs/reviews/B3/CLEAN_HOST.md). Ba chính sách B5 đã được chốt. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
+**Việc tiếp theo** — Thử B3 trên [Linux mới](../docs/reviews/B3/LINUX.md) khi ngân sách trả thêm bị chặn. Ba chính sách B5 đã được chốt. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
 
 ## Tiến độ
 
@@ -180,6 +180,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B3-C1, B5-C1 · 65e74b9 | Rà điều kiện máy sạch và tính tương thích của vai trò quản trị trong thiết kế CS2. Chưa mở thực hiện B5. | Giữ T05c, không đổi dữ liệu | Kiểm tra các bên sử dụng vai trò. |
 | 12/12/2026 | B3-C1, B5-C1 · 65e74b9 | Đối chiếu CS2 tại 65e74b9. Cấu trúc phiên B2 và bản sao đề xuất khớp 10/10 kỳ vọng mỗi bản, SQLite chặn vai trò thứ tư. Cần giới hạn rõ vai trò trước khi đọc xe. | Giữ hợp đồng B2, H1–H3 và T01–T06 | Rà độc lập thiết kế phiên. |
 | 12/12/2026 | B3-C1, B5-C1 · 65e74b9 | Rà soát độc lập đạt về thiết kế. Bổ sung sáu ca so phiên của ba vai trò cũ tại hai nơi và ca 401 cho cả hai phiên bản. Liên kết và danh mục đã kiểm tra. | Không đổi quyền B3 | Chờ môi trường sạch được cấp cho B3-C1. |
+| 12/12/2026 | B3-C1, B5-C1 · 9505284 | Chủ dự án cho phép kiểm tra B3 trên GitHub Actions Linux mới nếu xác minh miễn phí. Chỉ dữ liệu giả, không dùng bí mật dự án, không triển khai. | Không đổi H2 | Xác minh điều kiện chi phí trước khi chạy. |
+| 12/12/2026 | B3-C1, B5-C1 · 9505284 | API công khai trả 404. Qua phiên GitHub đã cấp, xác nhận kho riêng, Actions được bật, ngân sách trả thêm 0 USD có chặn. Không sửa cài đặt. | H2 draft.2 dùng riêng Python | Giới hạn một lượt Linux tiêu chuẩn có kiểm tra lại chi phí. |
+| 12/12/2026 | B3-C1, B5-C1 · 9505284 | YAML, điều kiện đầu vào 7/7, bàn giao 7/7 và rà độc lập cấu hình đạt. | Không thay đổi mã sản phẩm, H2 giữ nguyên | Lưu quy trình rồi kiểm tra lại chi phí và gọi thủ công. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

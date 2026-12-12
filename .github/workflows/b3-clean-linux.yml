@@ -1,0 +1,74 @@
+name: B3 clean Linux verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: b3-clean-linux
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'CVF-Ecosystem/Equipment-Management-V2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      npm_config_update_notifier: "false"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Record host and check isolated inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          echo "B3 source $GITHUB_SHA runner $ImageOS $ImageVersion"
+          test "$(uname -m)" = x86_64
+          for dir in node_modules dist web-dist .runtime; do
+            test ! -e "platform/b3/$dir"
+          done
+          test -z "${DOCKER_HOST:-}"
+          test "$(docker context inspect --format '{{.Endpoints.docker.Host}}')" = unix:///var/run/docker.sock
+          node --version
+          npm --version
+          python --version
+          google-chrome --version
+          docker --version
+          docker compose version
+          test -z "$(docker ps -aq --filter name=v2b3)"
+          test -z "$(docker volume ls -q --filter name=v2b3)"
+          echo '49b8af46dff4718a54cd91d1ad14dd256af6febb75eb3bab6ced0a795094308f  platform/b3/package-lock.json' | sha256sum -c -
+      - name: Install isolated dependencies
+        run: |
+          python -m pip install --no-cache-dir --only-binary=:all: --index-url https://pypi.org/simple jsonschema==4.26.0
+          npm ci --prefix platform/b3 --cache "$(mktemp -d)" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          image=$(awk '/^    image: / {print $2}' platform/b3/compose.yaml)
+          test "$image" = postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+          docker pull "$image"
+      - name: P01 through P07
+        run: |
+          export B3_BROWSER="$(command -v google-chrome)"
+          python -B tests/b3/run.py
+          sha256sum platform/b3/.runtime/*/backup/files/*.png
+      - name: H2 Python draft.2
+        run: python -B docs/specs/B2_h2_review.py draft.2
+      - name: Verify cleanup
+        if: always()
+        run: |
+          containers=$(docker ps -aq --filter name=v2b3)
+          volumes=$(docker volume ls -q --filter name=v2b3)
+          networks=$(docker network ls -q --filter name=v2b3)
+          test -z "$containers$volumes$networks"
+          git diff --exit-code --quiet
+          echo 'B3 clean teardown OK'
