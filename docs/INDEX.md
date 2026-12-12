@@ -4,6 +4,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 
 ## Start Here
 
+- B0-C3 và B1-C1 · Ma trận và bằng chứng độc lập: `docs/reviews/B0_B1_CHECK.md`
 - B2 · Từ điển SQLite, liên kết H2 và chính sách lưu: `docs/specs/B2_DATA_DICTIONARY.md`
 - H2-V1-20261212-01 · Đối chiếu 24 ca mẫu bản 0.1.0-draft.1: `docs/reviews/B2/h2-draft/results.txt`
 - H2-V1-20261212-01 · 24 ca bản 0.1.0-draft.2 và hai nhánh T05c: `docs/reviews/B2/h2-draft2/results.txt`
@@ -16,6 +17,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B3 · Thiết kế và bảy ca thử dự kiến: `docs/specs/B3_PLATFORM.md`
 - B3 · Dự thảo phạm vi, chưa giao triển khai: `docs/work_orders/B3_LOCAL.md`
 - B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`
+- B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
+- B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

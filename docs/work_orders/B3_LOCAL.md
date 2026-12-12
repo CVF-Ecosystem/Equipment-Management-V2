@@ -115,27 +115,35 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     },
     {
       "id": "B0-C3",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "7 ca mô phỏng. Chưa thử tích hợp.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "Kiến trúc sư",
       "destination": "Sau B0-C1, độc lập tài sản cũ nếu tự tạo ví dụ",
       "evidence": [
         {
-          "path": "docs/specs/B0_DESIGN.md",
-          "sha256": "d74ad67145de4a18bc00a187fae39d645b526b965f781cfb6cf77456a794bfa7"
+          "path": "docs/reviews/B0_B1_CHECK.md",
+          "sha256": "f952981763f2d9460c6b101f93b3c43ac350cc60b793e9ca39e85fbca12101c1"
+        },
+        {
+          "path": "docs/reviews/B4/BOUNDARIES.md",
+          "sha256": "06641f57bae575349fa57e1e0abda9187f9a17ac140fecc69dfb7979f84e6892"
         }
       ]
     },
     {
       "id": "B1-C1",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "21 ví dụ độc lập. Chưa đủ H1.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "Phân tích nghiệp vụ",
       "destination": "Sau B0-C3. Đối chiếu H1 trước tuyên bố tương thích V1",
       "evidence": [
         {
-          "path": "docs/specs/B1_CASES.json",
-          "sha256": "91112adb585e12136ff947e7a6e6ff008bcb59d09e2baaf99af89077e5c084a7"
+          "path": "docs/reviews/B0_B1_CHECK.md",
+          "sha256": "f952981763f2d9460c6b101f93b3c43ac350cc60b793e9ca39e85fbca12101c1"
+        },
+        {
+          "path": "docs/reviews/B4/BOUNDARIES.md",
+          "sha256": "06641f57bae575349fa57e1e0abda9187f9a17ac140fecc69dfb7979f84e6892"
         }
       ]
     },

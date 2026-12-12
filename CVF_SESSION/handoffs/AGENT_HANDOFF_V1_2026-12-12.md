@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight.
+- Next allowed move: Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -398,3 +398,15 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC
 SESSION_SYNC_STEWARD → ORCHESTRATOR. B0-C1 VERIFIED on c910d39. Astra judged isolated, synthetic B3 session design independent of production identity. B0-C2 dependency rights remain open. No activation or B3 dispatch. See docs/reviews/B3/PREFLIGHT.md.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight. B3_LOCAL DRAFT acknowledged. Reviewed B0-C1 inventory and planning only under standing permission. No implementation or release.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight. B2_LOCAL acknowledged. Continue roadmap. Preflight B0-C2, reassess B0-C3/B1 independent evidence before B3.
+ORCHESTRATOR → SPEC_AUTHOR. B0-C3 and B1-C1 evidence review. B4-C1 prototype is independently eligible after B0-C3 per roadmap, no B3 API or installation.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight. Independent evidence review B0-C3/B1-C1 and B4-C1 boundaries only.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight. B4 planning acknowledged. Prepare B4_PREVIEW after independent B0 review. Only local prototype, no B3 dispatch.
+WORK_ORDER_AUTHOR → ORCHESTRATOR. B0-C3, B1-C1 VERIFIED independent V2. B4_PREVIEW candidate for review only. Owner requests entire roadmap. Separate initial local prototype using no external assets or services.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Check B4_PREVIEW admission, then test the independent B4-C1 local prototype U1-U5. No API integration, installs, deployment or live data. B3_LOCAL remains draft pending B0-C2. B4_PREVIEW candidate pre-dispatch assessment only. No activation or BUILD.
+Orchestrator reviewed six independent assessments and supplemental independence by Astra, initial and independent ACT_ACTION_MISSING retained. Accept B4-C1 local-only prototype under roadmap B0-C3 prerequisite. Bind these existing reviewed records; no scope beyond B4_PREVIEW.
+ORCHESTRATOR → COMMIT_STEWARD. B4_PREVIEW checked 7/7, owner permits push after review. Preserve initial failures. B3 remains draft.

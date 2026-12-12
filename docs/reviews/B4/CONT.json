@@ -1,0 +1,27 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B4_PREVIEW.md",
+    "sha256": "574674b507be4ec4e995c209ee1e680e9f2d1e9a7f2a74fb38430c31d8df3c3b",
+    "criteria": [
+      "B4-C1"
+    ]
+  },
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Owner requested roadmap continuation. The B4-C1 roadmap permits a local prototype after B0-C3. Independent review assigned for B4_PREVIEW only, recorded in the active handoff and progress log on 2026-12-12. No activation, implementation or publication by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B4/independent/pre-dispatch.json",
+    "sha256": "56b672a8eabe3f9d689a56b1a4699abb7557fedaa7da4ef57bc4ad7b6dcaf441"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B4_SCOPE.md",
+    "sha256": "a5a2a99f46fcea44391251492b726b80d7cdcd34bfd25355232bca72233a63e0"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B4/initial/pre-dispatch.json",
+    "sha256": "9322e87eaea4a35539f3c1803ca2a46accc0c06f08e5aa771e2f1be22c2a8bc5"
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "decision": "ACCEPTED",
+  "reason": "State and memory specify REVIEW and the same active handoff. Current handoff and progress log place B4_PREVIEW at assessment only, with B3 still draft. Trusted CONT passed. The missing action remains a blocker before implementation."
+}

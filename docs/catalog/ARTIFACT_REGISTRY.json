@@ -255,6 +255,27 @@
       "path": "docs/milestone-coverage-authority.json",
       "status": "ACTIVE",
       "description": "Nguồn tiêu chí V2-RELEASE"
+    },
+    {
+      "id": "b0-b1-check",
+      "family": "policy",
+      "path": "docs/reviews/B0_B1_CHECK.md",
+      "status": "ACTIVE",
+      "description": "B0-C3 và B1-C1 · Ma trận và bằng chứng độc lập"
+    },
+    {
+      "id": "b4-spec",
+      "family": "policy",
+      "path": "docs/specs/B4_PREVIEW.md",
+      "status": "ACTIVE",
+      "description": "B4 · Năm ca kiểm tra giao diện"
+    },
+    {
+      "id": "b4-order",
+      "family": "policy",
+      "path": "docs/work_orders/B4_PREVIEW.md",
+      "status": "ACTIVE",
+      "description": "B4 · Phạm vi mẫu tại máy"
     }
   ]
 }
