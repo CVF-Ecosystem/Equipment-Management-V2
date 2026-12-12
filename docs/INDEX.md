@@ -72,6 +72,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Nhật ký, đóng nhiều phiếu và quy tắc gia hạn, bảo dưỡng: `docs/specs/B6_JOURNAL.md`
 - B6 · Thử D01–D04 tại máy: `docs/work_orders/B6_OFFLINE_LOCAL.md`
 - B6 · Rà độc lập phạm vi D01–D04: `docs/reviews/B6/offline/PREPARATION.md`
+- B6 · Kết quả thử nháp báo hỏng: `docs/reviews/B6/offline/RESULT.md`
+- B6 · Rà độc lập nháp báo hỏng: `docs/reviews/B6/offline/REVIEW.md`
 - B6 · Nháp báo hỏng theo tài khoản: `docs/specs/B6_OFFLINE.md`
 - B6 · Thử J07–J10 tại máy: `docs/work_orders/B6_PLAN_LOCAL.md`
 - B6 · Rà độc lập phạm vi J07–J10: `docs/reviews/B6/plan/PREPARATION.md`

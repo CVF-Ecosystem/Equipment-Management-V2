@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B6_OFFLINE_LOCAL D01-D04 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Prepare B6-C3 integration of the operator queue into the repair workflow and review remaining offline actions. Keep B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -754,3 +754,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Review admission B6_OFFLINE_LOCAL only. Wait for independent evidence before binding. Core main verified 29/29.
 B6_OFFLINE_LOCAL D01-D04 · Preparation only. Operator local encrypted drafts, manual retries on reconnect. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_OFFLINE_LOCAL D01-D04 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6_OFFLINE_LOCAL dispatch 032b5ae507dde0473fb99e01c6418d6bab712879 acknowledged. Local operator samples only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_OFFLINE_LOCAL D01-D04 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. Review bb0a81b3.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_OFFLINE_LOCAL D01-D04 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Prepare D01-D04 evidence and independent review delta after local UI correction. Core main verified 29/29.
+B6_OFFLINE_LOCAL D01-D04 · Reviewed operator sample only. See docs/reviews/B6/offline/RESULT.md and REVIEW.md. Owner confirmed manual per-item retries and same user/site online re-login after reload. B6-C3 remains open for integration, cold offline launch and additional actions. No deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 integration of the operator queue into the repair workflow and review remaining offline actions. Keep B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept D01-D04 local operator sample only after independent 8/8. Commit and push V2 main only. Core main verified 29/29.

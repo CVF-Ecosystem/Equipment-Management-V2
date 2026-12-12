@@ -1,0 +1,223 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {commit, read, unlock, type Draft, type Vault} from './store';
+import './offline.css';
+
+type User = {member:string;site:string;role:string};
+type Asset = {id:string;code:string};
+type Session = {user:User;vault:Vault};
+const sample = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC';
+const messages:Record<string,string> = {
+  RETRY_EXPIRED:'Đã hết hạn gửi lại.', PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng.',
+  KEY_REUSED:'Nội dung khác lần gửi trước.', NOT_FOUND:'Không còn quyền với xe này.',
+  ROLE:'Tài khoản không được báo hỏng.', SESSION:'Phiên đã hết. Hãy đăng nhập lại.',
+};
+class Refusal extends Error {}
+const stale = 'Danh sách đã thay đổi. Hãy cập nhật danh sách chờ.';
+const storage = 'Không lưu được trên máy. Kiểm tra dung lượng và quyền lưu trữ.';
+
+function App(){
+  const token=useRef('');
+  const [site,setSite]=useState('A'), [name,setName]=useState(''), [password,setPassword]=useState('');
+  const [session,setSession]=useState<Session|null>(null);
+  const [assets,setAssets]=useState<Asset[]>([]), [vehicle,setVehicle]=useState('');
+  const [text,setText]=useState(''), [photo,setPhoto]=useState(false);
+  const [rows,setRows]=useState<Draft[]>([]), [cancel,setCancel]=useState('');
+  const [status,setStatus]=useState('Đăng nhập khi có mạng để mở danh sách chờ.');
+  const [busy,setBusy]=useState(false);
+  const [online,setOnline]=useState(navigator.onLine);
+  function clear(){
+    token.current=''; setSession(null); setAssets([]); setRows([]); setPassword('');
+    setVehicle(''); setText(''); setPhoto(false); setCancel('');
+  }
+  useEffect(()=>{
+    const network=()=>setOnline(navigator.onLine);
+    const restored=(event:PageTransitionEvent)=>{if(event.persisted)location.reload();};
+    window.addEventListener('online',network);
+    window.addEventListener('offline',network);
+    window.addEventListener('pageshow',restored);
+    return ()=>{
+      window.removeEventListener('online',network);
+      window.removeEventListener('offline',network);
+      window.removeEventListener('pageshow',restored);
+    };
+  },[]);
+  async function call<T>(url:string, body?:object, key?:string):Promise<T>{
+    const headers=new Headers();
+    if(token.current)headers.set('Authorization','Bearer '+token.current);
+    if(key)headers.set('Idempotency-Key',key);
+    if(body && !(body instanceof FormData))headers.set('Content-Type','application/json');
+    const res=await fetch(url,{headers,method:body?'POST':'GET',
+      body:body instanceof FormData?body:body?JSON.stringify(body):undefined});
+    if(res.status===401){clear();throw new Refusal(messages.SESSION);}
+    const result=await res.json();
+    if(res.status>=500)throw new TypeError();
+    if(!res.ok)throw new Refusal(messages[result.code]||'Không thể thực hiện yêu cầu.');
+    return result;
+  }
+  async function run(task:()=>Promise<void>){
+    if(busy)return;
+    setBusy(true);setCancel('');
+    try{await task();}
+    catch(e){
+      setStatus(e instanceof TypeError?'Không nhận được phản hồi. Hãy kiểm tra kết nối.':
+        e instanceof Error?e.message:'Chưa hoàn tất.');
+    }finally{setBusy(false);}
+  }
+  async function equipment(){
+    const list:Asset[]=[];
+    let cursor:string|undefined;
+    do{
+      const page:{items:Asset[];nextCursor?:string}=await call('/v1/equipment'+(cursor?'?cursor='+encodeURIComponent(cursor):''));
+      list.push(...page.items);cursor=page.nextCursor;
+    }while(cursor);
+    return list;
+  }
+  async function load(vault:Vault){
+    try{setRows(await read(vault));}
+    catch{throw new Error('Không mở được danh sách chờ. Dữ liệu trên máy vẫn được giữ.');}
+  }
+  function login(e:React.FormEvent){
+    e.preventDefault();
+    run(async()=>{
+      clear();
+      try{
+        token.current=(await call<{token:string}>('/v2/login',{site,username:name,password})).token;
+        const user=await call<User>('/v2/session');
+        if(user.role!=='OPERATOR')throw new Refusal(messages.ROLE);
+        const vault=await unlock(await call('/v2/offline-key',{}));
+        const list=await equipment();
+        await load(vault);
+        setSession({user,vault});setAssets(list);setVehicle(list[0]?.id||'');
+        setStatus('Đã mở danh sách chờ. Chọn từng phiếu để gửi.');
+      }catch(err){
+        if(token.current)await call('/v2/logout',{}).catch(()=>{});
+        clear();throw err;
+      }
+    });
+  }
+  if(!session)return <main className="entry">
+    <div className="eyebrow">THIẾT BỊ / HIỆN TRƯỜNG</div>
+    <h1>Báo hỏng thiết bị</h1>
+    <form className="card login" onSubmit={login}>
+      <h2>Đăng nhập</h2>
+      <p role="status" id="status">{status}</p>
+      <label>Địa điểm<input id="site" required value={site} onChange={e=>setSite(e.target.value)}/></label>
+      <label>Tài khoản<input id="username" required value={name} onChange={e=>setName(e.target.value)}/></label>
+      <label>Mật khẩu<input id="password" required type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
+      <button className="primary wide" id="login" disabled={busy}>Đăng nhập →</button>
+    </form>
+  </main>;
+  const {user,vault}=session;
+  async function write(before:Draft|null,next:Draft|null){
+    try{await commit(vault,before,next);}
+    catch(e){throw new Error(e instanceof Error&&e.message==='STALE'?stale:storage);}
+    // A completed write must not look unsuccessful if a later read fails.
+    // Other tabs are reconciled on explicit refresh or a fresh login.
+    const id = (before ?? next)!.id;
+    setRows(existing => {
+      if (!next) return existing.filter(row => row.id !== id);
+      if (!before) return [...existing, next];
+      return existing.map(row => row.id === id ? next : row);
+    });
+  }
+  function save(){
+    run(async()=>{
+      const asset=assets.find(x=>x.id===vehicle);
+      if(!asset||!text.trim()||!photo)return;
+      await write(null,{id:crypto.randomUUID(),version:1,created:Date.now(),
+        equipmentId:asset.id,code:asset.code,description:text.trim(),png:sample,
+        photoKey:crypto.randomUUID(),reportKey:crypto.randomUUID(),state:'draft'});
+      setText('');setPhoto(false);setStatus('Đã lưu nháp trên máy. Chưa gửi.');
+    });
+  }
+  function send(draft:Draft){
+    run(async()=>{
+      let current=draft;
+      async function advance(change:Partial<Draft>){
+        const next={...current,...change,version:current.version+1};
+        await write(current,next);
+        current=next;
+      }
+      await advance({state:'sending',message:undefined});
+      try{
+        const allowed=await equipment();
+        if(!allowed.some(x=>x.id===current.equipmentId))throw new Refusal(messages.NOT_FOUND);
+        if(!current.photoId){
+          const form=new FormData();
+          const bytes=Uint8Array.from(atob(current.png),c=>c.charCodeAt(0));
+          form.append('file',new Blob([bytes],{type:'image/png'}),'mau.png');
+          const photo=await call<{id:string}>('/v1/photos',form,current.photoKey);
+          if(!photo.id)throw new TypeError();
+          await advance({photoId:photo.id});
+        }
+        const result=await call<{id:string}>('/v1/repairs',{equipmentId:current.equipmentId,
+          description:current.description,attachmentIds:[current.photoId]},current.reportKey);
+        if(!result.id)throw new TypeError();
+        await write(current,null);
+        setStatus('Đã gửi báo hỏng. Mã phiếu '+result.id);
+      }catch(e){
+        if(!token.current)throw e;
+        if(e instanceof Refusal){
+          await advance({state:'review',message:e.message});
+          setStatus(e.message+' Cần đối soát. Bản lưu vẫn còn trên máy.');
+        }else if(e instanceof TypeError||e instanceof SyntaxError){
+          setStatus('Chưa rõ kết quả. Khi có mạng, chọn Gửi lại trên chính phiếu này.');
+        }else throw e;
+      }
+    });
+  }
+  return <>
+    <header><div className="brand"><span className="mark">✳</span> THIẾT BỊ <small>/ HIỆN TRƯỜNG</small></div>
+      <div className="account">{user.member} · {user.site}
+        <button id="logout" disabled={busy} onClick={()=>run(async()=>{
+          try{await call('/v2/logout',{});setStatus('Đã đăng xuất.');}
+          catch{setStatus('Đã khóa trên máy. Chưa xác nhận đăng xuất với máy chủ.');}
+          finally{clear();}
+        })}>Đăng xuất</button>
+      </div>
+    </header>
+    <main>
+      <div className="intro"><div><div className="eyebrow">BÁO HỎNG</div><h1>Phiếu hiện trường</h1></div>
+      <span className={online?'signal':'signal off'}>{online?'Thiết bị có mạng':'Đang ngoại tuyến'}</span></div>
+      <p role="status" className="notice" id="status">{status}</p>
+      <div className="workspace">
+        <section className="card">
+          <h2>Tạo phiếu</h2>
+          <label>Thiết bị<select id="equipment" value={vehicle} disabled={busy} onChange={e=>setVehicle(e.target.value)}>
+            {!assets.length&&<option value="">Chưa được giao xe</option>}
+            {assets.map(x=><option key={x.id} value={x.id}>{x.code}</option>)}
+          </select></label>
+          <label>Mô tả tình trạng<textarea id="description" disabled={busy} value={text} maxLength={500}
+            onChange={e=>setText(e.target.value)} placeholder="Nhập dấu hiệu bất thường"/></label>
+          <button id="photo" disabled={busy||photo} onClick={()=>setPhoto(true)}>{photo?'✓ Đã tạo ảnh mẫu':'＋ Tạo ảnh mẫu'}</button>
+          <button id="save" className="primary wide" disabled={busy||!vehicle||!text.trim()||!photo} onClick={save}>Lưu nháp</button>
+          <p>Chỉ lưu trên trình duyệt này. Sau khi tải lại trang, cần có mạng để đăng nhập và mở nháp.</p>
+        </section>
+        <section className="card">
+          <div className="heading"><h2>Danh sách chờ ({rows.length})</h2>
+            <button id="reload" disabled={busy} onClick={()=>run(async()=>{await load(vault);setStatus('Đã cập nhật danh sách chờ.');})}>Cập nhật</button>
+          </div>
+          {!rows.length&&<p>Chưa có phiếu chờ. Lưu nháp trước khi gửi.</p>}
+          {rows.map(d=><article key={d.id} data-draft={d.id} data-state={d.state}>
+            <div className="heading"><strong>Xe {d.code}</strong><span className="badge">
+              {d.state==='draft'?'Chưa gửi':d.state==='review'?'Cần đối soát':'Chưa rõ kết quả'}
+            </span></div>
+            <p>{d.description}</p>
+            <small>{new Date(d.created).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · 1 ảnh mẫu</small>
+            {d.message&&<p>{d.message} Liên hệ quản lý để đối soát.</p>}
+            <div className="actions">
+              {d.state!=='review'&&<button className="primary" data-send disabled={busy} onClick={()=>send(d)}>
+                {d.state==='draft'?'Gửi phiếu':'Gửi lại'}</button>}
+              {d.state==='draft'&&(cancel===d.id?<><button data-keep onClick={()=>setCancel('')}>Giữ nháp</button>
+                <button data-discard onClick={()=>run(async()=>{
+                  await write(d,null);setStatus('Đã hủy bản nháp chưa gửi.');
+                })}>Xác nhận hủy</button></>:<button data-cancel disabled={busy} onClick={()=>setCancel(d.id)}>Hủy nháp</button>)}
+            </div>
+          </article>)}
+        </section>
+      </div>
+    </main>
+  </>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);

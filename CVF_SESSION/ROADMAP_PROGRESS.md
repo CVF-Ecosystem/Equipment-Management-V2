@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 thử D01–D04 nháp báo hỏng theo tài khoản và gửi lại thủ công. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 chuẩn bị tích hợp hàng đợi vào luồng sửa chữa và rà giới hạn từng thao tác mất mạng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -25,7 +25,7 @@
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. Còn kiểm chứng trên các thiết bị riêng. |
-| B6 | B6-C3 | NOT_STARTED | 13/12/2026 [D01–D04](../docs/specs/B6_OFFLINE.md) đã rà phạm vi, chưa có kết quả thử. |
+| B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. Còn tích hợp, mở trang từ đầu khi mất mạng, các thao tác khác và thiết bị thật. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
 | B8 | B8-C1 | NOT_STARTED | Đối soát báo cáo, chỉ số và hồ sơ thiết bị. |
@@ -295,6 +295,12 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | ecb4480 đã đẩy main. Chuẩn bị D01–D04 cho báo hỏng và PNG tự tạo, lưu theo tài khoản, thử mất phản hồi và tải lại. | B2 giữ 24 giờ từ lần ghi thành công, H2 không đổi. | Đối chiếu quyền B5 và hành vi kết nối lại. |
 | 13/12/2026 | B6-C3 | D01–D04 kiểm tra trước giao 6/7, còn thiếu liên kết. Bản thử tách theo nơi và người, chỉ mở sau đăng nhập, không tự gửi. | Giữ T05. | Rà độc lập. |
 | 13/12/2026 | B6-C3 | D01–D04 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
+| 13/12/2026 | B6-C3 | 032b5ae đã đẩy main. Bắt đầu thử nháp mã hóa theo tài khoản và gửi lại thủ công. | Mốc trước sửa H2 24/24 và Python 45/45. | So ảnh, phiếu và lịch sử ở mỗi điểm mất kết nối. |
+| 13/12/2026 | B6-C3 | Chủ dự án xác nhận chính sách D01–D04 như phương án thử. Người vận hành chủ động gửi từng phiếu. Sau tải lại hoặc đăng xuất, đúng tài khoản tại đúng nơi đăng nhập trực tuyến mới được mở nháp. | Không đổi T05. | Thử đổi tài khoản, lỗi lưu, hai thẻ. |
+| 13/12/2026 | B6-C3 | API 4022ad16c4f1 đạt D03–D04, gồm hạn ảnh và phiếu lệch 1 giây. B6-C1 b7034acc1e50, dfc79612859d đạt, mở trang 8ee483164437 đạt. Chrome abee98db7c06 và c828b39b9b71 chưa hoàn tất thao tác lưu bất đồng bộ. | H2 draft.2 khớp 24/24. | Điều chỉnh trình thử để chờ tác vụ lưu thật. |
+| 13/12/2026 | B6-C3 | Chrome a81a3088061a và 81c31a18f41c đạt sau khi đồng bộ đồng hồ ảo với tác vụ thật. Thử lỗi lưu, hủy, hai thẻ, đổi tài khoản, mất phản hồi ảnh và phiếu, 401. 81c31a18f41c kiểm tra thêm mất quyền xe và giữ trạng thái đối soát. | T05 giữ đúng một ảnh, một phiếu. | Rà độc lập bản bb0a81b3. |
+| 13/12/2026 | B6-C3 | Rà độc lập API 5bd954d05f08 và Chrome 584ccfe087b7 đạt. Phát hiện nếu ghi xong mà đọc lại lỗi thì giao diện có thể gây lưu lặp. Sửa cập nhật theo giao dịch đã xong, thêm ca chặn đọc danh sách. | Không đổi máy chủ. | Rà lại bản c81293d6. |
+| 13/12/2026 | B6-C3 | D01–D04 [kết quả](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên mẫu tại máy. | T05 quyền và hạn giữ nguyên, H2 draft.2 khớp 24/24. | Frontend và API chuẩn bị tích hợp hàng đợi vào luồng chính. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

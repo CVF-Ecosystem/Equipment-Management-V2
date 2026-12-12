@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "offline") {
+  const { runOffline } = await import("/offline-probe.js");
+  return runOffline(accounts);
+ }
  if (accounts.catalogJourney === "batch") {
   const { runBatch } = await import("/batch-probe.js");
   return runBatch(accounts);

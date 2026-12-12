@@ -689,6 +689,20 @@
       "path": "docs/reviews/B6/offline/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi D01–D04"
+    },
+    {
+      "id": "b6-offline-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/offline/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả thử nháp báo hỏng"
+    },
+    {
+      "id": "b6-offline-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/offline/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập nháp báo hỏng"
     }
   ]
 }

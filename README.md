@@ -6,6 +6,16 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử lưu nháp báo hỏng khi mạng yếu
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/offline_lab.py --only serve`. Mở địa chỉ có đuôi `/offline/index.html` và đăng nhập tại **A** bằng **A-NV01** với mật khẩu mẫu in trong PowerShell.
+2. Chọn xe **001**, nhập mô tả, chọn **Tạo ảnh mẫu** rồi **Lưu nháp**. Chờ thông báo đã lưu trên máy. Tạo thêm một nháp để thử **Hủy nháp** và **Xác nhận hủy**.
+3. Đăng xuất rồi đăng nhập bằng **A-NV02**. Danh sách của tài khoản này không có nháp vừa lưu. Đăng xuất, tải lại trang và đăng nhập lại bằng **A-NV01** trên cùng trình duyệt.
+4. Trong **Danh sách chờ**, chọn **Gửi phiếu**. Nếu chưa rõ kết quả, chọn **Gửi lại** trên chính phiếu đó khi có mạng. Khi thấy **Cần đối soát**, giữ bản lưu để kiểm tra với quản lý.
+5. Đăng xuất và nhấn `Ctrl+C` trong PowerShell để dừng lượt thử.
+
+Trang đã mở có thể lưu nháp khi mất mạng. Tải lại trang hoặc đăng xuất thì cần mạng để đăng nhập lại. Máy chủ thử và khóa mở nháp chỉ tồn tại trong lượt chạy này. Không dùng dữ liệu thật.
+
 ## Thử tạo lịch theo nhóm xe
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/batch_lab.py --only serve`. Mở địa chỉ có đuôi `/batch/index.html` rồi đăng nhập tại **A** bằng **A-M** và mật khẩu mẫu in trong PowerShell.
@@ -136,6 +146,7 @@ Equipment-Management-V2/
 │       ├── flow/               Báo hỏng, phân công, hoàn thành và lịch sử
 │       ├── import/             Xem trước và xác nhận danh mục mẫu
 │       ├── life/               Bàn giao, điều chuyển và thanh lý
+│       ├── offline/            Nháp báo hỏng và danh sách chờ theo tài khoản
 │       ├── plan/               Lập kế hoạch, chuyển loại và gia hạn phiếu
 │       └── qr/                 Tra cứu bằng ảnh QR
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu

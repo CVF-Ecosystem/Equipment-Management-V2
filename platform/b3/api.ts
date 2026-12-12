@@ -44,6 +44,7 @@ let journalInstalled = false;
 let planInstalled = false;
 let cycleInstalled = false;
 let batchInstalled = false;
+let offlineInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -505,6 +506,22 @@ async function requireCatalog(db: PoolClient) {
 
 @Controller('v2')
 class IdentityController {
+  @Post('offline-key')
+  offlineKey(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'offline_key', 'OPERATOR', async (db, user) => {
+      requireInput(offlineInstalled, 404, 'NOT_FOUND');
+      requireInput(Object.keys(await readJson(request)).length === 0);
+      await db.query(`INSERT INTO offline_owner(site,member,owner_id,material)
+        VALUES ($1,$2,$3,$4) ON CONFLICT (site,member) DO NOTHING`,
+        [user.site,user.member,id(),randomBytes(32)]);
+      await ensureSessionCurrent(db,user);
+      const { rows: [record] } = await db.query(
+        'SELECT owner_id AS owner, material FROM offline_owner WHERE site=$1 AND member=$2',
+        [user.site,user.member]);
+      return { status: 200, body: { owner: record.owner, key: record.material.toString('base64') } };
+    });
+  }
+
   @Get('batch')
   batch(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'batch', 'MANAGER', async (db, user) => {
@@ -900,7 +917,8 @@ export async function start() {
         to_regclass('public.repair_note') IS NOT NULL AS journal,
         to_regclass('public.repair_plan') IS NOT NULL AS plan,
         to_regclass('public.maintenance_cycle') IS NOT NULL AS cycle,
-        to_regclass('public.maintenance_template') IS NOT NULL AS batch`,
+        to_regclass('public.maintenance_template') IS NOT NULL AS batch,
+        to_regclass('public.offline_owner') IS NOT NULL AS offline`,
     );
     importInstalled = schema.installed;
     lifeInstalled = schema.life;
@@ -908,6 +926,7 @@ export async function start() {
     planInstalled = schema.plan;
     cycleInstalled = schema.cycle;
     batchInstalled = schema.batch;
+    offlineInstalled = schema.offline;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
