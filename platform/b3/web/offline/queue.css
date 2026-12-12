@@ -12,6 +12,12 @@ article { border-top:1px solid #dce5dd; margin-top:20px; padding-top:20px; }
 article p { white-space:pre-wrap; }
 article small { color:#54716c; }
 article .actions { margin-top:14px; }
+.resolution { width:100%; min-width:0; }
+.resolution label { display:block; margin-top:12px; }
+.resolution .actions { flex-wrap:wrap; }
+.resolved { margin-top:26px; padding:16px; border-radius:12px; background:#f2f7f5; }
+.resolved h2 { margin:0 0 6px; color:#145a51; }
+.resolved p { overflow-wrap:anywhere; }
 .workspace section { min-width:0; }
 #save { margin:16px 0 0; }
 [data-discard] { color:#962e1f; border-color:#e7ada6; }

@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "resolution") {
+  const { runResolution } = await import("/resolution-probe.js");
+  return runResolution(accounts);
+ }
  if (accounts.catalogJourney === "reconnect") {
   const { runReconnect } = await import("/reconnect-probe.js");
   return runReconnect(accounts);

@@ -26,6 +26,25 @@ const storage = 'Không lưu được trên máy. Kiểm tra dung lượng và q
 export type QueueStart = {token:string;session:Session;assets:Asset[];rows:Draft[]};
 type Props = {initial?: QueueStart; onExit?: (message:string)=>void};
 
+function ResolveDraft({busy,confirm}:{busy:boolean;confirm:(reason:string,reference:string)=>void}){
+  const [editing,setEditing]=useState(false);
+  const [reason,setReason]=useState(''), [reference,setReference]=useState('');
+  if(!editing)return <button data-resolve disabled={busy} onClick={()=>setEditing(true)}>Ghi kết quả đối soát</button>;
+  return <div className="resolution">
+    <p>Cần có mạng để xác nhận tài khoản. Kết quả chỉ lưu trên trình duyệt này. Sau khi xác nhận, bạn không thể sửa hoặc gửi lại nháp.</p>
+    <label>Lý do đối soát (bắt buộc)<textarea data-reason disabled={busy} maxLength={500}
+      value={reason} onChange={e=>setReason(e.target.value)}/></label>
+    <label>Mã phiếu nếu có<input data-reference disabled={busy} maxLength={100} autoComplete="off"
+      value={reference} onChange={e=>setReference(e.target.value)}/></label>
+    <p>Mã tự ghi, chưa được xác minh.</p>
+    <div className="actions">
+      <button data-back disabled={busy} onClick={()=>{setReason('');setReference('');setEditing(false);}}>Quay lại</button>
+      <button className="primary" data-confirm disabled={busy||!reason.trim()}
+        onClick={()=>confirm(reason.trim(),reference.trim())}>Xác nhận đã đối soát</button>
+    </div>
+  </div>;
+}
+
 export function OperatorQueue({initial,onExit}:Props){
   const token=useRef(initial?.token??'');
   const [site,setSite]=useState('A'), [name,setName]=useState(''), [password,setPassword]=useState('');
@@ -120,6 +139,19 @@ export function OperatorQueue({initial,onExit}:Props){
     </form>
   </main>;
   const {user,vault}=session;
+  const pending=rows.filter(d=>!d.resolution);
+  const resolved=rows.filter(d=>d.resolution);
+  function resolve(d:Draft,reason:string,reference:string){
+    if(d.state!=='review'||d.resolution||!reason)return;
+    run(async()=>{
+      const active=await call<User>('/v2/session');
+      if(active.role!=='OPERATOR'||active.site!==user.site||active.member!==user.member){
+        clear();onExit?.(messages.SESSION);throw new Error(messages.SESSION);
+      }
+      await write(d,{...d,version:d.version+1,resolution:{reason,reference:reference||undefined,at:Date.now()}});
+      setStatus('Đã lưu kết quả đối soát trên trình duyệt này.');
+    });
+  }
   async function write(before:Draft|null,next:Draft|null){
     try{await commit(vault,before,next);}
     catch(e){throw new Error(e instanceof Error&&e.message==='STALE'?stale:storage);}
@@ -216,11 +248,11 @@ export function OperatorQueue({initial,onExit}:Props){
           <p>Chỉ lưu trên trình duyệt này. Sau khi tải lại trang, cần có mạng để đăng nhập và mở nháp.</p>
         </section>
         <section className="card">
-          <div className="heading"><h2>Danh sách chờ ({rows.length})</h2>
+          <div className="heading"><h2>Danh sách chờ ({pending.length})</h2>
             <button id="reload" disabled={busy} onClick={()=>run(async()=>{await load(vault);setStatus('Đã cập nhật danh sách chờ.');})}>Cập nhật</button>
           </div>
-          {!rows.length&&<p>Chưa có phiếu chờ. Lưu nháp trước khi gửi.</p>}
-          {rows.map(d=><article key={d.id} data-draft={d.id} data-state={d.state}>
+          {!pending.length&&<p>Chưa có phiếu chờ. Lưu nháp trước khi gửi.</p>}
+          {pending.map(d=><article key={d.id} data-draft={d.id} data-state={d.state}>
             <div className="heading"><strong>Xe {d.code}</strong><span className="badge">
               {d.state==='draft'?'Chưa gửi':d.state==='review'?'Cần đối soát':'Chưa rõ kết quả'}
             </span></div>
@@ -228,6 +260,7 @@ export function OperatorQueue({initial,onExit}:Props){
             <small>{new Date(d.created).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · 1 ảnh mẫu</small>
             {d.message&&<p>{d.message} Liên hệ quản lý để đối soát.</p>}
             <div className="actions">
+              {d.state==='review'&&<ResolveDraft busy={busy} confirm={(reason,ref)=>resolve(d,reason,ref)}/>}
               {d.state!=='review'&&<button className="primary" data-send disabled={busy} onClick={()=>send(d)}>
                 {d.state==='draft'?'Gửi phiếu':'Gửi lại'}</button>}
               {d.state==='draft'&&(cancel===d.id?<><button data-keep onClick={()=>setCancel('')}>Giữ nháp</button>
@@ -236,6 +269,18 @@ export function OperatorQueue({initial,onExit}:Props){
                 })}>Xác nhận hủy</button></>:<button data-cancel disabled={busy} onClick={()=>setCancel(d.id)}>Hủy nháp</button>)}
             </div>
           </article>)}
+          {resolved.length>0&&<div className="resolved">
+            <h2>Đã đối soát ({resolved.length})</h2>
+            <small>Bản lưu riêng trên trình duyệt này</small>
+            {resolved.map(d=><article key={d.id} data-resolved={d.id}>
+              <strong>Xe {d.code}</strong>
+              <p>{d.description}</p>
+              <p>{d.message}</p>
+              <p><b>Lý do đối soát</b> · {d.resolution!.reason}</p>
+              {d.resolution!.reference&&<p>Mã phiếu tự ghi, chưa xác minh · {d.resolution!.reference}</p>}
+              <small>Đã đối soát lúc {new Date(d.resolution!.at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</small>
+            </article>)}
+          </div>}
         </section>
       </div>
     </main>

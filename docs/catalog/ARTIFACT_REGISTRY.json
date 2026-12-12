@@ -829,6 +829,20 @@
       "path": "docs/reviews/B6/resolution/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi D17–D20"
+    },
+    {
+      "id": "b6-resolution-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/resolution/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả lưu bản đối soát riêng"
+    },
+    {
+      "id": "b6-resolution-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/resolution/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập ghi kết quả đối soát"
     }
   ]
 }

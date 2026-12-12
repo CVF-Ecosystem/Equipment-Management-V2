@@ -6,6 +6,14 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Ghi kết quả đối soát nháp
+
+1. Trong bản thử hàng đợi bên dưới, mở một nháp có trạng thái **Cần đối soát**. Kiểm tra xe và nội dung với quản lý rồi chọn **Ghi kết quả đối soát**.
+2. Nhập lý do và mã phiếu nếu có. Mã này do người tạo tự ghi, hệ thống chưa xác minh. Chọn **Quay lại** nếu chưa chắc chắn.
+3. Khi có mạng, chọn **Xác nhận đã đối soát**. Bản lưu chuyển sang mục **Đã đối soát**. Chỉ người tạo đăng nhập đúng đơn vị trên cùng trình duyệt mới xem lại được trong lượt thử. Không thể sửa, gửi lại hoặc hủy từ mục này.
+
+Để thử tự động, dừng lượt khác rồi chạy `python -B tests/b5/resolution_lab.py`. Dòng `D17-D20 two local resolutions, no submissions, owner and logs OK` xác nhận [hai bản lưu thử](docs/reviews/B6/resolution/RESULT.md). Kết quả nằm trên trình duyệt, chưa đồng bộ sang thiết bị khác. Khi dừng máy chủ thử, khóa của lượt đó không còn dùng được.
+
 ## Kiểm tra nháp khi xe đổi người phụ trách
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/reconnect_lab.py`.

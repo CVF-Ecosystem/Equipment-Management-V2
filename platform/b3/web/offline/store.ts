@@ -5,6 +5,8 @@ export type Draft = {
   state: 'draft' | 'sending' | 'review'; message?: string;
   // Persist intent before each request. A missing step on an old retry is ambiguous.
   step?: 'checking' | 'photo' | 'report';
+  // Keep state=review so older clients cannot resend or discard this record.
+  resolution?: {reason:string; reference?:string; at:number};
 };
 type Entry = { id: string; owner: string; version: number; iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer };
 
