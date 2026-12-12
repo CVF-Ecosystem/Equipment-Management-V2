@@ -6,6 +6,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Kiểm tra mở lại trang khi mất kết nối
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/shell_lab.py`.
+2. Chờ dòng `D09-D12 restart, login, owner isolation and log check OK`. Bài thử tự mở Chrome ở chế độ ẩn, dừng rồi khởi động lại máy chủ thử. Không cần ngắt mạng máy tính.
+
+Sau lần mở có mạng, nếu tải lại trang sửa chữa lúc máy chủ mất kết nối, bản thử chỉ hiện hướng dẫn và **Thử lại**. Khi kết nối trở lại, người tạo phải đăng nhập đúng đơn vị để mở nháp. Tính năng này chỉ bật trong [lượt thử riêng](docs/reviews/B6/shell/RESULT.md).
+
 ## Thử báo hỏng, giao việc và hoàn thành trên cùng trang
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/queue_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/flow/index.html`. Dùng đơn vị **A** và các mật khẩu mẫu hiện trong PowerShell.

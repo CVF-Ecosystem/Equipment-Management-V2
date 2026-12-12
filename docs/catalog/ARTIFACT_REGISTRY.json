@@ -759,6 +759,20 @@
       "path": "docs/reviews/B6/shell/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi D09–D12"
+    },
+    {
+      "id": "b6-shell-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/shell/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả mở lại trang khi mất mạng"
+    },
+    {
+      "id": "b6-shell-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/shell/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập trang khi mất mạng"
     }
   ]
 }

@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "shell") {
+  const { runShell } = await import("/shell-probe.js");
+  return runShell(accounts);
+ }
  if (accounts.catalogJourney === "queue") {
   const { runQueue } = await import("/queue-probe.js");
   return runQueue(accounts);
