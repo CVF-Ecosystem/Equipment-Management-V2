@@ -11,6 +11,7 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 - [B6 đã thử trên máy](docs/reviews/B6/LOCAL_COVERAGE.md) với hai hồ sơ Chrome. Bốn ca P01–P04 còn chờ điện thoại thử và mạng riêng.
 - [B7 đang thiết kế](docs/specs/B7_CHECKLIST_DESIGN.md). Người vận hành ghi Checklist cho xe được giao. Quản lý xử lý chỉ số mâu thuẫn và duyệt chênh lệch của kỳ đã chốt. Chưa có chức năng nhập Checklist để sử dụng.
 - [Quy tắc chốt giờ máy](docs/specs/B7_CHECKLIST_DATA.md) và [mẫu hai lượt muộn](docs/specs/B7_K06B.json) minh họa khi nào cần ẩn tổng và đối soát lại.
+- [Bảng quyền Checklist](docs/specs/B7_CHECKLIST_API.md) và [31 ví dụ giao tiếp](docs/specs/B7_CHECKLIST_API.json) mô tả quyền theo xe, gửi lại và duyệt điều chỉnh.
 
 ## Thử bàn giao phiếu qua hai hồ sơ Chrome
 

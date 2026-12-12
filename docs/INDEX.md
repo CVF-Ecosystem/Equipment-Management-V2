@@ -131,6 +131,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả mở lại trang khi mất mạng: `docs/reviews/B6/shell/RESULT.md`
 - B6 · Rà độc lập trang khi mất mạng: `docs/reviews/B6/shell/REVIEW.md`
 - B6 · Mở lại trang sửa chữa khi mất mạng: `docs/specs/B6_SHELL.md`
+- B7 · Rà bảng quyền và ví dụ giao tiếp: `docs/reviews/B7/API_REVIEW.md`
+- B7 · Giao tiếp và quyền Checklist: `docs/specs/B7_CHECKLIST_API.md`
+- B7 · Mẫu yêu cầu và phản hồi: `docs/specs/B7_CHECKLIST_API.json`
 - B7 · Dữ liệu mẫu và đáp án K01–K09: `docs/specs/B7_CHECKLIST_CASES.json`
 - B7 · Dữ liệu và giao dịch Checklist: `docs/specs/B7_CHECKLIST_DATA.md`
 - B7 · Thiết kế Checklist và giờ máy: `docs/specs/B7_CHECKLIST_DESIGN.md`

@@ -1109,6 +1109,27 @@
       "path": "docs/reviews/B7/DATA_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà dữ liệu và ca K06b"
+    },
+    {
+      "id": "b7-checklist-api",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_API.md",
+      "status": "ACTIVE",
+      "description": "B7 · Giao tiếp và quyền Checklist"
+    },
+    {
+      "id": "b7-checklist-api-examples",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_API.json",
+      "status": "ACTIVE",
+      "description": "B7 · Mẫu yêu cầu và phản hồi"
+    },
+    {
+      "id": "b7-api-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/API_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà bảng quyền và ví dụ giao tiếp"
     }
   ]
 }
