@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2", "B6-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B6_OFFLINE_LOCAL.md",
     "docs/work_orders/B6_BATCH_LOCAL.md",
     "docs/work_orders/B6_CYCLE_LOCAL.md",
     "docs/work_orders/B6_JOURNAL_LOCAL.md",
@@ -36,6 +37,7 @@
     "docs/reviews/B6/cycle/updated/worker-return.json", "docs/reviews/B6/cycle/final/reviewer-fast.json",
     "docs/reviews/B6/batch/RESULT.md", "docs/reviews/B6/batch/REVIEW.md", "tests/b5/batch_lab.py",
     "docs/reviews/B6/batch/catalog/worker-return.json", "docs/reviews/B6/batch/final/reviewer-fast.json",
+    "docs/specs/B6_OFFLINE.md", "docs/reviews/B6/offline/PREPARATION.md", "docs/reviews/B6/offline/checked/pre-dispatch.json",
     "docs/specs/B6_BATCH.md", "docs/reviews/B6/batch/PREPARATION.md", "docs/reviews/B6/batch/checked/pre-dispatch.json",
     "docs/specs/B6_CYCLE.md", "docs/reviews/B6/cycle/PREPARATION.md", "docs/reviews/B6/cycle/checked/pre-dispatch.json",
     "docs/specs/B6_PLAN.md", "docs/reviews/B6/plan/PREPARATION.md", "docs/reviews/B6/plan/checked/pre-dispatch.json",

@@ -668,6 +668,27 @@
       "path": "docs/reviews/B6/batch/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập nhập lịch theo nhóm"
+    },
+    {
+      "id": "b6-offline-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_OFFLINE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Nháp báo hỏng theo tài khoản"
+    },
+    {
+      "id": "b6-offline-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_OFFLINE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D01–D04 tại máy"
+    },
+    {
+      "id": "b6-offline-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/offline/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D01–D04"
     }
   ]
 }

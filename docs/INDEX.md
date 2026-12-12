@@ -70,6 +70,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Nhật ký, tồn đọng và phép tính hạn: `docs/reviews/B6/journal/RESULT.md`
 - B6 · Rà độc lập nhật ký và hạn bảo dưỡng: `docs/reviews/B6/journal/REVIEW.md`
 - B6 · Nhật ký, đóng nhiều phiếu và quy tắc gia hạn, bảo dưỡng: `docs/specs/B6_JOURNAL.md`
+- B6 · Thử D01–D04 tại máy: `docs/work_orders/B6_OFFLINE_LOCAL.md`
+- B6 · Rà độc lập phạm vi D01–D04: `docs/reviews/B6/offline/PREPARATION.md`
+- B6 · Nháp báo hỏng theo tài khoản: `docs/specs/B6_OFFLINE.md`
 - B6 · Thử J07–J10 tại máy: `docs/work_orders/B6_PLAN_LOCAL.md`
 - B6 · Rà độc lập phạm vi J07–J10: `docs/reviews/B6/plan/PREPARATION.md`
 - B6 · Kết quả lập kế hoạch, chuyển loại và gia hạn: `docs/reviews/B6/plan/RESULT.md`

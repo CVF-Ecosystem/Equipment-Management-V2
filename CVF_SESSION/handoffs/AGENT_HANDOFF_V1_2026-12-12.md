@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_OFFLINE_LOCAL D01-D04 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -747,3 +747,10 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW
 B6_BATCH_LOCAL J15-J18 · Reviewed local sample only. See docs/reviews/B6/batch/RESULT.md and REVIEW.md. Scoped templates, prospective changes only, no partial writes. B6-C2 stays open for physical devices. B6-C3 local drafts and retry next. No release or deployment.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept J15-J18 local samples after independent 8/8. Commit and push V2 main only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Intake B6-C3 local drafts after ecb4480. No dependent work before admission. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. B6_OFFLINE_LOCAL preparation.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 offline drafts per account, reconnect and safe retry on local samples. Keep physical device verification of B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Review admission B6_OFFLINE_LOCAL only. Wait for independent evidence before binding. Core main verified 29/29.
+B6_OFFLINE_LOCAL D01-D04 · Preparation only. Operator local encrypted drafts, manual retries on reconnect. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
