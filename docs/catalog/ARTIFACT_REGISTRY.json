@@ -948,6 +948,34 @@
       "path": "docs/reviews/B6/history/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập lịch sử và thời gian dừng"
+    },
+    {
+      "id": "b7-checklist-inputs",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_INPUTS.md",
+      "status": "ACTIVE",
+      "description": "B7 · Đầu vào Checklist từ B1 và H2"
+    },
+    {
+      "id": "b6-device-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_DEVICE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Chuẩn bị thử trên thiết bị riêng"
+    },
+    {
+      "id": "b6-device-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_DEVICE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử G01–G04 tại máy"
+    },
+    {
+      "id": "b6-device-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/device/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi G01–G04"
     }
   ]
 }

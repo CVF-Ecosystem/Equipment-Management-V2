@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đã thử F01–F13 tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Chuẩn bị kiểm tra B6 trên thiết bị riêng và rà đầu vào Checklist B7-C1. Chưa mở kết nối ngoài máy.
+**Việc tiếp theo** — Thử G01–G04 bằng hai hồ sơ Chrome trên máy. Chưa mở kết nối ngoài máy.
 
 ## Tiến độ
 
@@ -26,7 +26,7 @@
 | B6 | B6-C1 | IMPLEMENTED_UNPROVED | Mở lại 13/12/2026. [F07–F09](../docs/reviews/B6/close_time/RESULT.md) và [rà độc lập](../docs/reviews/B6/close_time/REVIEW.md) đạt về giờ đóng. [F10–F13](../docs/reviews/B6/history/RESULT.md) và [rà độc lập](../docs/reviews/B6/history/REVIEW.md) đạt bước 3 và 5 tại máy. Còn thiết bị thật. 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. Còn kiểm chứng trên các thiết bị riêng. |
 | B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. [D05–D08](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên trang chính. [D09–D12](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên trang thử riêng khi mất kết nối. [D13–D16](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt khi xe đổi người phụ trách. [D17–D20](../docs/reviews/B6/resolution/RESULT.md) và [rà độc lập](../docs/reviews/B6/resolution/REVIEW.md) đạt khi lưu riêng kết quả đối soát. [D21–D24](../docs/reviews/B6/legacy/RESULT.md) và [rà độc lập](../docs/reviews/B6/legacy/REVIEW.md) đạt với nháp V2 ca23255 trên cùng trình duyệt. Còn thiết bị thật. |
-| B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
+| B7 | B7-C1 | NOT_STARTED | 13/12/2026 [đầu vào](../docs/specs/B7_CHECKLIST_INPUTS.md) rà 9 ca trực tiếp H2 và hai quyết định mới. Chưa xây dựng Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
 | B8 | B8-C1 | NOT_STARTED | Đối soát báo cáo, chỉ số và hồ sơ thiết bị. |
 | B9 | B9-C1 | NOT_STARTED | Cài thử ở đơn vị thứ hai. |
@@ -346,6 +346,10 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1 | 9ed25f1 đã đẩy main. Bắt đầu F10–F13. | Giữ T04, T05, quyền xem. | Thử hai phiên và dữ liệu giao ngày. |
 | 13/12/2026 | B6-C1 | F10–F13 lượt 2229713a0072 cổng máy thử bận, thử riêng 473b4490ab76 đạt 3 phiếu, 8 sự kiện, 420 phút. Bàn giao 7/7. | H2 24/24, F01–F09 đạt lại. | Rà độc lập. |
 | 13/12/2026 | B6-C1 | F10–F13 [kết quả](../docs/reviews/B6/history/RESULT.md) và [rà độc lập](../docs/reviews/B6/history/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị kiểm chứng thiết bị thật và rà đầu vào B7-C1. |
+| 13/12/2026 | B6-C1/C2/C3 · B7-C1 | 51e8199 đã đẩy main. Lập kế hoạch thiết bị B6 và rà đầu vào B7-C1. | T01–T06 đối chiếu mẫu H2 cục bộ. | Chưa mở mạng hoặc xây B7. |
+| 13/12/2026 | B6-C1/C2/C3 · B7-C1 | Chủ dự án chọn thử cục bộ trước, quyền thiết bị và mạng riêng chốt sau. B7-C1 giữ cả hai lượt cùng giờ khác số, quản lý đổi nguồn theo xe và thời điểm, có lý do và lịch sử. | H2 draft.2 24/24, B1 21 ví dụ. | Chuẩn bị B6 G01–G04, B7 chỉ rà đầu vào. |
+| 13/12/2026 | B6-C1/C2/C3 · B7-C1 | G01–G04 [kế hoạch](../docs/specs/B6_DEVICE.md) và [đầu vào](../docs/specs/B7_CHECKLIST_INPUTS.md) chờ rà độc lập. | H2 9 ca trực tiếp B7-C1 trong 24 ca. | Rà trước khi thử cục bộ. |
+| 13/12/2026 | B6-C1/C2/C3 · B7-C1 | G01–G04 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

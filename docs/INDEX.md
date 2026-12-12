@@ -65,6 +65,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả thử lịch bảo dưỡng và đại tu: `docs/reviews/B6/cycle/RESULT.md`
 - B6 · Rà độc lập lịch bảo dưỡng và đại tu: `docs/reviews/B6/cycle/REVIEW.md`
 - B6 · Lịch bảo dưỡng và đại tu: `docs/specs/B6_CYCLE.md`
+- B6 · Thử G01–G04 tại máy: `docs/work_orders/B6_DEVICE_LOCAL.md`
+- B6 · Rà độc lập phạm vi G01–G04: `docs/reviews/B6/device/PREPARATION.md`
+- B6 · Chuẩn bị thử trên thiết bị riêng: `docs/specs/B6_DEVICE.md`
 - B6 · Thử luồng sửa chữa trên máy: `docs/work_orders/B6_FLOW_LOCAL.md`
 - B6 · Rà độc lập trước khi thử luồng sửa chữa: `docs/reviews/B6/PREPARATION.md`
 - B6 · Kiểm tra báo hỏng, hoàn thành và lịch sử: `docs/reviews/B6/RESULT.md`
@@ -115,6 +118,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả mở lại trang khi mất mạng: `docs/reviews/B6/shell/RESULT.md`
 - B6 · Rà độc lập trang khi mất mạng: `docs/reviews/B6/shell/REVIEW.md`
 - B6 · Mở lại trang sửa chữa khi mất mạng: `docs/specs/B6_SHELL.md`
+- B7 · Đầu vào Checklist từ B1 và H2: `docs/specs/B7_CHECKLIST_INPUTS.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`
