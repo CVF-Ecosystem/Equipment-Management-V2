@@ -49,7 +49,7 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 

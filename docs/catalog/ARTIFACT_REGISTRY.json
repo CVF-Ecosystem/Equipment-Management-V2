@@ -311,6 +311,27 @@
       "path": "docs/reviews/B3/REVIEW.md",
       "status": "ACTIVE",
       "description": "B3 · Đánh giá độc lập nền tảng tại máy"
+    },
+    {
+      "id": "b3-clean-host",
+      "family": "policy",
+      "path": "docs/reviews/B3/CLEAN_HOST.md",
+      "status": "ACTIVE",
+      "description": "B3 · Quy trình thử máy sạch"
+    },
+    {
+      "id": "b5-identity",
+      "family": "policy",
+      "path": "docs/specs/B5_IDENTITY.md",
+      "status": "ACTIVE",
+      "description": "B5 · Đề xuất phân quyền theo địa điểm"
+    },
+    {
+      "id": "b3-b5-preparation",
+      "family": "policy",
+      "path": "docs/reviews/B3/PREPARATION_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B3 và B5 · Rà soát hồ sơ chuẩn bị"
     }
   ]
 }

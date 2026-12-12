@@ -14,6 +14,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B2 · Tiêu chí còn mở và hướng B3 trên máy chủ nội bộ: `docs/reviews/B2/READINESS.md`
 - B2 · Mặc định lưu trữ để cấu hình khi cài: `docs/specs/B2_RETENTION_DEFAULTS.json`
 - B2 · Đối chiếu mã nguồn, phiên bản và lịch sử điều chuyển H2 trên mẫu: `docs/specs/B2_SOURCE_MAPPING.md`
+- B3 và B5 · Rà soát hồ sơ chuẩn bị: `docs/reviews/B3/PREPARATION_REVIEW.md`
+- B3 · Quy trình thử máy sạch: `docs/reviews/B3/CLEAN_HOST.md`
 - B3 · Tệp khóa, nguồn và giấy phép gói thử: `docs/reviews/B3/PACKAGES.md`
 - B3 · Thiết kế và bảy ca thử dự kiến: `docs/specs/B3_PLATFORM.md`
 - B3 · Phạm vi thử nền tảng tại máy: `docs/work_orders/B3_LOCAL.md`
@@ -24,6 +26,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
+- B5 · Đề xuất phân quyền theo địa điểm: `docs/specs/B5_IDENTITY.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

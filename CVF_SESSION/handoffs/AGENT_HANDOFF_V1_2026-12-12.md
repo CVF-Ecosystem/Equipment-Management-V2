@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access.
+- Next allowed move: Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -452,3 +452,16 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER → SES
 P01–P07 exercised from Git tree 801fc334 on this PC twice with empty npm caches. [Results](../../docs/reviews/B3/RESULT.md) and [review](../../docs/reviews/B3/REVIEW.md). Independent reviewer repaired role reset and scoped retry keys before reproduction. Docker test resources removed. Retain synthetic logs and backups outside Git under local runtime paths. No deployment. No second clean host, operational identities, or changes to V1. B3-C1 remains IMPLEMENTED_UNPROVED. B5-C1 needs owner choices on accounts, roles and temporary assignments. No B5 implementation dispatch.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access. B3_LOCAL acknowledged. Local subset reviewed PASS, B3-C1 open on clean-host evidence. Owner standing main commit and push only. No release.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access. B3-C1/B5-C1 documentation only acknowledged at aac2fbd.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SPEC_AUTHOR → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access. B3-C1/B5-C1 documentation only acknowledged at aac2fbd.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. B3-C1 stays IMPLEMENTED_UNPROVED pending clean host evidence. Review only B5 identity decisions and clean host preparation. No dispatch, deployment, real accounts or production access. Workspace REPAIR_REQUIRED for operator-local profile, public remote and origin/main pin match.
+
+## B3-C1 / B5-C1 · Preparation 2026-12-12
+
+[Clean host protocol](../../docs/reviews/B3/CLEAN_HOST.md) rehearsed on aac2fbd using git archive. P01–P07 and Python H2 24/24 on existing PC only. Docker test resources removed. B3-C1 remains IMPLEMENTED_UNPROVED. [B5 design](../../docs/specs/B5_IDENTITY.md) covers 4 proposed roles x 8 routes and I01–I10. B5-C1 UNKNOWN pending owner decisions. No implementation, change to H1–H3 or real accounts. Independent [review](../../docs/reviews/B3/PREPARATION_REVIEW.md).
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Obtain B5-C1 policy choices and an authorized clean host for B3-C1. Use CLEAN_HOST and B5_IDENTITY as preparation only. No B5 build, deployment, real accounts or production access. B3-C1/B5-C1 documentation only acknowledged at aac2fbd.
+Workspace-wide ../Test-CVF-Workspace.ps1 reports REPAIR_REQUIRED (operator-local unsupported, version, source and artifact drift). Project enforcement passes 29/29 with pinned public core matching origin/main. No workspace changes authorized. Keep broader profile repair separate.
