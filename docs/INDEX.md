@@ -90,6 +90,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả đối soát khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/RESULT.md`
 - B6 · Rà độc lập khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/REVIEW.md`
 - B6 · Đối soát nháp khi xe đổi người phụ trách: `docs/specs/B6_RECONNECT.md`
+- B6 · Thử D17–D20 tại máy: `docs/work_orders/B6_RESOLUTION_LOCAL.md`
+- B6 · Rà độc lập phạm vi D17–D20: `docs/reviews/B6/resolution/PREPARATION.md`
+- B6 · Ghi nhận kết quả đối soát nháp: `docs/specs/B6_RESOLUTION.md`
 - B6 · Thử D09–D12 tại máy: `docs/work_orders/B6_SHELL_LOCAL.md`
 - B6 · Rà độc lập phạm vi D09–D12: `docs/reviews/B6/shell/PREPARATION.md`
 - B6 · Kết quả mở lại trang khi mất mạng: `docs/reviews/B6/shell/RESULT.md`

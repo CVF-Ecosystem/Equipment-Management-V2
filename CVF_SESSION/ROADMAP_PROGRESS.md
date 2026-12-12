@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 chuẩn bị thử ghi nhận kết quả đối soát của người tạo nháp. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 thử D17–D20 ghi nhận kết quả đối soát của người tạo nháp. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -320,6 +320,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | D13–D16 Chrome 7c6fcab3b74b đạt, 1 phiếu, 1 sự kiện, 3 ảnh trong đó 2 ảnh chưa gắn. Bàn giao 7/7. | H2 24/24. | Rà độc lập. |
 | 13/12/2026 | B6-C3 | Chủ dự án chọn người tạo đánh dấu đã đối soát, ghi lý do và mã phiếu nếu có. Giữ bản riêng, không tự xóa hoặc gửi lại. | Giữ quyền và hạn T05. | Chuẩn bị phạm vi sau D16. |
 | 13/12/2026 | B6-C3 | D13–D16 [kết quả](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị thử ghi nhận kết quả đối soát. |
+| 13/12/2026 | B6-C3 | 783a615 đã đẩy main. Bắt đầu D17–D20 theo quyết định chủ dự án, giữ bản đối soát riêng. | Giữ T05. | Rà phạm vi. |
+| 13/12/2026 | B6-C3 | D17–D20 [phạm vi](../docs/specs/B6_RESOLUTION.md) kiểm tra trước giao, chờ liên kết độc lập. | Không đổi H1–H3. | Rà độc lập trước khi giao. |
+| 13/12/2026 | B6-C3 | D17–D20 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

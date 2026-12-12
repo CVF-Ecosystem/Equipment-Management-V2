@@ -1,0 +1,53 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_RESOLUTION_LOCAL.md",
+    "sha256": "db7e4c11dff3046baa34452b1151d43cf83af1192c250af60a9f00b9ee36cb2a",
+    "criteria": [
+      "B6-C3"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "D17-D20 synthetic loopback creator-only local resolution of encrypted drafts. No offline login, real data, system-level network changes, camera, V1 changes, installation, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs\\reviews\\B6\\resolution/independent/pre-dispatch.json",
+    "sha256": "c9742697364a7fc0cb7ee055ecfd75f443cc9f244fe04c1a06bc3436cbeb4399"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_RESOLUTION.md",
+    "sha256": "bb3e223a4b8cd1b5f568549d7e06b7f71dbd6d5102ee15e9637b8c7c910c5eb0"
+  },
+  "initialReceipt": {
+    "path": "docs\\reviews\\B6\\resolution/prepared/pre-dispatch.json",
+    "sha256": "dfde7300812ae39deace0003811a25dc0c5fcbe8aee0fc842f9133a6ceb3707b"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_RESOLUTION.md",
+      "sha256": "bb3e223a4b8cd1b5f568549d7e06b7f71dbd6d5102ee15e9637b8c7c910c5eb0"
+    },
+    {
+      "path": "docs/specs/B6_OFFLINE.md",
+      "sha256": "aba51198f77497e14147b64354d887cb125e594c471c900465c4b564a4a68d46"
+    },
+    {
+      "path": "docs/specs/B6_RECONNECT.md",
+      "sha256": "61fee93718d24f237ed0961b4850f43e7b84655b453caa4c228e9d44e7572d83"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/reviews/B6/reconnect/REVIEW.md",
+      "sha256": "b56576067d3e1167dc65858658a91a60dd155f98577630ebb503a91b511d7f39"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "decision": "ACCEPTED",
+  "reason": "Orchestrator owns resolution UI and two-tab tests under platform/b3 and tests/b5. No API or SQL edits. Commit steward retains commits. Independent review required before acceptance."
+}

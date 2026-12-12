@@ -808,6 +808,27 @@
       "path": "docs/reviews/B6/reconnect/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập khi xe đổi người phụ trách"
+    },
+    {
+      "id": "b6-resolution-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_RESOLUTION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Ghi nhận kết quả đối soát nháp"
+    },
+    {
+      "id": "b6-resolution-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_RESOLUTION_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D17–D20 tại máy"
+    },
+    {
+      "id": "b6-resolution-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/resolution/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D17–D20"
     }
   ]
 }
