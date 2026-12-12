@@ -39,7 +39,17 @@ B5 dùng cùng môi trường với B3 và tạo dữ liệu riêng cho mỗi l�
 
 ## Thử danh mục, Excel và QR tại máy
 
-Đợt đầu của [B5-C2](docs/reviews/B5/catalog/RESULT.md) dùng dữ liệu tự tạo. Excel chỉ xem trước trong PowerShell. Mã QR của mỗi lượt chỉ dùng với cơ sở dữ liệu của lượt đó.
+Các bản thử dùng dữ liệu tự tạo. Bản [xem trước và tra QR](docs/reviews/B5/catalog/RESULT.md) và bản [xác nhận nhập](docs/reviews/B5/import/RESULT.md) tạo cơ sở dữ liệu riêng. Dừng lượt đang chạy trước khi mở lượt khác. Mã QR chỉ dùng được trong lượt đã tạo mã.
+
+### Xác nhận nhập trên web
+
+Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfile 2.0.0. Chương trình tạo và đọc Excel trong bộ nhớ rồi chuyển năm bảng mẫu sang trang web. Trang này chưa nhận tệp Excel từ máy người dùng.
+
+1. Chạy `python -B tests/b5/import_lab.py --only serve`. Mở địa chỉ có đuôi `/import/index.html` trong PowerShell. Đăng nhập địa điểm **C** với tên **C-M** và mật khẩu hiển thị cùng dòng.
+2. Chọn **Thử mẫu có lỗi**. Xem lỗi ở bảng nhóm và thiết bị. Nút xác nhận bị khóa và số dòng đã lưu vẫn bằng 0.
+3. Chọn **Xem trước mẫu**. Kiểm tra tám dòng trong năm bảng rồi chọn **Xác nhận nhập danh mục**. Kết quả gồm 1 nhóm, 1 loại hư hỏng, 2 nhân viên, 2 xe và 2 lượt phân công. Nhân viên chưa có tài khoản đăng nhập.
+4. Đăng xuất rồi đăng nhập lại bằng **C-M** để xem số dòng đã lưu. Đổi sang địa điểm **A**, tài khoản **A-M** để thấy danh mục A vẫn trống. Tại C, **C-D** chỉ quản trị tài khoản và không có nút nhập.
+5. Nhấn Ctrl+C trong PowerShell để dừng và dọn cơ sở dữ liệu mẫu.
 
 ### Xem trước năm bảng Excel
 

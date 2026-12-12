@@ -9,18 +9,21 @@ import { join } from 'node:path';
 import { MIMEType } from 'node:util';
 import { crc32, inflateSync } from 'node:zlib';
 import type { PoolClient } from 'pg';
-import { files, log, matches, now, port, ready, sessionMode, webRoot } from './runtime';
+import { files, log, matches, now, pool, port, ready, sessionMode, webRoot } from './runtime';
 import { hash, id, identifier, note, Rejected, requireInput, transact } from './http';
 import type { BusinessRole, Result, Role, User } from './http';
 import {
   changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
   listAccounts, listGrants, login, logout, revokeGrant, validPassword,
 } from './identity';
+import { confirmImport, importStatus, previewImport } from './catalog-import';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
 const PNG_BODY_LIMIT = 68 * 1024;
 const PNG_PIXELS_LIMIT = 256 * 1024;
+// The largest allowed JSON workbook can contain 2,600 cells using escaped Unicode.
+const IMPORT_BODY_LIMIT = 7 * 1024 * 1024;
 
 type Operation = 'photo' | 'report' | 'assign' | 'close';
 type Body = Record<string, unknown>;
@@ -29,6 +32,7 @@ type Reply = ServerResponse & { status(code: number): Reply; json(body: object):
 type Cursor = { scope: string; value: string; id: string };
 
 const cursors = new Map<string, Map<string, Cursor>>();
+let importInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -89,14 +93,20 @@ function operational(user: User) {
   requireInput(user.role === 'OPERATOR' || user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
 }
 
-function temporaryAccess(actor: string, time: string, lock: boolean) {
+function timedAccess(actor: string, time: string, lock: boolean) {
   if (sessionMode !== 'identity') return '';
-  return `OR (e.lifecycle = 'ACTIVE' AND EXISTS (
+  const official = importInstalled ? `OR EXISTS (
+    SELECT 1 FROM catalog_assignment a JOIN employee p ON (p.site, p.id) = (a.site, a.employee)
+    WHERE a.site = e.site AND p.member_id = ${actor} AND a.equipment = e.id
+      AND a.starts_ms <= ${time}::bigint AND a.ends_ms > ${time}::bigint
+    ${lock ? 'FOR SHARE OF a' : ''}
+  )` : '';
+  return `OR (e.lifecycle = 'ACTIVE' AND (EXISTS (
     SELECT 1 FROM equipment_grant g WHERE g.site = e.site AND g.member = ${actor} AND g.equipment = e.id
       AND g.starts_ms <= ${time}::bigint AND g.ends_ms > ${time}::bigint
       AND (g.revoked_ms IS NULL OR g.revoked_ms > ${time}::bigint)
       ${lock ? 'FOR SHARE OF g' : ''}
-  ))`;
+  ) ${official}))`;
 }
 
 function equipmentVisibility(role: string, actor: string, time: string, lockGrants = false) {
@@ -104,7 +114,7 @@ function equipmentVisibility(role: string, actor: string, time: string, lockGran
     ${role}::text = 'MANAGER'
     OR (${role} = 'OPERATOR' AND (EXISTS (
       SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = ${actor} AND a.equipment = e.id
-    ) ${temporaryAccess(actor, time, lockGrants)}))
+    ) ${timedAccess(actor, time, lockGrants)}))
     OR (${role} = 'TECH' AND EXISTS (
       SELECT 1 FROM repair r WHERE r.site = e.site AND r.equipment = e.id AND r.assignee = ${actor}
     ))
@@ -120,7 +130,7 @@ async function equipmentAccess(db: PoolClient, user: User, equipment: string, ac
       AND ($4::text <> 'OPERATOR' OR EXISTS (
         SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = $5 AND a.equipment = e.id
         ${sessionMode === 'identity' ? 'FOR SHARE OF a' : ''}
-      ) ${temporaryAccess('$5', '$6', true)})
+      ) ${timedAccess('$5', '$6', true)})
     FOR SHARE OF e`, values);
   requireInput(rowCount === 1, 404, 'NOT_FOUND');
 }
@@ -143,10 +153,10 @@ async function readBytes(request: IncomingMessage, maximum: number) {
   return Buffer.concat(chunks, size);
 }
 
-async function readJson(request: IncomingMessage): Promise<Body> {
+async function readJson(request: IncomingMessage, limit = 16_384): Promise<Body> {
   const type = request.headers['content-type']?.split(';')[0].trim().toLowerCase();
   requireInput(type === 'application/json', 415, 'TYPE');
-  const bytes = await readBytes(request, 16_384);
+  const bytes = await readBytes(request, limit);
   let data: unknown;
   try {
     data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -611,6 +621,42 @@ class IdentityController {
       return { status: 200, body: equipment };
     });
   }
+
+  @Post('import/preview')
+  preview(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'import_preview', 'MANAGER', async (db, user) => {
+      requireInput(importInstalled, 404, 'NOT_FOUND');
+      let data: Body;
+      try {
+        data = await readJson(request, IMPORT_BODY_LIMIT);
+      } catch (error) {
+        if (error instanceof Rejected && error.status === 400) {
+          return { status: 400, body: { code: 'IMPORT_INVALID', errors: ['Dữ liệu xem trước không hợp lệ'] } };
+        }
+        throw error;
+      }
+      return previewImport(db, user, data);
+    });
+  }
+
+  @Post('import/confirm')
+  confirm(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'import_confirm', 'MANAGER', async (db, user) => {
+      requireInput(importInstalled, 404, 'NOT_FOUND');
+      const data = await readJson(request, IMPORT_BODY_LIMIT);
+      fields(data, 'previewId', 'tables');
+      requireInput(typeof data.previewId === 'string' && data.previewId.length === 32 && /^[a-f0-9]{32}$/.test(data.previewId));
+      return confirmImport(db, user, data.previewId, data.tables);
+    });
+  }
+
+  @Get('import/status')
+  status(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'import_status', 'MANAGER', async (db, user) => {
+      requireInput(importInstalled, 404, 'NOT_FOUND');
+      return importStatus(db, user);
+    });
+  }
 }
 
 @Controller()
@@ -705,7 +751,13 @@ class LocalController {
 class LocalModule {}
 
 export async function start() {
-  if (sessionMode === 'identity') await initializeAccounts();
+  if (sessionMode === 'identity') {
+    await initializeAccounts();
+    const { rows: [schema] } = await pool.query(
+      "SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed",
+    );
+    importInstalled = schema.installed;
+  }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
   app.useStaticAssets(webRoot, { dotfiles: 'deny' });

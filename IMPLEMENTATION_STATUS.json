@@ -14,7 +14,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
-    "B5-C2 partial. Apply catalog.sql after b5.sql for C02. C03 generated XLSX CLI preview only. C09 local QR before transfer only. Empty-site initialization, confirmed writes, lifecycle and catalog restore pending.",
+    "B5-C2 partial. C01-C05 verified on generated Excel data at loopback, 3 sites, 2 organizations. No arbitrary workbook upload. C06-C08, post-transfer QR and C10 pending.",
     "B5-C1 synthetic loopback verified, 64 cells, I01-I10 and G01-G09. Separate client sessions on one PC only. Workspace update deferred by owner.",
     "B5 identity session duration of eight hours is a trial assumption. No production identity, real devices or B5-C2 acceptance.",
     "B3 synthetic React/NestJS/PostgreSQL loopback trial and separate B4 browser preview. No persistent offline drafts. No production identity or release.",
@@ -24,6 +24,8 @@
   "evidence": [
     "docs/reviews/B5/catalog/RESULT.md", "docs/reviews/B5/catalog/REVIEW.md", "tests/b5/catalog.py",
     "docs/reviews/B5/catalog/returned/worker-return.json", "docs/reviews/B5/catalog/final/reviewer-fast.json",
+    "docs/reviews/B5/import/RESULT.md", "docs/reviews/B5/import/REVIEW.md", "tests/b5/import_lab.py",
+    "docs/reviews/B5/import/returned/worker-return.json", "docs/reviews/B5/import/final/reviewer-fast.json",
     "docs/decisions/B5_IMPORT_SCOPE.md", "docs/reviews/B5/import/checked/pre-dispatch.json",
     "docs/decisions/B5_CATALOG_SCOPE.md", "docs/reviews/B5/catalog/checked/pre-dispatch.json",
     "docs/specs/B5_CATALOG.md", "docs/reviews/B5/CATALOG_PREPARATION.md",

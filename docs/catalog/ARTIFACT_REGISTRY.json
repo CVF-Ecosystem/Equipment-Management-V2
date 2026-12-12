@@ -451,6 +451,20 @@
       "path": "docs/work_orders/B5_IMPORT_LOCAL.md",
       "status": "ACTIVE",
       "description": "B5 · Thử xác nhận nhập tại máy"
+    },
+    {
+      "id": "b5-import-result",
+      "family": "policy",
+      "path": "docs/reviews/B5/import/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B5 · Kết quả khởi tạo và xác nhận nhập"
+    },
+    {
+      "id": "b5-import-review",
+      "family": "policy",
+      "path": "docs/reviews/B5/import/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B5 · Rà độc lập xác nhận nhập mẫu"
     }
   ]
 }

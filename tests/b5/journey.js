@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "import") {
+  const { runImport } = await import("/import-probe.js");
+  return runImport(accounts);
+ }
  if (accounts.catalogJourney === "qr") {
   const { runQR } = await import("/qr-probe.js");
   return runQR(accounts);

@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 thử [khởi tạo địa điểm trống và xác nhận nhập](../docs/work_orders/B5_IMPORT_LOCAL.md) theo quyền quản lý. Chỉ dùng dữ liệu mẫu.
+**Việc tiếp theo** — B5-C2 chuẩn bị đổi người phụ trách, điều chuyển và thanh lý, tra QR sau chuyển và phục hồi trên mẫu.
 
 ## Tiến độ
 
@@ -22,7 +22,7 @@
 | B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
-| B5 | B5-C2 | IMPLEMENTED_UNPROVED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Kết quả](../docs/reviews/B5/catalog/RESULT.md) · [Rà độc lập](../docs/reviews/B5/catalog/REVIEW.md). Đã chặn trùng mã theo nơi, xem trước Excel tự tạo và tra ảnh QR trước điều chuyển. Còn khởi tạo từ trống, xác nhận ghi, đổi người, điều chuyển, thanh lý, QR sau chuyển và phục hồi. |
+| B5 | B5-C2 | IMPLEMENTED_UNPROVED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. Còn C06–C08, QR sau chuyển và phục hồi. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
@@ -215,6 +215,12 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Từ 0403f1d, chuẩn bị địa điểm trống và xác nhận nhập theo quyền quản lý. Git 403, đã kiểm tra Core qua GitHub. | Mẫu tại máy. | Rà giới hạn, chưa ghi dữ liệu. |
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Git đã kết nối lại, kiểm tra chuẩn 29/29. Trước giao đạt 6/7, còn thiếu đánh giá riêng phạm vi nhập. | V2 main 0403f1d. | Rà độc lập trước khi thực hiện. |
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Astra rà độc lập 6/7, đã đối chiếu và kiểm tra lại đạt 7/7. | Không đổi hợp đồng. | Giao C01, C03–C05. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Giao d3fd5b5, Sol máy chủ, Terra giao diện, điều phối bộ thử. | Chỉ mẫu tại máy. | Thử C01, C03–C05. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | b5b90bd1aedf PostgreSQL 16.14 tạo từ trống, A/B/C có hai hồ sơ ban đầu mỗi nơi, 0 xe, 0 tài khoản trước khởi tạo mật khẩu. Mẫu Excel 1/1/2/2/2 dòng. | Không dùng nguồn thật. | Thử ghi và từ chối theo phiên. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | 5d28d4dfa508 Chrome mẫu sai, xem trước, mất phản hồi, gửi lại, tải lại sau đăng nhập, 375px và tách quyền đều đạt. ebfbda51dcee đạt C01, C03–C05 gồm lỗi bảng cuối, cạnh tranh, khởi động lại và 24 giờ. | Tách quyền tạm và thời hạn nhập. | Hồi quy và rà độc lập. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | B3 682e4f8995d1 P01–P07, B5 71dc2fd343be, 14e019abbac6, ee82d441ecea đạt gồm 64 ô quyền. Python 45, ví dụ 21 và 10, kiểm tra Excel đạt. Bổ sung giới hạn độ dài ô trước chuẩn hóa. | H2 draft.2 24/24, T05c 403/403 rồi 200/409. | Rà xử lý phản hồi bị ngắt khi đọc tổng. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | b871e6ba5d8b và 72041747bb25 đạt chống trùng, Excel và QR qua API, Chrome. Astra bổ sung ca ngắt phản hồi số liệu sau khi đã ghi. Kiểm tra khi giao 7/7. | Không sửa hợp đồng V1. | Chạy lại độc lập trên 7b8f8bd. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Astra e0a6ced22bc3 và bb869e044cfa đạt cả hai ca mất phản hồi. Rà độc lập 8/8. 5e357cd6089f mở trang, đọc mẫu, đăng nhập và dừng với terminal mô phỏng. | H2 giữ nguyên. | Nhóm tài sản chuẩn bị C06–C08, C09 sau chuyển và C10. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
