@@ -1,0 +1,53 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_FLOW_LOCAL.md",
+    "sha256": "ca8cb42d7e0d39fab6c07e8c906cedee7ba34c7ff4118fcc19270517802209fe",
+    "criteria": [
+      "B6-C1"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "Synthetic loopback only. Existing packages and Docker, generated PNG, B5 sessions. No user files, camera, deployment, workspace upgrade, real data or V1 mutation. ACT_ACTION_MISSING remains open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/independent/pre-dispatch.json",
+    "sha256": "95e6da97a55b90072df09107c038d96d33f0260e88b3fab1131d7dc751b415ab"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_FLOW.md",
+    "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/prepared/pre-dispatch.json",
+    "sha256": "0aaa739f5ccd49fc77a7485b0dbeaca12f3c826f3760020fdb406d399fd6674f"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_FLOW.md",
+      "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/specs/B5_IDENTITY.md",
+      "sha256": "841101f3b733faf0022a9851c3e4f7d1b30ab270ec0e0b8a852911d8c6673abb"
+    },
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/reviews/B5/life/REVIEW.md",
+      "sha256": "7cb0e113b343a5fee97c162fbb07c6c9913f15af04b54d91c6efe33a942b122c"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "decision": "ACCEPTED",
+  "reason": "Corrected two stale B5 review directory references in the preparation rows to match already authorized B6 path. Workers bounded to platform/b3 and tests/b5. Orchestrator integrates, commit steward owns commit, separate reviewer required."
+}

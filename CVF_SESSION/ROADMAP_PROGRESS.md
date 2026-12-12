@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B6-C1 chuẩn bị luồng từ báo hỏng kèm ảnh đến phân công, đóng phiếu, lịch sử và số liệu trên mẫu.
+**Việc tiếp theo** — B6-C1 thử luồng từ báo hỏng kèm ảnh đến phân công, đóng phiếu, lịch sử và số liệu trên mẫu.
 
 ## Tiến độ
 
@@ -23,7 +23,7 @@
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
-| B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
+| B6 | B6-C1 | NOT_STARTED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đã [rà phạm vi](../docs/reviews/B6/PREPARATION.md). Chưa chạy. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
@@ -236,7 +236,13 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | 11fb55a7 B3 924b076f1dd6 P01–P07 đạt, bốn SHA-256 khi phục hồi. 45/45 Python, 21 ví dụ, 10 ví dụ API đạt. | H2-V1-20261212-01 0.1.0-draft.2 khớp 24/24 | Chờ B5 trên cùng bản. |
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | B5 c0b812ef8f42 khởi động lại giữ dữ liệu, 893c298890e2 I01–I10, G01–G09 và 64 ô quyền đạt. Chrome 24ee27951708 đạt. | Giữ quyền V2 | Kiểm tra danh mục, nhập và QR sau sửa. |
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | fa25dcd0524b và 5b0a430e4890 đạt trùng mã, cấp và đọc QR, hết phiên và biên giao tạm. Xem trước năm bảng Excel đạt. | H1–H3 không đổi | Hoàn tất kiểm tra nhập và bàn giao. |
-| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | a551e6a5dc82 nhập đúng một lần, biên 24 giờ và phân quyền đạt. Chrome nhập 009b66cdf916 và bàn giao c677a3f2bd63 đạt. [C01–C10](../docs/reviews/B5/life/RESULT.md) đủ theo [rà độc lập](../docs/reviews/B5/life/REVIEW.md) trên mẫu. | H2 draft.2 24/24 | B6-C1 chuẩn bị luồng sửa chữa. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | a551e6a5dc82 nhập đúng một lần, biên 24 giờ và phân quyền đạt. Chrome nhập 009b66cdf916 và bàn giao c677a3f2bd63 đạt. [C01–C10](../docs/reviews/B5/life/RESULT.md) đủ theo [rà độc lập](../docs/reviews/B5/life/REVIEW.md) trên mẫu. | H2 draft.2 24/24 | B6-C1 thử luồng sửa chữa. |
+| 13/12/2026 | B6-C1 | Bắt đầu sau d6a5e00. Đối chiếu báo hỏng có ảnh đến lịch sử, số liệu và quyền. | Xem lại T01–T06 | Chốt ca thử và rà độc lập. |
+| 13/12/2026 | B6-C1 | Ghi B6_FLOW_LOCAL và F01–F06. Kiểm tra trước giao 6/7, thiếu liên kết hành động B6-C1. | Nhật ký V1 giữ H2 draft.2 | Astra rà độc lập trước khi giao. |
+| 13/12/2026 | B6-C1 | Trước B6, 21 ví dụ B1 và 10 ví dụ API đạt. T05c chưa giao 403/403, đã giao 200/409, một lần đóng. | H2-V1-20261212-01 draft.2 khớp 24/24 | Giữ làm mốc đối chiếu sau sửa. |
+| 13/12/2026 | B6-C1 | Rà độc lập đã sửa hai đường dẫn còn trỏ B5. Mã băm theo xuống dòng Windows khác bản Git. Chưa liên kết. | Không đổi H2 | Xác minh lại bản xuống dòng LF trước khi giao. |
+| 13/12/2026 | B6-C1 | Lần liên kết đầu ghi nhầm B6 vào danh sách công cụ bổ sung đang hoãn, kiểm tra chặn. Rà độc lập xác nhận B6 chỉ dùng Core hiện có. | Không đổi H2 | Giữ hoãn nâng cấp, sửa liên kết và chạy lại. |
+| 13/12/2026 | B6-C1 | Đã rà độc lập trên bản LF ca8cb42d, kiểm tra trước giao 7/7. | H2 giữ nguyên | Ghi mã Git trước khi thực hiện F01–F06. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

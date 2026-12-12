@@ -493,6 +493,27 @@
       "path": "docs/reviews/B5/life/REVIEW.md",
       "status": "ACTIVE",
       "description": "B5 · Rà độc lập vòng đời xe và phục hồi"
+    },
+    {
+      "id": "b6-flow-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_FLOW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Từ báo hỏng có ảnh đến lịch sử và số liệu"
+    },
+    {
+      "id": "b6-flow-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_FLOW_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử luồng sửa chữa trên máy"
+    },
+    {
+      "id": "b6-flow-preparation",
+      "family": "policy",
+      "path": "docs/reviews/B6/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập trước khi thử luồng sửa chữa"
     }
   ]
 }
