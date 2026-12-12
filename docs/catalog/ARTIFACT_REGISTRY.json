@@ -339,6 +339,13 @@
       "path": "docs/reviews/B3/ROLE_MATRIX.md",
       "status": "ACTIVE",
       "description": "B3 · Quyền ba vai trò mẫu và thu hồi khi chuyển trang"
+    },
+    {
+      "id": "b5-session-compatibility",
+      "family": "policy",
+      "path": "docs/reviews/B5/SESSION_COMPATIBILITY.md",
+      "status": "ACTIVE",
+      "description": "B5 · Tương thích phiên quản trị tài khoản"
     }
   ]
 }

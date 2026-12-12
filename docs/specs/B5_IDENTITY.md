@@ -70,7 +70,7 @@ Ngày 12/12/2026, giờ Việt Nam (UTC+7). Quản lý A giao xe XN-01 cho ngư�
 
 ## Giới hạn và bàn giao
 
-[Hợp đồng phiên B2](B2_OPENAPI.json) chỉ nhận OPERATOR, TECH và MANAGER. Với quản trị riêng, cần rà lại cách biểu diễn vai trò và kiểm tra tương thích trước khi dùng ô Phiên của quản trị. B3 lưu con trỏ theo thành viên, chưa chứng minh cách ly hai phiên cùng tài khoản.
+[Hợp đồng phiên B2](B2_OPENAPI.json) chỉ nhận OPERATOR, TECH và MANAGER. Xem [đối chiếu phiên quản trị](../reviews/B5/SESSION_COMPATIBILITY.md) và các ca cần thử trước khi mở vai trò thứ tư. B3 lưu con trỏ theo thành viên, chưa chứng minh cách ly hai phiên cùng tài khoản.
 
 Ở aac2fbd, B3 chỉ nhận sáu phiên giả cố định. Bảng member chưa có liên kết nhân sự riêng như từ điển B2. operator_equipment chưa có khoảng thời gian. Chưa có cấp tài khoản, hết phiên, đăng xuất hay thu hồi theo thiết bị. Các ca trên là yêu cầu tương lai, không dùng kết quả B3 thay cho kết quả B5.
 
