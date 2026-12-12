@@ -159,6 +159,13 @@
       "description": "B1 và B2 · Quy tắc, SQL và OpenAPI"
     },
     {
+      "id": "b3-preflight",
+      "family": "policy",
+      "path": "docs/reviews/B3/PREFLIGHT.md",
+      "status": "ACTIVE",
+      "description": "B3 · Kiểm kê nguồn và giới hạn phiên thử"
+    },
+    {
       "id": "b3-design",
       "family": "policy",
       "path": "docs/specs/B3_PLATFORM.md",

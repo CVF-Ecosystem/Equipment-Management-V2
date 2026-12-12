@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment.",
+  "nextAllowedMove": "Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

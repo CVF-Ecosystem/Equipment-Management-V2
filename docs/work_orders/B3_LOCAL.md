@@ -10,7 +10,7 @@ Phạm vi hiện tại chỉ lập kế hoạch trong 30 phút. Chưa giao thự
 ## Trước khi giao
 
 - Orchestrator phải có kết luận nghiệm thu B2-C1 và B2-C2 trước khi giao B3. Rà B0-C1/C2 và toàn bộ tiêu chí theo roadmap. Xử lý các dòng UNKNOWN, gồm quyền dùng thư viện và giới hạn phiên mẫu B5-C1, với đánh giá độc lập riêng.
-- Nhóm nền tảng xác minh máy đích, quyền tải và chạy gói, nơi ghi dữ liệu, phiên bản, giấy phép và mã băm. Cần nguồn Git đã lưu và quyền tạo môi trường cô lập. Chưa được commit, tải gói, cài phần mềm, tạo tài khoản, kết nối dịch vụ hoặc chạy container theo bản này.
+- Nhóm nền tảng xác minh máy đích, quyền tải và chạy gói, nơi ghi dữ liệu, phiên bản, giấy phép và mã băm. Cần nguồn Git đã lưu và quyền tạo môi trường cô lập. Chủ dự án cho phép lưu và đẩy các đợt đã rà soát đạt lên main của V2. Chưa được tải gói, cài phần mềm, tạo tài khoản, kết nối dịch vụ hoặc chạy container theo bản này.
 - Áp dụng CVF_PROJECT_DEVELOPMENT_APPLICATION_STANDARD, bản 2026-11-01 tại Core 0daaeb87f48f6599177a0a0b7b35ae61cf378623. Dùng công cụ nền tảng sẵn có sau kiểm kê. Kiểm tra trước giao, ghi xác nhận chuyển việc và đối chiếu lại mã băm khi thay đổi hồ sơ.
 
 ## Sau khi đủ điều kiện và được giao riêng
@@ -85,19 +85,33 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     },
     {
       "id": "B0-C1",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Đã tạo kho riêng và README. Chưa có ứng dụng.",
+      "state": "VERIFIED",
+      "gap": "",
       "owner": "Nền tảng",
       "destination": "Rà soát lại trước nhập mã hoặc cấu hình",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/reviews/B3/PREFLIGHT.md",
+          "sha256": "b5e35d5d39015c4e613e9e36693cbc819b3a011c65263519d0e2673d94b847c8"
+        },
+        {
+          "path": "docs/reviews/B3/SOURCE_TREE.txt",
+          "sha256": "5d92be08e8193c59ffaab3a4f35815826cf462e00ac28cc5ddaa045dc8228a4a"
+        }
+      ]
     },
     {
       "id": "B0-C2",
       "state": "UNKNOWN",
-      "gap": "Tiền xác nhận tự viết mã cũ. Chưa kiểm kê từng tài sản.",
+      "gap": "Đã kiểm kê tại c910d39. Còn phiên bản và quyền dùng từng gói B3, kể cả phụ thuộc.",
       "owner": "Chủ sản phẩm",
       "destination": "Kiểm tra trước mỗi lần nhận H1, H2, H3 hoặc thư viện",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/reviews/B3/COMPONENTS.md",
+          "sha256": "cd4e48eed3f250443764b9a6c305eeb7e90cbffc19151ec27d8673a0334a7084"
+        }
+      ]
     },
     {
       "id": "B0-C3",
@@ -189,7 +203,17 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
       "gap": "Cần chốt phương thức định danh, vai trò bổ sung và phân công tạm.",
       "owner": "Chủ ứng dụng",
       "destination": "Sau B3 và chốt chính sách",
-      "evidence": []
+      "evidence": [],
+      "independence": {
+        "reviewer": "Astra independent reviewer",
+        "reason": "Isolated synthetic sessions only. Server-side role checks. No real identity, device or account integration.",
+        "evidence": [
+          {
+            "path": "docs/reviews/B3/PREFLIGHT.md",
+            "sha256": "b5e35d5d39015c4e613e9e36693cbc819b3a011c65263519d0e2673d94b847c8"
+          }
+        ]
+      }
     },
     {
       "id": "B5-C2",

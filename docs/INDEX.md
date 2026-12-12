@@ -15,6 +15,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B2 · Đối chiếu mã nguồn, phiên bản và lịch sử điều chuyển H2 trên mẫu: `docs/specs/B2_SOURCE_MAPPING.md`
 - B3 · Thiết kế và bảy ca thử dự kiến: `docs/specs/B3_PLATFORM.md`
 - B3 · Dự thảo phạm vi, chưa giao triển khai: `docs/work_orders/B3_LOCAL.md`
+- B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment.
+- Next allowed move: Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -387,3 +387,14 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC
 2026-12-12 · SESSION_SYNC_STEWARD → ORCHESTRATOR. B2-C1 and B2-C2 VERIFIED for original contract and synthetic checks after independent review. See docs/reviews/B2/RESULT.md. REVIEW retained. No work-order closure, release or B3 dispatch.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment. B2_LOCAL acknowledged. Standing permission recorded in session memory. Commit and push reviewed B2 acceptance only. No release or B3 dispatch.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment. B3_LOCAL DRAFT acknowledged. B3_LOCAL planning only, inventory at c910d39. No implementation, deployment or installs.
+ORCHESTRATOR → SPEC_AUTHOR. Inventory and proposed isolation requirements only. Pinned project development application standard 2026-11-01.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment. B3_LOCAL DRAFT only. Independent inventory review at c910d39.
+SPEC_AUTHOR → ORCHESTRATOR. B3 preflight inventory returned. Astra independent review assigned. No application implementation.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B3-C1 preflight only. Recheck B0-C1/C2 source inventory, dependency rights and B5-C1 synthetic session boundaries. Keep B3_LOCAL in draft. No installs, migration, live data or deployment. B3_LOCAL draft acknowledged. Record B3 preflight and source boundary, draft only.
+SESSION_SYNC_STEWARD → ORCHESTRATOR. B0-C1 VERIFIED on c910d39. Astra judged isolated, synthetic B3 session design independent of production identity. B0-C2 dependency rights remain open. No activation or B3 dispatch. See docs/reviews/B3/PREFLIGHT.md.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Verify B0-C2 package versions, dependency licenses and permitted environment for B3-C1 before dispatch. B3_LOCAL remains a draft. No installs, live data, migration or deployment under preflight. B3_LOCAL DRAFT acknowledged. Reviewed B0-C1 inventory and planning only under standing permission. No implementation or release.

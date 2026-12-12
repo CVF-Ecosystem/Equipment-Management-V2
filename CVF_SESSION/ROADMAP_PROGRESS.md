@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 chưa chạy. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Chuẩn bị B3-C1 sau [đánh giá B2](../docs/reviews/B2/READINESS.md). Rà nguồn, quyền dùng thành phần và giới hạn phiên thử. Chưa cài đặt hoặc chạy B3.
+**Việc tiếp theo** — Chuẩn bị B3-C1 sau [đánh giá B2](../docs/reviews/B2/READINESS.md). Đã kiểm kê nguồn và giới hạn phiên giả. Còn xác minh quyền dùng thành phần. Chưa cài đặt hoặc chạy B3.
 
 ## Tiến độ
 
@@ -13,15 +13,15 @@
 | Mốc | Tiêu chí | Trạng thái | Kết quả hoặc việc còn lại |
 |---|---|---|---|
 | Kế hoạch | V2-P0 | VERIFIED | [Đánh giá](../docs/reviews/PLAN/COV.json) và [kiểm tra](../docs/reviews/PLAN/checked/pre-dispatch.json) riêng cho kế hoạch bản 1. |
-| B0 | B0-C1 | IMPLEMENTED_UNPROVED | [Kiểm kê ban đầu](../docs/reviews/B0_ENVIRONMENT.md). Cập nhật trước khi thêm cấu hình chạy. |
-| B0 | B0-C2 | UNKNOWN | Xét quyền từng tài sản và thư viện khi tiếp nhận. |
+| B0 | B0-C1 | VERIFIED | [169 tệp tại c910d39](../docs/reviews/B3/PREFLIGHT.md). [Kiểm kê ban đầu](../docs/reviews/B0_ENVIRONMENT.md). Cập nhật trước khi thêm cấu hình chạy. |
+| B0 | B0-C2 | UNKNOWN | Đã kiểm kê nguồn V2. Còn phiên bản, giấy phép và quyền dùng [từng gói B3](../docs/reviews/B3/COMPONENTS.md). |
 | B0 | B0-C3 | IMPLEMENTED_UNPROVED | [Thiết kế](../docs/specs/B0_DESIGN.md) và [7 ca mô phỏng](../docs/specs/B0_PREVIEW.html). Đã chọn hướng thử B3 trên máy chủ nội bộ, chưa triển khai. |
 | B1 | B1-C1 | IMPLEMENTED_UNPROVED | [21 ví dụ](../docs/specs/B1_CASES.json) tự dựng. 12/12/2026 T04 giữ cả hai thứ tự xung đột để đối soát. Chưa xác nhận tương thích H1. |
 | B2 | B2-C1 | VERIFIED | [Kết luận](../docs/reviews/B2/READINESS.md). Đã thử trùng mã xe và tài khoản giữa hai đơn vị. [SQLite](../docs/specs/B2_SCHEMA.sql) thử giao dịch, tranh chấp và khôi phục. 12/12/2026 đã thử hoàn nguyên khi ảnh thứ hai thiếu. Gửi đồng thời và mở lại đạt trên mẫu. Đã thử hạn 24 giờ và phục hồi. Hai yêu cầu cùng lấy ảnh còn hạn chỉ tạo một phiếu. Chốt 24 giờ dùng ảnh nháp và gửi lại, không tự xóa. Đã phục hồi 6 ảnh. [Từ điển và chính sách](../docs/specs/B2_DATA_DICTIONARY.md) khớp 10 bảng, 53 trường. Đã thử [6 bảng đối chiếu riêng](../docs/specs/B2_SOURCE_MAPPING.md) với 8 ca. Đạt thêm [6 bài khóa nguồn](../tests/test_h2_keys.py). Cấu hình trong bộ cài còn ở mức thiết kế. |
 | B2 | B2-C2 | VERIFIED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [26 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
 | B3 | B3-C1 | NOT_STARTED | 12/12/2026 chọn [React, NestJS và PostgreSQL](../docs/reviews/B2/READINESS.md) trên máy chủ nội bộ. [7 kịch bản](../docs/specs/B3_PLATFORM.md) và [dự thảo](../docs/work_orders/B3_LOCAL.md) đã có. Chưa cài hay thử máy sạch. |
 | B4 | B4-C1 | NOT_STARTED | Kiểm tra giao diện theo vai trò trên máy tính và điện thoại. |
-| B5 | B5-C1 | UNKNOWN | Chốt phương thức xác thực, phiên và chính sách phân quyền. |
+| B5 | B5-C1 | UNKNOWN | Giới hạn B3 ở phiên giả cô lập. Chưa chốt đăng nhập thật và chính sách phân quyền. |
 | B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
@@ -132,6 +132,12 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B2-C1, B2-C2 · B2_LOCAL | 45/45 V2, 10/10 lần thử thêm tranh chấp giao, 21 mẫu B1 và 10 ví dụ API đạt. | H2-V1-20261212-01 draft.2 khớp 24/24. | Rà soát độc lập B2-C1/C2. |
 | 12/12/2026 | B2-C1, B2-C2 · B2_LOCAL | Astra rà độc lập đạt. [Kết luận](../docs/reviews/B2/READINESS.md) VERIFIED B2-C1 và B2-C2 theo tiêu chí gốc trên mẫu. | H2 draft.2 đạt 24/24, chưa xác nhận chuyển dữ liệu thật. | Chuẩn bị B3-C1. Giữ dự thảo, chưa giao chạy. |
 | 12/12/2026 | B2-C1, B2-C2 · B2_LOCAL | Đồng bộ kết quả và dự thảo B3. Kiểm tra dự án 29/29, đã sửa một liên kết cũ tới bài thử ánh xạ và xác minh lại đường dẫn. | Không thay đổi gói H2. | Lưu lên main theo quyền đã giao. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Bắt đầu kiểm kê nguồn, môi trường, quyền dùng thành phần và giới hạn phiên thử tại c910d39. | H1–H3 không đổi. | Đối chiếu B0 và B5 trước giao B3. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Kiểm kê 169 tệp của c910d39. Node 24.19.0, Docker CLI 29.10.1, Compose 5.8.1. Chưa xác nhận bộ máy Docker nhận lệnh. Không thấy psql trên PATH. | H2 draft.2 giữ nguyên. | Đối chiếu nguồn và giới hạn dùng thử. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Đọc đủ 169 đối tượng Git và 10 mục trong hai ZIP H2. Không thấy liên kết triển khai Apps Script, Drive hay bảng tính Google theo mẫu đã kiểm. | SHA-256 draft.2 khớp 948f4be0…e73bc26. | Ghi bằng chứng và chuyển đánh giá độc lập. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Đã bàn giao [biên bản](../docs/reviews/B3/PREFLIGHT.md) và [danh sách 169 tệp](../docs/reviews/B3/SOURCE_TREE.txt). Git xác nhận origin/main ở c910d39. | Không lấy dữ liệu mới từ V1. | Rà soát B0-C1 và giới hạn B5 độc lập. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Astra xác minh 169/169 tệp. B0-C1 VERIFIED ở c910d39. B5-C1 tách riêng nếu chỉ thử phiên giả cô lập. | Không thay đổi H2. | Rà giấy phép và phụ thuộc B0-C2. Chưa chạy B3. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Đã đồng bộ hồ sơ, kiểm tra danh sách tệp, liên kết và mã băm. Kiểm tra dự án đạt 29/29. | Không sửa V1. | Lưu mốc kiểm kê lên main, giữ phần cài đặt ngoài phạm vi. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
