@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "qr") {
+  const { runQR } = await import("/qr-probe.js");
+  return runQR(accounts);
+ }
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const wait=async(label,fn)=>{const deadline=Date.now()+20000;while(Date.now()<deadline){const value=fn();if(value)return value;await sleep(50);}throw new Error(`Timed out: ${label}`);};
  const assert=(condition,message)=>{if(!condition)throw new Error(message);};

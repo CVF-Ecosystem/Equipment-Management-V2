@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { Controller, Get, Module, Param, Post, Req, Res } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
@@ -97,6 +97,18 @@ function temporaryAccess(actor: string, time: string, lock: boolean) {
       AND (g.revoked_ms IS NULL OR g.revoked_ms > ${time}::bigint)
       ${lock ? 'FOR SHARE OF g' : ''}
   ))`;
+}
+
+function equipmentVisibility(role: string, actor: string, time: string, lockGrants = false) {
+  return `(
+    ${role}::text = 'MANAGER'
+    OR (${role} = 'OPERATOR' AND (EXISTS (
+      SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = ${actor} AND a.equipment = e.id
+    ) ${temporaryAccess(actor, time, lockGrants)}))
+    OR (${role} = 'TECH' AND EXISTS (
+      SELECT 1 FROM repair r WHERE r.site = e.site AND r.equipment = e.id AND r.assignee = ${actor}
+    ))
+  )`;
 }
 
 async function equipmentAccess(db: PoolClient, user: User, equipment: string, activeOnly: boolean, timestamp: number) {
@@ -446,6 +458,13 @@ async function identityBusiness(
   }, { identity: true, exclusive });
 }
 
+async function requireCatalog(db: PoolClient) {
+  // Serialize with catalog.sql and catalog_rollback.sql, including checks against an older schema.
+  await db.query('LOCK TABLE equipment IN ACCESS SHARE MODE');
+  const { rows: [catalog] } = await db.query("SELECT to_regclass('public.equipment_qr') IS NOT NULL AS installed");
+  requireInput(catalog.installed, 404, 'NOT_FOUND');
+}
+
 @Controller('v2')
 class IdentityController {
   @Post('login')
@@ -555,6 +574,43 @@ class IdentityController {
       return ok;
     });
   }
+
+  @Post('qr')
+  issueQr(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'qr_issue', 'MANAGER', async (db, user) => {
+      const data = await readJson(request);
+      fields(data, 'equipment');
+      requireInput(identifier(data.equipment));
+      await requireCatalog(db);
+      await equipmentAccess(db, user, data.equipment, true, now());
+      await ensureSessionCurrent(db, user);
+      await db.query(`INSERT INTO equipment_qr(site, equipment, token) VALUES ($1, $2, $3)
+        ON CONFLICT (site, equipment) DO NOTHING`, [user.site, data.equipment, randomBytes(16).toString('hex')]);
+      const { rows: [label] } = await db.query<{ token: string }>(
+        'SELECT token FROM equipment_qr WHERE site = $1 AND equipment = $2', [user.site, data.equipment],
+      );
+      return { status: 200, body: { code: `V2:${label.token}` } };
+    });
+  }
+
+  @Post('lookup')
+  lookup(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'qr_lookup', null, async (db, user) => {
+      operational(user);
+      const data = await readJson(request);
+      fields(data, 'code');
+      requireInput(typeof data.code === 'string' && data.code.length === 35 && /^V2:[0-9a-f]{32}$/.test(data.code));
+      await requireCatalog(db);
+      const { rows: [equipment] } = await db.query(`SELECT e.id, e.code, e.lifecycle
+        FROM equipment_qr q JOIN equipment e ON (e.site, e.id) = (q.site, q.equipment)
+        WHERE q.token = $1 AND e.site = $2 AND e.lifecycle = 'ACTIVE'
+          AND ${equipmentVisibility('$3', '$4', '$5', true)}
+        FOR SHARE OF e`, [data.code.slice(3), user.site, user.role, user.member, now()]);
+      await ensureSessionCurrent(db, user);
+      requireInput(equipment, 404, 'NOT_FOUND');
+      return { status: 200, body: equipment };
+    });
+  }
 }
 
 @Controller()
@@ -586,12 +642,7 @@ class LocalController {
       if (sessionMode === 'identity') values.push(now());
       const { rows } = await db.query<{ id: string; code: string; lifecycle: string }>(`
         SELECT e.id, e.code, e.lifecycle FROM equipment e WHERE e.site = $1
-          AND ($2::text <> 'OPERATOR' OR EXISTS (
-            SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = $3 AND a.equipment = e.id
-          ) ${temporaryAccess('$3', '$7', false)})
-          AND ($2 <> 'TECH' OR EXISTS (
-            SELECT 1 FROM repair r WHERE r.site = e.site AND r.equipment = e.id AND r.assignee = $3
-          ))
+          AND ${equipmentVisibility('$2', '$3', '$7')}
           AND ($4::text IS NULL OR (e.code, e.id) > ($4, $5::text))
         ORDER BY e.code, e.id LIMIT $6`,
       values);

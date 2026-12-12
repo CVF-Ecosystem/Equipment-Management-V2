@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B5_CATALOG_LOCAL for synthetic C02, C03 preview and C09 before transfer, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
+  "nextAllowedMove": "Prepare B5-C2 C01 and C03-C05 isolated empty-site initialization, preview confirmation and scoped writes under a separate reviewed packet. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

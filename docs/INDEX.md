@@ -30,7 +30,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
 - B5 · Thiết kế danh mục, Excel và QR: `docs/specs/B5_CATALOG.md`
+- B5 · Rà độc lập bản thử danh mục: `docs/reviews/B5/catalog/REVIEW.md`
 - B5 · Thử mã thiết bị, xem trước và tra QR: `docs/work_orders/B5_CATALOG_LOCAL.md`
+- B5 · Thử mã xe, Excel mẫu và ảnh QR: `docs/reviews/B5/catalog/RESULT.md`
 - B5 · Rà thiết kế danh mục: `docs/reviews/B5/CATALOG_PREPARATION.md`
 - B5 · Giới hạn Excel và ảnh QR tự tạo: `docs/decisions/B5_CATALOG_SCOPE.md`
 - B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`

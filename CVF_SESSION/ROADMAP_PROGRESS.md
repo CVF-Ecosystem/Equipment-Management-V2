@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 thử [mã thiết bị, xem trước Excel và tra QR](../docs/work_orders/B5_CATALOG_LOCAL.md). Không mở camera.
+**Việc tiếp theo** — B5-C2 chuẩn bị khởi tạo địa điểm trống và xác nhận nhập danh mục theo quyền quản lý. Chỉ dùng dữ liệu mẫu.
 
 ## Tiến độ
 
@@ -22,7 +22,7 @@
 | B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
-| B5 | B5-C2 | NOT_STARTED | 12/12/2026 [thiết kế C01–C10](../docs/specs/B5_CATALOG.md) đã [rà độc lập](../docs/reviews/B5/CATALOG_PREPARATION.md). Chưa triển khai. Cần chặn mã hiển thị trùng trong cùng nơi trên PostgreSQL. |
+| B5 | B5-C2 | IMPLEMENTED_UNPROVED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Kết quả](../docs/reviews/B5/catalog/RESULT.md) · [Rà độc lập](../docs/reviews/B5/catalog/REVIEW.md). Đã chặn trùng mã theo nơi, xem trước Excel tự tạo và tra ảnh QR trước điều chuyển. Còn khởi tạo từ trống, xác nhận ghi, đổi người, điều chuyển, thanh lý, QR sau chuyển và phục hồi. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
@@ -206,6 +206,12 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · chuẩn bị | Bắt đầu rà gói, giới hạn và phạm vi xử lý trùng mã C02. | Không đổi gói H2. | Rà trước khi giao. |
 | 12/12/2026 | B5-C2 · chuẩn bị | Ghi B5_CATALOG_LOCAL, giới hạn tệp và hai gói QR. Kiểm tra trước giao 6/7, thiếu đánh giá riêng. | Giữ quyền B5-C1, không nhập dữ liệu V1. | Astra rà phạm vi và gói. |
 | 12/12/2026 | B5-C2 · chuẩn bị | Rà 6 mục và tính độc lập, 42 đối chiếu Git đã chuẩn hóa. Đạt 7/7 trước giao. Gói QR dùng lock riêng. | Giữ nguyên B3. | Thử C02, C03 xem trước và C09 trước điều chuyển. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | Giao tại 29ba371. Sol phụ trách SQL, API và kiểm tra C02, Terra giao diện QR, điều phối Excel và tích hợp. | Giữ B3 và B5-C1. | Thử từng lớp, rà độc lập. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | Mẫu Excel giữ mã 001. Mẫu lỗi báo A4 trùng và C4 thiếu nhóm. Kiểm tra C03 đạt, đã sửa cảnh báo định dạng và múi giờ. Gói QR đúng mã băm, qrcode-generator ghi MIT trong mã, không kèm LICENSE riêng. | Không ghi Excel vào DB. | Ghép QR, C02 và thử lại. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | 04d437ede3e1 đạt B3 P01–P07. 6bcc24932e1e đạt C02 và API QR gồm cạnh tranh và hoàn tác. 42e3f9eb8b32 đạt Chrome QR đúng nơi và từ chối khác nơi. | Không thay đổi quyền. | Thử thêm giới hạn PNG, chạy lại B5-C1. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | c062adddf262 chặn ảnh nhỏ, vượt dung lượng, dấu hiệu PNG động. e00dcc35c2e1 thử mở và dừng với terminal mô phỏng. B5-C1 50d4f09ef858, 4ea2e5ee9b57, 8969b9b28f03 đạt. Kiểm tra khi giao 7/7 sau bỏ dòng trống cuối tệp giấy phép. | 8 ánh xạ, 6 khóa, H2 draft.2 24/24. | Astra rà độc lập cây 318d550c. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | 45/45 Python và ví dụ đạt. Astra chạy lại Excel, API 8b0a857a004f, Chrome 6c2f9bc6963b. Phát hiện liên kết tải QR cũ còn hiện khi sửa mã xe. Đã khóa ô khi tạo và bỏ liên kết khi sửa mã. | Giữ T05c. | Thử lại giao diện sau sửa. |
+| 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | Chrome 8852e38c4d15 đạt sau sửa. [Rà độc lập](../docs/reviews/B5/catalog/REVIEW.md) đạt 8/8. Nhận riêng C02, C03 xem trước, C09 trước điều chuyển. | Không thay đổi hợp đồng nguồn. | Nhóm tài sản chuẩn bị C01 và phần ghi C03–C05. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

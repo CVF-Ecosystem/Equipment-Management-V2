@@ -37,13 +37,31 @@ B5 dùng cùng môi trường với B3 và tạo dữ liệu riêng cho mỗi l�
 4. Đăng nhập lại bằng **A-M** để xem phiếu và giao xe **X** cho **A-O2** trong một khoảng thời gian có lý do. Tài khoản **A-D** chỉ quản trị tài khoản của A.
 5. Nhấn Ctrl+C trong PowerShell để dừng. Mỗi lượt dùng mật khẩu mới. Không chia sẻ màn hình chứa mật khẩu.
 
+## Thử danh mục, Excel và QR tại máy
+
+Đợt đầu của [B5-C2](docs/reviews/B5/catalog/RESULT.md) dùng dữ liệu tự tạo. Excel chỉ xem trước trong PowerShell. Mã QR của mỗi lượt chỉ dùng với cơ sở dữ liệu của lượt đó.
+
+### Xem trước năm bảng Excel
+
+1. Với Python 3.13, openpyxl 3.1.5 và et_xmlfile 2.0.0, chạy `python -B tests/b5/catalog_preview.py`. Chương trình tự tạo và đọc một tệp Excel trong bộ nhớ. Mã xe **001** giữ nguyên hai số 0 đầu.
+2. Chạy `python -B tests/b5/catalog_preview.py --case errors`. Bảng **Thiết bị** báo trùng mã ở A4 và thiếu nhóm ở C4. Lệnh trả mã 1 vì mẫu cố ý có lỗi. Cả hai lượt đều không ghi vào danh mục.
+
+### Tra xe bằng ảnh QR
+
+1. Chuẩn bị môi trường B3 ở trên và dừng các lượt thử khác. Trên máy này đã có gói QR. Với bản sao mới, chạy `npm.cmd ci --prefix platform/b3/web/qr --ignore-scripts --no-audit --no-fund` sau khi cài gói B3.
+2. Chạy `python -B tests/b5/catalog.py --only serve`. Mở địa chỉ kết thúc bằng `/qr/index.html` hiện trong PowerShell. Đăng nhập đơn vị **A** với **A-M** và mật khẩu bên cạnh tên đó.
+3. Giữ mã nội bộ **X**, chọn **Tạo ảnh QR**. Liên kết **Tải ảnh PNG** chứa ảnh vừa tạo. Dùng ô **Ảnh QR PNG** để đọc ảnh mẫu. Kết quả đúng là **XN-01**. Ảnh được đọc trong trình duyệt, máy chủ kiểm tra quyền tra cứu.
+4. Đăng xuất, đăng nhập đơn vị **B** bằng **B-M** rồi chọn lại ảnh vừa tạo. Dù B cũng có xe mang mã **XN-01**, ảnh của A không mở hồ sơ xe của B. Nhấn Ctrl+C để dừng.
+
 ## Cấu trúc thư mục chính
 
 ```text
 Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
 ├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
+│   └── web/qr/                 Trang tra cứu và các gói QR độc lập
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
+│   └── b5/                     Tài khoản, mẫu Excel, mã xe và QR
 ├── docs/
 │   ├── specs/                  Mô phỏng, hợp đồng API, lược đồ và ví dụ
 │   ├── decisions/              Quyết định và giới hạn từng đợt thử

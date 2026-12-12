@@ -423,6 +423,20 @@
       "path": "docs/work_orders/B5_CATALOG_LOCAL.md",
       "status": "ACTIVE",
       "description": "B5 · Thử mã thiết bị, xem trước và tra QR"
+    },
+    {
+      "id": "b5-catalog-result",
+      "family": "policy",
+      "path": "docs/reviews/B5/catalog/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thử mã xe, Excel mẫu và ảnh QR"
+    },
+    {
+      "id": "b5-catalog-independent",
+      "family": "policy",
+      "path": "docs/reviews/B5/catalog/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B5 · Rà độc lập bản thử danh mục"
     }
   ]
 }
