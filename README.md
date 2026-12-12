@@ -6,6 +6,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Kiểm tra nháp tạo từ V2 phiên bản cũ
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/legacy_lab.py`. Kho Git trên máy cần có phiên bản `ca23255`.
+2. Chờ dòng `D21-D24 four unique reports, attachments, actors and logs OK`. Bài thử tự tạo bốn nháp bằng giao diện cũ, mở lại bằng bản hiện tại, gửi lại và kiểm tra trường hợp xe đã đổi người.
+
+Hai phiên bản dùng chung trình duyệt và địa chỉ máy chủ thử. Giao diện cũ vẫn ghi **Cần đối soát** cho bản đã xử lý và khóa gửi lại. Xem kết quả trong mục **Đã đối soát** của bản hiện tại. [Chi tiết thử tương thích](docs/reviews/B6/legacy/RESULT.md).
+
 ## Ghi kết quả đối soát nháp
 
 1. Trong bản thử hàng đợi bên dưới, mở một nháp có trạng thái **Cần đối soát**. Kiểm tra xe và nội dung với quản lý rồi chọn **Ghi kết quả đối soát**.

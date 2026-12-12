@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "legacy") {
+  const { runLegacy } = await import("/legacy-probe.js");
+  return runLegacy(accounts);
+ }
  if (accounts.catalogJourney === "resolution") {
   const { runResolution } = await import("/resolution-probe.js");
   return runResolution(accounts);

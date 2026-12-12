@@ -72,6 +72,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Nhật ký, đóng nhiều phiếu và quy tắc gia hạn, bảo dưỡng: `docs/specs/B6_JOURNAL.md`
 - B6 · Thử D21–D24 tại máy: `docs/work_orders/B6_LEGACY_LOCAL.md`
 - B6 · Rà độc lập phạm vi D21–D24: `docs/reviews/B6/legacy/PREPARATION.md`
+- B6 · Kết quả đọc nháp cũ: `docs/reviews/B6/legacy/RESULT.md`
+- B6 · Rà độc lập nháp cũ: `docs/reviews/B6/legacy/REVIEW.md`
 - B6 · Kiểm tra nháp từ phiên bản cũ: `docs/specs/B6_LEGACY.md`
 - B6 · Thử D01–D04 tại máy: `docs/work_orders/B6_OFFLINE_LOCAL.md`
 - B6 · Rà độc lập phạm vi D01–D04: `docs/reviews/B6/offline/PREPARATION.md`

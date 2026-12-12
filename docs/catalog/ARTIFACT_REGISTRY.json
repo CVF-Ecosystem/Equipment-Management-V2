@@ -864,6 +864,20 @@
       "path": "docs/reviews/B6/legacy/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi D21–D24"
+    },
+    {
+      "id": "b6-legacy-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/legacy/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả đọc nháp cũ"
+    },
+    {
+      "id": "b6-legacy-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/legacy/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập nháp cũ"
     }
   ]
 }
