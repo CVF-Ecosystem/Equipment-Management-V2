@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B5_CATALOG_LOCAL for synthetic C02, C03 preview and C09 before transfer, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -561,3 +561,11 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SPEC_AUTHOR → SESSION_SYNC_
 B5-C2 · Design reviewed at 562f1f2 per docs/reviews/B5/CATALOG_PREPARATION.md. C01-C10 unrun. Owner authorized manager import for own site, two-party transfer, completion after all tickets close, project dependencies after review, synthetic Excel and QR only. Existing PostgreSQL accepts duplicate local display codes. No implementation yet.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5-C2 design only. Design intake reviewed at 562f1f2. Commit V2 main. No B5-C2 product acceptance.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5-C2 design only. Resume c5b9786, acknowledge catalog design. Local synthetic only.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5_CATALOG_LOCAL admission review only at c5b9786.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | WORK_ORDER_AUTHOR → ORCHESTRATOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5-C2 design only. Read independent Astra decisions and evidence for 49acae25, six dispositions and independence accepted for precisely C02 C03 preview C09 before transfer. Separate QR lock.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B5_CATALOG_LOCAL for synthetic C02, C03 preview and C09 before transfer, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5-C2 design only. Record reviewed B5_CATALOG_LOCAL dispatch only.

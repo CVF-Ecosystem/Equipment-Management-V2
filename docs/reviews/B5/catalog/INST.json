@@ -1,0 +1,53 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+    "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+    "criteria": [
+      "B5-C2"
+    ]
+  },
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Owner permits generated Excel and QR PNG samples and project-only packages after review. Existing Docker and loopback only. No camera, operational data, V1 workbook, deployment, distribution or workspace update. No activation by this assessment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B5/catalog/independent/pre-dispatch.json",
+    "sha256": "01f33024c5ffa05b150d8869d1f1df83125247ccda0a0dfff62e470d1b7ebe08"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B5_CATALOG_SCOPE.md",
+    "sha256": "c763c7acce16e77024d8669400181112c8f31a6c16f3103469ffc5e7e2d985a2"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B5/catalog/prepared/pre-dispatch.json",
+    "sha256": "747dceaf248f88f25e250272470d23cf4637f9260381c061cccb81d60dee82f6"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/reviews/B5/CATALOG_PREPARATION.md",
+      "sha256": "06ac09e7b2dd140179d27e2ef1296d9157a394380a7d534080110ac577bdd4c4"
+    },
+    {
+      "path": "tests/b3/run.py",
+      "sha256": "51c41df65b727804b142f278fbc2b5b60fa2f6ffc0331cc2d41f74f3a102f158"
+    },
+    {
+      "path": ".github/workflows/b3-clean-linux.yml",
+      "sha256": "9bb860c8dc579b22c2300995757e6307ea6c144435bc53a02c28523d4ba8a90a"
+    },
+    {
+      "path": "platform/b3/package-lock.json",
+      "sha256": "49b8af46dff4718a54cd91d1ad14dd256af6febb75eb3bab6ced0a795094308f"
+    },
+    {
+      "path": "docs/reviews/B3/NPM_INVENTORY.json",
+      "sha256": "b9ae1f7528821cef0a9a2911088b999d03f661e5c46b0fed31f0106548e01d7f"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "decision": "ACCEPTED",
+  "reason": "Public origin and origin/main match pinned 0daaeb87. Both trusted runs passed INST on profile 1.4.0. Operator-local workspace status REPAIR_REQUIRED is deferred. Use pinned core only."
+}

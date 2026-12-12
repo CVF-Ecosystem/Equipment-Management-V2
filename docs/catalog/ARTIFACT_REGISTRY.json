@@ -409,6 +409,20 @@
       "path": "docs/reviews/B5/CATALOG_PREPARATION.md",
       "status": "ACTIVE",
       "description": "B5 · Rà thiết kế danh mục"
+    },
+    {
+      "id": "b5-catalog-scope",
+      "family": "policy",
+      "path": "docs/decisions/B5_CATALOG_SCOPE.md",
+      "status": "ACTIVE",
+      "description": "B5 · Giới hạn Excel và ảnh QR tự tạo"
+    },
+    {
+      "id": "b5-catalog-local",
+      "family": "policy",
+      "path": "docs/work_orders/B5_CATALOG_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thử mã thiết bị, xem trước và tra QR"
     }
   ]
 }

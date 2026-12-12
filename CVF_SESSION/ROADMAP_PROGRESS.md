@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 rà thư viện và giới hạn tệp Excel, ảnh QR mẫu trước khi giao thực hiện. Không mở camera.
+**Việc tiếp theo** — B5-C2 thử [mã thiết bị, xem trước Excel và tra QR](../docs/work_orders/B5_CATALOG_LOCAL.md). Không mở camera.
 
 ## Tiến độ
 
@@ -203,6 +203,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · chuẩn bị | cbc4dd035fc9 trên PostgreSQL 16.14 sau b5.sql nhận A có hai XN-01, B có một. Hoàn tác còn 0 bản ghi thử. Chủ dự án chốt quyền quản lý, chặn khi còn phiếu và cho phép Excel, ảnh QR mẫu, thư viện sau rà soát. | T06, H2 giữ lịch sử tại nơi mở phiếu. | Thiết kế và rà độc lập, chưa nhập dữ liệu. |
 | 12/12/2026 | B5-C2 · chuẩn bị | C01–C10 trong B5_CATALOG.md. Đã bổ sung hủy, từ chối, quay lại nơi cũ và danh sách vai trò mẫu tách khỏi tệp. | 8/8 ánh xạ, 6/6 khóa nguồn và 24/24 H2 draft.2 đạt trên bộ cũ. | Rà thiết kế, chưa chạy C01–C10. |
 | 12/12/2026 | B5-C2 · chuẩn bị | Astra đã rà [thiết kế](../docs/reviews/B5/CATALOG_PREPARATION.md). Không còn vướng ở mức thiết kế. | Không đổi H1–H3. | Chốt thư viện, giới hạn tệp và ảnh trước khi giao thực hiện. |
+| 12/12/2026 | B5-C2 · chuẩn bị | Bắt đầu rà gói, giới hạn và phạm vi xử lý trùng mã C02. | Không đổi gói H2. | Rà trước khi giao. |
+| 12/12/2026 | B5-C2 · chuẩn bị | Ghi B5_CATALOG_LOCAL, giới hạn tệp và hai gói QR. Kiểm tra trước giao 6/7, thiếu đánh giá riêng. | Giữ quyền B5-C1, không nhập dữ liệu V1. | Astra rà phạm vi và gói. |
+| 12/12/2026 | B5-C2 · chuẩn bị | Rà 6 mục và tính độc lập, 42 đối chiếu Git đã chuẩn hóa. Đạt 7/7 trước giao. Gói QR dùng lock riêng. | Giữ nguyên B3. | Thử C02, C03 xem trước và C09 trước điều chuyển. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

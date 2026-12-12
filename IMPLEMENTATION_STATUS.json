@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B5_CATALOG_LOCAL.md",
     "docs/work_orders/B5_LOCAL.md",
     "docs/work_orders/B3_LOCAL.md",
     "docs/work_orders/B4_PREVIEW.md",
@@ -12,7 +13,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
-    "B5-C2 design reviewed only. PostgreSQL permits duplicate display codes in a site at 562f1f2. C01-C10 not run.",
+    "B5-C2 selected subset admitted for isolated tests. PostgreSQL permits duplicate display codes in a site at 562f1f2. C01-C10 not run.",
     "B5-C1 synthetic loopback verified, 64 cells, I01-I10 and G01-G09. Separate client sessions on one PC only. Workspace update deferred by owner.",
     "B5 identity session duration of eight hours is a trial assumption. No production identity, real devices or B5-C2 acceptance.",
     "B3 synthetic React/NestJS/PostgreSQL loopback trial and separate B4 browser preview. No persistent offline drafts. No production identity or release.",
@@ -20,6 +21,7 @@
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/decisions/B5_CATALOG_SCOPE.md", "docs/reviews/B5/catalog/checked/pre-dispatch.json",
     "docs/specs/B5_CATALOG.md", "docs/reviews/B5/CATALOG_PREPARATION.md",
     "docs/reviews/B5/RESULT.md", "docs/reviews/B5/REVIEW.md", "tests/b5/run.py",
     "docs/reviews/B5/recheck/worker-return.json", "docs/reviews/B5/final/reviewer-fast.json",

@@ -12,8 +12,8 @@
     "sourceRoute": "PINNED_CORE"
   },
   "sourcePolicy": "CORE_ONLY",
-  "reviewer": "Independent Sol reviewer (B2_LOCAL) and independent Astra reviewer (B2_PHOTO) and independent Astra reviewer (B4_PREVIEW) and independent Astra reviewer (B3_LOCAL) and independent Astra reviewer (B5_LOCAL)",
-  "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
+  "reviewer": "Independent Sol reviewer (B2_LOCAL) and independent Astra reviewer (B2_PHOTO) and independent Astra reviewer (B4_PREVIEW) and independent Astra reviewer (B3_LOCAL) and independent Astra reviewer (B5_LOCAL) and independent Astra reviewer (B5_CATALOG_LOCAL)",
+  "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
   "actions": [
     {
       "packet": "docs/work_orders/B2_LOCAL.md",
@@ -52,6 +52,13 @@
       "criteria": [
         "B5-C1"
       ]
+    },
+    {
+      "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+      "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+      "criteria": [
+        "B5-C2"
+      ]
     }
   ],
   "supplemental": [
@@ -84,6 +91,10 @@
         {
           "path": "docs/reviews/B5/INDEPENDENCE.json",
           "sha256": "721775916ebd46bd49a07dc8b339a1498ca1b34f74b24627c1a76c66d53b2ce3"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/INDEPENDENCE.json",
+          "sha256": "dafe0be9c1c53686b952f4b6edd3be691f93e71b879b5855cb713feab8aaee7d"
         }
       ]
     }
@@ -92,14 +103,15 @@
     {
       "id": "CVF-DG-INST-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun reproduced PASS. The clean pinned Core matches local origin/main. The Core-only comparison found the same project identity and install inventory, and the saved receipt matches the installed lock's bundle, runner and profile pins. B2_PHOTO: The independent workspace check returned 29/29 including the public remote, clean pinned core at 0daaeb87f48f6599177a0a0b7b35ae61cf378623 and origin/main alignment. Trusted invocation passed INST against profile 1.4.0. B4_PREVIEW: Workspace inspection returned 29/29, including the public kit and clean core at 0daaeb87f48f6599177a0a0b7b35ae61cf378623 matching origin/main. The independent trusted-core invocation used profile 1.4.0 and passed INST. B3_LOCAL: Independent workspace check 29/29. Public remote and kit verified, clean core 0daaeb87f48f6599177a0a0b7b35ae61cf378623 matched origin/main. Both prepared and independent trusted pre-dispatch invocations report INST PASS on profile 1.4.0. B5_LOCAL: Clean pinned core 0daaeb87 matches public origin/main. Trusted profile 1.4.0 INST passed. Workspace status REPAIR_REQUIRED concerns the deferred operator-local profile. Only pinned core used.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS. The clean pinned Core matches local origin/main. The Core-only comparison found the same project identity and install inventory, and the saved receipt matches the installed lock's bundle, runner and profile pins. B2_PHOTO: The independent workspace check returned 29/29 including the public remote, clean pinned core at 0daaeb87f48f6599177a0a0b7b35ae61cf378623 and origin/main alignment. Trusted invocation passed INST against profile 1.4.0. B4_PREVIEW: Workspace inspection returned 29/29, including the public kit and clean core at 0daaeb87f48f6599177a0a0b7b35ae61cf378623 matching origin/main. The independent trusted-core invocation used profile 1.4.0 and passed INST. B3_LOCAL: Independent workspace check 29/29. Public remote and kit verified, clean core 0daaeb87f48f6599177a0a0b7b35ae61cf378623 matched origin/main. Both prepared and independent trusted pre-dispatch invocations report INST PASS on profile 1.4.0. B5_LOCAL: Clean pinned core 0daaeb87 matches public origin/main. Trusted profile 1.4.0 INST passed. Workspace status REPAIR_REQUIRED concerns the deferred operator-local profile. Only pinned core used. B5_CATALOG_LOCAL: Public origin and origin/main match pinned 0daaeb87. Both trusted runs passed INST on profile 1.4.0. Operator-local workspace status REPAIR_REQUIRED is deferred. Use pinned core only.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -107,7 +119,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -146,6 +159,13 @@
           "sha256": "551d5ea185122797e35343ba03eaf482425ccd8401e667445cc4188214daa38c",
           "criteria": [
             "B5-C1"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
           ]
         }
       ],
@@ -178,20 +198,25 @@
         {
           "path": "docs/reviews/B5/INST.json",
           "sha256": "b2ea1bd284b7ab2ac7ef7477eeb367a7f97d0a92d9442202b9136df015d5401a"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/INST.json",
+          "sha256": "18294c272a991a2c5114cdbc6dbb88e13a0f0166200d7a30c6d7585b588e7e2b"
         }
       ]
     },
     {
       "id": "CVF-DG-CONT-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun reproduced PASS. Project memory, state, active handoff and implementation status agree on INTAKE. The handoff assigns independent review for local V2 scope. This work order is a proposed transition and no implementation order is active. B2_PHOTO: Memory, state, handoff and implementation status agree on REVIEW. The authorized next move names the separate synthetic image check. B2_LOCAL remains unchanged and B2_PHOTO awaits dispatch. Independent CONT passed. B4_PREVIEW: State and memory specify REVIEW and the same active handoff. Current handoff and progress log place B4_PREVIEW at assessment only, with B3 still draft. Trusted CONT passed. The missing action remains a blocker before implementation. B3_LOCAL: State and memory agree on REVIEW and the same active handoff. Latest handoff records owner permission and the B3 candidate awaiting review. Progress records the earlier failed attempts. CONT passed. Existing implementation status and index still describe a draft and must reflect any subsequent dispatch. No B3 implementation accepted here. B5_LOCAL: Memory, current state, handoff, status and progress agree on B3 Linux verification and B5 preparation under CS1-CS3. Earlier design references to pending clean host are historical. Record dispatch separately before build.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS. Project memory, state, active handoff and implementation status agree on INTAKE. The handoff assigns independent review for local V2 scope. This work order is a proposed transition and no implementation order is active. B2_PHOTO: Memory, state, handoff and implementation status agree on REVIEW. The authorized next move names the separate synthetic image check. B2_LOCAL remains unchanged and B2_PHOTO awaits dispatch. Independent CONT passed. B4_PREVIEW: State and memory specify REVIEW and the same active handoff. Current handoff and progress log place B4_PREVIEW at assessment only, with B3 still draft. Trusted CONT passed. The missing action remains a blocker before implementation. B3_LOCAL: State and memory agree on REVIEW and the same active handoff. Latest handoff records owner permission and the B3 candidate awaiting review. Progress records the earlier failed attempts. CONT passed. Existing implementation status and index still describe a draft and must reflect any subsequent dispatch. No B3 implementation accepted here. B5_LOCAL: Memory, current state, handoff, status and progress agree on B3 Linux verification and B5 preparation under CS1-CS3. Earlier design references to pending clean host are historical. Record dispatch separately before build. B5_CATALOG_LOCAL: Current state, memory and handoff agree on reviewing catalog limits and package intake before separate dispatch. B5-C1 accepted locally. B5-C2 remains open. Older roadmap NOT_STARTED is the original baseline. No implementation under this review.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -199,7 +224,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -238,6 +264,13 @@
           "sha256": "551d5ea185122797e35343ba03eaf482425ccd8401e667445cc4188214daa38c",
           "criteria": [
             "B5-C1"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
           ]
         }
       ],
@@ -270,20 +303,25 @@
         {
           "path": "docs/reviews/B5/CONT.json",
           "sha256": "ea3aa3006ca353cbee3d4ee5aebebb6a10e2ff385489455554400be4c850f3ee"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/CONT.json",
+          "sha256": "fb8ba67f23725f2b243f32ed930343c1c72c8b1458e2e0c79791950f7b812c78"
         }
       ]
     },
     {
       "id": "CVF-DG-COV-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun checked the roadmap and B2_LOCAL.md and returned PASS. B1-C1/B2-C1/B2-C2 have bounded synthetic cases, file SQLite and loopback HTTP evidence requirements, a 60-minute ceiling and stop conditions. DESIGN.md substantiates independence from B0-C2 and B5-C1. No uploads permits staged-photo metadata and retry fixtures only. The packet grants no B3 acceptance, real identity, external input or deployment. B2_PHOTO: Independent COV passed against the roadmap and both packets. B2-C1 covers atomic storage, restoration and ownership. B2-C2 covers multipart validation, retry conflicts, 24-hour boundaries and rejection without writes. The bounded PNG subset, fixture roles, no deletion and explicit restart checks support local evidence only. Remaining product criteria retain owners and destinations. No full milestone acceptance. B4_PREVIEW: Trusted COV passed. Only B4-C1 is selected with a 90 minute limit. B0_B1_CHECK.md and BOUNDARIES.md support B0-C3 and independent local U1-U5. B0-C2 library rights and B5-C1 identity remain open. A browser prototype cannot establish service integration or product readiness. B3_LOCAL: Only B3-C1 is selected for a bounded 120-minute P01-P07 run. B2-C1 and C2 have independent evidence. B0-C2 package intake supports this local iteration only. B5-C1 remains open under the prior synthetic-session isolation assessment. A clean checkout on the current machine does not alone establish clean-machine acceptance. COV passed on the corrected candidate. B5_LOCAL: Initial COV failure preserved. Prepared and independent checks now pass. B3 Linux b47af7d prerequisite met. B5-C1 alone selected. Require I01-I10, G01-G09, T05c and compatibility including 48 legacy cells, 16 admin cells, two legacy admin refusals, six legacy-role v2 reads and both invalid-session paths. No B5-C2, B6 or product acceptance.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun checked the roadmap and B2_LOCAL.md and returned PASS. B1-C1/B2-C1/B2-C2 have bounded synthetic cases, file SQLite and loopback HTTP evidence requirements, a 60-minute ceiling and stop conditions. DESIGN.md substantiates independence from B0-C2 and B5-C1. No uploads permits staged-photo metadata and retry fixtures only. The packet grants no B3 acceptance, real identity, external input or deployment. B2_PHOTO: Independent COV passed against the roadmap and both packets. B2-C1 covers atomic storage, restoration and ownership. B2-C2 covers multipart validation, retry conflicts, 24-hour boundaries and rejection without writes. The bounded PNG subset, fixture roles, no deletion and explicit restart checks support local evidence only. Remaining product criteria retain owners and destinations. No full milestone acceptance. B4_PREVIEW: Trusted COV passed. Only B4-C1 is selected with a 90 minute limit. B0_B1_CHECK.md and BOUNDARIES.md support B0-C3 and independent local U1-U5. B0-C2 library rights and B5-C1 identity remain open. A browser prototype cannot establish service integration or product readiness. B3_LOCAL: Only B3-C1 is selected for a bounded 120-minute P01-P07 run. B2-C1 and C2 have independent evidence. B0-C2 package intake supports this local iteration only. B5-C1 remains open under the prior synthetic-session isolation assessment. A clean checkout on the current machine does not alone establish clean-machine acceptance. COV passed on the corrected candidate. B5_LOCAL: Initial COV failure preserved. Prepared and independent checks now pass. B3 Linux b47af7d prerequisite met. B5-C1 alone selected. Require I01-I10, G01-G09, T05c and compatibility including 48 legacy cells, 16 admin cells, two legacy admin refusals, six legacy-role v2 reads and both invalid-session paths. No B5-C2, B6 or product acceptance. B5_CATALOG_LOCAL: Only B5-C2 selected. C02 normalized per-site uniqueness including concurrency and rollback, C03 generated CLI preview only, C09 session-authorized lookup before transfer. Verify B3, B5-C1, mappings and H2. Asset team retains empty-site bootstrap, confirmation and writes, rights changes, transfer, retirement, post-transfer QR and restore. No full criterion acceptance.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -291,7 +329,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -330,6 +369,13 @@
           "sha256": "551d5ea185122797e35343ba03eaf482425ccd8401e667445cc4188214daa38c",
           "criteria": [
             "B5-C1"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
           ]
         }
       ],
@@ -362,20 +408,25 @@
         {
           "path": "docs/reviews/B5/COV.json",
           "sha256": "e65107b4713c903f692ad8970f0ac8240f16bc8b3fa13817c66406fc3185d38a"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/COV.json",
+          "sha256": "e4bfb749616f2eef6f2e95d17ba43125f42a0b6b08f52259c344d17cb9a34aef"
         }
       ]
     },
     {
       "id": "CVF-DG-RANGE-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun reproduced PASS for WORKTREE_SCOPE. The project branch has no HEAD. B2_SCOPE.md records the trusted command and explicit B2_LOCAL.md packet. This record supplies the exact packet binding. Git commit, hosted range, and CI proof remain outside scope. B2_PHOTO: Independent RANGE passed on the 126-candidate worktree, no HEAD and no deletions. The explicit packet limits this assessment to synthetic local tests. No committed range or CI claim. B4_PREVIEW: Trusted RANGE reported worktree scope at f538b6bc2f11078b4aac12b7b6c1df9a9c0d3db7, 13 candidates and no deletions. The observed changes cover session records, catalog, B0/B1 evidence and B4 planning and review. No B3 runtime change or B4 worker implementation was present. B3_LOCAL: Trusted RANGE passed at 70386d8ac21016101b927edaec6b53ae412b4d33 with 13 candidates and zero deletions. Inspected V2 working tree covers the B3 packet, project records, local ignore entries, package and interface evidence and prior attempts. Runtime and generated directories are excluded. No operational system changes in this review. B5_LOCAL: After correcting the initial account count the second independent invocation covers nine worktree candidates at c616426 and zero deletions. Scope checked against git status, limited to planning, continuity and review files.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun reproduced PASS for WORKTREE_SCOPE. The project branch has no HEAD. B2_SCOPE.md records the trusted command and explicit B2_LOCAL.md packet. This record supplies the exact packet binding. Git commit, hosted range, and CI proof remain outside scope. B2_PHOTO: Independent RANGE passed on the 126-candidate worktree, no HEAD and no deletions. The explicit packet limits this assessment to synthetic local tests. No committed range or CI claim. B4_PREVIEW: Trusted RANGE reported worktree scope at f538b6bc2f11078b4aac12b7b6c1df9a9c0d3db7, 13 candidates and no deletions. The observed changes cover session records, catalog, B0/B1 evidence and B4 planning and review. No B3 runtime change or B4 worker implementation was present. B3_LOCAL: Trusted RANGE passed at 70386d8ac21016101b927edaec6b53ae412b4d33 with 13 candidates and zero deletions. Inspected V2 working tree covers the B3 packet, project records, local ignore entries, package and interface evidence and prior attempts. Runtime and generated directories are excluded. No operational system changes in this review. B5_LOCAL: After correcting the initial account count the second independent invocation covers nine worktree candidates at c616426 and zero deletions. Scope checked against git status, limited to planning, continuity and review files. B5_CATALOG_LOCAL: Independent run at c5b9786 counted six candidates, zero deletions. Git status showed project continuity, catalog records, packet, scope and receipts. No worker source, dependency install, deployment or V1 edits in this review.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -383,7 +434,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -422,6 +474,13 @@
           "sha256": "551d5ea185122797e35343ba03eaf482425ccd8401e667445cc4188214daa38c",
           "criteria": [
             "B5-C1"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
           ]
         }
       ],
@@ -454,20 +513,25 @@
         {
           "path": "docs/reviews/B5/RANGE.json",
           "sha256": "c4b1148c572cbe2b40176ce5d0bc478be2dd051c40cf82980212834f39175e83"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/RANGE.json",
+          "sha256": "4552ded8b7896d5d2df9343355e03beae3517543057a2a4d12544cd24b077aa7"
         }
       ]
     },
     {
       "id": "CVF-DG-APPL-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun checked work-order status grammar and closeability on B2_LOCAL.md. The packet has a single DISPATCH_READY status and enumerates the allowed path families and control owners. Commit stages in the contract describe future responsibilities. The work order explicitly holds commits. B2_PHOTO: Independent APPL checked both work orders. B2_PHOTO has one DISPATCH_READY status, named responsibility for bounded backend, tests and specification paths and separate review. Commit stages carry no authority to commit. B4_PREVIEW: Trusted APPL passed for the initial B4_PREVIEW packet. U1-U5 cover the role journey, long list, filters, drafts, failure states, keyboard and viewport checks using an existing browser. B4_SCOPE restricts data, temporary paths and network effects. This is an invocation assessment only. B3_LOCAL: B3_LOCAL and B3_SCOPE restrict official packages, ignore install scripts and isolate test and restore. Compared raw lock SHA256 49b8af46dff4718a54cd91d1ad14dd256af6febb75eb3bab6ced0a795094308f against inventory and checked 183 matching paths, versions, registry URLs, integrity fields and install flags. Verified 138 installed versions, 45 absent optional entries, Darwin-only fsevents hook and two local LICENSE texts for missing labels. PACKAGES pins the local PostgreSQL image. No Docker service or license entitlement assertion. Trusted APPL passed. B5_LOCAL: Isolated PostgreSQL copy and per-account generated passwords, no synthetic B3 fallback. Six initial accounts per site confirmed after count correction. Admin restricted to other staff in site with predefined business roles. Test migration preservation, incompatible rollback refusal and session revocation before acceptance.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun checked work-order status grammar and closeability on B2_LOCAL.md. The packet has a single DISPATCH_READY status and enumerates the allowed path families and control owners. Commit stages in the contract describe future responsibilities. The work order explicitly holds commits. B2_PHOTO: Independent APPL checked both work orders. B2_PHOTO has one DISPATCH_READY status, named responsibility for bounded backend, tests and specification paths and separate review. Commit stages carry no authority to commit. B4_PREVIEW: Trusted APPL passed for the initial B4_PREVIEW packet. U1-U5 cover the role journey, long list, filters, drafts, failure states, keyboard and viewport checks using an existing browser. B4_SCOPE restricts data, temporary paths and network effects. This is an invocation assessment only. B3_LOCAL: B3_LOCAL and B3_SCOPE restrict official packages, ignore install scripts and isolate test and restore. Compared raw lock SHA256 49b8af46dff4718a54cd91d1ad14dd256af6febb75eb3bab6ced0a795094308f against inventory and checked 183 matching paths, versions, registry URLs, integrity fields and install flags. Verified 138 installed versions, 45 absent optional entries, Darwin-only fsevents hook and two local LICENSE texts for missing labels. PACKAGES pins the local PostgreSQL image. No Docker service or license entitlement assertion. Trusted APPL passed. B5_LOCAL: Isolated PostgreSQL copy and per-account generated passwords, no synthetic B3 fallback. Six initial accounts per site confirmed after count correction. Admin restricted to other staff in site with predefined business roles. Test migration preservation, incompatible rollback refusal and session revocation before acceptance. B5_CATALOG_LOCAL: Read https://registry.npmjs.org/jsqr/1.4.0 (Apache-2.0) and https://registry.npmjs.org/qrcode-generator/2.0.4 (MIT). Both exact dist.integrity SHA-512 values match scope. Neither declares runtime, peer or optional dependencies or install hooks. Accept for this local trial only. Keep license texts and notices. Verify installed files, lock and integrity before use. Existing Python 3.13.12 distributions openpyxl 3.1.5 and et_xmlfile 2.0.0 report MIT with LICENCE.rst. Preserve et_xmlfile LICENCE.python too. No archive downloaded or installed by reviewer. Scope bounds XLSX to generated subset, 512 KiB packed, 4 MiB expanded, five sheets. Reject unsafe or unexpected members before parsing. Check PNG size and dimensions before decoding. Authenticated lookup only, no uploaded image.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -475,7 +539,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -514,6 +579,13 @@
           "sha256": "551d5ea185122797e35343ba03eaf482425ccd8401e667445cc4188214daa38c",
           "criteria": [
             "B5-C1"
+          ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
           ]
         }
       ],
@@ -546,20 +618,25 @@
         {
           "path": "docs/reviews/B5/APPL.json",
           "sha256": "05fa38afc1d66e6b1a9e3569b642f533c88d5b5223ec99ea40954e92ef516b96"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/APPL.json",
+          "sha256": "8a4809eef1231a72d53e00dfdef63794d120781eb479c4bf6e460247923c7b1c"
         }
       ]
     },
     {
       "id": "CVF-DG-ROUTE-01",
       "owner": "Orchestrator",
-      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication.",
-      "reason": "Independent pre-dispatch rerun checked B2_LOCAL.md and returned PASS. INITIAL matches the first proposed local implementation, after local diagnostics and independent design review. The earlier dependency-error receipt predates dispatch and confers no prior implementation or repair authority. B2_PHOTO: Independent ROUTE passed. This is an INITIAL verification of generated PNG bytes rather than a repair of B2_LOCAL metadata. The 60-minute stop and nonlocal-access stop apply. No expansion into B3. B4_PREVIEW: Trusted ROUTE passed. The packet separates authorization and dispatch continuity from worker tests under docs/specs/B4* and tests/b4, independent interaction review, commit stewardship and continuity. A failed admission or unauthorized effect stops work. B3_LOCAL: The initial packet assigns authorization, admission and continuity before implementation in platform/b3 and tests/b3. Independent review, evidence, commit and closure responsibilities are distinct. The run stops on a failed prerequisite, unauthorized effect or time limit. Trusted ROUTE passed. ACT_ACTION_MISSING remains unresolved. B5_LOCAL: Initial packet bounds platform/b3 and tests/b5 with separate review, commit and continuity duties. Stop on failed prerequisite, authority change or 150 minutes. ACT_ACTION_MISSING remains. No build authorized by this review.",
+      "authority": "Owner request to continue separate V2 development. Local synthetic B1 and B2 only. Owner authorized synthetic local image verification and 24-hour draft and retry windows without automatic deletion. Astra assigned independent B2_PHOTO review in active handoff on 2026-12-12. Owner requested continued roadmap work. B4_PREVIEW only permits the self-authored local B4-C1 prototype after B0-C3. No external assets, API connection, installation or deployment. Owner explicitly authorized B3-C1 synthetic tests using official package downloads, npm and existing Docker at 127.0.0.1. No system installs, migration, release or deployment. B5_LOCAL: owner approved CS1-CS3 and directed roadmap continuation after verified B3. Synthetic local identity only, existing Docker, no real accounts, deployment or external authentication. B5_CATALOG_LOCAL: owner authorized synthetic Excel and QR, project dependencies after independent review. C02, C03 preview, C09 local lookup only, no camera or deployment.",
+      "reason": "Independent pre-dispatch rerun checked B2_LOCAL.md and returned PASS. INITIAL matches the first proposed local implementation, after local diagnostics and independent design review. The earlier dependency-error receipt predates dispatch and confers no prior implementation or repair authority. B2_PHOTO: Independent ROUTE passed. This is an INITIAL verification of generated PNG bytes rather than a repair of B2_LOCAL metadata. The 60-minute stop and nonlocal-access stop apply. No expansion into B3. B4_PREVIEW: Trusted ROUTE passed. The packet separates authorization and dispatch continuity from worker tests under docs/specs/B4* and tests/b4, independent interaction review, commit stewardship and continuity. A failed admission or unauthorized effect stops work. B3_LOCAL: The initial packet assigns authorization, admission and continuity before implementation in platform/b3 and tests/b3. Independent review, evidence, commit and closure responsibilities are distinct. The run stops on a failed prerequisite, unauthorized effect or time limit. Trusted ROUTE passed. ACT_ACTION_MISSING remains unresolved. B5_LOCAL: Initial packet bounds platform/b3 and tests/b5 with separate review, commit and continuity duties. Stop on failed prerequisite, authority change or 150 minutes. ACT_ACTION_MISSING remains. No build authorized by this review. B5_CATALOG_LOCAL: Relays through independent admission, dispatch commit and continuity before worker changes. Confirmed with orchestrator: isolate QR in platform/b3/web/qr with its own manifest, lock and node_modules ignore. Disable install scripts. Build QR separately after B3 via Vite to web-dist. Preserve B3 lock pinned by tests/b3/run.py and Linux workflow. B3 and B5-C1 builds must still work without QR packages. Bound changes to platform/b3 and tests/b5, stop on scope failures or 150 minutes. ACT_ACTION_MISSING remains.",
       "actions": [
         "docs/work_orders/B2_LOCAL.md",
         "docs/work_orders/B2_PHOTO.md",
         "docs/work_orders/B4_PREVIEW.md",
         "docs/work_orders/B3_LOCAL.md",
-        "docs/work_orders/B5_LOCAL.md"
+        "docs/work_orders/B5_LOCAL.md",
+        "docs/work_orders/B5_CATALOG_LOCAL.md"
       ],
       "criteria": [
         "B1-C1",
@@ -567,7 +644,8 @@
         "B2-C2",
         "B4-C1",
         "B3-C1",
-        "B5-C1"
+        "B5-C1",
+        "B5-C2"
       ],
       "actionBindings": [
         {
@@ -607,6 +685,13 @@
           "criteria": [
             "B5-C1"
           ]
+        },
+        {
+          "packet": "docs/work_orders/B5_CATALOG_LOCAL.md",
+          "sha256": "49acae255d6863d9722f29ad7465c96ff785a50bbb71532fd332d6586e49292b",
+          "criteria": [
+            "B5-C2"
+          ]
         }
       ],
       "evidence": {
@@ -638,6 +723,10 @@
         {
           "path": "docs/reviews/B5/ROUTE.json",
           "sha256": "a4a29bfdfb4feee4222bb5f2fc1f43604b99a6992bf683075fac9d09bf487041"
+        },
+        {
+          "path": "docs/reviews/B5/catalog/ROUTE.json",
+          "sha256": "54e18e487d79fdbabb041474e2510c89222f0be5ac672cfa1c2f4f828483bc74"
         }
       ]
     }
