@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 chuẩn bị cấu hình theo nhóm xe và phân hệ, kiểm tra nhập trùng theo lô và đối chiếu nhiều thiết bị. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C2 thử J15–J18 mẫu chu kỳ và nhập theo lô trong hai phiên trên cùng máy. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -282,6 +282,10 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | Phát hiện lịch sử hoàn tất dùng liên kết hiện tại đã trống. Người rà sửa cách lấy mã phiếu từ sự kiện. Thêm ca thay đồng hồ lần hai với chỉ số cao hơn. | Không đổi quyền hoặc định dạng trao đổi. | Kiểm tra lại API và mở lịch sử sau đóng trên Chrome. |
 | 13/12/2026 | B6-C2 | API e4075e8b7a72 đạt thay lần hai. Chrome 5c18cd63a441 đạt hai lần mở trang trước và sau đóng, dòng hoàn tất hiện đúng mã phiếu. | H2 giữ nguyên. | Rà độc lập lần cuối. |
 | 13/12/2026 | B6-C2 | J11–J14 [kết quả](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt tại máy. B6-C1, J01–J10 đạt lại. | H1 chưa đối chiếu lịch, H2 draft.2 24/24, H3 chưa nhận. | Nhóm bảo trì giữ B6-C2 mở cho cấu hình, nhập theo lô và nhiều thiết bị. |
+| 13/12/2026 | B6-C2 | b1e73bd đã đẩy main. Chuẩn bị J15–J18 cấu hình theo nhóm và phân hệ, xem trước, chống nhập trùng và hai phiên độc lập trên máy. | EA-05 V1 vẫn chưa bắt đầu. H1 chưa đối chiếu lịch. | Chốt xử lý lịch cũ và lô có lỗi, giữ quyền B5. |
+| 13/12/2026 | B6-C2 | J15–J18 [mẫu chu kỳ và lô lịch](../docs/specs/B6_BATCH.md) chuẩn bị kiểm tra hai phiên cùng máy. 6/7 trước giao, còn thiếu liên kết đợt mới. | H1–H3 không đổi. | Rà độc lập, bổ sung liên kết B6_CYCLE_LOCAL trong trạng thái thực hiện. |
+| 13/12/2026 | B6-C2 | Chủ dự án xác nhận giữ lịch cũ và không ghi lô có lỗi. J17 tách phiên xem trước 8 giờ khỏi quyền nhận lại kết quả đã ghi trong 24 giờ. Kiểm tra lại 6/7 trước liên kết. | Giữ H2 và quyền B5. | Đối chiếu độc lập trước khi ghi Git. |
+| 13/12/2026 | B6-C2 | J15–J18 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 chưa có quy tắc lịch. | Ghi mã Git rồi thử từng nhánh và đối chiếu dữ liệu. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

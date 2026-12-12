@@ -50,6 +50,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Rà soát độc lập tài khoản tại máy: `docs/reviews/B5/REVIEW.md`
 - B5 · Phạm vi thử danh tính: `docs/decisions/B5_SCOPE.md`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
+- B6 · Thử J15–J18 tại máy: `docs/work_orders/B6_BATCH_LOCAL.md`
+- B6 · Rà độc lập phạm vi J15–J18: `docs/reviews/B6/batch/PREPARATION.md`
+- B6 · Mẫu chu kỳ và nhập lịch theo lô: `docs/specs/B6_BATCH.md`
 - B6 · Thử J11–J14 tại máy: `docs/work_orders/B6_CYCLE_LOCAL.md`
 - B6 · Rà độc lập phạm vi J11–J14: `docs/reviews/B6/cycle/PREPARATION.md`
 - B6 · Kết quả thử lịch bảo dưỡng và đại tu: `docs/reviews/B6/cycle/RESULT.md`

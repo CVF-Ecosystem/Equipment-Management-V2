@@ -1,0 +1,49 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_BATCH_LOCAL.md",
+    "sha256": "e0935c4afe3e978eb977afec04572837bbe142a2d3853205114f6c055aa7387c",
+    "criteria": [
+      "B6-C2"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "J15-J18 local synthetic group templates and batch schedules. Edits apply only to future schedules. Reject whole batch if any row fails, show row errors. No real data, installation, camera, V1 changes, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/batch/independent-session/pre-dispatch.json",
+    "sha256": "b2a0a83133048f64a8b1ec7f7f017fa17f27e68d93748365febd09aaae3dbf61"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_BATCH.md",
+    "sha256": "90fd855d261e35941cc012f86f708b1617eab14bdeb3e0d2174324941131c6bb"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/batch/session/pre-dispatch.json",
+    "sha256": "5b69599802cce1f1247eaa47430a3b32e9803ef4e1f8fd56f0ee830c46ea5b45"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_BATCH.md",
+      "sha256": "90fd855d261e35941cc012f86f708b1617eab14bdeb3e0d2174324941131c6bb"
+    },
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/reviews/B6/cycle/REVIEW.md",
+      "sha256": "6e705535c8c845acc8e4f9c300eca42b746e70b0a1bc492122ed2324800bef2e"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "decision": "ACCEPTED",
+  "reason": "Workers own server SQL/API and React/Chrome, coordinator owns integration within platform/b3 and tests/b5. Commit steward retains commits. Independent review required before acceptance."
+}
