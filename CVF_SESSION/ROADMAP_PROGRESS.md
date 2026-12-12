@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 chuẩn bị đổi người phụ trách, điều chuyển và thanh lý, tra QR sau chuyển và phục hồi trên mẫu.
+**Việc tiếp theo** — B5-C2 thử [đổi người, điều chuyển, thanh lý, QR và phục hồi](../docs/work_orders/B5_LIFE_LOCAL.md) trên mẫu.
 
 ## Tiến độ
 
@@ -221,6 +221,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | B3 682e4f8995d1 P01–P07, B5 71dc2fd343be, 14e019abbac6, ee82d441ecea đạt gồm 64 ô quyền. Python 45, ví dụ 21 và 10, kiểm tra Excel đạt. Bổ sung giới hạn độ dài ô trước chuẩn hóa. | H2 draft.2 24/24, T05c 403/403 rồi 200/409. | Rà xử lý phản hồi bị ngắt khi đọc tổng. |
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | b871e6ba5d8b và 72041747bb25 đạt chống trùng, Excel và QR qua API, Chrome. Astra bổ sung ca ngắt phản hồi số liệu sau khi đã ghi. Kiểm tra khi giao 7/7. | Không sửa hợp đồng V1. | Chạy lại độc lập trên 7b8f8bd. |
 | 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Astra e0a6ced22bc3 và bb869e044cfa đạt cả hai ca mất phản hồi. Rà độc lập 8/8. 5e357cd6089f mở trang, đọc mẫu, đăng nhập và dừng với terminal mô phỏng. | H2 giữ nguyên. | Nhóm tài sản chuẩn bị C06–C08, C09 sau chuyển và C10. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Từ 55d45ad chuẩn bị C06–C10. | Chỉ mẫu V2, đối chiếu H2. | Chốt kiểm tra chuyển, thanh lý, QR và phục hồi. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Đã lập phạm vi vòng đời và phục hồi. Kiểm tra trước giao 6/7, còn đánh giá độc lập. | Nhật ký V1 T04 giữ H2. | Rà lại trước giao. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Đã kiểm tra sáu kết luận và tính độc lập, chạy lại đạt 7/7. | Giữ H1–H3. | Giao thử C06–C10. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

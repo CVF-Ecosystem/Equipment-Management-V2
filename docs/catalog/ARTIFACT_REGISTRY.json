@@ -465,6 +465,20 @@
       "path": "docs/reviews/B5/import/REVIEW.md",
       "status": "ACTIVE",
       "description": "B5 · Rà độc lập xác nhận nhập mẫu"
+    },
+    {
+      "id": "b5-life-scope",
+      "family": "policy",
+      "path": "docs/decisions/B5_LIFE_SCOPE.md",
+      "status": "ACTIVE",
+      "description": "B5 · Quy tắc vòng đời xe và phục hồi"
+    },
+    {
+      "id": "b5-life-local",
+      "family": "policy",
+      "path": "docs/work_orders/B5_LIFE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thử vòng đời xe và phục hồi tại máy"
     }
   ]
 }

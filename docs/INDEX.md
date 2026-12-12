@@ -41,6 +41,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Rà độc lập xác nhận nhập mẫu: `docs/reviews/B5/import/REVIEW.md`
 - B5 · Khởi tạo và ghi danh mục theo quyền: `docs/decisions/B5_IMPORT_SCOPE.md`
 - B5 · Giao tiếp và dữ liệu mẫu: `docs/reviews/B5/INTERFACES.md`
+- B5 · Thử vòng đời xe và phục hồi tại máy: `docs/work_orders/B5_LIFE_LOCAL.md`
+- B5 · Quy tắc vòng đời xe và phục hồi: `docs/decisions/B5_LIFE_SCOPE.md`
 - B5 · Kiểm tra quyền và phiên tại máy: `docs/work_orders/B5_LOCAL.md`
 - B5 · Kết quả tài khoản và giao xe tạm: `docs/reviews/B5/RESULT.md`
 - B5 · Rà soát độc lập tài khoản tại máy: `docs/reviews/B5/REVIEW.md`

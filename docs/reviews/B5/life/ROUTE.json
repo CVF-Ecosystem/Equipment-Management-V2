@@ -1,0 +1,49 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B5_LIFE_LOCAL.md",
+    "sha256": "2c30d63f06fc39d8d7e5cc0c845a083788a5db8fbd5119ab8adb4edb8b85e608",
+    "criteria": [
+      "B5-C2"
+    ]
+  },
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Sending manager proposes transfer, receiving manager confirms. Complete transfer or retirement only without open tickets, retaining history at origin. Synthetic loopback only. Restore to separate disposable Docker target. No new packages, camera, real data, V1, deployment or workspace upgrade. ACT_ACTION_MISSING remains open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B5/life/independent/pre-dispatch.json",
+    "sha256": "e9957f0a2e9dbc02398dd15db0042b8c3ef2bd2bb55ceddaa4133511304edc5b"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B5_LIFE_SCOPE.md",
+    "sha256": "ab8b87578f811f4b970711847121b64468f27605bff809db795266b07cadd88d"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B5/life/prepared/pre-dispatch.json",
+    "sha256": "e1662a449c07068f6fade2d0841063583d47e9c6b52c3b3e13cf1a370fe7adcc"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/decisions/B5_IMPORT_SCOPE.md",
+      "sha256": "4395c5a862d7036bc0519ff5d88c5fa67f0aec9930d88fbc199b7aa213e592c3"
+    },
+    {
+      "path": "docs/reviews/B5/catalog/REVIEW.md",
+      "sha256": "fc0442aec9d9646affbce27bd4c155a098a86f7ee132d1be42d636b5cc477920"
+    },
+    {
+      "path": "docs/reviews/B5/import/REVIEW.md",
+      "sha256": "b00178547a1768099cf5db0cd282bf1d3af02446fb53e0acf43b73afed27af63"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "decision": "ACCEPTED",
+  "reason": "Bounded server, browser and integration work under platform/b3 and tests/b5. Orchestrator owns integration and isolated restore checks. Commit steward owns material commit. Require independent review before accepting results."
+}

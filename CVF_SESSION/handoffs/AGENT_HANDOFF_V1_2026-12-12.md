@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B5-C2 C06-C08 assignment changes, transfer and retirement, C09 after transfer and C10 restore in a separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B5_LIFE_LOCAL C06-C10 on synthetic data, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -604,3 +604,11 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER → SES
 B5_IMPORT_LOCAL · C01 and C03–C05 verified only with generated workbook data on loopback. See docs/reviews/B5/import/RESULT.md and REVIEW.md. Two response interruptions independently tested. C06–C08, post-transfer QR and restore remain. B5-C2 IMPLEMENTED_UNPROVED, no release.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 C06-C08 assignment changes, transfer and retirement, C09 after transfer and C10 restore in a separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Acknowledge d3fd5b5 and Astra review at 7b8f8bd. Accept C01 C03-C05 on generated data only. B5-C2 still open. Core main verified 29/29 after connectivity restored.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 C06-C08 assignment changes, transfer and retirement, C09 after transfer and C10 restore in a separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Resume 55d45ad. Prepare B5-C2 C06-C10 synthetic only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | REVIEWER (Astra, independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked checkpoint none, workspace update PARKED_BY_OPERATOR | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 C06-C08 assignment changes, transfer and retirement, C09 after transfer and C10 restore in a separate reviewed scope. B5_LIFE_LOCAL admission only at 55d45ad. Doctor normal 29/29. No camera, real data or deployment.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | WORK_ORDER_AUTHOR → ORCHESTRATOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 C06-C08 assignment changes, transfer and retirement, C09 after transfer and C10 restore in a separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Read and accepted six independent Astra findings and independence for 2c30d63f C06–10 only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B5_LIFE_LOCAL C06-C10 on synthetic data, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Reviewed dispatch only. Core main verified 29/29.
