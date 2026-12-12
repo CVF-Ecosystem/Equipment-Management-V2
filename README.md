@@ -6,6 +6,18 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử quy trình sửa chữa B6 tại máy
+
+Phần này dùng React, NestJS và PostgreSQL với dữ liệu tự tạo. Chuẩn bị môi trường B3 và các gói Python đọc Excel như hướng dẫn bên dưới. Dừng các bản thử khác trước khi chạy. [Xem kết quả và giới hạn](docs/reviews/B6/RESULT.md).
+
+1. Mở PowerShell ở thư mục V2 và chạy `python -B tests/b5/flow_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/flow/index.html`. Dùng địa điểm **A** và mật khẩu riêng của từng tài khoản được in trong PowerShell.
+2. Đăng nhập bằng **A-NV01**. Chọn xe **001**, nhập mô tả, chọn **Tạo ảnh mẫu** rồi **Gửi báo hỏng**. Đợi xác nhận và đăng xuất.
+3. Đăng nhập bằng **A-M**, chọn phiếu vừa tạo, chọn **A-NV03** rồi **Phân công**. Đăng xuất.
+4. Đăng nhập bằng **A-NV03**, chọn phiếu, nhập nội dung xử lý rồi chọn **Hoàn thành**. Đăng xuất.
+5. Trở lại **A-M**. Xem số phiếu đã hoàn thành, chọn phiếu và mở **Xem lịch sử sửa chữa**. Khi không còn phiếu mở, xe vẫn cần kiểm tra trước khi vận hành. Nhấn Ctrl+C trong PowerShell để dừng.
+
+Nếu mất phản hồi lúc gửi báo hỏng, giữ nguyên trang và chọn **Gửi lại**. Bản thử giữ nội dung trong phiên đang mở. Tải lại trang hoặc đăng xuất sẽ mất bản nháp.
+
 ## Xem thử trong trình duyệt
 
 [Ảnh máy tính](docs/reviews/B4/home-1366.png) · [Ảnh màn hình nhỏ](docs/reviews/B4/home-390.png) · [Kết quả kiểm tra giao diện](docs/reviews/B4/RESULT.md)
@@ -79,9 +91,13 @@ Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfi
 Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
 ├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
-│   └── web/qr/                 Trang tra cứu và các gói QR độc lập
+│   └── web/
+│       ├── flow/               Báo hỏng, phân công, hoàn thành và lịch sử
+│       ├── import/             Xem trước và xác nhận danh mục mẫu
+│       ├── life/               Bàn giao, điều chuyển và thanh lý
+│       └── qr/                 Tra cứu bằng ảnh QR
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
-│   └── b5/                     Tài khoản, mẫu Excel, mã xe và QR
+│   └── b5/                     Tài khoản, Excel, QR, bàn giao và luồng sửa chữa B6
 ├── docs/
 │   ├── specs/                  Mô phỏng, hợp đồng API, lược đồ và ví dụ
 │   ├── decisions/              Quyết định và giới hạn từng đợt thử

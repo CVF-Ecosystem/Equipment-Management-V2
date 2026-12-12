@@ -2,9 +2,9 @@
 
 [Roadmap chi tiết](../docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md) · [Bàn giao](handoffs/AGENT_HANDOFF_V1_2026-12-12.md) · [Thử API](../docs/work_orders/B2_LOCAL.md) · [Thử ảnh](../docs/work_orders/B2_PHOTO.md)
 
-**12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
+**13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C1 thử luồng từ báo hỏng kèm ảnh đến phân công, đóng phiếu, lịch sử và số liệu trên mẫu.
+**Việc tiếp theo** — B6-C2 đối chiếu luật sửa chữa, bảo dưỡng và các ca B1 trước khi mở rộng. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -23,7 +23,7 @@
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
-| B6 | B6-C1 | NOT_STARTED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đã [rà phạm vi](../docs/reviews/B6/PREPARATION.md). Chưa chạy. |
+| B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
@@ -243,6 +243,14 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1 | Rà độc lập đã sửa hai đường dẫn còn trỏ B5. Mã băm theo xuống dòng Windows khác bản Git. Chưa liên kết. | Không đổi H2 | Xác minh lại bản xuống dòng LF trước khi giao. |
 | 13/12/2026 | B6-C1 | Lần liên kết đầu ghi nhầm B6 vào danh sách công cụ bổ sung đang hoãn, kiểm tra chặn. Rà độc lập xác nhận B6 chỉ dùng Core hiện có. | Không đổi H2 | Giữ hoãn nâng cấp, sửa liên kết và chạy lại. |
 | 13/12/2026 | B6-C1 | Đã rà độc lập trên bản LF ca8cb42d, kiểm tra trước giao 7/7. | H2 giữ nguyên | Ghi mã Git trước khi thực hiện F01–F06. |
+| 13/12/2026 | B6-C1 | 8d8749d · 7/7 trước ghi và 8/8 trên khoảng thay đổi, đã đẩy main. Bắt đầu F01–F06. | Giữ T05c | Ghép dịch vụ, giao diện và bộ thử. |
+| 13/12/2026 | B6-C1 | 766050a25324 API F02–F05 đạt. F06 hai phiếu đóng với đúng vai trò, thứ tự và phiên bản, một ảnh khớp SHA-256. | T05c chỉ người được giao đóng một lần | Kiểm tra B3, B5, Chrome và rà độc lập. |
+| 13/12/2026 | B6-C1 | B3 29b4da51c18b P01–P07 đạt. 45/45 Python, 21 ví dụ B1 và 10 ví dụ API đạt. | H2 draft.2 khớp 24/24 | Tiếp tục kiểm tra B5 và giao diện F01–F02. |
+| 13/12/2026 | B6-C1 | Chrome 579b4991d75c F01–F02 390/1200 px đạt. Mất cả hai phản hồi sau ghi, mỗi lần thử lại trả 200. F06 khớp 1 phiếu, 3 sự kiện, 4 khóa, 1 PNG và 1 tác vụ. | T05 không nhân đôi | Rà độc lập. |
+| 13/12/2026 | B6-C1 | B5 98a2b407213d/33e3520ea829/7cff530c7af8 đạt, 64 ô quyền. API danh mục cf5f533d530f, nhập b594215f07f8, vòng đời f21dadfab57f và phục hồi 66711b2f099f đạt. B6 mở thử 9d380420beb7 đạt. | T04–T06 giữ nguyên | Đã giao fe588180 cho Astra sau kiểm tra 7/7. |
+| 13/12/2026 | B6-C1 | B5 Chrome 84b31b02f3f3, 2d8e15f4e332 và 88341f1f8edc đạt. Astra chạy lại B6 API 9fd216e1c3bb và Chrome 07a7cde0b64b đạt. Danh sách và lịch sử chỉ đọc 25 mục. | Không đổi H2 | Mở rộng ca thử đọc trang thứ hai. |
+| 13/12/2026 | B6-C1 | 20f2d9d73bca Chrome đạt luồng ban đầu và đọc đủ 26 xe được giao, 26 phiếu lịch sử. | T05 giữ nguyên | Rà lại thay đổi phân trang. |
+| 13/12/2026 | B6-C1 | Astra rà lại cb345907 sau sửa phân trang. [F01–F06](../docs/reviews/B6/RESULT.md) đạt qua [rà độc lập](../docs/reviews/B6/REVIEW.md). | H2 giữ nguyên 24/24 | B6-C2 đối chiếu luật B1. Chưa phát hành. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

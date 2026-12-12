@@ -1,0 +1,44 @@
+import type { PoolClient } from 'pg';
+import type { User } from './http';
+
+export async function workshopOverview(db: PoolClient, user: User) {
+  // Keep the queue and vehicle counts on the same PostgreSQL statement snapshot.
+  const { rows: [overview] } = await db.query(`
+    WITH photo_counts AS (
+      SELECT repair_id, count(*)::integer AS photos
+      FROM photo WHERE site = $1 AND repair_id IS NOT NULL
+      GROUP BY repair_id
+    ), repair_items AS (
+      SELECT r.id, r.equipment, e.code, r.description, r.assignee, r.state,
+        r.version, r.work, COALESCE(p.photos, 0) AS photos, r.opened_ms
+      FROM repair r
+      JOIN equipment e ON (e.site, e.id) = (r.site, r.equipment)
+      LEFT JOIN photo_counts p ON p.repair_id = r.id
+      WHERE r.site = $1
+        AND ($2::boolean OR (r.assignee = $3 AND e.lifecycle = 'ACTIVE'))
+    ), asset_counts AS (
+      SELECT e.id, e.code, count(r.id)::integer AS open
+      FROM equipment e
+      LEFT JOIN repair r ON (r.site, r.equipment) = (e.site, e.id) AND r.state <> 'CLOSED'
+      WHERE $2 AND e.site = $1 AND e.lifecycle = 'ACTIVE'
+      GROUP BY e.id, e.code
+    )
+    SELECT COALESCE((
+      SELECT jsonb_agg(to_jsonb(i) - 'opened_ms' ORDER BY i.opened_ms DESC, i.id)
+      FROM repair_items i
+    ), '[]'::jsonb) AS items,
+    COALESCE((
+      SELECT jsonb_agg(to_jsonb(a) || jsonb_build_object(
+        'status', CASE WHEN a.open > 0 THEN 'OPEN' ELSE 'CHECK_RELEASE' END
+      ) ORDER BY a.code, a.id)
+      FROM asset_counts a
+    ), '[]'::jsonb) AS assets,
+    COALESCE((
+      SELECT array_agg(m.id ORDER BY m.id)
+      FROM member m
+      JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
+      JOIN account a ON (a.site, a.member) = (m.site, m.id)
+      WHERE $2 AND m.site = $1 AND m.role = 'TECH' AND m.active AND e.active
+    ), ARRAY[]::text[]) AS technicians`, [user.site, user.role === 'MANAGER', user.member]);
+  return overview;
+}

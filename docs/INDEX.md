@@ -52,6 +52,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
 - B6 · Thử luồng sửa chữa trên máy: `docs/work_orders/B6_FLOW_LOCAL.md`
 - B6 · Rà độc lập trước khi thử luồng sửa chữa: `docs/reviews/B6/PREPARATION.md`
+- B6 · Kiểm tra báo hỏng, hoàn thành và lịch sử: `docs/reviews/B6/RESULT.md`
+- B6 · Rà độc lập luồng sửa chữa và phân trang: `docs/reviews/B6/REVIEW.md`
 - B6 · Từ báo hỏng có ảnh đến lịch sử và số liệu: `docs/specs/B6_FLOW.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`

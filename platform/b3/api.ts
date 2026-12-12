@@ -18,6 +18,7 @@ import {
 } from './identity';
 import { confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
+import { workshopOverview } from './workshop';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -485,6 +486,16 @@ async function requireCatalog(db: PoolClient) {
 
 @Controller('v2')
 class IdentityController {
+  @Get('workshop')
+  workshop(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return business(request, reply, 'workshop', async (db, user) => {
+      requireInput(user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
+      noQuery(request);
+      await requireCatalog(db);
+      return { status: 200, body: await workshopOverview(db, user) };
+    }, { identity: true });
+  }
+
   @Get('life')
   life(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request,reply,'life','MANAGER',async (db,user)=>{

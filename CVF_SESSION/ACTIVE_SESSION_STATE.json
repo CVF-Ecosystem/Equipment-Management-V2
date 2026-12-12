@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
+  "nextAllowedMove": "Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

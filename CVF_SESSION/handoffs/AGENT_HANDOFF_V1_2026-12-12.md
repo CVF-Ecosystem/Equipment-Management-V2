@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -640,3 +640,19 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C1 end-to-end repair flow on synthetic loopback after B5-C2 review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. LF binding recheck.
 
 B6_FLOW_LOCAL · B6-C1 after d6a5e00. F01–F06 only, R2, 150 minutes. Independent review PREPARATION.md, pre-dispatch 7/7. No implementation until dispatch SHA acknowledgment. Other criteria owned per packet. No new packages, no deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Acknowledge B6_FLOW_LOCAL 8d8749d15f0b8c4b278d7c98396745f6a85f61a5. Start F01-F06 integration. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | IMPLEMENTATION_WORKER (flow web) | REVIEW with admitted B6_FLOW_LOCAL BUILD | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked checkpoint none; workspace update PARKED_BY_OPERATOR | next: F01-F06 synthetic loopback then independent review | B6_FLOW_LOCAL 8d8749d acknowledged; assigned React flow only. BOOTSTRAP_MIGRATION_PENDING. Doctor PASS 29/29. No camera, real data or deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | IMPLEMENTATION_WORKER (workshop API) | REVIEW with admitted B6_FLOW_LOCAL BUILD | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked checkpoint none; workspace update PARKED_BY_OPERATOR | next: Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review | B6_FLOW_LOCAL dispatch 8d8749d15f0b8c4b278d7c98396745f6a85f61a5 acknowledged; assigned workshop API source only. BOOTSTRAP_MIGRATION_PENDING. Doctor PASS 29/29. No camera, real data or deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. Review staged implementation after 8d8749d.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. Review pagination delta cb345907.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_FLOW_LOCAL F01-F06 on synthetic loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Record F01-F06 and final delta cb345907. Independent page rerun pending. Core main verified 29/29.
+
+B6_FLOW_LOCAL · F01–F06 verified on synthetic loopback after independent review cb345907 and regression B3/B5/H2. See docs/reviews/B6/RESULT.md and REVIEW.md. Scope ends before physical tests, fresh installation, deployment, maintenance expansion and offline durability. B6-C2 rule coverage next.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Reviewed B6-C1 synthetic scope cb345907 accepted subject to commit. No release or upgrade. Core main verified 29/29.

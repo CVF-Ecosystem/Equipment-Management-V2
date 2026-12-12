@@ -514,6 +514,20 @@
       "path": "docs/reviews/B6/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập trước khi thử luồng sửa chữa"
+    },
+    {
+      "id": "b6-flow-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kiểm tra báo hỏng, hoàn thành và lịch sử"
+    },
+    {
+      "id": "b6-flow-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập luồng sửa chữa và phân trang"
     }
   ]
 }
