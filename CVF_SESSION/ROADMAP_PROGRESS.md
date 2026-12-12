@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6 đã thử G01–G08 với hai hồ sơ Chrome trên cùng máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Chuẩn bị thử hai phiên cùng xử lý phiếu và đối soát nháp sau đổi người trên máy. Chưa mở kết nối ngoài máy.
+**Việc tiếp theo** — Thử G09–G12 bằng hai hồ sơ Chrome trên máy. Chưa mở kết nối ngoài máy.
 
 ## Tiến độ
 
@@ -358,6 +358,8 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | 2a8327d đã lưu phạm vi. Lần đồng bộ lặp bị chặn, đã bỏ mục trùng. | Không đổi H2. | Chạy G05–G08. |
 | 13/12/2026 | B6-C2 | G05–G08 b2c682d79c6d đạt. Bốn lượt Chrome, một lần đóng, giữ lịch đại tu. Bàn giao đạt 7/7. | Python 45/45 và H2 24/24. | Chạy lại độc lập. |
 | 13/12/2026 | B6-C2 | G05–G08 [kết quả](../docs/reviews/B6/linked/RESULT.md) và [rà độc lập](../docs/reviews/B6/linked/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị thử tranh chấp xử lý phiếu và đổi người khi có nháp tại máy. |
+| 13/12/2026 | B6-C1/C3 | G09–G12 thử hai phiên xử lý phiếu và nháp sau đổi người. | Không đổi H2 hoặc quyền. | Rà phạm vi tại máy. |
+| 13/12/2026 | B6-C1/C3 | G09–G12 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

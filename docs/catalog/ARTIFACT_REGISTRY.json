@@ -1025,6 +1025,27 @@
       "path": "docs/reviews/B6/linked/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập hai hồ sơ tại máy"
+    },
+    {
+      "id": "b6-conflict-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_CONFLICT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Hai phiên và nháp sau đổi người"
+    },
+    {
+      "id": "b6-conflict-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_CONFLICT_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử G09–G12 tại máy"
+    },
+    {
+      "id": "b6-conflict-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/conflict/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi G09–G12"
     }
   ]
 }

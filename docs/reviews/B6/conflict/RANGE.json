@@ -1,0 +1,62 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_CONFLICT_LOCAL.md",
+    "sha256": "e2c9e1b7370889e57c9d3290b9643a9079f3ac6852bbd3305877bc062231fd1b",
+    "criteria": [
+      "B6-C1",
+      "B6-C3"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "G09-G12 synthetic loopback two-profile Chrome rehearsal only. B7 intake only. No offline login, real data, system-level network changes, camera, V1 changes, installation, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs\\reviews\\B6\\conflict/independent/pre-dispatch.json",
+    "sha256": "0ee35f47e83e7ee578177e985c4cc1c7e9767c3a10a1226a5297c37b6868b167"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_CONFLICT.md",
+    "sha256": "5e77d5247b96a5cab081a62b81cf7c7d9c8a8bc75d0a32fc27c950af9a007551"
+  },
+  "initialReceipt": {
+    "path": "docs\\reviews\\B6\\conflict/prepared/pre-dispatch.json",
+    "sha256": "2321954ab1b3181a7bf800fb61433e2f314c65419bd3b5ee309286fe173dbfc6"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_CONFLICT.md",
+      "sha256": "5e77d5247b96a5cab081a62b81cf7c7d9c8a8bc75d0a32fc27c950af9a007551"
+    },
+    {
+      "path": "docs/specs/B6_DEVICE.md",
+      "sha256": "96a8b8bc9bc688a1e6fc52c247b02533a78eabde011fe8602576840f0d055b3d"
+    },
+    {
+      "path": "docs/specs/B6_LINKED.md",
+      "sha256": "133f8d176331d7ea483c0156115684efb3341c0c92fd260943cd8b2fca492cd8"
+    },
+    {
+      "path": "docs/specs/B6_FLOW.md",
+      "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+    },
+    {
+      "path": "docs/specs/B6_HISTORY.md",
+      "sha256": "3f77bd3071c550ddf2e87dcf9147cf5526a1b1fc0f201c72d8afd28c0a91cb95"
+    },
+    {
+      "path": "docs/specs/B6_RECONNECT.md",
+      "sha256": "61fee93718d24f237ed0961b4850f43e7b84655b453caa4c228e9d44e7572d83"
+    },
+    {
+      "path": "docs/specs/B6_RESOLUTION.md",
+      "sha256": "bb3e223a4b8cd1b5f568549d7e06b7f71dbd6d5102ee15e9637b8c7c910c5eb0"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "decision": "ACCEPTED",
+  "reason": "Independent worktree receipt at 3fbbea8 shows five candidates and no deletions. Only conflict preparation and continuity records observed. Recheck actual range at return."
+}

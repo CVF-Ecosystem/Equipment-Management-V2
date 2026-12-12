@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
   "activeWorkOrders": [
+    "docs/work_orders/B6_CONFLICT_LOCAL.md",
     "docs/work_orders/B6_DEVICE_LOCAL.md",
     "docs/work_orders/B6_LINKED_LOCAL.md",
     "docs/work_orders/B6_HISTORY_LOCAL.md",
@@ -65,6 +66,7 @@
     "docs/reviews/B6/history/returned/worker-return.json", "docs/reviews/B6/history/final/reviewer-fast.json",
     "docs/reviews/B6/device/RESULT.md", "docs/reviews/B6/device/REVIEW.md", "tests/b5/device_lab.py",
     "docs/reviews/B6/device/returned/worker-return.json", "docs/reviews/B6/device/final/reviewer-fast.json",
+    "docs/specs/B6_CONFLICT.md", "docs/reviews/B6/conflict/PREPARATION.md", "docs/reviews/B6/conflict/checked/pre-dispatch.json",
     "docs/specs/B7_CHECKLIST_INPUTS.md", "docs/specs/B6_DEVICE.md", "docs/reviews/B6/device/PREPARATION.md", "docs/reviews/B6/device/checked/pre-dispatch.json",
     "docs/reviews/B6/linked/RESULT.md", "docs/reviews/B6/linked/REVIEW.md", "tests/b5/linked_lab.py",
     "docs/reviews/B6/linked/returned/worker-return.json", "docs/reviews/B6/linked/final/reviewer-fast.json",

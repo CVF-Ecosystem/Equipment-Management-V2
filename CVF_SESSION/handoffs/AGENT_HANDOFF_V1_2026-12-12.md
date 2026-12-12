@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_CONFLICT_LOCAL G09-G12 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -930,3 +930,10 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 B6_LINKED_LOCAL G05-G08 · Reviewed isolated profile rehearsal on one machine only. B7 inputs only. See docs/reviews/B6/linked/RESULT.md and REVIEW.md. B6 physical-device evidence pending. No deployment.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept local G05-G08 only after independent repeat 43d13ec018df and review 8/8. No physical devices. Commit and push main. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C1/C3 local P02/P04 intake and test preparation only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. B6_CONFLICT_LOCAL preparation.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare local B6-C1/C3 concurrent ticket and reassignment draft checks for P02/P04. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Prepare B6_CONFLICT_LOCAL existing synthetic loopback scope only. Require independent evidence before binding. Core main verified 29/29.
+B6_CONFLICT_LOCAL G09-G12 · Preparation only. Two local profiles only. Owner reserves real device and network approval. Concurrent repair and draft reassignment tests only. No implementation evidence yet.
