@@ -17,6 +17,7 @@ import {
   listAccounts, listGrants, login, logout, revokeGrant, validPassword,
 } from './identity';
 import { confirmImport, importStatus, previewImport } from './catalog-import';
+import { change, decide, overview } from './life';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -33,6 +34,7 @@ type Cursor = { scope: string; value: string; id: string };
 
 const cursors = new Map<string, Map<string, Cursor>>();
 let importInstalled = false;
+let lifeInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -99,6 +101,7 @@ function timedAccess(actor: string, time: string, lock: boolean) {
     SELECT 1 FROM catalog_assignment a JOIN employee p ON (p.site, p.id) = (a.site, a.employee)
     WHERE a.site = e.site AND p.member_id = ${actor} AND a.equipment = e.id
       AND a.starts_ms <= ${time}::bigint AND a.ends_ms > ${time}::bigint
+      ${lifeInstalled ? 'AND a.cancelled_ms IS NULL' : ''}
     ${lock ? 'FOR SHARE OF a' : ''}
   )` : '';
   return `OR (e.lifecycle = 'ACTIVE' AND (EXISTS (
@@ -122,11 +125,16 @@ function equipmentVisibility(role: string, actor: string, time: string, lockGran
 }
 
 async function equipmentAccess(db: PoolClient, user: User, equipment: string, activeOnly: boolean, timestamp: number) {
+  if (lifeInstalled) {
+    // Obtain a fresh snapshot of assignments after any concurrent transfer or change.
+    await db.query('SELECT 1 FROM equipment WHERE site=$1 AND id=$2 FOR SHARE',[user.site,equipment]);
+  }
   const values: unknown[] = [user.site, equipment, activeOnly, user.role, user.member];
   if (sessionMode === 'identity') values.push(timestamp);
   const { rowCount } = await db.query(`
     SELECT 1 FROM equipment e WHERE e.site = $1 AND e.id = $2
       AND (NOT $3::boolean OR e.lifecycle = 'ACTIVE')
+      ${lifeInstalled ? "AND (e.lifecycle <> 'RETIRED' OR $4 = 'MANAGER')" : ''}
       AND ($4::text <> 'OPERATOR' OR EXISTS (
         SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = $5 AND a.equipment = e.id
         ${sessionMode === 'identity' ? 'FOR SHARE OF a' : ''}
@@ -477,6 +485,23 @@ async function requireCatalog(db: PoolClient) {
 
 @Controller('v2')
 class IdentityController {
+  @Get('life')
+  life(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request,reply,'life','MANAGER',async (db,user)=>{
+      requireInput(lifeInstalled,404,'NOT_FOUND');
+      return overview(db,user);
+    });
+  }
+
+  @Post('life/:action')
+  modify(@Param('action') action:string,@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request,reply,'life_write','MANAGER',async (db,user)=>{
+      requireInput(lifeInstalled && ['assign','propose','decide'].includes(action),404,'NOT_FOUND');
+      const body=await readJson(request);
+      return action==='decide' ? decide(db,user,body) : change(db,user,body,action==='assign');
+    });
+  }
+
   @Post('login')
   signIn(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return execute(reply, 'login', async () => {
@@ -613,7 +638,8 @@ class IdentityController {
       await requireCatalog(db);
       const { rows: [equipment] } = await db.query(`SELECT e.id, e.code, e.lifecycle
         FROM equipment_qr q JOIN equipment e ON (e.site, e.id) = (q.site, q.equipment)
-        WHERE q.token = $1 AND e.site = $2 AND e.lifecycle = 'ACTIVE'
+          WHERE q.token = $1 AND e.site = $2 AND (e.lifecycle = 'ACTIVE'
+            ${lifeInstalled ? "OR (e.lifecycle='RETIRED' AND $3='MANAGER')" : ''})
           AND ${equipmentVisibility('$3', '$4', '$5', true)}
         FOR SHARE OF e`, [data.code.slice(3), user.site, user.role, user.member, now()]);
       await ensureSessionCurrent(db, user);
@@ -687,12 +713,17 @@ class LocalController {
       const values = [user.site, user.role, user.member, paging.cursor?.value ?? null, paging.cursor?.id ?? null, paging.limit + 1];
       if (sessionMode === 'identity') values.push(now());
       const { rows } = await db.query<{ id: string; code: string; lifecycle: string }>(`
+        -- The original list contract allows 80 characters. Preserve the full label in v2 and QR.
         SELECT e.id, e.code, e.lifecycle FROM equipment e WHERE e.site = $1
+          ${lifeInstalled ? "AND e.lifecycle='ACTIVE'" : ''}
           AND ${equipmentVisibility('$2', '$3', '$7')}
           AND ($4::text IS NULL OR (e.code, e.id) > ($4, $5::text))
         ORDER BY e.code, e.id LIMIT $6`,
       values);
-      return { status: 200, body: page(rows, paging, (row) => row.code) };
+      const result = page(rows, paging, row => row.code);
+      // Save the original sort key in the cursor before projecting the legacy label.
+      const items = result.items.map(row => [...row.code].length > 80 ? { ...row, code: row.id } : row);
+      return { status: 200, body: { ...result, items } };
     });
   }
 
@@ -754,9 +785,10 @@ export async function start() {
   if (sessionMode === 'identity') {
     await initializeAccounts();
     const { rows: [schema] } = await pool.query(
-      "SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed",
+      "SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed, to_regclass('public.life_period') IS NOT NULL AS life",
     );
     importInstalled = schema.installed;
+    lifeInstalled = schema.life;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');

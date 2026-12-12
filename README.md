@@ -41,6 +41,16 @@ B5 dùng cùng môi trường với B3 và tạo dữ liệu riêng cho mỗi l�
 
 Các bản thử dùng dữ liệu tự tạo. Bản [xem trước và tra QR](docs/reviews/B5/catalog/RESULT.md) và bản [xác nhận nhập](docs/reviews/B5/import/RESULT.md) tạo cơ sở dữ liệu riêng. Dừng lượt đang chạy trước khi mở lượt khác. Mã QR chỉ dùng được trong lượt đã tạo mã.
 
+### Bàn giao xe giữa hai địa điểm
+
+1. Dùng môi trường B3 và các gói Python ở phần nhập bên dưới. Chạy `python -B tests/b5/life_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/life/index.html` được in trong PowerShell.
+2. Đăng nhập tại **A** bằng **A-M** và mật khẩu của lượt thử. Chọn **001**, nhập lý do và tài khoản **A-NV02**, rồi chọn **Đổi người phụ trách**.
+3. Nhập lý do mới, điền **B** vào ô địa điểm nhận và chọn **Đề nghị chuyển**. Đăng xuất.
+4. Đăng nhập tại **B** bằng **B-M**. Nhập lý do và mã **B-001** vì B đã có xe **001**. Chọn **Xác nhận nhận xe**. Lịch sử tại A vẫn ở A.
+5. Chọn **B-001**, nhập lý do và chọn **Đề nghị thanh lý**. Nhập lý do xác nhận rồi chọn **Xác nhận thanh lý**. Mở **Lịch sử sửa chữa** để xem các phiếu tại B. Nhấn Ctrl+C ở PowerShell để dừng.
+
+[Kết quả bàn giao và phục hồi](docs/reviews/B5/life/RESULT.md) có hướng dẫn chạy lại tự động với cùng một ảnh QR qua các lần đổi nơi và thanh lý.
+
 ### Xác nhận nhập trên web
 
 Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfile 2.0.0. Chương trình tạo và đọc Excel trong bộ nhớ rồi chuyển năm bảng mẫu sang trang web. Trang này chưa nhận tệp Excel từ máy người dùng.

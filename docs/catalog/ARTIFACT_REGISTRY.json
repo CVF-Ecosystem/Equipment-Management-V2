@@ -479,6 +479,20 @@
       "path": "docs/work_orders/B5_LIFE_LOCAL.md",
       "status": "ACTIVE",
       "description": "B5 · Thử vòng đời xe và phục hồi tại máy"
+    },
+    {
+      "id": "b5-life-result",
+      "family": "policy",
+      "path": "docs/reviews/B5/life/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thử bàn giao xe, thanh lý và phục hồi"
+    },
+    {
+      "id": "b5-life-review",
+      "family": "policy",
+      "path": "docs/reviews/B5/life/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B5 · Rà độc lập vòng đời xe và phục hồi"
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 thử [đổi người, điều chuyển, thanh lý, QR và phục hồi](../docs/work_orders/B5_LIFE_LOCAL.md) trên mẫu.
+**Việc tiếp theo** — B6-C1 chuẩn bị luồng từ báo hỏng kèm ảnh đến phân công, đóng phiếu, lịch sử và số liệu trên mẫu.
 
 ## Tiến độ
 
@@ -22,7 +22,7 @@
 | B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
-| B5 | B5-C2 | IMPLEMENTED_UNPROVED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. Còn C06–C08, QR sau chuyển và phục hồi. |
+| B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
@@ -224,6 +224,19 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Từ 55d45ad chuẩn bị C06–C10. | Chỉ mẫu V2, đối chiếu H2. | Chốt kiểm tra chuyển, thanh lý, QR và phục hồi. |
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Đã lập phạm vi vòng đời và phục hồi. Kiểm tra trước giao 6/7, còn đánh giá độc lập. | Nhật ký V1 T04 giữ H2. | Rà lại trước giao. |
 | 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Đã kiểm tra sáu kết luận và tính độc lập, chạy lại đạt 7/7. | Giữ H1–H3. | Giao thử C06–C10. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Giao tại 19b362b. Sol SQL và API, Terra React và Chrome, điều phối tích hợp và phục hồi. | Chỉ mẫu. | Đối chiếu quyền và lịch sử. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Sol và Terra hết hạn mức trước khi ghi mã. Điều phối tiếp quản hai phần. | Không đổi phạm vi. | Kiểm tra tích hợp và rà độc lập. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | 07c7bc732218 API đạt. Phục hồi 59754b96f014 khớp 28 bảng và SHA-256 ảnh, từ chối phiên cũ. | Chỉ mẫu. | Hoàn thiện Chrome, hồi quy và rà độc lập. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | B5 đăng nhập f05c26eef289, QR ba965b0cebf7/ebbb42a679d6 và nhập c79dd459f92b/40a5d8385d1a đạt. Rà mã thấy thiếu chặn lịch sử TECH sau thanh lý và giới hạn trả mã dài. | T04–T06 cần thử lại | Sửa và thử cạnh tranh, QR Chrome. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | 2d59e4d2725c C06 đạt, C07 dừng vì mã 81 ký tự vượt giới hạn danh sách /v1. | Giữ hợp đồng /v1 | Dùng ID nội bộ cho mã quá dài riêng ở danh sách cũ, giữ mã gốc ở V2. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | 10106a32af4e kiểm tra quyền, mã dài, cạnh tranh đạt. c4050d3e885a khớp 28 bảng và PNG. Chrome 8547bc48b030 chờ quá hạn đọc QR tại nơi cũ. | 45/45, 21 ví dụ, 24/24 H2 đạt | Kiểm tra truyền ảnh giữa các trang. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Chrome fa63d78a0ace đạt ở 375 px khi tạo lại tệp từ đúng các byte PNG gốc. 86752a8ca030 mở /life, đăng nhập, dừng và dọn mẫu đạt. Bàn giao mã 462f2aa6, kiểm tra 7/7. | H2 draft.2 không đổi | Astra rà lại độc lập. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Astra phát hiện mã hiển thị dự phòng làm lệch con trỏ trang. | Không đổi cấu trúc trả về | Tách khóa sắp xếp, thử ba trang mỗi trang một xe. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | Bản 11fb55a7 kiểm tra bàn giao 7/7, rà độc lập 8/8. b4099857fa07 ba trang liên tiếp đúng thứ tự, phục hồi 5e3963ad45f9 khớp 28 bảng và ảnh. | Giữ T04–T06 | Chạy lại B3, B5 và H2 trước khi kết luận C10. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | 11fb55a7 B3 924b076f1dd6 P01–P07 đạt, bốn SHA-256 khi phục hồi. 45/45 Python, 21 ví dụ, 10 ví dụ API đạt. | H2-V1-20261212-01 0.1.0-draft.2 khớp 24/24 | Chờ B5 trên cùng bản. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | B5 c0b812ef8f42 khởi động lại giữ dữ liệu, 893c298890e2 I01–I10, G01–G09 và 64 ô quyền đạt. Chrome 24ee27951708 đạt. | Giữ quyền V2 | Kiểm tra danh mục, nhập và QR sau sửa. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | fa25dcd0524b và 5b0a430e4890 đạt trùng mã, cấp và đọc QR, hết phiên và biên giao tạm. Xem trước năm bảng Excel đạt. | H1–H3 không đổi | Hoàn tất kiểm tra nhập và bàn giao. |
+| 12/12/2026 | B5-C2 · B5_LIFE_LOCAL | a551e6a5dc82 nhập đúng một lần, biên 24 giờ và phân quyền đạt. Chrome nhập 009b66cdf916 và bàn giao c677a3f2bd63 đạt. [C01–C10](../docs/reviews/B5/life/RESULT.md) đủ theo [rà độc lập](../docs/reviews/B5/life/REVIEW.md) trên mẫu. | H2 draft.2 24/24 | B6-C1 chuẩn bị luồng sửa chữa. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
