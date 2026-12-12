@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B6_DEVICE_LOCAL G01-G04 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
+  "nextAllowedMove": "Prepare local B6-C2 multi-profile maintenance checks for planned jobs and linked cycles. No device or private network access until separately authorized. B7-C1 inputs only. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

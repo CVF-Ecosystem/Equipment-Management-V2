@@ -6,6 +6,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử bàn giao phiếu qua hai hồ sơ Chrome
+
+1. Dừng các lượt thử khác. Từ thư mục gốc V2 trên máy thử đã chuẩn bị, chạy `python -B tests/b5/device_lab.py`.
+2. Chờ dòng `G01-G04 two local profiles, one closed repair and one note OK`. Bài thử tự mở lại Chrome bảy lần với hai hồ sơ riêng, dùng xe và ảnh mẫu tại máy.
+
+[Kết quả](docs/reviews/B6/device/RESULT.md) · [Kế hoạch thử điện thoại](docs/specs/B6_DEVICE.md) · [Đầu vào Checklist](docs/specs/B7_CHECKLIST_INPUTS.md)
+
 ## Xem lịch sử xe và thời gian dừng theo phiếu
 
 1. Trong lượt thử sửa chữa bên dưới, đăng nhập bằng **A-M**, mở một phiếu và chọn **Xem lịch sử sửa chữa**.

@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "device") {
+  const { runDevice } = await import("/device-probe.js");
+  return runDevice(accounts);
+ }
  if (accounts.catalogJourney === "history") {
   const { runHistory } = await import("/history-probe.js");
   return runHistory(accounts);

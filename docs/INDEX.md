@@ -67,6 +67,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Lịch bảo dưỡng và đại tu: `docs/specs/B6_CYCLE.md`
 - B6 · Thử G01–G04 tại máy: `docs/work_orders/B6_DEVICE_LOCAL.md`
 - B6 · Rà độc lập phạm vi G01–G04: `docs/reviews/B6/device/PREPARATION.md`
+- B6 · Kết quả hai hồ sơ tại máy: `docs/reviews/B6/device/RESULT.md`
+- B6 · Rà độc lập hai hồ sơ tại máy: `docs/reviews/B6/device/REVIEW.md`
 - B6 · Chuẩn bị thử trên thiết bị riêng: `docs/specs/B6_DEVICE.md`
 - B6 · Thử luồng sửa chữa trên máy: `docs/work_orders/B6_FLOW_LOCAL.md`
 - B6 · Rà độc lập trước khi thử luồng sửa chữa: `docs/reviews/B6/PREPARATION.md`

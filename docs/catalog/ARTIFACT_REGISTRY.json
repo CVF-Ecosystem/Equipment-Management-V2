@@ -976,6 +976,20 @@
       "path": "docs/reviews/B6/device/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi G01–G04"
+    },
+    {
+      "id": "b6-device-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/device/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả hai hồ sơ tại máy"
+    },
+    {
+      "id": "b6-device-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/device/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập hai hồ sơ tại máy"
     }
   ]
 }
