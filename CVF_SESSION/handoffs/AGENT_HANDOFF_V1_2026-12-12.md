@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access.
+- Next allowed move: Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -432,3 +432,23 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW
 SPEC_AUTHOR → ORCHESTRATOR. Local component contracts documented in docs/reviews/B3/INTERFACES.md. Planned roles: Sol for API and SQL, Terra for React, orchestrator for runtime, worker, compose and integration. Astra independent reviewer.
 Orchestrator accepts independent Astra findings for all six B3_LOCAL controls and supplemental independence. Bind the reviewed local smoke test only. No real identity, operational data, deployment or external listeners.
 ORCHESTRATOR → COMMIT_STEWARD. B3_LOCAL admission rechecked 7/7, review scope only, no release.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | COMMIT_STEWARD → IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access. B3_LOCAL acknowledged. Dispatch 4e1017f691a9dc56de40631a9acd5c44dae9f873. B3_LOCAL acknowledged. Runtime, Docker, queue, backup, harness for P01-P07. Sol API and Terra web separate.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → IMPLEMENTATION_WORKER (Terra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | next: Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback; record limitations, no deployment or production access. B3_LOCAL acknowledged; pre-dispatch admitted at 4e1017f. Assigned React web files only. BOOTSTRAP_MIGRATION_PENDING.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER (Sol) | REVIEW with admitted B3_LOCAL BUILD units | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access. B3_LOCAL acknowledged at 4e1017f691a9dc56de40631a9acd5c44dae9f873. Assigned API and schema only under platform/b3. Local doctor 29/29.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access. B3_LOCAL acknowledged. Resume after compaction B3_LOCAL P01-P07 authorized at 4e1017f. Local only.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER (Terra) | REVIEW with admitted B3_LOCAL BUILD | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | next: Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback, record limitations, no deployment or production access. B3_LOCAL acknowledged at 4e1017f. BOOTSTRAP_MIGRATION_PENDING. P03 browser journey and web interface fixes only.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access. B3_LOCAL 4e1017f clean-copy review only.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access. B3_LOCAL acknowledged. P01-P07 local evidence, independent reproduction in progress, no full-machine acceptance.
+
+## B3_LOCAL · 2026-12-12
+
+P01–P07 exercised from Git tree 801fc334 on this PC twice with empty npm caches. [Results](../../docs/reviews/B3/RESULT.md) and [review](../../docs/reviews/B3/REVIEW.md). Independent reviewer repaired role reset and scoped retry keys before reproduction. Docker test resources removed. Retain synthetic logs and backups outside Git under local runtime paths. No deployment. No second clean host, operational identities, or changes to V1. B3-C1 remains IMPLEMENTED_UNPROVED. B5-C1 needs owner choices on accounts, roles and temporary assignments. No B5 implementation dispatch.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Retain B3-C1 as IMPLEMENTED_UNPROVED pending clean host evidence. Prepare B5 identity decisions and clean host verification scope. No deployment, real accounts or production access. B3_LOCAL acknowledged. Local subset reviewed PASS, B3-C1 open on clean-host evidence. Owner standing main commit and push only. No release.

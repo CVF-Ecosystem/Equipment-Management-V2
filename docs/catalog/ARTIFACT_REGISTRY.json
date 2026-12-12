@@ -297,6 +297,20 @@
       "path": "docs/reviews/B3/INTERFACES.md",
       "status": "ACTIVE",
       "description": "B3 · Quy ước tích hợp và phân chia môi trường"
+    },
+    {
+      "id": "b3-local-result",
+      "family": "policy",
+      "path": "docs/reviews/B3/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B3 · Kết quả thử trên bản sao sạch"
+    },
+    {
+      "id": "b3-local-review",
+      "family": "policy",
+      "path": "docs/reviews/B3/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B3 · Đánh giá độc lập nền tảng tại máy"
     }
   ]
 }

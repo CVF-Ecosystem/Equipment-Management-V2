@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+    pull_policy: missing
+    environment:
+      POSTGRES_USER: b3
+      POSTGRES_DB: b3_${B3_ENV:?missing B3_ENV}
+      POSTGRES_PASSWORD: ${B3_DB_PASSWORD:?missing B3_DB_PASSWORD}
+    ports:
+      - "127.0.0.1::5432"
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U b3 -d $$POSTGRES_DB"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+volumes:
+  pg: {}

@@ -2,9 +2,9 @@
 
 [Roadmap chi tiết](../docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md) · [Bàn giao](handoffs/AGENT_HANDOFF_V1_2026-12-12.md) · [Thử API](../docs/work_orders/B2_LOCAL.md) · [Thử ảnh](../docs/work_orders/B2_PHOTO.md)
 
-**12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 chưa chạy. Chưa đủ điều kiện phát hành.
+**12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 đã thử trên hai bản sao sạch cùng máy. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Dựng nền tảng B3 thử cục bộ theo P01–P07. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
+**Việc tiếp theo** — Xác định môi trường máy sạch cho B3 và chốt cách đăng nhập, quyền quản trị, giao xe tạm cho B5. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
 
 ## Tiến độ
 
@@ -19,7 +19,7 @@
 | B1 | B1-C1 | VERIFIED | [Ma trận độc lập V2](../docs/reviews/B0_B1_CHECK.md). [21 ví dụ](../docs/specs/B1_CASES.json) tự dựng. 12/12/2026 T04 giữ cả hai thứ tự xung đột để đối soát. Chưa xác nhận tương thích H1. |
 | B2 | B2-C1 | VERIFIED | [Kết luận](../docs/reviews/B2/READINESS.md). Đã thử trùng mã xe và tài khoản giữa hai đơn vị. [SQLite](../docs/specs/B2_SCHEMA.sql) thử giao dịch, tranh chấp và khôi phục. 12/12/2026 đã thử hoàn nguyên khi ảnh thứ hai thiếu. Gửi đồng thời và mở lại đạt trên mẫu. Đã thử hạn 24 giờ và phục hồi. Hai yêu cầu cùng lấy ảnh còn hạn chỉ tạo một phiếu. Chốt 24 giờ dùng ảnh nháp và gửi lại, không tự xóa. Đã phục hồi 6 ảnh. [Từ điển và chính sách](../docs/specs/B2_DATA_DICTIONARY.md) khớp 10 bảng, 53 trường. Đã thử [6 bảng đối chiếu riêng](../docs/specs/B2_SOURCE_MAPPING.md) với 8 ca. Đạt thêm [6 bài khóa nguồn](../tests/test_h2_keys.py). Cấu hình trong bộ cài còn ở mức thiết kế. |
 | B2 | B2-C2 | VERIFIED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [26 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
-| B3 | B3-C1 | NOT_STARTED | 12/12/2026 chọn [React, NestJS và PostgreSQL](../docs/reviews/B2/READINESS.md) trên máy chủ nội bộ. [7 kịch bản](../docs/specs/B3_PLATFORM.md) và [phạm vi thử](../docs/work_orders/B3_LOCAL.md) đã được rà soát. Chưa nghiệm thu. |
+| B3 | B3-C1 | IMPLEMENTED_UNPROVED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đạt trên máy hiện có. Chưa thử máy mới. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | UNKNOWN | Giới hạn B3 ở phiên giả cô lập. Chưa chốt đăng nhập thật và chính sách phân quyền. |
 | B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
@@ -159,6 +159,13 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Sau chuẩn hóa, 6/7. Còn thiếu đánh giá kích hoạt cho B3_LOCAL. [Danh sách 183 mục](../docs/reviews/B3/NPM_INVENTORY.json) đã gửi Astra. | Không đổi H2. | Rà soát trước giao B3. |
 | 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Astra xác nhận khớp 183/183 mục và tệp giấy phép. Rà độc lập đạt 6/7, chưa có liên kết hành động mới. | H2 giữ nguyên. | Gắn đánh giá đã rà và kiểm tra lại. |
 | 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Kiểm tra trước giao đã đạt [7/7](../docs/reviews/B3/checked/pre-dispatch.json). | Không đổi H1–H3. | Dựng P01–P07 trong môi trường riêng. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Bắt đầu triển khai thử tại mốc 4e1017f. Sol phụ trách API, Terra giao diện, điều phối tích hợp và khôi phục. | Không lấy dữ liệu từ V1. | Dựng P01. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Biên dịch sớm thiếu api.ts, sau khi ghép còn lỗi kiểu ở 183–184 và 454. Web dựng đạt riêng nhưng cần sửa quyền tổng hợp và thứ tự lịch sử. | Không đổi H2 | Sửa trước khi thử P01. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Cây 5f94755c dựng từ bộ nhớ đệm npm trống trên máy hiện có. P01 khởi chạy, P02 chặn 7 cấu hình, P03 Chrome tạo và đóng phiếu có ảnh, P04 403/403 rồi 200/409, P05 đạt tại ba ranh giới 24 giờ. | T05c giữ quyền V2 | Kiểm tra dừng việc và phục hồi. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | P06 khởi động lại còn 5 phiếu, 9 sự kiện, 13 kết quả, 4 ảnh, 3 việc. P07 từ chối thiếu ảnh, phục hồi đủ 4 SHA-256 và ghi riêng thành công. | H2 Python 24/24 draft.2 | Rà soát độc lập trên bản sạch. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Kiểm tra khi bàn giao đạt 7/7, đã bỏ dòng thừa cuối hai tệp. 45/45 kiểm tra Python, mẫu hợp đồng, Ruff và 4 khung B4 đạt. Đọc mã thấy phần đang nhập có thể còn khi đổi vai trò. | Không đổi giao tiếp H1–H3 | Sửa và kiểm tra chuyển đơn vị trước khi lưu. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Cây 801fc334 qua P01–P07 sau sửa, gồm nhập dở A rồi đổi sang B. Lượt 513cf6d10a4b. Chạy riêng --serve mở và dừng được. | H2 draft.2 không đổi | Ghi bằng chứng và kết luận độc lập. |
+| 12/12/2026 | B0-C1/C2, B3-C1, B5-C1 · Chuẩn bị | Độc lập 1fa9e4b934ee đạt bảy ca trên cùng máy. Đã thử mất phản hồi theo từng phiếu. Không còn vùng dữ liệu hoặc máy PostgreSQL thử chạy trong Docker. | H2 Python 24/24. Chưa có bằng chứng chuyển H3 | Giữ B3-C1 mở đến khi có thử trên máy sạch. Chuẩn bị chính sách B5. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

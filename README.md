@@ -16,13 +16,23 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 Chọn **Mất mạng** ở cuối trang để thử giữ nháp. Đổi về **Bình thường** rồi mở lại đúng xe bằng cùng người dùng. Nháp và phiếu chỉ ở trong bộ nhớ của trang. Tải lại sẽ đưa mẫu về ban đầu. Có thể mở [bản mô phỏng B0](docs/specs/B0_PREVIEW.html) để xem riêng bảy tình huống theo từng bước.
 
-Mẫu B4 chưa kết nối API. Bộ thử API chạy riêng bằng Python và SQLite. [Nền tảng dự kiến](docs/specs/B3_PLATFORM.md) dùng React, NestJS và PostgreSQL trên máy chủ nội bộ, hiện chưa có bản cài.
+Mẫu B4 ở trên chạy độc lập. Bộ thử B2 dùng Python và SQLite. Để thử lưu phiếu thật vào PostgreSQL với dữ liệu tự tạo, dùng màn hình B3 dưới đây.
+
+## Thử web kết nối cơ sở dữ liệu tại máy
+
+Đã thử trên Windows với Docker Desktop chạy Linux, Node 24, npm 11 và Python 3.13 có jsonschema. Xem [kết quả và giới hạn](docs/reviews/B3/RESULT.md). Chỉ dùng nội dung tự tạo. Mỗi lần chạy có cơ sở dữ liệu riêng.
+
+1. Mở PowerShell ở thư mục gốc V2. Chạy `npm.cmd ci --prefix platform/b3 --ignore-scripts --no-audit --no-fund` rồi `python -B tests/b3/run.py --serve`.
+2. Mở địa chỉ `http://127.0.0.1:…` in ngay trước dòng hướng dẫn dừng. Ở đơn vị A, dùng vai **Người vận hành**, nhập mô tả cho XN-01, chọn **Tạo ảnh thử** rồi **Gửi báo hỏng**.
+3. Vẫn ở A, đổi sang **Quản lý**, chọn **Phân công xử lý**. Đổi sang **Kỹ thuật viên**, nhập nội dung xử lý và chọn **Hoàn thành phiếu**. Quay lại quản lý để xem số phiếu đã đóng. Đổi sang quản lý B để kiểm tra xe cùng mã có lịch sử riêng.
+4. Nhấn Ctrl+C trong PowerShell để dừng và dọn cơ sở dữ liệu thử. Ảnh mẫu và nhật ký cục bộ còn trong `platform/b3/.runtime/`, được loại khỏi Git.
 
 ## Cấu trúc thư mục chính
 
 ```text
 Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
+├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
 ├── docs/
 │   ├── specs/                  Mô phỏng, hợp đồng API, lược đồ và ví dụ
