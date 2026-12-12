@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access.
+- Next allowed move: Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -551,3 +551,13 @@ CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | IMPLEMENTATION_WORKER → SES
 B5_LOCAL · B5-C1 VERIFIED on synthetic loopback only, see docs/reviews/B5/RESULT.md and REVIEW.md. D1/D2 are separate clients on one PC. No production or physical device claim. CS1-CS3 retained. B5-C2 awaits specification and dispatch.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access. B5-C1 synthetic only. B5_LOCAL acknowledged, accept B5-C1 locally per Astra REVIEW.md, worker-return 7/7, reviewer-fast 8/8. Commit and push V2 main only. Workspace update PARKED_BY_OPERATOR.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access. B5-C1 synthetic only. B5-C2 intake/design only at 562f1f2. B5-C1 accepted. No implementation or new external effects.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER (Astra) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access. B5-C2 design review only at 562f1f2.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SPEC_AUTHOR → SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access. B5-C2 design only. B5-C2 design at 562f1f2. No runtime changes. Workspace update PARKED_BY_OPERATOR.
+
+B5-C2 · Design reviewed at 562f1f2 per docs/reviews/B5/CATALOG_PREPARATION.md. C01-C10 unrun. Owner authorized manager import for own site, two-party transfer, completion after all tickets close, project dependencies after review, synthetic Excel and QR only. Existing PostgreSQL accepts duplicate local display codes. No implementation yet.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | SESSION_SYNC_STEWARD → CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review dependencies and input limits for B5-C2 synthetic catalog, Excel and QR images, then separate dispatch. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B5-C2 design only. Design intake reviewed at 562f1f2. Commit V2 main. No B5-C2 product acceptance.

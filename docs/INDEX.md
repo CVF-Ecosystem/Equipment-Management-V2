@@ -29,6 +29,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
+- B5 · Thiết kế danh mục, Excel và QR: `docs/specs/B5_CATALOG.md`
+- B5 · Rà thiết kế danh mục: `docs/reviews/B5/CATALOG_PREPARATION.md`
 - B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`
 - B5 · Giao tiếp và dữ liệu mẫu: `docs/reviews/B5/INTERFACES.md`
 - B5 · Kiểm tra quyền và phiên tại máy: `docs/work_orders/B5_LOCAL.md`

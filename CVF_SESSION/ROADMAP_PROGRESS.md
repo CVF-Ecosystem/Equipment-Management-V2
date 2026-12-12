@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Chuẩn bị B5-C2 từ đơn vị trống, xem trước nhập Excel và tra cứu QR sau đăng nhập. Chỉ dùng dữ liệu mẫu.
+**Việc tiếp theo** — B5-C2 rà thư viện và giới hạn tệp Excel, ảnh QR mẫu trước khi giao thực hiện. Không mở camera.
 
 ## Tiến độ
 
@@ -22,7 +22,7 @@
 | B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
-| B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
+| B5 | B5-C2 | NOT_STARTED | 12/12/2026 [thiết kế C01–C10](../docs/specs/B5_CATALOG.md) đã [rà độc lập](../docs/reviews/B5/CATALOG_PREPARATION.md). Chưa triển khai. Cần chặn mã hiển thị trùng trong cùng nơi trên PostgreSQL. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
@@ -199,6 +199,10 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C1 · B5_LOCAL | Rà độc lập ghi nhận vai trò lạ và thiếu thử con trỏ riêng D2 sau khi D1 đăng xuất. Astra sửa màn hình và kiểm tra, điều phối thêm ca I02. | Không đổi giao tiếp hoặc quyền. | Kiểm tra lại trên Chrome và API. |
 | 12/12/2026 | B5-C1 · B5_LOCAL | 083371d457b5 chuyển đổi, 761ff4329995 API, a676f355bffd API có I02 bổ sung, f8ed0cea744a Chrome chặn vai trò lạ đều đạt. Kiểm tra sau sửa 7/7. | Hai nơi T05c đúng quyền. | Ghi nhận kết luận độc lập. |
 | 12/12/2026 | B5-C1 · B5_LOCAL | B5-C1 đạt theo [kết quả](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Hai phiên riêng trên một máy. | H2 draft.2 giữ nguyên, chưa thay đổi xuất nhập. | B5-C2 lập phạm vi danh mục, Excel mẫu và QR. |
+| 12/12/2026 | B5-C2 · chuẩn bị | Bắt đầu đối chiếu danh mục, nguồn mẫu, QR và việc bàn giao xe. | Nhật ký V1 H1-V1-20261212-01 ghi thay đổi gia hạn, không nhập dữ liệu thật. | Xác định điều kiện nhập thử và phân quyền. |
+| 12/12/2026 | B5-C2 · chuẩn bị | cbc4dd035fc9 trên PostgreSQL 16.14 sau b5.sql nhận A có hai XN-01, B có một. Hoàn tác còn 0 bản ghi thử. Chủ dự án chốt quyền quản lý, chặn khi còn phiếu và cho phép Excel, ảnh QR mẫu, thư viện sau rà soát. | T06, H2 giữ lịch sử tại nơi mở phiếu. | Thiết kế và rà độc lập, chưa nhập dữ liệu. |
+| 12/12/2026 | B5-C2 · chuẩn bị | C01–C10 trong B5_CATALOG.md. Đã bổ sung hủy, từ chối, quay lại nơi cũ và danh sách vai trò mẫu tách khỏi tệp. | 8/8 ánh xạ, 6/6 khóa nguồn và 24/24 H2 draft.2 đạt trên bộ cũ. | Rà thiết kế, chưa chạy C01–C10. |
+| 12/12/2026 | B5-C2 · chuẩn bị | Astra đã rà [thiết kế](../docs/reviews/B5/CATALOG_PREPARATION.md). Không còn vướng ở mức thiết kế. | Không đổi H1–H3. | Chốt thư viện, giới hạn tệp và ảnh trước khi giao thực hiện. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

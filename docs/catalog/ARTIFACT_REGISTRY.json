@@ -395,6 +395,20 @@
       "path": "docs/reviews/B5/REVIEW.md",
       "status": "ACTIVE",
       "description": "B5 · Rà soát độc lập tài khoản tại máy"
+    },
+    {
+      "id": "b5-catalog",
+      "family": "policy",
+      "path": "docs/specs/B5_CATALOG.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thiết kế danh mục, Excel và QR"
+    },
+    {
+      "id": "b5-catalog-review",
+      "family": "policy",
+      "path": "docs/reviews/B5/CATALOG_PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B5 · Rà thiết kế danh mục"
     }
   ]
 }
