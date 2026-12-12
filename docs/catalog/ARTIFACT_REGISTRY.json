@@ -738,6 +738,27 @@
       "path": "docs/reviews/B6/queue/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập hàng đợi trong luồng sửa chữa"
+    },
+    {
+      "id": "b6-shell-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_SHELL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Mở lại trang sửa chữa khi mất mạng"
+    },
+    {
+      "id": "b6-shell-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_SHELL_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D09–D12 tại máy"
+    },
+    {
+      "id": "b6-shell-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/shell/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D09–D12"
     }
   ]
 }

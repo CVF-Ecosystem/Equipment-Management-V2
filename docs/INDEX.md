@@ -85,6 +85,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả tích hợp hàng đợi: `docs/reviews/B6/queue/RESULT.md`
 - B6 · Rà độc lập hàng đợi trong luồng sửa chữa: `docs/reviews/B6/queue/REVIEW.md`
 - B6 · Hàng đợi trong luồng sửa chữa: `docs/specs/B6_QUEUE.md`
+- B6 · Thử D09–D12 tại máy: `docs/work_orders/B6_SHELL_LOCAL.md`
+- B6 · Rà độc lập phạm vi D09–D12: `docs/reviews/B6/shell/PREPARATION.md`
+- B6 · Mở lại trang sửa chữa khi mất mạng: `docs/specs/B6_SHELL.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

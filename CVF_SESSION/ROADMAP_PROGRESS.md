@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 chuẩn bị thử mở giao diện khi mất mạng. Vẫn cần đăng nhập trực tuyến để mở lại nháp. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 thử D09–D12 mở lại trang khi mất mạng, chỉ đăng nhập khi có mạng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -307,6 +307,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | c1d2e97 đã đẩy main. Bắt đầu D05–D08, giữ trang nháp và máy chủ cũ. | Python 45/45, H2 24/24 trước sửa. | So với luồng cũ và thử mất phản hồi. |
 | 13/12/2026 | B6-C3 | D05–D08 Chrome 04a1ce034bee đạt, 1 phiếu đóng, 1 ảnh, 1 nhật ký, 3 sự kiện. Kiểm tra bàn giao 7/7. | H2 draft.2 khớp 24/24, giữ T05. | Rà độc lập và đối chiếu bằng chứng. |
 | 13/12/2026 | B6-C3 | D05–D08 [kết quả](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị thử giao diện khi mở lại không có mạng, giữ yêu cầu đăng nhập trực tuyến. |
+| 13/12/2026 | B6-C3 | 9b1094f đã đẩy main. Mở D09–D12 thử mở lại trang mất mạng với giao diện tĩnh. | Giữ đăng nhập trực tuyến và T05. | Rà phạm vi cục bộ. |
+| 13/12/2026 | B6-C3 | D09–D12 [phạm vi](../docs/specs/B6_SHELL.md) đạt 6/7 trước giao, chờ liên kết rà độc lập. | Không đổi H1–H3. | Kiểm tra lại trước khi thử. |
+| 13/12/2026 | B6-C3 | D09–D12 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

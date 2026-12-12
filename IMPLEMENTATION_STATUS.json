@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2", "B6-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B6_SHELL_LOCAL.md",
     "docs/work_orders/B6_QUEUE_LOCAL.md",
     "docs/work_orders/B6_OFFLINE_LOCAL.md",
     "docs/work_orders/B6_BATCH_LOCAL.md",
@@ -43,6 +44,7 @@
     "docs/reviews/B6/offline/updated/worker-return.json", "docs/reviews/B6/offline/final/reviewer-fast.json",
     "docs/reviews/B6/queue/RESULT.md", "docs/reviews/B6/queue/REVIEW.md", "tests/b5/queue_lab.py",
     "docs/reviews/B6/queue/returned/worker-return.json", "docs/reviews/B6/queue/final/reviewer-fast.json",
+    "docs/specs/B6_SHELL.md", "docs/reviews/B6/shell/PREPARATION.md", "docs/reviews/B6/shell/checked/pre-dispatch.json",
     "docs/specs/B6_QUEUE.md", "docs/reviews/B6/queue/PREPARATION.md", "docs/reviews/B6/queue/checked/pre-dispatch.json",
     "docs/specs/B6_OFFLINE.md", "docs/reviews/B6/offline/PREPARATION.md", "docs/reviews/B6/offline/checked/pre-dispatch.json",
     "docs/specs/B6_BATCH.md", "docs/reviews/B6/batch/PREPARATION.md", "docs/reviews/B6/batch/checked/pre-dispatch.json",

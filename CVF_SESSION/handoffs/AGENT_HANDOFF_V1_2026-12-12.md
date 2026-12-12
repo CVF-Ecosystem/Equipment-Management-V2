@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B6-C3 local offline startup checks for static pages only. Keep online re-login for drafts and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_SHELL_LOCAL D09-D12 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -781,3 +781,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 B6_QUEUE_LOCAL D05-D08 · Reviewed local integration only. See docs/reviews/B6/queue/RESULT.md and REVIEW.md. Manager and tech retries only in the current page. B6-C3 remains open for offline startup and device tests. No deployment.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 local offline startup checks for static pages only. Keep online re-login for drafts and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept D05-D08 samples only after independent 8/8. Commit push V2 main. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 local offline startup checks for static pages only. Keep online re-login for drafts and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C3 local static offline fallback only. No persistent credentials or offline login. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 local offline startup checks for static pages only. Keep online re-login for drafts and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. B6_SHELL_LOCAL preparation.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 local offline startup checks for static pages only. Keep online re-login for drafts and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Bind independently reviewed D09-D12 local scope only. Core main verified 29/29.
+B6_SHELL_LOCAL D09-D12 · Preparation only. Local static fallback on failed navigation. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_SHELL_LOCAL D09-D12 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Commit D09-D12 reviewed preparation only. Core main verified 29/29.

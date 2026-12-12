@@ -1,0 +1,49 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_SHELL_LOCAL.md",
+    "sha256": "3eb149869cb16ac6d8c74af098771df6144c091d6705ace561954d3d6e1c5176",
+    "criteria": [
+      "B6-C3"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "D09-D12 loopback-only static guidance for a dedicated flow sample in isolated Chrome profile. No offline login, credentials, user data, system-level network changes, SQL, camera, V1 changes, installation, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/shell/independent/pre-dispatch.json",
+    "sha256": "11938fa4c4bd9320a51f2b03117e54f0399e565d0c2e27dc62d7e86d80882130"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_SHELL.md",
+    "sha256": "d444f707611894803924434a77e42160c7772ee90eb6ae4fe0053e1aed83cc76"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/shell/prepared/pre-dispatch.json",
+    "sha256": "524b95742cbf7fc62f738328d88402d275ba2406251e881c35c0e5b447bcd746"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_SHELL.md",
+      "sha256": "d444f707611894803924434a77e42160c7772ee90eb6ae4fe0053e1aed83cc76"
+    },
+    {
+      "path": "docs/specs/B6_OFFLINE.md",
+      "sha256": "aba51198f77497e14147b64354d887cb125e594c471c900465c4b564a4a68d46"
+    },
+    {
+      "path": "docs/specs/B6_QUEUE.md",
+      "sha256": "6f7a645caa7031e245959d0d1ff4668e2a29d433570ae490b13c110b35787dd0"
+    },
+    {
+      "path": "docs/reviews/B6/queue/REVIEW.md",
+      "sha256": "e58c64bfd99bb9c586002eb297c0f62ba9014c7428c3fcdb5ec16b330d4c0b98"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "decision": "ACCEPTED",
+  "reason": "REVIEW 9b1094f permits preparation after D05-D08. Require manual binding, passing rerun and dispatch commit before implementation."
+}
