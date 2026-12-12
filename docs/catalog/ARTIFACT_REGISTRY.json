@@ -353,6 +353,13 @@
       "path": "docs/reviews/B3/LINUX.md",
       "status": "ACTIVE",
       "description": "B3 · Xác minh trên máy Linux mới của GitHub Actions"
+    },
+    {
+      "id": "b3-linux-review",
+      "family": "policy",
+      "path": "docs/reviews/B3/linux/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B3 · Rà soát độc lập kết quả Linux"
     }
   ]
 }

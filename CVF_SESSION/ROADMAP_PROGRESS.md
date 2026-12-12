@@ -2,9 +2,9 @@
 
 [Roadmap chi tiết](../docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md) · [Bàn giao](handoffs/AGENT_HANDOFF_V1_2026-12-12.md) · [Thử API](../docs/work_orders/B2_LOCAL.md) · [Thử ảnh](../docs/work_orders/B2_PHOTO.md)
 
-**12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 đã thử trên hai bản sao sạch cùng máy. Chưa đủ điều kiện phát hành.
+**12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Thử B3 trên [Linux mới](../docs/reviews/B3/LINUX.md) khi ngân sách trả thêm bị chặn. Ba chính sách B5 đã được chốt. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
+**Việc tiếp theo** — Chuẩn bị B5-C1 theo ba chính sách đã chốt, thử với tài khoản giả và giữ nguyên quyền B3. Chưa cấp tài khoản thật hay triển khai.
 
 ## Tiến độ
 
@@ -19,9 +19,9 @@
 | B1 | B1-C1 | VERIFIED | [Ma trận độc lập V2](../docs/reviews/B0_B1_CHECK.md). [21 ví dụ](../docs/specs/B1_CASES.json) tự dựng. 12/12/2026 T04 giữ cả hai thứ tự xung đột để đối soát. Chưa xác nhận tương thích H1. |
 | B2 | B2-C1 | VERIFIED | [Kết luận](../docs/reviews/B2/READINESS.md). Đã thử trùng mã xe và tài khoản giữa hai đơn vị. [SQLite](../docs/specs/B2_SCHEMA.sql) thử giao dịch, tranh chấp và khôi phục. 12/12/2026 đã thử hoàn nguyên khi ảnh thứ hai thiếu. Gửi đồng thời và mở lại đạt trên mẫu. Đã thử hạn 24 giờ và phục hồi. Hai yêu cầu cùng lấy ảnh còn hạn chỉ tạo một phiếu. Chốt 24 giờ dùng ảnh nháp và gửi lại, không tự xóa. Đã phục hồi 6 ảnh. [Từ điển và chính sách](../docs/specs/B2_DATA_DICTIONARY.md) khớp 10 bảng, 53 trường. Đã thử [6 bảng đối chiếu riêng](../docs/specs/B2_SOURCE_MAPPING.md) với 8 ca. Đạt thêm [6 bài khóa nguồn](../tests/test_h2_keys.py). Cấu hình trong bộ cài còn ở mức thiết kế. |
 | B2 | B2-C2 | VERIFIED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [26 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
-| B3 | B3-C1 | IMPLEMENTED_UNPROVED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. Chưa thử máy mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
+| B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
-| B5 | B5-C1 | BLOCKED | 12/12/2026 đã chốt [CS1–CS3](../docs/specs/B5_IDENTITY.md). Tài khoản riêng không cần email, quản trị tài khoản tách khỏi quyền phiếu, giao xe tạm có lý do và tự hết hạn. Chờ B3-C1 trên máy sạch. [Đối chiếu phiên quản trị](../docs/reviews/B5/SESSION_COMPATIBILITY.md). Chưa chạy I01–I10. |
+| B5 | B5-C1 | NOT_STARTED | 12/12/2026 đã chốt [CS1–CS3](../docs/specs/B5_IDENTITY.md). Tài khoản riêng không cần email, quản trị tài khoản tách khỏi quyền phiếu, giao xe tạm có lý do và tự hết hạn. Đã đủ điều kiện chuẩn bị lập trình sau B3. [Đối chiếu phiên quản trị](../docs/reviews/B5/SESSION_COMPATIBILITY.md). Chưa chạy I01–I10. |
 | B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
@@ -183,6 +183,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B3-C1, B5-C1 · 9505284 | Chủ dự án cho phép kiểm tra B3 trên GitHub Actions Linux mới nếu xác minh miễn phí. Chỉ dữ liệu giả, không dùng bí mật dự án, không triển khai. | Không đổi H2 | Xác minh điều kiện chi phí trước khi chạy. |
 | 12/12/2026 | B3-C1, B5-C1 · 9505284 | API công khai trả 404. Qua phiên GitHub đã cấp, xác nhận kho riêng, Actions được bật, ngân sách trả thêm 0 USD có chặn. Không sửa cài đặt. | H2 draft.2 dùng riêng Python | Giới hạn một lượt Linux tiêu chuẩn có kiểm tra lại chi phí. |
 | 12/12/2026 | B3-C1, B5-C1 · 9505284 | YAML, điều kiện đầu vào 7/7, bàn giao 7/7 và rà độc lập cấu hình đạt. | Không thay đổi mã sản phẩm, H2 giữ nguyên | Lưu quy trình rồi kiểm tra lại chi phí và gọi thủ công. |
+| 12/12/2026 | B3-C1, B5-C1 · b47af7d | GitHub nhận lượt 48984304565 sau xác nhận ngân sách 0 USD có chặn. Kiểm tra khi đẩy mã 48984281918 đạt. | H2 chưa kết luận Linux | Đối chiếu kết quả và giới hạn. |
+| 12/12/2026 | B3-C1, B5-C1 · b47af7d | Lượt 48984304565 thành công trong 75 giây, P01–P07 đạt. Đã kiểm tra mã Git, dọn dẹp và số tiền GitHub đang ghi nhận cho Actions của V2 là 0 USD. | H2-V1-20261212-01 draft.2 qua Python 24/24, T05c 403/403 rồi 200/409 | Đối chiếu độc lập trước khi chốt B3-C1. |
+| 12/12/2026 | B3-C1, B5-C1 · b47af7d | B3-C1 VERIFIED sau rà soát độc lập 13 bước, 37 dòng nhật ký, 7 lần từ chối cấu hình. Máy mới Ubuntu 24.04. Chưa thử Windows mới hoặc tài khoản thật. | H2 draft.2 Python 24/24 | Chuẩn bị phạm vi B5-C1 theo CS1–CS3 và I01–I10, giữ quyền hiện có. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

@@ -21,6 +21,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B3 · Phạm vi thử nền tảng tại máy: `docs/work_orders/B3_LOCAL.md`
 - B3 · Quy ước tích hợp và phân chia môi trường: `docs/reviews/B3/INTERFACES.md`
 - B3 · Xác minh trên máy Linux mới của GitHub Actions: `docs/reviews/B3/LINUX.md`
+- B3 · Rà soát độc lập kết quả Linux: `docs/reviews/B3/linux/REVIEW.md`
 - B3 · Kết quả thử trên bản sao sạch: `docs/reviews/B3/RESULT.md`
 - B3 · Đánh giá độc lập nền tảng tại máy: `docs/reviews/B3/REVIEW.md`
 - B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`

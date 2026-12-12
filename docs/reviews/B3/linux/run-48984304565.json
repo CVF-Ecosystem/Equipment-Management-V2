@@ -1,0 +1,112 @@
+{
+  "html_url": "https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/48984304565",
+  "name": "B3 clean Linux verification",
+  "event": "workflow_dispatch",
+  "head_sha": "b47af7d7c100596db9c1bac6e41eee378375dc42",
+  "head_branch": "main",
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "job": {
+    "html_url": "https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/48984304565/job/150664126004",
+    "started_at": "2026-12-12T14:15:16Z",
+    "completed_at": "2026-12-12T14:16:31Z",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "conclusion": "success"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Record host and check isolated inputs",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install isolated dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "P01 through P07",
+      "conclusion": "success"
+    },
+    {
+      "name": "H2 Python draft.2",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify cleanup",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "logExcerpt": [
+    "24.04.5",
+    "B3 source b47af7d7c100596db9c1bac6e41eee378375dc42 runner ubuntu24 20261129.29.1",
+    "v24.22.3",
+    "11.19.1",
+    "Python 3.13.18",
+    "Google Chrome 158.0.8127.88",
+    "Docker version 28.0.4, build b8034c0",
+    "Docker Compose version v2.38.2",
+    "added 137 packages in 3s",
+    "Digest: sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777",
+    "Build OK v24.22.3 49b8af46dff4718a54cd91d1ad14dd256af6febb75eb3bab6ced0a795094308f",
+    "Run e6ce43e08d03",
+    "test 16.14 127.0.0.1:32768",
+    "P01 local startup OK",
+    "Rejected B3_ENV 1",
+    "Rejected B3_FILES 1",
+    "Rejected B3_PORT 1",
+    "Rejected B3_SESSION_MODE 1",
+    "Rejected B3_DB_PORT 1",
+    "Rejected B3_DB_PASSWORD 1",
+    "Rejected B3_FILES 1",
+    "P02 OK",
+    "P03 OK d9609273-a873-479c-b651-ae635329d261 1|3|4|1|1",
+    "P04 OK 403/403 200/409 2|6|7|1|1",
+    "P05 OK -1/0/+1 ms 4|8|11|3|2",
+    "P06 OK d56bcdaeddef4b38afb210a8dc0f42ec 5|9|13|4|3 5|9|13|4|3 ['claimed', 'claimed', 'checked']",
+    "restore 16.14 127.0.0.1:32770",
+    "Rejected PHOTO_MISMATCH 1",
+    "P07 OK 5|9|13|4|3 6|10|14|4|3 4 SHA256",
+    "1bd7711d9aa41d9786009ec99765d86eb0a257242a52cd9190011d8804385f99  platform/b3/.runtime/e6ce43e08d03/backup/files/0dab9e5a9a0a44e08f56b4dca18a2c58.png",
+    "342b92c468dbd573fa6f4ed6e52d0e39937ce8b781d5461bac5daf3f8b80e646  platform/b3/.runtime/e6ce43e08d03/backup/files/171738eb43dc4343b4ec3761b0c1e431.png",
+    "0faa17e62c78f078bce752ef7a39d0f51026c4638a208192d756de678bfed03c  platform/b3/.runtime/e6ce43e08d03/backup/files/4b2ae5cfb0df4322976dd9c13b1970f4.png",
+    "a7daa05c97c55a22d431a02cc46db5e2ead731b23c42c41642df4966235827f5  platform/b3/.runtime/e6ce43e08d03/backup/files/d56bcdaeddef4b38afb210a8dc0f42ec.png",
+    "T05c unassigned HTTP [403, 403] versions [1, 1, 1] closes 0 codes ['ASSIGNEE', 'ASSIGNEE']",
+    "T05c assigned HTTP [200, 409] versions [1, 2, 3, 3] closes 1 codes ['UPDATED', 'STALE']",
+    "Matched: 24 Differences: []",
+    "B3 clean teardown OK"
+  ]
+}
