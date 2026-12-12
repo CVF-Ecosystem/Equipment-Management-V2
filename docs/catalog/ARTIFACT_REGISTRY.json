@@ -437,6 +437,20 @@
       "path": "docs/reviews/B5/catalog/REVIEW.md",
       "status": "ACTIVE",
       "description": "B5 · Rà độc lập bản thử danh mục"
+    },
+    {
+      "id": "b5-import-scope",
+      "family": "policy",
+      "path": "docs/decisions/B5_IMPORT_SCOPE.md",
+      "status": "ACTIVE",
+      "description": "B5 · Khởi tạo và ghi danh mục theo quyền"
+    },
+    {
+      "id": "b5-import-local",
+      "family": "policy",
+      "path": "docs/work_orders/B5_IMPORT_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B5 · Thử xác nhận nhập tại máy"
     }
   ]
 }

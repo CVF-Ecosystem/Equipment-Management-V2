@@ -1,0 +1,45 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B5_IMPORT_LOCAL.md",
+    "sha256": "3c0030db4e8c5fbce4e9e6b89d8b5370271e92b877e1f13df84d9c44b3fb5ba3",
+    "criteria": [
+      "B5-C2"
+    ]
+  },
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Manager import only for the assigned site using generated Excel samples, existing local Docker and loopback. No new packages, camera, real data, V1 workbook, deployment or workspace upgrade. ACT_ACTION_MISSING remains open. This assessment grants no activation.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B5/import/independent/pre-dispatch.json",
+    "sha256": "656c6dfa30e9cf62be00ae000dbeba6e000efe70f2d436b0e027fe88b4881b87"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B5_IMPORT_SCOPE.md",
+    "sha256": "4395c5a862d7036bc0519ff5d88c5fa67f0aec9930d88fbc199b7aa213e592c3"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B5/import/prepared/pre-dispatch.json",
+    "sha256": "cf07501520dc0218ec8ea5149b94210d7dc78d43661312ff34b837fb34bfe70b"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/decisions/B5_CATALOG_SCOPE.md",
+      "sha256": "c763c7acce16e77024d8669400181112c8f31a6c16f3103469ffc5e7e2d985a2"
+    },
+    {
+      "path": "docs/reviews/B5/catalog/REVIEW.md",
+      "sha256": "fc0442aec9d9646affbce27bd4c155a098a86f7ee132d1be42d636b5cc477920"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "decision": "ACCEPTED",
+  "reason": "Pinned Core 0daaeb87 matches public remote tracking main. Normal doctor passed 29/29. Independent trusted run used profile 1.4.0. No hosted or runtime AI claim."
+}

@@ -49,7 +49,7 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Prepare B5-C2 C01 and C03-C05 isolated empty-site initialization, preview confirmation and scoped writes under a separate reviewed packet. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Run B5_IMPORT_LOCAL C01 and C03-C05 synthetic import, then independent review. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 

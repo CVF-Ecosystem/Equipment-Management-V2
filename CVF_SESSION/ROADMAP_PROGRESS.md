@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — B5-C2 chuẩn bị khởi tạo địa điểm trống và xác nhận nhập danh mục theo quyền quản lý. Chỉ dùng dữ liệu mẫu.
+**Việc tiếp theo** — B5-C2 thử [khởi tạo địa điểm trống và xác nhận nhập](../docs/work_orders/B5_IMPORT_LOCAL.md) theo quyền quản lý. Chỉ dùng dữ liệu mẫu.
 
 ## Tiến độ
 
@@ -212,6 +212,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | c062adddf262 chặn ảnh nhỏ, vượt dung lượng, dấu hiệu PNG động. e00dcc35c2e1 thử mở và dừng với terminal mô phỏng. B5-C1 50d4f09ef858, 4ea2e5ee9b57, 8969b9b28f03 đạt. Kiểm tra khi giao 7/7 sau bỏ dòng trống cuối tệp giấy phép. | 8 ánh xạ, 6 khóa, H2 draft.2 24/24. | Astra rà độc lập cây 318d550c. |
 | 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | 45/45 Python và ví dụ đạt. Astra chạy lại Excel, API 8b0a857a004f, Chrome 6c2f9bc6963b. Phát hiện liên kết tải QR cũ còn hiện khi sửa mã xe. Đã khóa ô khi tạo và bỏ liên kết khi sửa mã. | Giữ T05c. | Thử lại giao diện sau sửa. |
 | 12/12/2026 | B5-C2 · B5_CATALOG_LOCAL | Chrome 8852e38c4d15 đạt sau sửa. [Rà độc lập](../docs/reviews/B5/catalog/REVIEW.md) đạt 8/8. Nhận riêng C02, C03 xem trước, C09 trước điều chuyển. | Không thay đổi hợp đồng nguồn. | Nhóm tài sản chuẩn bị C01 và phần ghi C03–C05. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Từ 0403f1d, chuẩn bị địa điểm trống và xác nhận nhập theo quyền quản lý. Git 403, đã kiểm tra Core qua GitHub. | Mẫu tại máy. | Rà giới hạn, chưa ghi dữ liệu. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Git đã kết nối lại, kiểm tra chuẩn 29/29. Trước giao đạt 6/7, còn thiếu đánh giá riêng phạm vi nhập. | V2 main 0403f1d. | Rà độc lập trước khi thực hiện. |
+| 12/12/2026 | B5-C2 · B5_IMPORT_LOCAL | Astra rà độc lập 6/7, đã đối chiếu và kiểm tra lại đạt 7/7. | Không đổi hợp đồng. | Giao C01, C03–C05. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

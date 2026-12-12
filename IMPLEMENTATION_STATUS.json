@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B5_IMPORT_LOCAL.md",
     "docs/work_orders/B5_CATALOG_LOCAL.md",
     "docs/work_orders/B5_LOCAL.md",
     "docs/work_orders/B3_LOCAL.md",
@@ -23,6 +24,7 @@
   "evidence": [
     "docs/reviews/B5/catalog/RESULT.md", "docs/reviews/B5/catalog/REVIEW.md", "tests/b5/catalog.py",
     "docs/reviews/B5/catalog/returned/worker-return.json", "docs/reviews/B5/catalog/final/reviewer-fast.json",
+    "docs/decisions/B5_IMPORT_SCOPE.md", "docs/reviews/B5/import/checked/pre-dispatch.json",
     "docs/decisions/B5_CATALOG_SCOPE.md", "docs/reviews/B5/catalog/checked/pre-dispatch.json",
     "docs/specs/B5_CATALOG.md", "docs/reviews/B5/CATALOG_PREPARATION.md",
     "docs/reviews/B5/RESULT.md", "docs/reviews/B5/REVIEW.md", "tests/b5/run.py",

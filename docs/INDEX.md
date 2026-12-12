@@ -36,6 +36,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Rà thiết kế danh mục: `docs/reviews/B5/CATALOG_PREPARATION.md`
 - B5 · Giới hạn Excel và ảnh QR tự tạo: `docs/decisions/B5_CATALOG_SCOPE.md`
 - B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`
+- B5 · Thử xác nhận nhập tại máy: `docs/work_orders/B5_IMPORT_LOCAL.md`
+- B5 · Khởi tạo và ghi danh mục theo quyền: `docs/decisions/B5_IMPORT_SCOPE.md`
 - B5 · Giao tiếp và dữ liệu mẫu: `docs/reviews/B5/INTERFACES.md`
 - B5 · Kiểm tra quyền và phiên tại máy: `docs/work_orders/B5_LOCAL.md`
 - B5 · Kết quả tài khoản và giao xe tạm: `docs/reviews/B5/RESULT.md`
