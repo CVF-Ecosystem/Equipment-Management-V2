@@ -598,6 +598,27 @@
       "path": "docs/reviews/B6/plan/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập thay đổi kế hoạch"
+    },
+    {
+      "id": "b6-cycle-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_CYCLE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Lịch bảo dưỡng và đại tu"
+    },
+    {
+      "id": "b6-cycle-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_CYCLE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử J11–J14 tại máy"
+    },
+    {
+      "id": "b6-cycle-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/cycle/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi J11–J14"
     }
   ]
 }

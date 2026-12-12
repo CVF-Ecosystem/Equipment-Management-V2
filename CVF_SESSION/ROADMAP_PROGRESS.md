@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 chuẩn bị lịch bảo dưỡng, đại tu và điều chỉnh chu kỳ. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C2 thử J11–J14 lịch bảo dưỡng, đại tu và điều chỉnh chu kỳ trên mẫu. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -273,6 +273,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | Rà độc lập yêu cầu sửa nhãn hạn khi chuyển loại và kết thúc phiên đăng nhập sai vai trò. | Không đổi quyền hay định dạng. | Người rà sửa tại chỗ và chạy lại Chrome. |
 | 13/12/2026 | B6-C2 | Chrome 4254d2f0cf02 xác nhận phiên bị từ chối không còn dùng được. 048a99cae665 kiểm tra nhãn hạn ban đầu và chặn chuyển loại khi thiếu hạn. | H1–H3 không đổi. | Đối chiếu kết quả độc lập trước khi ghi Git. |
 | 13/12/2026 | B6-C2 | J07–J10 [kết quả](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt sau sửa hướng dẫn nhập hạn và kết thúc phiên sai vai trò. B6-C1, J01–J06 đạt lại. | H1 phần gia hạn 1.0.0, H2 draft.2 khớp 24/24, H3 chưa đối chiếu. | Nhóm bảo trì chuẩn bị lịch định kỳ, B6-C2 còn mở. |
+| 13/12/2026 | B6-C2 | bce37ab đã đẩy main. Chuẩn bị J11–J14 lưu lịch theo xe, phân hệ, bảo dưỡng và đại tu, chống trùng, xác nhận đồng hồ. | V1 EA-05 còn mở, H1 chưa có quy tắc lịch, H2 và H3 không đổi. | Đối chiếu quyết định trước khi giao. |
+| 13/12/2026 | B6-C2 | J11–J14 [quy tắc](../docs/specs/B6_CYCLE.md) ghi ba quyết định của chủ dự án. Kiểm tra trước giao 6/7 do chưa liên kết phạm vi mới. | Không đổi H1–H3. | Chờ rà độc lập và kiểm tra lại trước khi làm mã. |
+| 13/12/2026 | B6-C2 | J11–J14 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 chưa có quy tắc lịch. | Ghi mã Git rồi thử từng nhánh và đối chiếu dữ liệu. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

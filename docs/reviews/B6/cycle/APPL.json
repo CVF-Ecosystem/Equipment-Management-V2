@@ -1,0 +1,49 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_CYCLE_LOCAL.md",
+    "sha256": "b11e008e57e24a586205ac7c4bb3198bfc8aebc8c907b0e16723b372e6594d3b",
+    "criteria": [
+      "B6-C2"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "J11-J14 local synthetic maintenance and overhaul only. One cycle per site, equipment, subsystem and kind. Manager confirms elapsed and current reading with reason. No real data, installation, camera, V1 changes, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/cycle/independent-recheck/pre-dispatch.json",
+    "sha256": "5074f0e715c152bcbbd1b16dac065eb1bc20d5cf65f062635b5e05aa348ee3a4"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_CYCLE.md",
+    "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/cycle/rechecked/pre-dispatch.json",
+    "sha256": "f7629d2f69fa5172e80e4e3f246721135f8477a8724d673148de44b61cf0ba4f"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/specs/B6_JOURNAL.md",
+      "sha256": "2b1800f40d4c2d801a97ea3ed11c67e75ea7f46e746cc83870e441065c3ee9eb"
+    },
+    {
+      "path": "docs/specs/B6_PLAN.md",
+      "sha256": "f3513aed5efeea9ee54d76ec9a9f2a7679eb1c00738c7e67bf15656bc07b7b5b"
+    },
+    {
+      "path": "docs/reviews/B6/plan/REVIEW.md",
+      "sha256": "956b5401b95691529b0fd9f440cdcceae281a5a3f86871a542853075e42c9a46"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-APPL-01",
+  "decision": "ACCEPTED",
+  "reason": "J11 key excludes job description. Test simultaneous normalized duplicates and independent overhaul. J12 preserve calendar alert during meter confirmation including second replacement. J13 block adjustment and conversion during linked work. Require atomic assigned closure, no prior meter inference, authorization, history and exact retry checks."
+}

@@ -30,6 +30,7 @@
   "evidence": [
     "docs/reviews/B6/plan/RESULT.md", "docs/reviews/B6/plan/REVIEW.md", "tests/b5/plan_lab.py",
     "docs/reviews/B6/plan/updated/worker-return.json", "docs/reviews/B6/plan/final/reviewer-fast.json",
+    "docs/specs/B6_CYCLE.md", "docs/reviews/B6/cycle/PREPARATION.md", "docs/reviews/B6/cycle/checked/pre-dispatch.json",
     "docs/specs/B6_PLAN.md", "docs/reviews/B6/plan/PREPARATION.md", "docs/reviews/B6/plan/checked/pre-dispatch.json",
     "docs/reviews/B6/journal/RESULT.md", "docs/reviews/B6/journal/REVIEW.md", "tests/b5/journal_lab.py", "tests/b5/maintenance-rules.test.cjs",
     "docs/reviews/B6/journal/updated/worker-return.json", "docs/reviews/B6/journal/final/reviewer-fast.json",
