@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 chuẩn bị thử nháp cũ chưa có thông tin bước gửi. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 thử D21–D24 tương thích nháp cũ từ ca23255. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -327,6 +327,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | D17–D20 Chrome d9a9b88240dc đạt, hai bản lưu riêng, không có ảnh hoặc phiếu gửi lên máy chủ, kiểm tra bàn giao 7/7. | H2 draft.2 khớp 24/24. | Rà độc lập và đối chiếu ca cũ. |
 | 13/12/2026 | B6-C3 | D17–D20 [kết quả](../docs/reviews/B6/resolution/RESULT.md) và [rà độc lập](../docs/reviews/B6/resolution/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Thử tương thích nháp cũ. |
 | 13/12/2026 | B6-C3 | Bổ sung D20 sau rà độc lập, Chrome chặn mở cửa sổ 413efc698306. Cho phép mở cửa sổ riêng trong tiến trình thử, e0835e51aa7c đạt, hai trang độc lập không ghi đè. | Không phát sinh ảnh hay phiếu. | Giữ kiểm tra thiết bị thật mở. |
+| 13/12/2026 | B6-C3 | 5cbf54c đã đẩy main. Mở D21–D24 kiểm tra nháp mã hóa từ ca23255. | Không đổi T05. | Dùng giao diện cũ từ Git V2 tại máy. |
+| 13/12/2026 | B6-C3 | D21–D24 [phạm vi](../docs/specs/B6_LEGACY.md) kiểm tra trước giao, chờ liên kết rà độc lập. | Không đổi H1–H3. | Rà độc lập. |
+| 13/12/2026 | B6-C3 | D21–D24 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

@@ -843,6 +843,27 @@
       "path": "docs/reviews/B6/resolution/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập ghi kết quả đối soát"
+    },
+    {
+      "id": "b6-legacy-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_LEGACY.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kiểm tra nháp từ phiên bản cũ"
+    },
+    {
+      "id": "b6-legacy-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_LEGACY_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử D21–D24 tại máy"
+    },
+    {
+      "id": "b6-legacy-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/legacy/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi D21–D24"
     }
   ]
 }
