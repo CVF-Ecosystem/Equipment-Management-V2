@@ -77,3 +77,17 @@ main{margin-top:25px}
 .account{width:100%;justify-content:space-between}
 .ticket{align-items:flex-start;flex-direction:column}
 }
+.filter-bar{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.filter-bar .active{background:#176b51;border-color:#176b51;color:#fff}
+.ticket-row{display:flex;align-items:center;gap:8px}
+.ticket-row .ticket{flex:1;min-width:0}
+.check{display:flex;align-items:center;gap:5px;margin:10px 0 0;font-size:12px}
+.check input{width:18px;height:18px;margin:0;accent-color:#176b51}
+.batch-panel,.journal{margin-top:24px;padding-top:18px;border-top:1px solid #e0eae4}
+.batch-panel textarea{min-height:72px}
+.batch-result{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e9efeb;font-size:13px}
+.batch-result span{color:#55786b}
+.note{padding:12px 14px;background:#f5faf6;border-radius:10px;margin:9px 0;font-size:14px}
+.note time{float:right;color:#708b7e;font-size:12px}
+.note p{color:#284c42;margin:7px 0 0;white-space:pre-wrap}
+@media(max-width:700px){.check span{display:none}.note time{float:none;display:block}}

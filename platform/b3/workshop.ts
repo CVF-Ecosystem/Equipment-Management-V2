@@ -1,7 +1,13 @@
 import type { PoolClient } from 'pg';
 import type { User } from './http';
 
-export async function workshopOverview(db: PoolClient, user: User) {
+export async function workshopOverview(db: PoolClient, user: User, journalInstalled: boolean) {
+  const item = `to_jsonb(i) - 'opened_ms'`;
+  const journalItem = `${item} || jsonb_build_object('openedMs', i.opened_ms, 'notes', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object('id', n.id, 'actor', n.actor, 'atMs', n.at_ms, 'text', n.text)
+      ORDER BY n.at_ms, n.sequence_no)
+    FROM repair_note n WHERE n.site = $1 AND n.repair_id = i.id
+  ), '[]'::jsonb))`;
   // Keep the queue and vehicle counts on the same PostgreSQL statement snapshot.
   const { rows: [overview] } = await db.query(`
     WITH photo_counts AS (
@@ -24,7 +30,7 @@ export async function workshopOverview(db: PoolClient, user: User) {
       GROUP BY e.id, e.code
     )
     SELECT COALESCE((
-      SELECT jsonb_agg(to_jsonb(i) - 'opened_ms' ORDER BY i.opened_ms DESC, i.id)
+      SELECT jsonb_agg(${journalInstalled ? journalItem : item} ORDER BY i.opened_ms DESC, i.id)
       FROM repair_items i
     ), '[]'::jsonb) AS items,
     COALESCE((

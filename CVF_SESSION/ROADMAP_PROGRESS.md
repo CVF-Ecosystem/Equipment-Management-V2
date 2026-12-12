@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 thử nhật ký ngày, tồn đọng, hoàn thành nhiều phiếu và quy tắc J05–J06. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C2 lập kế hoạch, chuyển loại và ghi gia hạn trên phiếu. Sau đó nối lịch bảo dưỡng. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -24,7 +24,7 @@
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
-| B6 | B6-C2 | NOT_STARTED | 13/12/2026 đang đối chiếu quy tắc B1, quyền, gia hạn và lịch bảo dưỡng. |
+| B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. Gia hạn và kỳ bảo dưỡng mới kiểm tra phép tính. Còn lập kế hoạch, chuyển loại, đại tu, lưu và chỉnh lịch, kiểm tra trùng và kế hoạch mở. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
@@ -256,6 +256,15 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | Nhận H1-V1-20261212-01 phần gia hạn 1.0.0. Đã đọc đúng tệp được phép, SHA-256 eaedc486b6522050e94f6b0166c0e209bced80227ef81982311c6604eec54349 khớp. | H2 24/24 trước sửa, không có bảng gia hạn | Dựng lại ví dụ độc lập trong V2, không phụ thuộc thư mục V1. |
 | 13/12/2026 | B6-C2 | Chủ dự án chốt quyền theo nơi, lý do, lịch sử và mốc đến trước từ lần hoàn tất thực tế. [J01–J06](../docs/specs/B6_JOURNAL.md) kiểm tra trước giao 6/7, thiếu liên kết. | H1 phần gia hạn, chưa kết luận tương thích | Rà độc lập. |
 | 13/12/2026 | B6-C2 | J01–J06 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 1.0.0 kiểm tra độc lập trên mẫu | Ghi mã Git trước khi thực hiện. |
+| 13/12/2026 | B6-C2 | 583e090 đã đẩy main, 7/7 trước ghi và 8/8 khi kiểm tra thay đổi. Mở J01–J06. | H1 chỉ phần tính | Thử theo từng lớp. |
+| 13/12/2026 | B6-C2 | 10/10 nhóm kiểm tra quy tắc gia hạn và lịch bảo dưỡng đạt trên hàm thuần. | H1 ví dụ trùng, xung đột, đảo thứ tự | Thử máy chủ và trình duyệt. |
+| 13/12/2026 | B6-C2 | API 4c23a24d9445 đạt kể cả sát hạn 24 giờ. Chrome 581727664a7d đọc ô nhật ký trước khi trang hiển thị. | Không đổi H2 | Chờ đúng phần tử, thử đổi phiếu và xung đột bằng phiên thứ hai. |
+| 13/12/2026 | B6-C2 | 1bb4ad79b879 Chrome đạt. 5 phiếu, 4 lần đóng, 1 chờ giao, 1 ghi chú. Python 45/45, ví dụ 21 và 10 API đạt. Phát hiện 0,1 + 0,2 trễ cảnh báo tại 0,3 giờ. | H2 24/24 | Sửa phép cộng thập phân và thử lại. |
+| 13/12/2026 | B6-C2 | B6-C1 6df3979514e0, 6bb44b2d82e0 đạt kể cả 26 xe và lịch sử. 11/11 phép tính đạt. Kiểm tra 28/29 do sửa hàm thử chung B5 đã ghim. | Không đổi H1–H3 | Khôi phục đúng tệp B5, tách hàm gửi thử nhật ký. |
+| 13/12/2026 | B6-C2 | Đã tách hàm gửi nhật ký, kiểm tra dự án đạt 29/29, bàn giao 5482b77f đạt 7/7. API 3bd307b76633, Chrome 532254a50876 đạt. | H2 24/24 | Rà độc lập và bổ sung thử phiếu đổi trạng thái khi tải lại. |
+| 13/12/2026 | B6-C2 | Rà độc lập API aaa873c52aa6, Chrome 9c8ec568eb23 đạt ca cũ. Phát hiện số đếm sau lọc và lựa chọn cũ khi dữ liệu đổi. | Không đổi H1–H3 | Kiểm tra lại số đếm, thứ tự và kết quả từng phiếu. |
+| 13/12/2026 | B6-C2 | 300cb738 bàn giao 7/7. Chrome 8be4149fc15d kiểm tra số đếm và 67216790f4e5 kiểm tra lại B6-C1 đạt kể cả trang sau. Thử mở trang 6dd4f71fca17 đạt. | H2 giữ nguyên | Chờ kết luận độc lập trước ghi Git. |
+| 13/12/2026 | B6-C2 | J01–J06 đạt trong phạm vi [đã thử](../docs/reviews/B6/journal/RESULT.md), [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). | H1-V1-20261212-01 1.0.0 ví dụ tính hạn khớp, chưa xác minh báo cáo. H2 24/24, H3 không đổi. | B6-C2 tiếp tục kế hoạch, chuyển loại, lưu gia hạn và lịch. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

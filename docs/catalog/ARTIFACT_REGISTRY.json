@@ -549,6 +549,20 @@
       "path": "docs/reviews/B6/journal/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi J01–J06"
+    },
+    {
+      "id": "b6-journal-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/journal/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Nhật ký, tồn đọng và phép tính hạn"
+    },
+    {
+      "id": "b6-journal-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/journal/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập nhật ký và hạn bảo dưỡng"
     }
   ]
 }

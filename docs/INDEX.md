@@ -57,6 +57,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Từ báo hỏng có ảnh đến lịch sử và số liệu: `docs/specs/B6_FLOW.md`
 - B6 · Thử J01–J06 tại máy: `docs/work_orders/B6_JOURNAL_LOCAL.md`
 - B6 · Rà độc lập phạm vi J01–J06: `docs/reviews/B6/journal/PREPARATION.md`
+- B6 · Nhật ký, tồn đọng và phép tính hạn: `docs/reviews/B6/journal/RESULT.md`
+- B6 · Rà độc lập nhật ký và hạn bảo dưỡng: `docs/reviews/B6/journal/REVIEW.md`
 - B6 · Nhật ký, đóng nhiều phiếu và quy tắc gia hạn, bảo dưỡng: `docs/specs/B6_JOURNAL.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`

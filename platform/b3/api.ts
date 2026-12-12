@@ -19,6 +19,7 @@ import {
 import { confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
 import { workshopOverview } from './workshop';
+import { appendRepairNote } from './journal';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -36,6 +37,7 @@ type Cursor = { scope: string; value: string; id: string };
 const cursors = new Map<string, Map<string, Cursor>>();
 let importInstalled = false;
 let lifeInstalled = false;
+let journalInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -317,7 +319,7 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
   return { status: 201, body: result };
 }
 
-async function lockRequest(db: PoolClient, user: User, operation: Operation, key: string) {
+async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal', key: string) {
   // Serialize attempts for the same key, including when no result row exists yet.
   const scope = `${user.site}:${user.member}:${operation}:${key}`;
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [scope]);
@@ -492,8 +494,23 @@ class IdentityController {
       requireInput(user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
       noQuery(request);
       await requireCatalog(db);
-      return { status: 200, body: await workshopOverview(db, user) };
+      return { status: 200, body: await workshopOverview(db, user, journalInstalled) };
     }, { identity: true });
+  }
+
+  @Post('journal')
+  journal(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'journal', 'TECH', async (db, user) => {
+      requireInput(journalInstalled, 404, 'NOT_FOUND');
+      const key = request.headers['idempotency-key'];
+      requireInput(identifier(key));
+      const data = await readJson(request);
+      fields(data, 'repairId', 'text');
+      const { repairId, text } = data;
+      requireInput(identifier(repairId) && note(text));
+      await lockRequest(db, user, 'journal', key);
+      return appendRepairNote(db, user, repairId, text, key);
+    });
   }
 
   @Get('life')
@@ -796,10 +813,13 @@ export async function start() {
   if (sessionMode === 'identity') {
     await initializeAccounts();
     const { rows: [schema] } = await pool.query(
-      "SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed, to_regclass('public.life_period') IS NOT NULL AS life",
+      `SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed,
+        to_regclass('public.life_period') IS NOT NULL AS life,
+        to_regclass('public.repair_note') IS NOT NULL AS journal`,
     );
     importInstalled = schema.installed;
     lifeInstalled = schema.life;
+    journalInstalled = schema.journal;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');

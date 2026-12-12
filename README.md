@@ -6,6 +6,17 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử nhật ký và hoàn thành nhiều phiếu
+
+Dùng môi trường B6 bên dưới. Mỗi lượt thử tạo năm phiếu mẫu riêng cho xe **001**. Bốn phiếu đã giao cho kỹ thuật viên và một phiếu còn chờ phân công.
+
+1. Dừng bản thử khác, chạy `python -B tests/b5/journal_lab.py --only serve` tại thư mục V2 và mở địa chỉ có đuôi `/flow/index.html` trong PowerShell.
+2. Đăng nhập tại **A** với **A-M** và mật khẩu được in riêng cho lượt thử. Chọn **Còn tồn đọng** để xem phiếu cũ trước. Đăng xuất.
+3. Dùng **A-NV03**, mở **Việc 1**, nhập nội dung nhật ký và chọn **Lưu nhật ký**. Đánh dấu **Chọn** ở **Việc 1** và **Việc 2**, ghi nội dung xử lý riêng cho từng phiếu rồi chọn **Hoàn thành các phiếu đã chọn**.
+4. Xem kết quả từng phiếu. Nếu mất phản hồi, giữ trang và chọn **Gửi lại phần chưa rõ**. Chọn **Tất cả** để xem lại phiếu đã đóng. Dừng bằng Ctrl+C.
+
+[Kết quả thử và giới hạn](docs/reviews/B6/journal/RESULT.md) gồm cả phép tính hạn bảo dưỡng và gia hạn. Hai phép tính này chưa nối vào màn hình lập kế hoạch.
+
 ## Thử quy trình sửa chữa B6 tại máy
 
 Phần này dùng React, NestJS và PostgreSQL với dữ liệu tự tạo. Chuẩn bị môi trường B3 và các gói Python đọc Excel như hướng dẫn bên dưới. Dừng các bản thử khác trước khi chạy. [Xem kết quả và giới hạn](docs/reviews/B6/RESULT.md).
