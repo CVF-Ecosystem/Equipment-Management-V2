@@ -1088,6 +1088,27 @@
       "path": "docs/reviews/B7/DESIGN_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà thiết kế và phạm vi B6"
+    },
+    {
+      "id": "b7-checklist-data",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_DATA.md",
+      "status": "ACTIVE",
+      "description": "B7 · Dữ liệu và giao dịch Checklist"
+    },
+    {
+      "id": "b7-k06b",
+      "family": "policy",
+      "path": "docs/specs/B7_K06B.json",
+      "status": "ACTIVE",
+      "description": "B7 · Hai lượt muộn liên tiếp"
+    },
+    {
+      "id": "b7-data-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/DATA_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà dữ liệu và ca K06b"
     }
   ]
 }

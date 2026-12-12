@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "case": "K06b",
+  "site": "A",
+  "asset": "001",
+  "zone": "Asia/Ho_Chi_Minh",
+  "readings": [
+    {
+      "id": "R1",
+      "at": "2027-01-01T06:10:00+07:00",
+      "value": "100.000",
+      "receivedOrder": 1
+    },
+    {
+      "id": "R2",
+      "at": "2027-01-02T06:10:00+07:00",
+      "value": "110.000",
+      "receivedOrder": 2
+    },
+    {
+      "id": "R3",
+      "at": "2027-01-03T06:10:00+07:00",
+      "value": "125.000",
+      "receivedOrder": 3
+    },
+    {
+      "id": "R4",
+      "at": "2027-01-02T06:05:00+07:00",
+      "value": "109.000",
+      "receivedOrder": 4
+    },
+    {
+      "id": "R5",
+      "at": "2027-01-02T06:02:00+07:00",
+      "value": "108.000",
+      "receivedOrder": 5
+    }
+  ],
+  "states": [
+    {
+      "step": "initial",
+      "closedEnd": "R2",
+      "openStart": "R2",
+      "closedHours": 10,
+      "openHours": 15,
+      "pending": null,
+      "proposedClosedHours": null,
+      "verifiedTotal": 25
+    },
+    {
+      "step": "receive_R4",
+      "closedEnd": "R2",
+      "openStart": "R4",
+      "closedHours": 10,
+      "openHours": 16,
+      "pending": "P1",
+      "proposedClosedHours": 9,
+      "verifiedTotal": null
+    },
+    {
+      "step": "receive_R5",
+      "closedEnd": "R2",
+      "openStart": "R5",
+      "closedHours": 10,
+      "openHours": 17,
+      "pending": "P2",
+      "proposedClosedHours": 8,
+      "verifiedTotal": null
+    },
+    {
+      "step": "approve_P1_stale",
+      "closedEnd": "R2",
+      "openStart": "R5",
+      "closedHours": 10,
+      "openHours": 17,
+      "pending": "P2",
+      "proposedClosedHours": 8,
+      "verifiedTotal": null
+    },
+    {
+      "step": "approve_P2",
+      "closedEnd": "R5",
+      "openStart": "R5",
+      "closedHours": 8,
+      "openHours": 17,
+      "pending": null,
+      "proposedClosedHours": null,
+      "verifiedTotal": 25
+    },
+    {
+      "step": "replay_P2",
+      "closedEnd": "R5",
+      "openStart": "R5",
+      "closedHours": 8,
+      "openHours": 17,
+      "pending": null,
+      "proposedClosedHours": null,
+      "verifiedTotal": 25
+    }
+  ],
+  "alternative": {
+    "step": "reject_P2",
+    "closedEnd": "R2",
+    "openStart": "R5",
+    "closedHours": 10,
+    "openHours": 17,
+    "pending": null,
+    "proposedClosedHours": null,
+    "verifiedTotal": null,
+    "from": "receive_R5",
+    "needsReconciliation": true
+  }
+}

@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — [B6 đã rà 16 bộ bằng chứng](../docs/reviews/B6/LOCAL_COVERAGE.md) trên cùng máy. B7-C1 có thiết kế. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Đặc tả trường dữ liệu và cách ghi trọn lượt Checklist K01–K09 trên giấy. P01–P04 chờ quyền thiết bị và mạng riêng.
+**Việc tiếp theo** — Soạn ví dụ yêu cầu, phản hồi và kiểm tra quyền Checklist trên giấy. P01–P04 chờ quyền thiết bị và mạng riêng.
 
 ## Tiến độ
 
@@ -26,7 +26,7 @@
 | B6 | B6-C1 | IMPLEMENTED_UNPROVED | Mở lại 13/12/2026. [F07–F09](../docs/reviews/B6/close_time/RESULT.md) và [rà độc lập](../docs/reviews/B6/close_time/REVIEW.md) đạt về giờ đóng. [F10–F13](../docs/reviews/B6/history/RESULT.md) và [rà độc lập](../docs/reviews/B6/history/REVIEW.md) đạt bước 3 và 5 tại máy. [G01–G04](../docs/reviews/B6/device/RESULT.md) đạt trên hai hồ sơ tại máy. [G09–G10](../docs/reviews/B6/conflict/RESULT.md) đạt khi ghi đồng thời. Còn thiết bị thật. 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. [G03–G04](../docs/reviews/B6/device/RESULT.md) đạt về nhật ký tại máy. [G05–G08](../docs/reviews/B6/linked/RESULT.md) đạt về phiếu kế hoạch gắn lịch trên hai hồ sơ. Còn kiểm chứng trên các thiết bị riêng. |
 | B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. [D05–D08](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên trang chính. [D09–D12](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên trang thử riêng khi mất kết nối. [D13–D16](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt khi xe đổi người phụ trách. [D17–D20](../docs/reviews/B6/resolution/RESULT.md) và [rà độc lập](../docs/reviews/B6/resolution/REVIEW.md) đạt khi lưu riêng kết quả đối soát. [D21–D24](../docs/reviews/B6/legacy/RESULT.md) và [rà độc lập](../docs/reviews/B6/legacy/REVIEW.md) đạt với nháp V2 ca23255 trên cùng trình duyệt. [G01–G04](../docs/reviews/B6/device/RESULT.md) đạt khi mở lại hai hồ sơ. [G11–G12](../docs/reviews/B6/conflict/RESULT.md) đạt khi đối soát sau đổi người. Còn thiết bị thật. |
-| B7 | B7-C1 | NOT_STARTED | 13/12/2026 [đầu vào](../docs/specs/B7_CHECKLIST_INPUTS.md) rà 9 ca trực tiếp H2 và hai quyết định mới. [Thiết kế](../docs/specs/B7_CHECKLIST_DESIGN.md) đã [rà độc lập](../docs/reviews/B7/DESIGN_REVIEW.md). Chưa xây dựng Checklist. |
+| B7 | B7-C1 | NOT_STARTED | 13/12/2026 [đầu vào](../docs/specs/B7_CHECKLIST_INPUTS.md) rà 9 ca trực tiếp H2 và hai quyết định mới. [Thiết kế](../docs/specs/B7_CHECKLIST_DESIGN.md) đã [rà độc lập](../docs/reviews/B7/DESIGN_REVIEW.md). [Dữ liệu và giao dịch](../docs/specs/B7_CHECKLIST_DATA.md) gồm K06b. Chưa xây dựng Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
 | B8 | B8-C1 | NOT_STARTED | Đối soát báo cáo, chỉ số và hồ sơ thiết bị. |
 | B9 | B9-C1 | NOT_STARTED | Cài thử ở đơn vị thứ hai. |
@@ -368,6 +368,10 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | Bổ sung mẫu và đáp án K01–K09 trong cùng phạm vi thiết kế. | Không đổi H2. | Kiểm số học và rà độc lập. |
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | Đã đối chiếu 9 mã K01–K09, 9 phép trừ và mốc 06 giờ Việt Nam với UTC. | Không sửa ứng dụng hoặc V1. | Chờ rà độc lập trước khi ghi Git. |
 | 13/12/2026 | B6-C1/C2/C3 · B7-C1 | Đã rà độc lập [B6 và thiết kế B7](../docs/reviews/B7/DESIGN_REVIEW.md). | H2 draft.2 khớp 24/24, chưa chạy K01–K09 trên ứng dụng. | Đã đối chiếu 9 đáp án số học trong [mẫu K01–K09](../docs/specs/B7_CHECKLIST_CASES.json). Tiếp theo đặc tả dữ liệu. B6 chờ P01–P04. |
+| 13/12/2026 | B7-C1 | Bắt đầu từ e6aa5d1. Đặc tả dữ liệu, giao dịch và hai lượt muộn K06. | Giữ nguyên H2 draft.2. | Chỉ thiết kế và đối chiếu mẫu. |
+| 13/12/2026 | B7-C1 | Khớp 23 trường H2 và khóa 4 bảng. K06b khớp 5 lượt, 6 trạng thái mẫu. Rà bổ sung nguồn, người gửi và nội dung chống trùng. | Python 45/45, B1 21, API 10, H2 24/24. | Rà độc lập, chưa xây dựng. |
+| 13/12/2026 | B7-C1 | Chủ dự án chốt chỉ quản lý đơn vị chốt thủ công khi hết bất thường ảnh hưởng kỳ, ghi người và thời điểm. Ẩn tổng lệch mốc, giữ từng kỳ và cảnh báo. | Đã kiểm thêm nhánh bác P2 trong mẫu, chưa chạy trên ứng dụng. | Rà lại trước khi ghi Git. |
+| 13/12/2026 | B7-C1 | [Rà độc lập](../docs/reviews/B7/DATA_REVIEW.md) đặc tả dữ liệu và [mẫu K06b](../docs/specs/B7_K06B.json). | H2 draft.2 giữ nguyên. | Nhóm tích hợp soạn ví dụ giao tiếp và kiểm quyền. B6 chờ P01–P04. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
