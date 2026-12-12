@@ -878,6 +878,27 @@
       "path": "docs/reviews/B6/legacy/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập nháp cũ"
+    },
+    {
+      "id": "b6-close-time-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_CLOSE_TIME.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kiểm tra giờ đóng phiếu"
+    },
+    {
+      "id": "b6-close-time-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_CLOSE_TIME_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử F07–F09 tại máy"
+    },
+    {
+      "id": "b6-close-time-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/close_time/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi F07–F09"
     }
   ]
 }

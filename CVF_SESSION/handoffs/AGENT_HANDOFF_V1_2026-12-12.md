@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Review B6 local acceptance coverage against the roadmap and identify remaining device checks before B7-C1. Keep online re-login. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_CLOSE_TIME_LOCAL F07-F09 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -853,3 +853,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 B6_LEGACY_LOCAL D21-D24 · Reviewed same-origin synthetic V2 ca23255 draft compatibility only. See docs/reviews/B6/legacy/RESULT.md and REVIEW.md. Owner confirmed creator marks reconciliation with reason, optional ticket reference, separate local retention, no automatic resend or deletion. B6-C3 remains open. No deployment.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B6 local acceptance coverage against the roadmap and identify remaining device checks before B7-C1. Keep online re-login. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept D21-D24 local V2 ca23255 only after independent 8/8. Commit push V2 main. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B6 local acceptance coverage against the roadmap and identify remaining device checks before B7-C1. Keep online re-login. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C1/C2/C3 evidence review and B7-C1 readiness only. No implementation dispatch. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B6 local acceptance coverage against the roadmap and identify remaining device checks before B7-C1. Keep online re-login. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. B6_CLOSE_TIME_LOCAL preparation.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B6 local acceptance coverage against the roadmap and identify remaining device checks before B7-C1. Keep online re-login. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Bind independently reviewed F07-F09. Reopen B6-C1. Core main verified 29/29.
+B6_CLOSE_TIME_LOCAL F07-F09 · Preparation only. B6-C1 reopened due to negative duration observed in 712bd07e476a. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_CLOSE_TIME_LOCAL F07-F09 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Commit F07-F09 reviewed scope only. Core main verified 29/29.

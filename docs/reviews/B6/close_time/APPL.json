@@ -1,0 +1,45 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_CLOSE_TIME_LOCAL.md",
+    "sha256": "fc6a5f2973861c18025520edf3dd05e99d56f2abff44d16b0585ada749341dbc",
+    "criteria": [
+      "B6-C1"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "F07-F09 synthetic loopback rejection of new closures before opening. No offline login, real data, system-level network changes, camera, V1 changes, installation, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs\\reviews\\B6\\close_time/independent/pre-dispatch.json",
+    "sha256": "46753a1471d56e0f787b4cfa574e3e22c60d519e93875ebf178336bce6b7fe78"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_CLOSE_TIME.md",
+    "sha256": "7bb59a0d32c18037380d854de38d5f169dfd84b3ebb7f81dc3ca6577ff6cae28"
+  },
+  "initialReceipt": {
+    "path": "docs\\reviews\\B6\\close_time/prepared/pre-dispatch.json",
+    "sha256": "0b29a684165da8ea6f6e7d5d87d15162c472f1b446e190f2f1238cc25cbf2722"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_CLOSE_TIME.md",
+      "sha256": "7bb59a0d32c18037380d854de38d5f169dfd84b3ebb7f81dc3ca6577ff6cae28"
+    },
+    {
+      "path": "docs/specs/B6_FLOW.md",
+      "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-APPL-01",
+  "decision": "ACCEPTED",
+  "reason": "Inspected repairWrite and changeRepair. Locked row currently lacks opened_ms and close updates unconditionally after state and version. Keep prior-result lookup, assignee, version and state precedence. Reject new negative durations before update, linked cycle, event or request result. No system clock changes."
+}
