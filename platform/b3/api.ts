@@ -645,6 +645,7 @@ class IdentityController {
   @Get('session')
   session(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'identity_session', null, async (_db, user) => {
+      if (offlineInstalled && user.role === 'OPERATOR') reply.setHeader('X-Operator-Queue', '1');
       return { status: 200, body: sessionView(user) };
     });
   }

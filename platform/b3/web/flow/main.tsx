@@ -1,6 +1,11 @@
 import React, {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
+import {read,unlock} from '../offline/store';
 import './flow.css';
+import '../offline/queue.css';
+
+type TicketCommand={kind:'assign'|'close';id:string;key:string;body:object};
 
 type User={site:string;member:string;role:string};
 type Equipment={id:string;code:string};
@@ -17,6 +22,10 @@ const makeKey=()=>crypto.randomUUID();
 const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
 
 function App(){
+ const queueEnabled=useRef(false);
+ const [queue,setQueue]=useState<QueueStart|null>(null);
+ const [retry,setRetry]=useState<TicketCommand|null>(null);
+ const [needsReload,setNeedsReload]=useState(false);
  const token=useRef(''), pending=useRef<Pending|null>(null), journalPending=useRef<{repairId:string;text:string;key:string}|null>(null), batchPending=useRef<BatchItem[]>([]);
  const [site,setSite]=useState('A'),[username,setUsername]=useState(''),[password,setPassword]=useState('');
  const [user,setUser]=useState<User|null>(null),[busy,setBusy]=useState(false),[status,setStatus]=useState('Đăng nhập để bắt đầu.');
@@ -30,15 +39,17 @@ function App(){
  const visible=filter==='open'?view.items.filter(x=>x.state!=='CLOSED').slice().sort((a,b)=>(a.openedMs??0)-(b.openedMs??0)||a.id.localeCompare(b.id)):view.items;
  const ticket=visible.find(x=>x.id===ticketId);
  const unresolved=batch.some(x=>x.result==='unknown'||x.result==='waiting');
- const controlsLocked=busy||journalLocked||unresolved;
+ const controlsLocked=busy||journalLocked||unresolved||!!retry||needsReload;
  const localTime=(ms:number)=>new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
- function clear(){token.current='';pending.current=null;journalPending.current=null;batchPending.current=[];setFilter('all');setNoteText('');setJournalLocked(false);setChosen([]);setBatchWork({});setBatch([]);setUser(null);setPassword('');setEquipment([]);setEquipmentId('');setDescription('');setHasPhoto(false);setLocked(false);setView(empty);setTicketId('');setTechnician('');setWork('');setHistory(null);setSummary(null);}
+ function clear(){queueEnabled.current=false;setQueue(null);setRetry(null);setNeedsReload(false);token.current='';pending.current=null;journalPending.current=null;batchPending.current=[];setFilter('all');setNoteText('');setJournalLocked(false);setChosen([]);setBatchWork({});setBatch([]);setUser(null);setPassword('');setEquipment([]);setEquipmentId('');setDescription('');setHasPhoto(false);setLocked(false);setView(empty);setTicketId('');setTechnician('');setWork('');setHistory(null);setSummary(null);}
  async function call<T>(url:string, body?:object|FormData, key?:string):Promise<T>{
   const headers=new Headers(); if(token.current)headers.set('Authorization','Bearer '+token.current);
   if(key)headers.set('Idempotency-Key',key);
   if(body && !(body instanceof FormData))headers.set('Content-Type','application/json');
   const response=await fetch(url,{method:body?'POST':'GET',headers,body:body?(body instanceof FormData?body:JSON.stringify(body)):undefined});
   if(response.status===401){clear();throw new Error(errors.SESSION);}
+  if(url==='/v2/session')queueEnabled.current=response.headers.get('X-Operator-Queue')==='1';
+  if(response.status>=500)throw new TypeError('Chưa nhận được kết quả từ máy chủ.');
   const value=await response.json();
   if(!response.ok)throw new Error(errors[value.code]||`Không thể thực hiện (${value.code||response.status}). Cần kiểm tra lại.`);
   return value as T;
@@ -74,7 +85,35 @@ function App(){
      setSummary(counts);
    }
  }
- function login(e:React.FormEvent){e.preventDefault();run(async()=>{clear();token.current=(await call<{token:string}>('/v2/login',{site,username,password})).token;const u=await call<User>('/v2/session');if(!['OPERATOR','MANAGER','TECH'].includes(u.role)){try{await call('/v2/logout',{});}finally{clear();}throw new Error('Tài khoản này không được thao tác sửa chữa.');}await refresh(u);setUser(u);setStatus('Đã đăng nhập.');});}
+ function login(e:React.FormEvent){
+   e.preventDefault();
+   run(async()=>{
+     clear();
+     try{
+       token.current=(await call<{token:string}>('/v2/login',{site,username,password})).token;
+       const u=await call<User>('/v2/session');
+       if(!['OPERATOR','MANAGER','TECH'].includes(u.role))throw new Error('Tài khoản này không được thao tác sửa chữa.');
+       if(u.role==='OPERATOR'&&queueEnabled.current){
+         try{
+           const vault=await unlock(await call('/v2/offline-key',{}));
+           const assets=await allPages<Equipment>('/v1/equipment');
+           const rows=await read(vault);
+           setQueue({token:token.current,session:{user:u,vault},assets,rows});
+           setPassword('');
+           return;
+         }catch(err){
+           if(!token.current)throw err;
+           throw new Error('Không mở được danh sách chờ. Kiểm tra kết nối và quyền lưu trữ rồi đăng nhập lại.');
+         }
+       }
+       await refresh(u);
+       setUser(u);setPassword('');setStatus('Đã đăng nhập.');
+     }catch(err){
+       if(token.current)await call('/v2/logout',{}).catch(()=>{});
+       clear();throw err;
+     }
+   });
+ }
  function submit(){run(async()=>{
   if(!pending.current){pending.current={equipmentId,description:description.trim(),photoKey:makeKey(),reportKey:makeKey(),bytes:sample()};setLocked(true);}
   const p=pending.current;
@@ -84,10 +123,32 @@ function App(){
    pending.current=null;setLocked(false);setDescription('');setHasPhoto(false);setStatus('Đã gửi báo hỏng.');
   }catch(e){if(!token.current)throw e;const message=e instanceof Error?e.message:'';if(e instanceof TypeError || message.includes('JSON'))throw new Error('Chưa nhận được kết quả. Nội dung và ảnh được giữ lại. Bấm Gửi lại.');throw new Error(message+' Nội dung và ảnh được giữ lại để đối soát hoặc gửi lại.');}
  });}
- function action(kind:'assign'|'close'){if(!ticket||!user)return;run(async()=>{
-   await call('/v1/repairs/'+encodeURIComponent(ticket.id)+'/'+kind,kind==='assign'?{version:ticket.version,assignee:technician}:{version:ticket.version,work:work.trim()},makeKey());
-   await refresh(user);setHistory(null);setWork('');setStatus(kind==='assign'?'Đã phân công.':'Đã hoàn thành.');
- });}
+ function action(kind:'assign'|'close'){
+   if(!ticket||!user)return;
+   const cmd=retry??{id:ticket.id,kind,key:makeKey(),body:kind==='assign'?
+     {version:ticket.version,assignee:technician}:{version:ticket.version,work:work.trim()}};
+   run(async()=>{
+     try{
+       await call('/v1/repairs/'+encodeURIComponent(cmd.id)+'/'+cmd.kind,cmd.body,cmd.key);
+     }catch(e){
+       if(!token.current)throw e;
+       if(e instanceof TypeError||e instanceof SyntaxError){
+         setRetry(cmd);
+         throw new Error('Chưa rõ kết quả. Giữ trang này và bấm Gửi lại khi có mạng.');
+       }
+       setRetry(null);setNeedsReload(true);
+       throw new Error((e instanceof Error?e.message:'Không ghi được.')+' Hãy tải lại để đối chiếu.');
+     }
+     setRetry(null);setWork('');setHistory(null);setTechnician('');
+     const saved=cmd.kind==='assign'?'Đã phân công.':'Đã hoàn thành.';
+     try{await refresh(user);setStatus(saved);}
+     catch(e){
+       if(!token.current)throw e;
+       setNeedsReload(true);
+       setStatus(saved+' Chưa cập nhật danh sách. Hãy bấm Tải lại.');
+     }
+   });
+ }
  function saveJournal(){if(!ticket||!user)return;run(async()=>{
    if(!journalPending.current){journalPending.current={repairId:ticket.id,text:noteText.trim(),key:makeKey()};setJournalLocked(true);}
    const p=journalPending.current;
@@ -123,6 +184,7 @@ function App(){
    if(!unknown){batchPending.current=[];setChosen([]);setBatchWork({});}
    await refresh(user);setHistory(null);setStatus(unknown?'Có phiếu chưa rõ kết quả. Gửi lại phần chưa rõ.':'Đã xử lý các phiếu đã chọn.');
  });}
+ if(queue)return <OperatorQueue initial={queue} onExit={message=>{clear();setStatus(message);}}/>;
  const historyEquipment=ticket?.equipment||equipmentId;
  return <>
     <header>
@@ -148,12 +210,18 @@ function App(){
     </h1>
     <p>Ghi nhận, phân công và theo dõi công việc tại một nơi.</p>
     </div>
-    {user&&<button id="reload" className="secondary" disabled={busy||locked||journalLocked||unresolved} onClick={()=>run(async()=>
-    {await refresh(user);setHistory(null);setStatus('Đã tải lại.');})}>↻ &nbsp; Tải lại</button>}
+    {user&&<button id="reload" className="secondary" disabled={busy||locked||journalLocked||unresolved||!!retry} onClick={()=>run(async()=>
+    {await refresh(user);setNeedsReload(false);setHistory(null);setStatus('Đã tải lại.');})}>↻ &nbsp; Tải lại</button>}
     </div>
  <p id="status" className="notice" role="status">
     {status}
     </p>
+ {retry&&<div className="retry-action">
+    <p>Chỉ giữ yêu cầu này trong trang đang mở. Nếu tải lại trang hoặc đăng xuất, hãy kiểm tra lịch sử trước khi tiếp tục.</p>
+    <button id="retry-action" className="primary" disabled={busy} onClick={()=>action(retry.kind)}>
+      {retry.kind==='assign'?'Gửi lại phân công':'Gửi lại hoàn thành'}
+    </button>
+ </div>}
  {!user?<form className="login card" onSubmit={login}>
     <div className="section-kicker">CHÀO MỪNG TRỞ LẠI</div>
     <h2>Đăng nhập</h2>
@@ -262,7 +330,7 @@ function App(){
     {user.role==='TECH'&&(chosen.length>0||batch.length>0)&&<div className="batch-panel"><h3>Hoàn thành nhiều phiếu</h3><p>Mỗi phiếu có nội dung và kết quả riêng.</p>
     {chosen.map(id=>{const x=view.items.find(t=>t.id===id);return x&&<label key={id}>{x.description}<textarea data-batch-work={id} disabled={controlsLocked} maxLength={500} value={batchWork[id]||''} onChange={e=>setBatchWork({...batchWork,[id]:e.target.value})} placeholder="Nội dung xử lý cho phiếu này"/></label>;})}
     {batch.map(x=><div className="batch-result" data-batch-result={x.id} key={x.id}><strong>{x.description}</strong><span>{x.message}</span></div>)}
-    {(chosen.length>0||unresolved)&&<button id="batch-close" className="primary wide" disabled={busy||journalLocked||(!unresolved&&chosen.some(id=>!batchWork[id]?.trim()))} onClick={closeBatch}>{unresolved?'Gửi lại phần chưa rõ':'Hoàn thành các phiếu đã chọn'}</button>}
+    {(chosen.length>0||unresolved)&&<button id="batch-close" className="primary wide" disabled={busy||journalLocked||!!retry||needsReload||(!unresolved&&chosen.some(id=>!batchWork[id]?.trim()))} onClick={closeBatch}>{unresolved?'Gửi lại phần chưa rõ':'Hoàn thành các phiếu đã chọn'}</button>}
     </div>}
     </section>
     <section className="card detail">
@@ -291,7 +359,7 @@ function App(){
     </strong>
     </div>
     </div>
-    {Array.isArray(ticket.notes)&&typeof ticket.openedMs==='number'&&<div className="journal"><h3>Nhật ký công việc</h3><p>Ngày mở: {localTime(ticket.openedMs)}</p>{ticket.notes.length?ticket.notes.map(n=><div className="note" key={n.id}><strong>{n.actor}</strong><time>{localTime(n.atMs)}</time><p>{n.text}</p></div>):<p>Chưa có nhật ký.</p>}{user.role==='TECH'&&ticket.state==='ASSIGNED'&&<><label>Nội dung nhật ký<textarea id="journal-text" disabled={controlsLocked} maxLength={500} value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Ghi lại công việc trong ngày"/></label><button id="journal-save" className="secondary wide" disabled={busy||unresolved||(!journalLocked&&!noteText.trim())} onClick={saveJournal}>{journalLocked?'Gửi lại nhật ký':'Lưu nhật ký'}</button></>}</div>}
+    {Array.isArray(ticket.notes)&&typeof ticket.openedMs==='number'&&<div className="journal"><h3>Nhật ký công việc</h3><p>Ngày mở: {localTime(ticket.openedMs)}</p>{ticket.notes.length?ticket.notes.map(n=><div className="note" key={n.id}><strong>{n.actor}</strong><time>{localTime(n.atMs)}</time><p>{n.text}</p></div>):<p>Chưa có nhật ký.</p>}{user.role==='TECH'&&ticket.state==='ASSIGNED'&&<><label>Nội dung nhật ký<textarea id="journal-text" disabled={controlsLocked} maxLength={500} value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Ghi lại công việc trong ngày"/></label><button id="journal-save" className="secondary wide" disabled={busy||unresolved||!!retry||needsReload||(!journalLocked&&!noteText.trim())} onClick={saveJournal}>{journalLocked?'Gửi lại nhật ký':'Lưu nhật ký'}</button></>}</div>}
     {ticket.work&&<p>
     <strong>Nội dung xử lý:</strong> {ticket.work}
     </p>}

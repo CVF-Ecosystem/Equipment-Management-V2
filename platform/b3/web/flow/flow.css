@@ -91,3 +91,8 @@ main{margin-top:25px}
 .note time{float:right;color:#708b7e;font-size:12px}
 .note p{color:#284c42;margin:7px 0 0;white-space:pre-wrap}
 @media(max-width:700px){.check span{display:none}.note time{float:none;display:block}}
+.retry-action{padding:16px;margin:16px 0;background:#fff4d6;border:1px solid #ead497;border-radius:14px}
+.retry-action p{color:#644916;margin:0}
+.retry-action button,.actions button{margin:0}
+.retry-action button{margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}

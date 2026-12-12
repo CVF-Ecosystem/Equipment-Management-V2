@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "queue") {
+  const { runQueue } = await import("/queue-probe.js");
+  return runQueue(accounts);
+ }
  if (accounts.catalogJourney === "offline") {
   const { runOffline } = await import("/offline-probe.js");
   return runOffline(accounts);

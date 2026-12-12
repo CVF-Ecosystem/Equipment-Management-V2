@@ -1,19 +1,2 @@
 @import "../cycle/cycle.css";
-.entry { max-width:440px; margin:9vh auto; }
-.entry h1 { margin-bottom:28px; }
-.entry .login { margin:0; }
-.heading { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
-.heading h2 { margin:0; }
-.signal,.badge { border-radius:18px; font-weight:650; padding:6px 12px; font-size:14px;
-  background:#daf3e7; color:#13563c; }
-.badge { background:#e6eef9; color:#264f7c; }
-.off, [data-state="sending"] .badge { background:#fff0c9; color:#784b0b; }
-[data-state="review"] .badge { background:#ffe6de; color:#8e2b0d; }
-article { border-top:1px solid #dce5dd; margin-top:20px; padding-top:20px; }
-article p { white-space:pre-wrap; }
-article small { color:#54716c; }
-article .actions { margin-top:14px; }
-.workspace section { min-width:0; }
-#save { margin:16px 0 0; }
-[data-discard] { color:#962e1f; border-color:#e7ada6; }
-@media(max-width:550px) { .actions button { width:100%; } }
+@import "./queue.css";

@@ -6,6 +6,16 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử báo hỏng, giao việc và hoàn thành trên cùng trang
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/queue_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/flow/index.html`. Dùng đơn vị **A** và các mật khẩu mẫu hiện trong PowerShell.
+2. Đăng nhập bằng **A-NV01**. Với xe **001**, nhập mô tả, chọn **Tạo ảnh mẫu** rồi **Lưu nháp**. Chọn **Gửi phiếu** khi có mạng. Nếu chưa rõ kết quả, chọn **Gửi lại** trên chính phiếu đó. Đăng xuất sau khi gửi thành công.
+3. Dùng **A-M** mở phiếu, chọn **A-NV03**, bấm **Phân công** rồi đăng xuất.
+4. Dùng **A-NV03** mở phiếu, nhập nhật ký, chọn **Lưu nhật ký**. Nhập nội dung xử lý, chọn **Hoàn thành** rồi đăng xuất.
+5. Dùng **A-M** mở phiếu và xem lịch sử sửa chữa. Đăng xuất và nhấn `Ctrl+C` trong PowerShell để dừng.
+
+Hai trang `/flow` và `/offline` dùng chung danh sách chờ trên cùng trình duyệt và địa chỉ máy chủ trong lượt thử. Sau khi tải lại, cần có mạng để đăng nhập đúng tài khoản và đơn vị. Khi phân công hoặc hoàn thành mà chưa rõ kết quả, giữ trang để gửi lại. Nếu đã thoát, kiểm tra trạng thái phiếu trước khi thao tác tiếp. Khi máy chủ đã xác nhận nhưng danh sách chưa cập nhật, chỉ cần bấm **Tải lại**.
+
 ## Thử lưu nháp báo hỏng khi mạng yếu
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/offline_lab.py --only serve`. Mở địa chỉ có đuôi `/offline/index.html` và đăng nhập tại **A** bằng **A-NV01** với mật khẩu mẫu in trong PowerShell.

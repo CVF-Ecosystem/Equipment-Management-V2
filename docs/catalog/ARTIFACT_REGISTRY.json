@@ -724,6 +724,20 @@
       "path": "docs/reviews/B6/queue/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi D05–D08"
+    },
+    {
+      "id": "b6-queue-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/queue/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả tích hợp hàng đợi"
+    },
+    {
+      "id": "b6-queue-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/queue/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập hàng đợi trong luồng sửa chữa"
     }
   ]
 }
