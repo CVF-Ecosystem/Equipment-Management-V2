@@ -12,6 +12,7 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 - [B7 đang thiết kế](docs/specs/B7_CHECKLIST_DESIGN.md). Người vận hành ghi Checklist cho xe được giao. Quản lý xử lý chỉ số mâu thuẫn và duyệt chênh lệch của kỳ đã chốt. Chưa có chức năng nhập Checklist để sử dụng.
 - [Quy tắc chốt giờ máy](docs/specs/B7_CHECKLIST_DATA.md) và [mẫu hai lượt muộn](docs/specs/B7_K06B.json) minh họa khi nào cần ẩn tổng và đối soát lại.
 - [Bảng quyền Checklist](docs/specs/B7_CHECKLIST_API.md) và [31 ví dụ giao tiếp](docs/specs/B7_CHECKLIST_API.json) mô tả quyền theo xe, gửi lại và duyệt điều chỉnh.
+- [Bản vẽ màn hình Checklist](docs/specs/B7_CHECKLIST_SCREENS.md) mô tả cách ghi một lượt, xử lý chỉ số bất thường và xem hai kỳ lệch mốc. Đây là tài liệu thiết kế.
 
 ## Thử bàn giao phiếu qua hai hồ sơ Chrome
 

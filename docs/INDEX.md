@@ -138,9 +138,12 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Dữ liệu và giao dịch Checklist: `docs/specs/B7_CHECKLIST_DATA.md`
 - B7 · Thiết kế Checklist và giờ máy: `docs/specs/B7_CHECKLIST_DESIGN.md`
 - B7 · Đầu vào Checklist từ B1 và H2: `docs/specs/B7_CHECKLIST_INPUTS.md`
+- B7 · Màn hình Checklist: `docs/specs/B7_CHECKLIST_SCREENS.md`
 - B7 · Rà dữ liệu và ca K06b: `docs/reviews/B7/DATA_REVIEW.md`
 - B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
+- B7 · Dữ liệu hiển thị theo quyền: `docs/specs/B7_SCREEN_FIELDS.json`
+- B7 · Rà màn hình Checklist: `docs/reviews/B7/SCREENS_REVIEW.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

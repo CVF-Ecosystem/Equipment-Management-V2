@@ -1130,6 +1130,27 @@
       "path": "docs/reviews/B7/API_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà bảng quyền và ví dụ giao tiếp"
+    },
+    {
+      "id": "b7-checklist-screens",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_SCREENS.md",
+      "status": "ACTIVE",
+      "description": "B7 · Màn hình Checklist"
+    },
+    {
+      "id": "b7-screen-fields",
+      "family": "policy",
+      "path": "docs/specs/B7_SCREEN_FIELDS.json",
+      "status": "ACTIVE",
+      "description": "B7 · Dữ liệu hiển thị theo quyền"
+    },
+    {
+      "id": "b7-screens-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/SCREENS_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà màn hình Checklist"
     }
   ]
 }
