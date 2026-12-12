@@ -8,6 +8,8 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ## Tiến độ sửa chữa và Checklist
 
+[Phụ lục lộ trình 1.1](docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md) cho phép thử riêng phép tính giờ máy trên dữ liệu tự tạo trong khi chờ thiết bị B6. Các điều kiện nghiệm thu giữ nguyên.
+
 - [B6 đã thử trên máy](docs/reviews/B6/LOCAL_COVERAGE.md) với hai hồ sơ Chrome. Bốn ca P01–P04 còn chờ điện thoại thử và mạng riêng.
 - [B7 đang thiết kế](docs/specs/B7_CHECKLIST_DESIGN.md). Người vận hành ghi Checklist cho xe được giao. Quản lý xử lý chỉ số mâu thuẫn và duyệt chênh lệch của kỳ đã chốt. Chưa có chức năng nhập Checklist để sử dụng.
 - [Quy tắc chốt giờ máy](docs/specs/B7_CHECKLIST_DATA.md) và [mẫu hai lượt muộn](docs/specs/B7_K06B.json) minh họa khi nào cần ẩn tổng và đối soát lại.

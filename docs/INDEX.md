@@ -141,9 +141,13 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Màn hình Checklist: `docs/specs/B7_CHECKLIST_SCREENS.md`
 - B7 · Rà dữ liệu và ca K06b: `docs/reviews/B7/DATA_REVIEW.md`
 - B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`
+- B7 · L01–L04 tại máy: `docs/work_orders/B7_HOURS_LOCAL.md`
+- B7 · Rà phạm vi và phụ lục: `docs/reviews/B7/hours/PREPARATION.md`
+- B7 · Thử tính giờ độc lập: `docs/specs/B7_HOURS.md`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
 - B7 · Dữ liệu hiển thị theo quyền: `docs/specs/B7_SCREEN_FIELDS.json`
 - B7 · Rà màn hình Checklist: `docs/reviews/B7/SCREENS_REVIEW.md`
+- B7 · Phụ lục thứ tự thử 1.1: `docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

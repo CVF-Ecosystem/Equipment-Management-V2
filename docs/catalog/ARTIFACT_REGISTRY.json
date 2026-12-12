@@ -1151,6 +1151,34 @@
       "path": "docs/reviews/B7/SCREENS_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà màn hình Checklist"
+    },
+    {
+      "id": "b7-sequence",
+      "family": "policy",
+      "path": "docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md",
+      "status": "ACTIVE",
+      "description": "B7 · Phụ lục thứ tự thử 1.1"
+    },
+    {
+      "id": "b7-hours-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_HOURS.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử tính giờ độc lập"
+    },
+    {
+      "id": "b7-hours-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_HOURS_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · L01–L04 tại máy"
+    },
+    {
+      "id": "b7-hours-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/hours/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi và phụ lục"
     }
   ]
 }
