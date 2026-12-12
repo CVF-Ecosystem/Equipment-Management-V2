@@ -27,7 +27,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
-- B5 · Đề xuất phân quyền theo địa điểm: `docs/specs/B5_IDENTITY.md`
+- B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

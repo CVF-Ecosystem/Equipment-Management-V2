@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3 đã thử trên hai bản sao sạch cùng máy. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Xác định môi trường máy sạch cho B3 và chốt cách đăng nhập, quyền quản trị, giao xe tạm cho B5. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
+**Việc tiếp theo** — Thử B3 trên [máy sạch được cấp](../docs/reviews/B3/CLEAN_HOST.md). Ba chính sách B5 đã được chốt. [Mẫu B4](../docs/specs/B4_PREVIEW.html) chỉ nối API sau B3. Quyền chạy thử tại máy đã được cấp, không triển khai.
 
 ## Tiến độ
 
@@ -21,7 +21,7 @@
 | B2 | B2-C2 | VERIFIED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [26 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
 | B3 | B3-C1 | IMPLEMENTED_UNPROVED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. Chưa thử máy mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
-| B5 | B5-C1 | UNKNOWN | [Ma trận quyền và 10 ca dự kiến](../docs/specs/B5_IDENTITY.md). Ba vai trò cố định đã thử trong B3. Chờ quyết định về tài khoản, quản trị và giao xe tạm. Chưa thực hiện B5. |
+| B5 | B5-C1 | BLOCKED | 12/12/2026 đã chốt [CS1–CS3](../docs/specs/B5_IDENTITY.md). Tài khoản riêng không cần email, quản trị tài khoản tách khỏi quyền phiếu, giao xe tạm có lý do và tự hết hạn. Chờ B3-C1 trên máy sạch. Chưa chạy I01–I10. |
 | B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
@@ -174,6 +174,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B3-C1, B5-C1 · 174d228 | Nhật ký 6b67ae438571 có 73 mã yêu cầu khác nhau. Lượt riêng 559c83cb1c5f xác nhận cắt quyền khi chuyển trang và chặn dùng sai mã đọc tiếp. | Không thay đổi hợp đồng | Rà bằng chứng, giữ B5 mở. |
 | 12/12/2026 | B3-C1, B5-C1 · 174d228 | Rà độc lập khớp 73 và 11 yêu cầu. Đã thêm chờ kiểm ảnh xong khi diễn tập lại d3b0acc2a769, đạt 48/48. | Không thay đổi T01–T06 | Giữ B3 mở cho máy sạch, B5 chờ quyết định. Hoãn cập nhật workspace. |
 | 12/12/2026 | B3-C1, B5-C1 · 174d228 | Rà soát bổ sung xác nhận trùng thứ tự và phản hồi 73/73, hai việc MATCH. Kiểm tra liên kết ban đầu đọc nhầm lời gọi Python trong khối mã. Đã lọc phần văn bản, năm liên kết, JSON và danh mục đều đạt. | Không đổi H2 | Lưu kết quả thử mẫu. |
+| 12/12/2026 | B3-C1, B5-C1 · 7fb0f0a | Chủ dự án đồng ý cả ba chính sách B5. Cập nhật thiết kế và điều kiện kiểm tra, chưa mở triển khai. | Giữ nguyên T05c và các gói chuyển giao | Rà soát B5-C1 và phụ thuộc B3. |
+| 12/12/2026 | B3-C1, B5-C1 · 7fb0f0a | Kiểm tra thiết kế đủ CS1–CS3, I01–I10. Chín ví dụ G01–G09 khớp 18 giá trị quyền dự kiến khi quy đổi UTC. Hợp đồng phiên B2 còn ba vai trò. | Chưa đổi API, dữ liệu hay T01–T06 | Cần rà hợp đồng cho vai trò thứ tư trước khi lập trình. |
+| 12/12/2026 | B3-C1, B5-C1 · 7fb0f0a | Rà độc lập đạt cho thiết kế 7224504e. I01 nêu rõ quyền vận hành và xe hoạt động đã được giao. G04/G09 giữ cùng người, nội dung và khóa. Đã kiểm lại 18 giá trị. | Không đổi quyền B2/B3 | B5-C1 chờ bằng chứng máy sạch B3. Không hỏi lại CS1–CS3. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
