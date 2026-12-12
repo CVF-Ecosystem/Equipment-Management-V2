@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B6-C2 planning, conversion and persisted extension workflow after J01-J06. Maintenance calendar integration still open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_PLAN_LOCAL J07-J10 on synthetic samples, then independent review. Keep B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -684,3 +684,11 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independen
 B6_JOURNAL_LOCAL · J01-J06 reviewed on 300cb738. Journal and batch closure on local synthetic data, H1 extension and due rules isolated. B6-C2 remains open for maintenance team. See docs/reviews/B6/journal/RESULT.md and REVIEW.md. No release.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 planning, conversion and persisted extension workflow after J01-J06. Maintenance calendar integration still open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. J01-J06 accepted scoped to 300cb738, pending commit. B6-C2 remains open. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 planning, conversion and persisted extension workflow after J01-J06. Maintenance calendar integration still open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C2 intake after ad51310. Plan, conversion and persisted deadlines. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 planning, conversion and persisted extension workflow after J01-J06. Maintenance calendar integration still open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6_PLAN_LOCAL review before binding, commit only after admission. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 planning, conversion and persisted extension workflow after J01-J06. Maintenance calendar integration still open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. Review B6_PLAN_LOCAL preparation after ad51310.
+
+B6_PLAN_LOCAL · B6-C2 after ad51310. J07–J10 only. R2, 150 minutes. Independent review docs/reviews/B6/plan/PREPARATION.md. Pre-dispatch 7/7. Other criteria owned per packet. No implementation until SHA acknowledgement.

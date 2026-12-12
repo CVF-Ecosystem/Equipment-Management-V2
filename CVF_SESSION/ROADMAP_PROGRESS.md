@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 lập kế hoạch, chuyển loại và ghi gia hạn trên phiếu. Sau đó nối lịch bảo dưỡng. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C2 thử J07–J10 trên mẫu tại máy. Sau đó nối lịch bảo dưỡng. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -265,6 +265,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | Rà độc lập API aaa873c52aa6, Chrome 9c8ec568eb23 đạt ca cũ. Phát hiện số đếm sau lọc và lựa chọn cũ khi dữ liệu đổi. | Không đổi H1–H3 | Kiểm tra lại số đếm, thứ tự và kết quả từng phiếu. |
 | 13/12/2026 | B6-C2 | 300cb738 bàn giao 7/7. Chrome 8be4149fc15d kiểm tra số đếm và 67216790f4e5 kiểm tra lại B6-C1 đạt kể cả trang sau. Thử mở trang 6dd4f71fca17 đạt. | H2 giữ nguyên | Chờ kết luận độc lập trước ghi Git. |
 | 13/12/2026 | B6-C2 | J01–J06 đạt trong phạm vi [đã thử](../docs/reviews/B6/journal/RESULT.md), [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). | H1-V1-20261212-01 1.0.0 ví dụ tính hạn khớp, chưa xác minh báo cáo. H2 24/24, H3 không đổi. | B6-C2 tiếp tục kế hoạch, chuyển loại, lưu gia hạn và lịch. |
+| 13/12/2026 | B6-C2 | Bắt đầu từ ad51310. Lập phiếu kế hoạch, chuyển loại và lưu gia hạn theo nơi. | H1-V1-20261212-01 | Rà lại quyền và ca thử. |
+| 13/12/2026 | B6-C2 | Đã kiểm tra lại SHA-256 H1 khớp. [J07–J10](../docs/specs/B6_PLAN.md) kiểm tra trước giao 6/7, thiếu liên kết mới. | H2/H3 không đổi | Rà độc lập, ghi mã Git trước khi thực hiện. |
+| 13/12/2026 | B6-C2 | J07–J10 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 1.0.0 kiểm tra độc lập trên mẫu | Ghi mã Git trước khi thực hiện. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

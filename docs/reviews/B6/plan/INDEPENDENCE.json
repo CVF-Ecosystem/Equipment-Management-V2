@@ -1,0 +1,49 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_PLAN_LOCAL.md",
+    "sha256": "9479a0e1ee7fcc4d01fe0764124aecd5e1b60a541c3609171acfb500b252c55f",
+    "criteria": [
+      "B6-C2"
+    ]
+  },
+  "reviewer": "b6review, independent REVIEWER",
+  "authority": "J07-J10 synthetic local samples only. Manager scoped by site for planning and conversion with reasons and history. Same authority for extension is a local test assumption. No real data, installation, camera, V1 changes, release, deployment or workspace upgrade. ACT_ACTION_MISSING still open. No activation by this review.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/plan/independent/pre-dispatch.json",
+    "sha256": "95af32767a1cfaf091fb6a85a5b509770cf96685d146877dc2d2d0f34c24a251"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_PLAN.md",
+    "sha256": "f3513aed5efeea9ee54d76ec9a9f2a7679eb1c00738c7e67bf15656bc07b7b5b"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/plan/prepared/pre-dispatch.json",
+    "sha256": "53b8ba2023faf74cb3430508184a8eb6dc0bf462fc45cdd057e48a4be1798bf8"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_PLAN.md",
+      "sha256": "f3513aed5efeea9ee54d76ec9a9f2a7679eb1c00738c7e67bf15656bc07b7b5b"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/specs/B6_JOURNAL.md",
+      "sha256": "2b1800f40d4c2d801a97ea3ed11c67e75ea7f46e746cc83870e441065c3ee9eb"
+    },
+    {
+      "path": "docs/reviews/B6/journal/REVIEW.md",
+      "sha256": "aef276d1af3808a238a5030cc1714b8ba9da2e09ccf7303a3593d0822c899099"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    }
+  ],
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "decision": "ACCEPTED",
+  "reason": "Preparation reviewer separate from authors and workers. Pinned Core route. Verified read-only V1 extension source hash independently. No V1 runtime dependency or supplemental pack."
+}

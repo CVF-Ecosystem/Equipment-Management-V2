@@ -563,6 +563,27 @@
       "path": "docs/reviews/B6/journal/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập nhật ký và hạn bảo dưỡng"
+    },
+    {
+      "id": "b6-plan-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_PLAN.md",
+      "status": "ACTIVE",
+      "description": "B6 · Lập phiếu kế hoạch và gia hạn"
+    },
+    {
+      "id": "b6-plan-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_PLAN_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử J07–J10 tại máy"
+    },
+    {
+      "id": "b6-plan-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/plan/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi J07–J10"
     }
   ]
 }
