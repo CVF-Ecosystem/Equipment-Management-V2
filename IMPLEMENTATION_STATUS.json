@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2", "B6-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B6_JOURNAL_LOCAL.md",
     "docs/work_orders/B6_FLOW_LOCAL.md",
     "docs/work_orders/B5_LIFE_LOCAL.md",
     "docs/work_orders/B5_IMPORT_LOCAL.md",
@@ -25,6 +26,7 @@
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/specs/B6_JOURNAL.md", "docs/reviews/B6/journal/PREPARATION.md", "docs/reviews/B6/journal/checked/pre-dispatch.json",
     "docs/reviews/B6/RESULT.md", "docs/reviews/B6/REVIEW.md", "tests/b5/flow_lab.py",
     "docs/reviews/B6/pages/worker-return.json", "docs/reviews/B6/pages-final/reviewer-fast.json",
     "docs/specs/B6_FLOW.md", "docs/reviews/B6/PREPARATION.md", "docs/reviews/B6/checked/pre-dispatch.json",

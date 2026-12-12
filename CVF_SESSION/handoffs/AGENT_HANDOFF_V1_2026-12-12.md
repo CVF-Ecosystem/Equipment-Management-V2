@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Run B6_JOURNAL_LOCAL J01-J06 on synthetic samples, then independent review. Keep B6-C2 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -656,3 +656,11 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC
 B6_FLOW_LOCAL · F01–F06 verified on synthetic loopback after independent review cb345907 and regression B3/B5/H2. See docs/reviews/B6/RESULT.md and REVIEW.md. Scope ends before physical tests, fresh installation, deployment, maintenance expansion and offline durability. B6-C2 rule coverage next.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Reviewed B6-C1 synthetic scope cb345907 accepted subject to commit. No release or upgrade. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SPEC_AUTHOR → WORK_ORDER_AUTHOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6-C2 intake, maintenance rules at 0d5b3a6. No implementation before admission. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Project doctor 29/29. B6_JOURNAL_LOCAL preparation only.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | ORCHESTRATOR → SESSION_SYNC_STEWARD → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C2 maintenance rules and B1 coverage on synthetic cases. B6-C3 durable drafts remain separate. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6_JOURNAL_LOCAL reviewed admission only, commit subject to independent checks. Core main verified 29/29.
+
+B6_JOURNAL_LOCAL · B6-C2 after 0d5b3a6. J01–J06 only. R2, 150 minutes. Independent review docs/reviews/B6/journal/PREPARATION.md. Pre-dispatch 7/7. Other criteria owned per packet. No implementation until SHA acknowledgement.

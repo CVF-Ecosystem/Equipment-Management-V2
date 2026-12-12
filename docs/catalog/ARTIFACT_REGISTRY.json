@@ -528,6 +528,27 @@
       "path": "docs/reviews/B6/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập luồng sửa chữa và phân trang"
+    },
+    {
+      "id": "b6-journal-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_JOURNAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Nhật ký, đóng nhiều phiếu và quy tắc gia hạn, bảo dưỡng"
+    },
+    {
+      "id": "b6-journal-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_JOURNAL_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Thử J01–J06 tại máy"
+    },
+    {
+      "id": "b6-journal-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/journal/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập phạm vi J01–J06"
     }
   ]
 }

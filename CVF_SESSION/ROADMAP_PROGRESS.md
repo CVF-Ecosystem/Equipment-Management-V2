@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 đối chiếu luật sửa chữa, bảo dưỡng và các ca B1 trước khi mở rộng. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C2 thử nhật ký ngày, tồn đọng, hoàn thành nhiều phiếu và quy tắc J05–J06. B6-C3 giữ riêng phần nháp khi mất mạng.
 
 ## Tiến độ
 
@@ -24,7 +24,7 @@
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
-| B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
+| B6 | B6-C2 | NOT_STARTED | 13/12/2026 đang đối chiếu quy tắc B1, quyền, gia hạn và lịch bảo dưỡng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
@@ -251,6 +251,11 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1 | B5 Chrome 84b31b02f3f3, 2d8e15f4e332 và 88341f1f8edc đạt. Astra chạy lại B6 API 9fd216e1c3bb và Chrome 07a7cde0b64b đạt. Danh sách và lịch sử chỉ đọc 25 mục. | Không đổi H2 | Mở rộng ca thử đọc trang thứ hai. |
 | 13/12/2026 | B6-C1 | 20f2d9d73bca Chrome đạt luồng ban đầu và đọc đủ 26 xe được giao, 26 phiếu lịch sử. | T05 giữ nguyên | Rà lại thay đổi phân trang. |
 | 13/12/2026 | B6-C1 | Astra rà lại cb345907 sau sửa phân trang. [F01–F06](../docs/reviews/B6/RESULT.md) đạt qua [rà độc lập](../docs/reviews/B6/REVIEW.md). | H2 giữ nguyên 24/24 | B6-C2 đối chiếu luật B1. Chưa phát hành. |
+| 13/12/2026 | B6-C2 | Bắt đầu 0d5b3a6. Đối chiếu sửa chữa, gia hạn, mốc bảo dưỡng và lịch tiếp theo. | H1–H3, T01–T06 | Tách phần có quy tắc rõ và phần cần quyết định. |
+| 13/12/2026 | B6-C2 | B1 R06–R07 giữ mã khi chuyển loại phiếu đang giao, từ chối phiếu đóng. Hợp đồng B3 giữ 3 phiên bản. | H1-V1-20261212-01 1.0.0 đã thấy mã băm trên nhật ký, chưa đối chiếu. Không đổi H2/H3 | Xác định phạm vi độc lập cho nhật ký, tồn đọng, đóng nhiều phiếu. |
+| 13/12/2026 | B6-C2 | Nhận H1-V1-20261212-01 phần gia hạn 1.0.0. Đã đọc đúng tệp được phép, SHA-256 eaedc486b6522050e94f6b0166c0e209bced80227ef81982311c6604eec54349 khớp. | H2 24/24 trước sửa, không có bảng gia hạn | Dựng lại ví dụ độc lập trong V2, không phụ thuộc thư mục V1. |
+| 13/12/2026 | B6-C2 | Chủ dự án chốt quyền theo nơi, lý do, lịch sử và mốc đến trước từ lần hoàn tất thực tế. [J01–J06](../docs/specs/B6_JOURNAL.md) kiểm tra trước giao 6/7, thiếu liên kết. | H1 phần gia hạn, chưa kết luận tương thích | Rà độc lập. |
+| 13/12/2026 | B6-C2 | J01–J06 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 1.0.0 kiểm tra độc lập trên mẫu | Ghi mã Git trước khi thực hiện. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
