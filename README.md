@@ -6,6 +6,14 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử lập kế hoạch và gia hạn phiếu
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/plan_lab.py --only serve` tại thư mục V2. Mở địa chỉ kết thúc bằng `/plan/index.html` trong PowerShell.
+2. Đăng nhập tại **A** bằng **A-M** và mật khẩu mẫu vừa hiện. Chọn xe **001**, nhập nội dung công việc, hạn trong tương lai theo giờ Việt Nam và lý do. Bấm **Lập phiếu**.
+3. Chọn **A-NV03** rồi bấm **Phân công**. Ghi lý do và bấm **Chuyển sang đột xuất**. Nhập lý do lần nữa rồi bấm **Chuyển sang kế hoạch**. Mã phiếu, người phụ trách và hạn vẫn giữ nguyên.
+4. Nhập lý do cùng **Hạn mới khi gia hạn** muộn hơn hạn cũ, bấm **Gia hạn**. Trong **Lịch sử thay đổi**, kiểm tra bốn dòng gồm lần lập, hai lần chuyển loại và lần gia hạn.
+5. Bấm **Đăng xuất** và nhấn `Ctrl+C` tại PowerShell để dừng lượt thử.
+
 ## Thử nhật ký và hoàn thành nhiều phiếu
 
 Dùng môi trường B6 bên dưới. Mỗi lượt thử tạo năm phiếu mẫu riêng cho xe **001**. Bốn phiếu đã giao cho kỹ thuật viên và một phiếu còn chờ phân công.
@@ -106,6 +114,7 @@ Equipment-Management-V2/
 │       ├── flow/               Báo hỏng, phân công, hoàn thành và lịch sử
 │       ├── import/             Xem trước và xác nhận danh mục mẫu
 │       ├── life/               Bàn giao, điều chuyển và thanh lý
+│       ├── plan/               Lập kế hoạch, chuyển loại và gia hạn phiếu
 │       └── qr/                 Tra cứu bằng ảnh QR
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
 │   └── b5/                     Tài khoản, Excel, QR, bàn giao và luồng sửa chữa B6

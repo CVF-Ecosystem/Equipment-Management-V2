@@ -584,6 +584,20 @@
       "path": "docs/reviews/B6/plan/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi J07–J10"
+    },
+    {
+      "id": "b6-plan-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/plan/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả lập kế hoạch, chuyển loại và gia hạn"
+    },
+    {
+      "id": "b6-plan-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/plan/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập thay đổi kế hoạch"
     }
   ]
 }

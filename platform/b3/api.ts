@@ -20,6 +20,7 @@ import { confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
 import { workshopOverview } from './workshop';
 import { appendRepairNote } from './journal';
+import { parsePlanRequest, planOverview, writePlan } from './plan';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -38,6 +39,7 @@ const cursors = new Map<string, Map<string, Cursor>>();
 let importInstalled = false;
 let lifeInstalled = false;
 let journalInstalled = false;
+let planInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -319,7 +321,7 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
   return { status: 201, body: result };
 }
 
-async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal', key: string) {
+async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal' | 'plan', key: string) {
   // Serialize attempts for the same key, including when no result row exists yet.
   const scope = `${user.site}:${user.member}:${operation}:${key}`;
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [scope]);
@@ -360,6 +362,14 @@ async function createRepair(db: PoolClient, user: User, data: Body, timestamp: n
     await db.query('INSERT INTO jobs(site, photo_id, request_id) VALUES ($1, $2, $3)', [user.site, photoId, requestId]);
   }
   return repair;
+}
+
+async function recordRepairEvent(
+  db: PoolClient, user: User, repair: Repair, action: 'report' | 'assign' | 'close', timestamp: number, requestId: string,
+) {
+  await db.query(`INSERT INTO event(site, repair_id, version, actor, action, occurred_ms, request_id)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+  [user.site, repair.id, repair.version, user.member, action.toUpperCase(), timestamp, requestId]);
 }
 
 async function changeRepair(
@@ -445,9 +455,7 @@ async function repairWrite(
     requireInput(current, 404, 'NOT_FOUND');
     repair = await changeRepair(db, user, current, action, data, timestamp);
   }
-  await db.query(`INSERT INTO event(site, repair_id, version, actor, action, occurred_ms, request_id)
-    VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-  [user.site, repair.id, repair.version, user.member, action.toUpperCase(), timestamp, requestId]);
+  await recordRepairEvent(db, user, repair, action, timestamp, requestId);
   await db.query(`INSERT INTO request_result(site, actor, operation, request_key, fingerprint, repair_id, version, response, retry_until_ms)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
   [user.site, user.member, action, key, fingerprint, repair.id, repair.version, repair, timestamp + DAY_MS]);
@@ -488,6 +496,30 @@ async function requireCatalog(db: PoolClient) {
 
 @Controller('v2')
 class IdentityController {
+  @Get('plan')
+  plan(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'plan', 'MANAGER', async (db, user) => {
+      requireInput(planInstalled, 404, 'NOT_FOUND');
+      return { status: 200, body: await planOverview(db, user) };
+    });
+  }
+
+  @Post('plan')
+  changePlan(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'plan_write', 'MANAGER', async (db, user, requestId) => {
+      requireInput(planInstalled, 404, 'NOT_FOUND');
+      const key = request.headers['idempotency-key'];
+      requireInput(identifier(key));
+      const data = parsePlanRequest(await readJson(request));
+      await lockRequest(db, user, 'plan', key);
+      return writePlan(db, user, data, key, async (equipmentId, description, timestamp) => {
+        const repair = await createRepair(db, user, { equipmentId, description }, timestamp, requestId);
+        await recordRepairEvent(db, user, repair, 'report', timestamp, requestId);
+        return repair.id;
+      });
+    });
+  }
+
   @Get('workshop')
   workshop(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return business(request, reply, 'workshop', async (db, user) => {
@@ -815,11 +847,13 @@ export async function start() {
     const { rows: [schema] } = await pool.query(
       `SELECT to_regclass('public.catalog_import_state') IS NOT NULL AS installed,
         to_regclass('public.life_period') IS NOT NULL AS life,
-        to_regclass('public.repair_note') IS NOT NULL AS journal`,
+        to_regclass('public.repair_note') IS NOT NULL AS journal,
+        to_regclass('public.repair_plan') IS NOT NULL AS plan`,
     );
     importInstalled = schema.installed;
     lifeInstalled = schema.life;
     journalInstalled = schema.journal;
+    planInstalled = schema.plan;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');

@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "plan") {
+  const { runPlan } = await import("/plan-probe.js");
+  return runPlan(accounts);
+ }
  if (accounts.catalogJourney === "journal") {
   const { runJournal } = await import("/journal-probe.js");
   return runJournal(accounts);
