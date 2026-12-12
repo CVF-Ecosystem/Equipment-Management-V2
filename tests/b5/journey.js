@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "reconnect") {
+  const { runReconnect } = await import("/reconnect-probe.js");
+  return runReconnect(accounts);
+ }
  if (accounts.catalogJourney === "shell") {
   const { runShell } = await import("/shell-probe.js");
   return runShell(accounts);

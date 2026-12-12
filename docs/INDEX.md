@@ -87,6 +87,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Hàng đợi trong luồng sửa chữa: `docs/specs/B6_QUEUE.md`
 - B6 · Thử D13–D16 tại máy: `docs/work_orders/B6_RECONNECT_LOCAL.md`
 - B6 · Rà độc lập phạm vi D13–D16: `docs/reviews/B6/reconnect/PREPARATION.md`
+- B6 · Kết quả đối soát khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/RESULT.md`
+- B6 · Rà độc lập khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/REVIEW.md`
 - B6 · Đối soát nháp khi xe đổi người phụ trách: `docs/specs/B6_RECONNECT.md`
 - B6 · Thử D09–D12 tại máy: `docs/work_orders/B6_SHELL_LOCAL.md`
 - B6 · Rà độc lập phạm vi D09–D12: `docs/reviews/B6/shell/PREPARATION.md`

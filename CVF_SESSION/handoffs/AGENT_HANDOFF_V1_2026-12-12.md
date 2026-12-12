@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B6_RECONNECT_LOCAL D13-D16 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Prepare B6-C3 owner-only local reconciliation with required reason, optional ticket reference and separate encrypted retention. No automatic deletion or resend. Keep online re-login and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -808,3 +808,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW
 B6_RECONNECT_LOCAL D13-D16 · Preparation only. Draft conflicts during vehicle reassignment. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_RECONNECT_LOCAL D13-D16 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Commit reviewed D13-D16 scope only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_RECONNECT_LOCAL D13-D16 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6_RECONNECT_LOCAL dispatch 21622cf34a46838dede4ae11a56e7dc4190241bd acknowledged before D13-D16 local work. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_RECONNECT_LOCAL D13-D16 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. D13-D16 results, owner decision for subsequent scope. Independent review pending. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_RECONNECT_LOCAL D13-D16 on synthetic samples, then independent review. Keep B6-C3 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. Independent final review 21622cf.
+B6_RECONNECT_LOCAL D13-D16 · Reviewed local reassignment conflicts only. See docs/reviews/B6/reconnect/RESULT.md and REVIEW.md. Owner confirmed creator marks reconciliation with reason, optional ticket reference, separate local retention, no automatic resend or deletion. B6-C3 remains open. No deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6-C3 owner-only local reconciliation with required reason, optional ticket reference and separate encrypted retention. No automatic deletion or resend. Keep online re-login and B6-C2 physical device checks open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept D13-D16 after independent 8/8. Commit push V2 main. Core main verified 29/29.

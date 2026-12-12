@@ -12,6 +12,14 @@ const messages:Record<string,string> = {
   ROLE:'Tài khoản không được báo hỏng.', SESSION:'Phiên đã hết. Hãy đăng nhập lại.',
 };
 class Refusal extends Error {}
+class VehicleUnavailable extends Refusal {}
+
+function conflictHint(draft:Draft, firstReportRejected:boolean){
+  if(firstReportRejected)return 'Máy chủ đã nhận ảnh và từ chối phiếu.';
+  if(draft.step==='checking')return 'Chưa gửi ảnh và phiếu.';
+  if(draft.step==='photo')return 'Chưa rõ máy chủ đã nhận ảnh chưa. Chưa gửi phiếu.';
+  return 'Có thể máy chủ đã nhận phiếu. Nhờ quản lý kiểm tra lịch sử xe trước khi lập lại.';
+}
 const stale = 'Danh sách đã thay đổi. Hãy cập nhật danh sách chờ.';
 const storage = 'Không lưu được trên máy. Kiểm tra dung lượng và quyền lưu trữ.';
 
@@ -54,6 +62,7 @@ export function OperatorQueue({initial,onExit}:Props){
     if(res.status===401){clear();onExit?.(messages.SESSION);throw new Refusal(messages.SESSION);}
     const result=await res.json();
     if(res.status>=500)throw new TypeError();
+    if(!res.ok&&url==='/v1/repairs'&&result.code==='NOT_FOUND')throw new VehicleUnavailable(messages.NOT_FOUND);
     if(!res.ok)throw new Refusal(messages[result.code]||'Không thể thực hiện yêu cầu.');
     return result;
   }
@@ -141,17 +150,20 @@ export function OperatorQueue({initial,onExit}:Props){
         await write(current,next);
         current=next;
       }
-      await advance({state:'sending',message:undefined});
+      await advance({state:'sending',step:draft.state==='draft'?'checking':draft.step,message:undefined});
+      let firstReport=false;
       try{
         const allowed=await equipment();
-        if(!allowed.some(x=>x.id===current.equipmentId))throw new Refusal(messages.NOT_FOUND);
+        if(!allowed.some(x=>x.id===current.equipmentId))throw new VehicleUnavailable(messages.NOT_FOUND);
         if(!current.photoId){
           const form=new FormData();
           const bytes=Uint8Array.from(atob(current.png),c=>c.charCodeAt(0));
           form.append('file',new Blob([bytes],{type:'image/png'}),'mau.png');
+          await advance({step:'photo'});
           const photo=await call<{id:string}>('/v1/photos',form,current.photoKey);
           if(!photo.id)throw new TypeError();
-          await advance({photoId:photo.id});
+          firstReport=true;
+          await advance({photoId:photo.id,step:'report'});
         }
         const result=await call<{id:string}>('/v1/repairs',{equipmentId:current.equipmentId,
           description:current.description,attachmentIds:[current.photoId]},current.reportKey);
@@ -161,8 +173,14 @@ export function OperatorQueue({initial,onExit}:Props){
       }catch(e){
         if(!token.current)throw e;
         if(e instanceof Refusal){
-          await advance({state:'review',message:e.message});
-          setStatus(e.message+' Cần đối soát. Bản lưu vẫn còn trên máy.');
+          let message=e.message;
+          if(e instanceof VehicleUnavailable){
+            setAssets(list=>list.filter(a=>a.id!==current.equipmentId));
+            setVehicle(id=>id===current.equipmentId?'':id);
+            message+=' '+conflictHint(current,firstReport);
+          }
+          await advance({state:'review',message});
+          setStatus(message+' Cần đối soát. Bản lưu vẫn còn trên máy.');
         }else if(e instanceof TypeError||e instanceof SyntaxError){
           setStatus('Chưa rõ kết quả. Khi có mạng, chọn Gửi lại trên chính phiếu này.');
         }else throw e;
@@ -188,7 +206,7 @@ export function OperatorQueue({initial,onExit}:Props){
         <section className="card">
           <h2>Tạo phiếu</h2>
           <label>Thiết bị<select id="equipment" value={vehicle} disabled={busy} onChange={e=>setVehicle(e.target.value)}>
-            {!assets.length&&<option value="">Chưa được giao xe</option>}
+            {!vehicle&&<option value="">{assets.length?'Chọn lại xe':'Chưa được giao xe'}</option>}
             {assets.map(x=><option key={x.id} value={x.id}>{x.code}</option>)}
           </select></label>
           <label>Mô tả tình trạng<textarea id="description" disabled={busy} value={text} maxLength={500}

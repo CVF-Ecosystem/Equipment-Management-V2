@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C3 thử D13–D16 đối soát nháp khi xe đổi người phụ trách. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — B6-C3 chuẩn bị thử ghi nhận kết quả đối soát của người tạo nháp. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -25,7 +25,7 @@
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. Còn kiểm chứng trên các thiết bị riêng. |
-| B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. [D05–D08](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên trang chính. [D09–D12](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên trang thử riêng khi mất kết nối. Còn đối soát khi đổi người phụ trách và thiết bị thật. |
+| B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. [D05–D08](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên trang chính. [D09–D12](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên trang thử riêng khi mất kết nối. [D13–D16](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt khi xe đổi người phụ trách. Còn ghi nhận kết quả đối soát và thiết bị thật. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
 | B8 | B8-C1 | NOT_STARTED | Đối soát báo cáo, chỉ số và hồ sơ thiết bị. |
@@ -316,6 +316,10 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C3 | ca23255 đã đẩy main. Mở D13–D16 đối soát nháp khi xe đổi người phụ trách. | Giữ T05, không chuyển nháp cho người mới. | Rà quyền và các bước ghi. |
 | 13/12/2026 | B6-C3 | D13–D16 [phạm vi](../docs/specs/B6_RECONNECT.md) đạt 6/7 trước giao, chờ liên kết rà độc lập. | Giữ B5 và T05. | Rà thời điểm kiểm tra quyền. |
 | 13/12/2026 | B6-C3 | D13–D16 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
+| 13/12/2026 | B6-C3 | 21622cf đã đẩy main. Bắt đầu D13–D16. | Trước sửa Python 45/45, H2 24/24. | Thử bốn thời điểm đổi quyền. |
+| 13/12/2026 | B6-C3 | D13–D16 Chrome 7c6fcab3b74b đạt, 1 phiếu, 1 sự kiện, 3 ảnh trong đó 2 ảnh chưa gắn. Bàn giao 7/7. | H2 24/24. | Rà độc lập. |
+| 13/12/2026 | B6-C3 | Chủ dự án chọn người tạo đánh dấu đã đối soát, ghi lý do và mã phiếu nếu có. Giữ bản riêng, không tự xóa hoặc gửi lại. | Giữ quyền và hạn T05. | Chuẩn bị phạm vi sau D16. |
+| 13/12/2026 | B6-C3 | D13–D16 [kết quả](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị thử ghi nhận kết quả đối soát. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

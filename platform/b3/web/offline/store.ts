@@ -3,6 +3,8 @@ export type Draft = {
   id: string; version: number; created: number; equipmentId: string; code: string;
   description: string; png: string; photoKey: string; reportKey: string; photoId?: string;
   state: 'draft' | 'sending' | 'review'; message?: string;
+  // Persist intent before each request. A missing step on an old retry is ambiguous.
+  step?: 'checking' | 'photo' | 'report';
 };
 type Entry = { id: string; owner: string; version: number; iv: Uint8Array<ArrayBuffer>; data: ArrayBuffer };
 

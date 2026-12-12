@@ -6,6 +6,13 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Kiểm tra nháp khi xe đổi người phụ trách
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/reconnect_lab.py`.
+2. Chờ dòng `D13-D16 one report, two unattached photos, owner and logs OK`. Chrome tự thử trên bốn nháp, trong đó có hai trường hợp mất phản hồi sau khi máy chủ đã ghi.
+
+Khi thấy **Cần đối soát**, đọc thông báo trên từng nháp. Nếu phiếu có thể đã được ghi, nhờ quản lý kiểm tra lịch sử xe trước khi lập lại. Người mới nhận xe không xem được nháp của người cũ. Xem [kết quả từng trường hợp](docs/reviews/B6/reconnect/RESULT.md).
+
 ## Kiểm tra mở lại trang khi mất kết nối
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/shell_lab.py`.
