@@ -34,14 +34,14 @@ class PlanLab(JournalLab):
             self.sql(sql_source("plan.sql"))
         ImportLab.boot_import(self, seed, fixture)
 
-    def post(self, user, body, key, status=201):
+    def post(self, user, body, key, status=201, *, path="/v2/plan"):
         headers = {"Content-Type": "application/json"}
         if user:
             headers["Authorization"] = "Bearer " + user
         if key:
             headers["Idempotency-Key"] = key
         with closing(HTTPConnection("127.0.0.1", self.port, timeout=10)) as c:
-            c.request("POST", "/v2/plan", json.dumps(body), headers)
+            c.request("POST", path, json.dumps(body), headers)
             r = c.getresponse()
             value = json.loads(r.read())
             assert r.getheader("X-Request-Id")

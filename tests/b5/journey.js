@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "cycle") {
+  const { runCycle } = await import("/cycle-probe.js");
+  return runCycle(accounts);
+ }
  if (accounts.catalogJourney === "plan") {
   const { runPlan } = await import("/plan-probe.js");
   return runPlan(accounts);

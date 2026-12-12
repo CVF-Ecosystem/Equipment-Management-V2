@@ -6,6 +6,16 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử lịch bảo dưỡng và đại tu
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/cycle_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/cycle/index.html`. Lượt thử dùng ngày **02/12/2026** và có sẵn một phiếu kế hoạch đã giao cho **A-NV03**.
+2. Đăng nhập tại **A** bằng **A-M** và mật khẩu mẫu in trong PowerShell. Chọn xe **001**, phân hệ **Động cơ**, loại **Bảo dưỡng**. Nhập nội dung, chu kỳ **1 tháng** và **100 giờ**, ngày hoàn tất **01/11/2026**, chỉ số khi hoàn tất **100**, chỉ số hiện tại **200**. Ghi lý do rồi chọn **Tạo lịch**. Cả hai mốc đều đã đến hạn.
+3. Ở phần cập nhật, nhập chỉ số **5**, đánh dấu **Đồng hồ đã thay**, ghi lý do và chọn **Ghi chỉ số**. Cảnh báo theo ngày vẫn hiện. Nhập lại **5** cùng **100** giờ đã chạy trong kỳ, ghi lý do rồi chọn **Xác nhận giờ**.
+4. Đặt chu kỳ mới là **1 tháng** và **120 giờ**, ghi lý do và chọn **Điều chỉnh chu kỳ**. Mốc giờ tiếp theo là **25**. Chọn phiếu đã phân công, ghi lý do rồi chọn **Gắn phiếu**. Lịch sẽ khóa phần điều chỉnh đến khi phiếu hoàn tất.
+5. Xem **Lịch sử thay đổi**, đăng xuất và nhấn `Ctrl+C` trong PowerShell để dừng lượt thử.
+
+Mỗi xe tại một đơn vị có thể có một lịch bảo dưỡng và một lịch đại tu cho cùng phân hệ. Hoàn tất phiếu chỉ tính lại kỳ cho lịch đã gắn. Nếu phiếu không có chỉ số giờ lúc hoàn tất, quản lý cần xác nhận phần giờ.
+
 ## Thử lập kế hoạch và gia hạn phiếu
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/plan_lab.py --only serve` tại thư mục V2. Mở địa chỉ kết thúc bằng `/plan/index.html` trong PowerShell.
@@ -111,6 +121,7 @@ Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
 ├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
 │   └── web/
+│       ├── cycle/              Lịch bảo dưỡng, đại tu và xác nhận giờ máy
 │       ├── flow/               Báo hỏng, phân công, hoàn thành và lịch sử
 │       ├── import/             Xem trước và xác nhận danh mục mẫu
 │       ├── life/               Bàn giao, điều chuyển và thanh lý

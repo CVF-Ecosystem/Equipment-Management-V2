@@ -4,6 +4,7 @@ import type { Result, User } from './http';
 import { ensureSessionCurrent } from './identity';
 import { resolveDeadline } from './maintenance-rules';
 import { now } from './runtime';
+import { requireUnlinkedCycle } from './cycle';
 
 type Kind = 'PLANNED' | 'BREAKDOWN';
 type PlanRequest =
@@ -89,6 +90,7 @@ export async function planOverview(db: PoolClient, user: User) {
 export async function writePlan(
   db: PoolClient, user: User, request: PlanRequest, key: string,
   createRepair: (equipment: string, description: string, timestamp: number) => Promise<string>,
+  cycleInstalled: boolean,
 ): Promise<Result> {
   const target = request.action === 'CREATE'
     ? await db.query<{ state: string }>('SELECT lifecycle AS state FROM equipment WHERE site = $1 AND id = $2 FOR SHARE',
@@ -135,6 +137,7 @@ export async function writePlan(
     previousMs = current.deadline;
     kind = plan.kind;
     if (request.action === 'CONVERT') {
+      if (cycleInstalled) await requireUnlinkedCycle(db, user.site, repairId);
       requireInput(request.kind !== kind, 409, 'KIND');
       kind = request.kind;
       if (kind === 'PLANNED' && previousMs === null) {

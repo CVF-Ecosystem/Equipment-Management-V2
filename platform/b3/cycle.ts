@@ -1,0 +1,255 @@
+import type { PoolClient } from 'pg';
+import { hash, id, identifier, note, requireInput } from './http';
+import type { Result, User } from './http';
+import { ensureSessionCurrent } from './identity';
+import { nextService } from './maintenance-rules';
+import { now } from './runtime';
+
+type Kind = 'SERVICE' | 'OVERHAUL';
+type Interval = { months: number | null; hours: number | null };
+type Reading = { currentMeter: number | null };
+type Existing = { id: string; revision: number; reason: string };
+type Create = Interval & Reading & {
+  action: 'CREATE'; equipment: string; system: string; kind: Kind; job: string;
+  completed: string; completedMeter: number | null; reason: string;
+};
+type Change = Existing & (
+  | (Interval & { action: 'ADJUST' })
+  | (Reading & { action: 'READ'; changed: boolean })
+  | { action: 'CONFIRM'; currentMeter: number; elapsed: number }
+  | { action: 'LINK'; repairId: string }
+);
+type CycleRequest = Create | Change;
+type Cycle = Omit<Create, 'action' | 'reason'> & {
+  id: string; revision: number; repairId: string | null; meterReview: boolean;
+  confirmedMeter: number | null; confirmedElapsed: number | null;
+};
+type History = { revision: number; action: CycleRequest['action'] | 'COMPLETE'; actor: string; atMs: number; reason: string; data: object };
+
+const RETRY_WINDOW_MS = 86_400_000;
+const siteDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh',
+  year: 'numeric', month: '2-digit', day: '2-digit' });
+
+function vietnamDate(ms: number) {
+  const parts = Object.fromEntries(siteDay.formatToParts(ms).map(part => [part.type, part.value]));
+  return `${parts.year.padStart(4, '0')}-${parts.month}-${parts.day}`;
+}
+
+function meter(value: unknown): value is number {
+  return typeof value === 'number' && value >= 0 && value <= 1_000_000_000 && Math.round(value * 100) / 100 === value;
+}
+
+function shortText(value: string) {
+  return value.length > 0 && [...value].length <= 60 && !value.includes('\0');
+}
+
+function cycleInterval({ months, hours }: Record<string, unknown>): Interval {
+  requireInput(months === null || (typeof months === 'number' && Number.isInteger(months) && months >= 1 && months <= 1200));
+  requireInput(hours === null || (meter(hours) && hours > 0));
+  requireInput(months !== null || hours !== null);
+  return { months, hours };
+}
+
+export function parseCycleRequest(data: Record<string, unknown>): CycleRequest {
+  const { action, reason: rawReason } = data;
+  requireInput(typeof rawReason === 'string');
+  const reason = rawReason.trim();
+  requireInput(note(reason));
+  const count = Object.keys(data).length;
+  if (action === 'CREATE') {
+    const { equipment, system: rawSystem, kind, job: rawJob, completed, completedMeter, currentMeter } = data;
+    requireInput(count === 11 && identifier(equipment) && (kind === 'SERVICE' || kind === 'OVERHAUL') &&
+      typeof rawSystem === 'string' && typeof rawJob === 'string' && typeof completed === 'string');
+    const system = rawSystem.normalize('NFKC').replace(/\s+/gu, ' ').trim().toUpperCase();
+    const job = rawJob.trim();
+    requireInput(shortText(system) && shortText(job));
+    const ms = Date.parse(completed + 'T00:00:00Z');
+    requireInput(/^\d{4}-\d{2}-\d{2}$/.test(completed) && !completed.startsWith('0000') &&
+      Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === completed);
+    requireInput((completedMeter === null || meter(completedMeter)) && (currentMeter === null || meter(currentMeter)));
+    return { action, equipment, system, kind, job, completed, completedMeter, currentMeter, reason, ...cycleInterval(data) };
+  }
+  const { id, revision } = data;
+  requireInput(identifier(id) && typeof revision === 'number' && Number.isSafeInteger(revision) && revision >= 1);
+  const base = { id, revision, reason };
+  switch (action) {
+    case 'ADJUST':
+      requireInput(count === 6);
+      return { action, ...base, ...cycleInterval(data) };
+    case 'READ': {
+      const { currentMeter, changed } = data;
+      requireInput(count === 6 && typeof changed === 'boolean' && (currentMeter === null || meter(currentMeter)));
+      return { action, ...base, currentMeter, changed };
+    }
+    case 'CONFIRM': {
+      const { currentMeter, elapsed } = data;
+      requireInput(count === 6 && meter(currentMeter) && meter(elapsed));
+      return { action, ...base, currentMeter, elapsed };
+    }
+    case 'LINK':
+      requireInput(count === 5 && identifier(data.repairId));
+      return { action, ...base, repairId: data.repairId };
+    default:
+      requireInput(false);
+  }
+}
+
+function getDue(cycle: Cycle, today: string) {
+  const { months, hours, completed, completedMeter, currentMeter, meterReview, confirmedElapsed, confirmedMeter } = cycle;
+  const base = { today, completed, months: months ?? undefined, currentMeter };
+  if (hours !== null && !meterReview && confirmedElapsed !== null && confirmedMeter !== null) {
+    // Work in hundredths to avoid binary cancellation before nextService adds the remainder.
+    const remaining = (Math.round(hours * 100) - Math.round(confirmedElapsed * 100)) / 100;
+    if (remaining <= 0) {
+      const dates = nextService({ ...base, hours, meterChanged: true });
+      return { ...dates, meter: confirmedMeter, byHours: true, confirmHours: false, status: 'DUE' };
+    }
+    return nextService({ ...base, hours: remaining, completedMeter: confirmedMeter });
+  }
+  return nextService({ ...base, hours: hours ?? undefined, completedMeter, meterChanged: meterReview });
+}
+
+const cycleColumns = `c.id, c.equipment, c.system, c.kind, c.job, c.months, c.hours::float8,
+  c.completed::text, c.completed_meter::float8 AS "completedMeter", c.current_meter::float8 AS "currentMeter",
+  c.confirmed_meter::float8 AS "confirmedMeter", c.confirmed_elapsed::float8 AS "confirmedElapsed",
+  c.meter_review AS "meterReview", c.revision, c.repair_id AS "repairId"`;
+
+export async function cycleOverview(db: PoolClient, user: User) {
+  const today = vietnamDate(now());
+  const { rows: [view] } = await db.query<{
+    assets: { id: string; code: string }[];
+    repairs: { id: string; equipment: string; description: string }[];
+    items: (Cycle & { history: History[] })[];
+  }>(`WITH cycles AS (
+    SELECT ${cycleColumns}, COALESCE((SELECT jsonb_agg(jsonb_build_object(
+      'revision', h.revision, 'action', h.action, 'actor', h.actor, 'atMs', h.at_ms, 'reason', h.reason, 'data', h.data
+    ) ORDER BY h.revision) FROM maintenance_cycle_event h WHERE (h.site, h.cycle_id) = (c.site, c.id)), '[]'::jsonb) AS history
+    FROM maintenance_cycle c WHERE c.site = $1
+  ) SELECT
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('id', e.id, 'code', e.code) ORDER BY e.code, e.id)
+      FROM equipment e WHERE e.site = $1 AND e.lifecycle = 'ACTIVE'), '[]'::jsonb) AS assets,
+    COALESCE((SELECT jsonb_agg(jsonb_build_object('id', r.id, 'equipment', r.equipment, 'description', r.description)
+      ORDER BY r.opened_ms DESC, r.id) FROM repair r
+      JOIN equipment e ON (e.site, e.id) = (r.site, r.equipment)
+      JOIN repair_plan p ON (p.site, p.repair_id) = (r.site, r.id)
+      WHERE r.site = $1 AND r.state = 'ASSIGNED' AND p.kind = 'PLANNED' AND e.lifecycle = 'ACTIVE'
+        AND NOT EXISTS (SELECT 1 FROM maintenance_cycle_link l WHERE (l.site, l.repair_id) = (r.site, r.id))
+    ), '[]'::jsonb) AS repairs,
+    COALESCE((SELECT jsonb_agg(to_jsonb(c) ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items`,
+  [user.site]);
+
+  return { today, ...view, items: view.items.map(cycle => {
+    const { completedMeter, meterReview, confirmedMeter, confirmedElapsed, ...item } = cycle;
+    return { ...item, due: getDue(cycle, today) };
+  }) };
+}
+
+async function record(db: PoolClient, user: User, cycle: Cycle, action: History['action'], timestamp: number,
+  reason: string, data: object) {
+  await db.query(`INSERT INTO maintenance_cycle_event (site, cycle_id, revision, action, actor, at_ms, reason, data)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`, [user.site, cycle.id, cycle.revision, action, user.member, timestamp, reason, data]);
+}
+
+async function update(db: PoolClient, site: string, cycle: Cycle) {
+  await db.query(`UPDATE maintenance_cycle SET months = $3, hours = $4, completed = $5, completed_meter = $6,
+    current_meter = $7, confirmed_meter = $8, confirmed_elapsed = $9, meter_review = $10, revision = $11, repair_id = $12
+    WHERE site = $1 AND id = $2`, [site, cycle.id, cycle.months, cycle.hours, cycle.completed, cycle.completedMeter,
+    cycle.currentMeter, cycle.confirmedMeter, cycle.confirmedElapsed, cycle.meterReview, cycle.revision, cycle.repairId]);
+}
+
+async function createCycle(db: PoolClient, user: User, request: Create, today: string): Promise<Cycle> {
+  requireInput(request.completed <= today, 400, 'INVALID');
+  const { action, reason, ...fields } = request;
+  const cycle: Cycle = { ...fields, id: id(), revision: 1, repairId: null, confirmedMeter: null, confirmedElapsed: null,
+    meterReview: request.completedMeter === null || request.currentMeter === null || request.currentMeter < request.completedMeter };
+  const result = await db.query(`INSERT INTO maintenance_cycle (site, id, equipment, system, kind, job, months, hours,
+    completed, completed_meter, current_meter, meter_review, revision) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,1)
+    ON CONFLICT (site, equipment, system, kind) DO NOTHING`, [user.site, cycle.id, cycle.equipment, cycle.system, cycle.kind,
+    cycle.job, cycle.months, cycle.hours, cycle.completed, cycle.completedMeter, cycle.currentMeter, cycle.meterReview]);
+  requireInput(result.rowCount === 1, 409, 'DUPLICATE');
+  return cycle;
+}
+
+function applyChange(cycle: Cycle, request: Change): Cycle {
+  const updated = { ...cycle, revision: cycle.revision + 1 };
+  switch (request.action) {
+    case 'ADJUST':
+      requireInput(cycle.repairId === null, 409, 'OPEN_REPAIR');
+      return { ...updated, months: request.months, hours: request.hours };
+    case 'READ':
+      requireInput(cycle.hours !== null, 409, 'STATE');
+      return { ...updated, currentMeter: request.currentMeter, meterReview: cycle.meterReview || request.changed ||
+        request.currentMeter === null || (cycle.currentMeter !== null && request.currentMeter < cycle.currentMeter) };
+    case 'CONFIRM':
+      requireInput(cycle.hours !== null, 409, 'STATE');
+      return { ...updated, currentMeter: request.currentMeter, confirmedMeter: request.currentMeter,
+        confirmedElapsed: request.elapsed, meterReview: false };
+    case 'LINK':
+      requireInput(cycle.repairId === null, 409, 'OPEN_REPAIR');
+      return { ...updated, repairId: request.repairId };
+  }
+}
+
+export async function writeCycle(db: PoolClient, user: User, request: CycleRequest, key: string): Promise<Result> {
+  // Acquire the repair lock before the cycle lock, in the same order as closure.
+  const repair = request.action === 'LINK' ? (await db.query<{ equipment: string; state: string }>(
+    'SELECT equipment, state FROM repair WHERE site = $1 AND id = $2 FOR UPDATE', [user.site, request.repairId])).rows[0] : null;
+  if (request.action === 'LINK') requireInput(repair, 404, 'NOT_FOUND');
+  const previous = request.action !== 'CREATE' ? (await db.query<Cycle & { lifecycle: string }>(`
+    SELECT ${cycleColumns}, e.lifecycle FROM maintenance_cycle c
+    JOIN equipment e ON (e.site, e.id) = (c.site, c.equipment)
+    WHERE c.site = $1 AND c.id = $2 FOR UPDATE OF c FOR SHARE OF e`, [user.site, request.id])).rows[0] : null;
+  const lifecycle = request.action === 'CREATE' ? (await db.query<{ lifecycle: string }>(
+    'SELECT lifecycle FROM equipment WHERE site = $1 AND id = $2 FOR SHARE', [user.site, request.equipment])).rows[0]?.lifecycle
+    : previous?.lifecycle;
+  requireInput(lifecycle, 404, 'NOT_FOUND');
+  await ensureSessionCurrent(db, user);
+  const timestamp = now();
+  const fingerprint = hash(JSON.stringify(request));
+  const { rows: [prior] } = await db.query<{ fingerprint: string; id: string; revision: number; retry_until_ms: string }>(`
+    SELECT fingerprint, cycle_id AS id, revision, retry_until_ms FROM maintenance_cycle_request
+    WHERE site = $1 AND actor = $2 AND request_key = $3`, [user.site, user.member, key]);
+  if (prior) {
+    requireInput(prior.fingerprint === fingerprint, 409, 'KEY_REUSED');
+    requireInput(timestamp < Number(prior.retry_until_ms), 409, 'RETRY_EXPIRED');
+    return { status: 200, body: { id: prior.id, revision: prior.revision } };
+  }
+  requireInput(lifecycle === 'ACTIVE', 404, 'NOT_FOUND');
+
+  let cycle: Cycle;
+  if (request.action === 'CREATE') {
+    cycle = await createCycle(db, user, request, vietnamDate(timestamp));
+  } else {
+    requireInput(previous?.revision === request.revision, 409, 'STALE');
+    cycle = applyChange(previous, request);
+    if (request.action === 'LINK') {
+      const { rows: [plan] } = await db.query<{ kind: string }>(
+        'SELECT kind FROM repair_plan WHERE site = $1 AND repair_id = $2', [user.site, request.repairId]);
+      requireInput(repair?.state === 'ASSIGNED' && repair.equipment === cycle.equipment && plan?.kind === 'PLANNED', 409, 'STATE');
+      const link = await db.query(`INSERT INTO maintenance_cycle_link (site, repair_id, cycle_id) VALUES ($1,$2,$3)
+        ON CONFLICT (site, repair_id) DO NOTHING`, [user.site, request.repairId, cycle.id]);
+      requireInput(link.rowCount === 1, 409, 'DUPLICATE');
+    }
+    await update(db, user.site, cycle);
+  }
+  const { action, reason, ...values } = request;
+  await record(db, user, cycle, action, timestamp, reason, { values, before: previous, after: cycle });
+  await db.query(`INSERT INTO maintenance_cycle_request (site, actor, request_key, fingerprint, cycle_id, revision, retry_until_ms)
+    VALUES ($1,$2,$3,$4,$5,$6,$7)`, [user.site, user.member, key, fingerprint, cycle.id, cycle.revision, timestamp + RETRY_WINDOW_MS]);
+  return { status: 201, body: { id: cycle.id, revision: cycle.revision } };
+}
+
+export async function completeLinkedCycle(db: PoolClient, user: User, repairId: string, timestamp: number, work: string) {
+  const { rows: [cycle] } = await db.query<Cycle>(`
+    SELECT ${cycleColumns} FROM maintenance_cycle c WHERE c.site = $1 AND c.repair_id = $2 FOR UPDATE`, [user.site, repairId]);
+  if (!cycle) return;
+  const updated = { ...cycle, revision: cycle.revision + 1, completed: vietnamDate(timestamp), repairId: null,
+    completedMeter: null, currentMeter: null, confirmedMeter: null, confirmedElapsed: null, meterReview: true };
+  await update(db, user.site, updated);
+  await record(db, user, updated, 'COMPLETE', timestamp, work, { repairId, before: cycle, after: updated });
+}
+
+export async function requireUnlinkedCycle(db: PoolClient, site: string, repairId: string) {
+  const linked = await db.query('SELECT 1 FROM maintenance_cycle WHERE site = $1 AND repair_id = $2', [site, repairId]);
+  requireInput(linked.rowCount === 0, 409, 'OPEN_REPAIR');
+}

@@ -52,6 +52,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
 - B6 · Thử J11–J14 tại máy: `docs/work_orders/B6_CYCLE_LOCAL.md`
 - B6 · Rà độc lập phạm vi J11–J14: `docs/reviews/B6/cycle/PREPARATION.md`
+- B6 · Kết quả thử lịch bảo dưỡng và đại tu: `docs/reviews/B6/cycle/RESULT.md`
+- B6 · Rà độc lập lịch bảo dưỡng và đại tu: `docs/reviews/B6/cycle/REVIEW.md`
 - B6 · Lịch bảo dưỡng và đại tu: `docs/specs/B6_CYCLE.md`
 - B6 · Thử luồng sửa chữa trên máy: `docs/work_orders/B6_FLOW_LOCAL.md`
 - B6 · Rà độc lập trước khi thử luồng sửa chữa: `docs/reviews/B6/PREPARATION.md`

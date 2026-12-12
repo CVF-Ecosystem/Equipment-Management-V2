@@ -619,6 +619,20 @@
       "path": "docs/reviews/B6/cycle/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi J11–J14"
+    },
+    {
+      "id": "b6-cycle-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/cycle/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả thử lịch bảo dưỡng và đại tu"
+    },
+    {
+      "id": "b6-cycle-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/cycle/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập lịch bảo dưỡng và đại tu"
     }
   ]
 }
