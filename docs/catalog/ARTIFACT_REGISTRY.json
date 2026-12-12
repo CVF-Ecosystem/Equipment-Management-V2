@@ -654,6 +654,20 @@
       "path": "docs/reviews/B6/batch/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi J15–J18"
+    },
+    {
+      "id": "b6-batch-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/batch/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả nhập lịch theo nhóm"
+    },
+    {
+      "id": "b6-batch-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/batch/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập nhập lịch theo nhóm"
     }
   ]
 }

@@ -20,7 +20,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
-    "B6-C2 partial. J01-J04 synthetic journal and per-ticket batch closure. J05 and J07-J10 synthetic planned repairs, conversion, persisted extensions and history. J06 and J11-J14 local recurring maintenance, meter confirmation, independent overhaul, duplicate prevention and linked closure. Group configuration, batch import and cross-device verification remain open.",
+    "B6-C2 partial. J01-J04 synthetic journal and per-ticket batch closure. J05 and J07-J10 synthetic planned repairs, conversion, persisted extensions and history. J06 and J11-J14 local recurring maintenance, meter confirmation, independent overhaul, duplicate prevention and linked closure. J15-J18 local group templates, preview and atomic batch creation verified with two sessions on one machine. Physical cross-device verification remains open.",
     "B6-C1 verified F01-F06 on synthetic local sessions, Chrome at 390/1200 px. Physical phones, fresh deployment, large loads, maintenance rules and durable offline queue not verified.",
     "B5-C2 C01-C10 verified on synthetic loopback, 3 sites, 2 organizations. Generated XLSX only, PNG QR, transfer, retirement and isolated restore. No arbitrary workbook upload or operational restore.",
     "B5-C1 synthetic loopback verified, 64 cells, I01-I10 and G01-G09. Separate client sessions on one PC only. Workspace update deferred by owner.",
@@ -34,6 +34,8 @@
     "docs/reviews/B6/plan/updated/worker-return.json", "docs/reviews/B6/plan/final/reviewer-fast.json",
     "docs/reviews/B6/cycle/RESULT.md", "docs/reviews/B6/cycle/REVIEW.md", "tests/b5/cycle_lab.py",
     "docs/reviews/B6/cycle/updated/worker-return.json", "docs/reviews/B6/cycle/final/reviewer-fast.json",
+    "docs/reviews/B6/batch/RESULT.md", "docs/reviews/B6/batch/REVIEW.md", "tests/b5/batch_lab.py",
+    "docs/reviews/B6/batch/catalog/worker-return.json", "docs/reviews/B6/batch/final/reviewer-fast.json",
     "docs/specs/B6_BATCH.md", "docs/reviews/B6/batch/PREPARATION.md", "docs/reviews/B6/batch/checked/pre-dispatch.json",
     "docs/specs/B6_CYCLE.md", "docs/reviews/B6/cycle/PREPARATION.md", "docs/reviews/B6/cycle/checked/pre-dispatch.json",
     "docs/specs/B6_PLAN.md", "docs/reviews/B6/plan/PREPARATION.md", "docs/reviews/B6/plan/checked/pre-dispatch.json",

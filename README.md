@@ -6,6 +6,16 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Thử tạo lịch theo nhóm xe
+
+1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/batch_lab.py --only serve`. Mở địa chỉ có đuôi `/batch/index.html` rồi đăng nhập tại **A** bằng **A-M** và mật khẩu mẫu in trong PowerShell.
+2. Chọn nhóm **N01**, nhập phân hệ **Động cơ**, loại **Bảo dưỡng**, nội dung công việc, chu kỳ **1 tháng** và **100 giờ**. Ghi lý do rồi chọn **Lưu mẫu**.
+3. Ghi lý do tạo lịch. Chọn **Thêm dòng** để có hai dòng. Nhập mã **001** cho cả hai, ngày hoàn tất **02/11/2026**, chỉ số hoàn tất **20** và chỉ số hiện tại **80**. Chọn **Xem trước**. Khi mã xe trùng, nút xác nhận bị khóa và chưa có lịch nào được ghi.
+4. Sửa mã dòng hai thành **XN-02**, chọn **Xem trước** rồi **Xác nhận tạo lịch**. Cả hai xe có mốc giờ tiếp theo là **120**.
+5. Đổi chu kỳ mẫu thành **125 giờ**, ghi lý do mới và chọn **Lưu mẫu**. Hai lịch vừa tạo vẫn giữ chu kỳ **100 giờ**. Đăng xuất và nhấn `Ctrl+C` trong PowerShell để dừng lượt thử.
+
+Bảng thử nhận tối đa 50 dòng mỗi lần cho một mẫu. Khi một dòng có lỗi, sửa hoặc bỏ dòng đó rồi xem trước lại. Nếu mẫu thay đổi trong lúc nhập, cần tải lại và xem trước bằng mẫu mới.
+
 ## Thử lịch bảo dưỡng và đại tu
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/cycle_lab.py --only serve`. Mở địa chỉ kết thúc bằng `/cycle/index.html`. Lượt thử dùng ngày **02/12/2026** và có sẵn một phiếu kế hoạch đã giao cho **A-NV03**.
@@ -121,6 +131,7 @@ Equipment-Management-V2/
 ├── backend/                    API thử tại máy và công cụ tạo ảnh PNG mẫu
 ├── platform/b3/                Web React, API NestJS, PostgreSQL và kiểm ảnh
 │   └── web/
+│       ├── batch/              Mẫu chu kỳ và nhập lịch theo nhóm xe
 │       ├── cycle/              Lịch bảo dưỡng, đại tu và xác nhận giờ máy
 │       ├── flow/               Báo hỏng, phân công, hoàn thành và lịch sử
 │       ├── import/             Xem trước và xác nhận danh mục mẫu

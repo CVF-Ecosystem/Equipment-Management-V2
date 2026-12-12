@@ -4,7 +4,7 @@
 
 **13/12/2026 · REVIEW** — B6-C1 đạt trên mẫu tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C2 thử J15–J18 mẫu chu kỳ và nhập theo lô trong hai phiên trên cùng máy. B6-C3 giữ riêng phần nháp khi mất mạng.
+**Việc tiếp theo** — B6-C3 chuẩn bị bản nháp theo tài khoản, mất mạng và gửi lại. B6-C2 còn kiểm chứng trên các thiết bị riêng.
 
 ## Tiến độ
 
@@ -24,7 +24,7 @@
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
 | B6 | B6-C1 | VERIFIED | 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
-| B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. Còn cấu hình nhóm, nhập theo lô và kiểm chứng nhiều thiết bị. |
+| B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. Còn kiểm chứng trên các thiết bị riêng. |
 | B6 | B6-C3 | NOT_STARTED | Tách bản nháp theo người dùng, thử mất mạng và gửi lại. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
 | B7 | B7-C2 | NOT_STARTED | Tác vụ nền và theo dõi quá hạn. |
@@ -286,6 +286,12 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C2 | J15–J18 [mẫu chu kỳ và lô lịch](../docs/specs/B6_BATCH.md) chuẩn bị kiểm tra hai phiên cùng máy. 6/7 trước giao, còn thiếu liên kết đợt mới. | H1–H3 không đổi. | Rà độc lập, bổ sung liên kết B6_CYCLE_LOCAL trong trạng thái thực hiện. |
 | 13/12/2026 | B6-C2 | Chủ dự án xác nhận giữ lịch cũ và không ghi lô có lỗi. J17 tách phiên xem trước 8 giờ khỏi quyền nhận lại kết quả đã ghi trong 24 giờ. Kiểm tra lại 6/7 trước liên kết. | Giữ H2 và quyền B5. | Đối chiếu độc lập trước khi ghi Git. |
 | 13/12/2026 | B6-C2 | J15–J18 rà độc lập và kiểm tra trước giao đạt 7/7. | H1 chưa có quy tắc lịch. | Ghi mã Git rồi thử từng nhánh và đối chiếu dữ liệu. |
+| 13/12/2026 | B6-C2 | 4a9069c đã đẩy main. Bắt đầu thử J15–J18 với hai phiên, nhóm N01 và hai xe mẫu. | Trước thay đổi H2 24/24, Python 45/45, Node 11/11. | Kiểm tra lịch cũ và không ghi lô lỗi. |
+| 13/12/2026 | B6-C2 | Hai tác vụ phụ ngắt giữa chừng. Điều phối hoàn thiện mã máy chủ và web. API 01b6a920127b đạt J15–J18, J11–J14 2059ae1e3fae và J07–J10 35c61b4d2297 đạt lại. | Không sửa V1. | Kiểm tra Chrome và đối chiếu độc lập. |
+| 13/12/2026 | B6-C2 | API 910549f5785d, Chrome 4695e8f242d3 và lượt mở trang 4bbbf00fe056 đạt. Đổi nhóm xen giữa bị chặn. Mẫu sửa không đổi hai lịch cũ. Bản 5cbd246a kiểm tra bàn giao 7/7. | H2 draft.2 24/24. | Rà độc lập trên cùng bản. |
+| 13/12/2026 | B6-C2 | Rà độc lập phát hiện thứ tự trường tạo lịch có thể làm sai mã băm của yêu cầu từ b1e73bd. Khôi phục đúng thứ tự, thêm kiểm tra mã băm và chuẩn hóa thứ tự trường lệnh lô mới. 24ff2d7e và e5f763d4 qua 7/7. | Không đổi khóa gửi lại của H2. | Chạy lại hai bộ lịch và Chrome. |
+| 13/12/2026 | B6-C2 | 7903732ca541, f064be270b9a và 67475a80af92 đạt gửi lại tương thích. Phát hiện danh mục B5 có mã nhóm tiếng Việt. Dùng lại quy tắc B5 và thử NHÓM 2 cùng ký tự trắng đặc biệt. Bản 90e0c070 qua 7/7. | Không đổi V1. | Kiểm chứng bản cuối. |
+| 13/12/2026 | B6-C2 | J15–J18 [kết quả](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt tại máy sau sửa tương thích gửi lại. | H1 chưa đối chiếu lịch, H2 draft.2 24/24, H3 chưa nhận. | Nhóm bảo trì giữ phần nhiều thiết bị. Tiếp theo B6-C3 bản nháp tách theo người dùng. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

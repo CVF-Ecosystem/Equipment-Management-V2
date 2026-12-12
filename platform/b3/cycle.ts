@@ -30,7 +30,7 @@ const RETRY_WINDOW_MS = 86_400_000;
 const siteDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh',
   year: 'numeric', month: '2-digit', day: '2-digit' });
 
-function vietnamDate(ms: number) {
+export function vietnamDate(ms: number) {
   const parts = Object.fromEntries(siteDay.formatToParts(ms).map(part => [part.type, part.value]));
   return `${parts.year.padStart(4, '0')}-${parts.month}-${parts.day}`;
 }
@@ -43,11 +43,19 @@ function shortText(value: string) {
   return value.length > 0 && [...value].length <= 60 && !value.includes('\0');
 }
 
-function cycleInterval({ months, hours }: Record<string, unknown>): Interval {
+export function cycleInterval({ months, hours }: Record<string, unknown>): Interval {
   requireInput(months === null || (typeof months === 'number' && Number.isInteger(months) && months >= 1 && months <= 1200));
   requireInput(hours === null || (meter(hours) && hours > 0));
   requireInput(months !== null || hours !== null);
   return { months, hours };
+}
+
+export function cycleLabels(rawSystem: unknown, rawJob: unknown, kind: unknown): {system:string; job:string; kind:Kind} {
+  requireInput(typeof rawSystem === 'string' && typeof rawJob === 'string' && (kind === 'SERVICE' || kind === 'OVERHAUL'));
+  const system = rawSystem.normalize('NFKC').replace(/\s+/gu, ' ').trim().toUpperCase();
+  const job = rawJob.trim();
+  requireInput(shortText(system) && shortText(job));
+  return { system, job, kind };
 }
 
 export function parseCycleRequest(data: Record<string, unknown>): CycleRequest {
@@ -58,16 +66,15 @@ export function parseCycleRequest(data: Record<string, unknown>): CycleRequest {
   const count = Object.keys(data).length;
   if (action === 'CREATE') {
     const { equipment, system: rawSystem, kind, job: rawJob, completed, completedMeter, currentMeter } = data;
-    requireInput(count === 11 && identifier(equipment) && (kind === 'SERVICE' || kind === 'OVERHAUL') &&
-      typeof rawSystem === 'string' && typeof rawJob === 'string' && typeof completed === 'string');
-    const system = rawSystem.normalize('NFKC').replace(/\s+/gu, ' ').trim().toUpperCase();
-    const job = rawJob.trim();
-    requireInput(shortText(system) && shortText(job));
+    requireInput(count === 11 && identifier(equipment) && typeof completed === 'string');
+    const labels = cycleLabels(rawSystem, rawJob, kind);
     const ms = Date.parse(completed + 'T00:00:00Z');
     requireInput(/^\d{4}-\d{2}-\d{2}$/.test(completed) && !completed.startsWith('0000') &&
       Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === completed);
     requireInput((completedMeter === null || meter(completedMeter)) && (currentMeter === null || meter(currentMeter)));
-    return { action, equipment, system, kind, job, completed, completedMeter, currentMeter, reason, ...cycleInterval(data) };
+    // Preserve the pre-batch CREATE property order for stored retry fingerprints.
+    return { action, equipment, system: labels.system, kind: labels.kind, job: labels.job,
+      completed, completedMeter, currentMeter, reason, ...cycleInterval(data) };
   }
   const { id, revision } = data;
   requireInput(identifier(id) && typeof revision === 'number' && Number.isSafeInteger(revision) && revision >= 1);
@@ -94,7 +101,7 @@ export function parseCycleRequest(data: Record<string, unknown>): CycleRequest {
   }
 }
 
-function getDue(cycle: Cycle, today: string) {
+function getDue(cycle: Omit<Cycle, 'id'>, today: string) {
   const { months, hours, completed, completedMeter, currentMeter, meterReview, confirmedElapsed, confirmedMeter } = cycle;
   const base = { today, completed, months: months ?? undefined, currentMeter };
   if (hours !== null && !meterReview && confirmedElapsed !== null && confirmedMeter !== null) {
@@ -157,17 +164,33 @@ async function update(db: PoolClient, site: string, cycle: Cycle) {
     cycle.currentMeter, cycle.confirmedMeter, cycle.confirmedElapsed, cycle.meterReview, cycle.revision, cycle.repairId]);
 }
 
-async function createCycle(db: PoolClient, user: User, request: Create, today: string): Promise<Cycle> {
+function newCycle(request: Create, today: string): Omit<Cycle, 'id'> {
   requireInput(request.completed <= today, 400, 'INVALID');
   const { action, reason, ...fields } = request;
-  const cycle: Cycle = { ...fields, id: id(), revision: 1, repairId: null, confirmedMeter: null, confirmedElapsed: null,
+  return { ...fields, revision: 1, repairId: null, confirmedMeter: null, confirmedElapsed: null,
     meterReview: request.completedMeter === null || request.currentMeter === null || request.currentMeter < request.completedMeter };
+}
+
+export function previewCycleDue(request: Create, today: string) {
+  return getDue(newCycle(request, today), today);
+}
+
+async function createCycle(db: PoolClient, user: User, request: Create, today: string): Promise<Cycle> {
+  const cycle = { ...newCycle(request, today), id: id() };
   const result = await db.query(`INSERT INTO maintenance_cycle (site, id, equipment, system, kind, job, months, hours,
     completed, completed_meter, current_meter, meter_review, revision) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,1)
     ON CONFLICT (site, equipment, system, kind) DO NOTHING`, [user.site, cycle.id, cycle.equipment, cycle.system, cycle.kind,
     cycle.job, cycle.months, cycle.hours, cycle.completed, cycle.completedMeter, cycle.currentMeter, cycle.meterReview]);
   requireInput(result.rowCount === 1, 409, 'DUPLICATE');
   return cycle;
+}
+
+export async function createBatchCycle(db: PoolClient, user: User, request: Create, timestamp: number,
+  source: { templateId: string; revision: number; line: number }) {
+  const cycle = await createCycle(db, user, request, vietnamDate(timestamp));
+  const { action, reason, ...values } = request;
+  await record(db, user, cycle, action, timestamp, reason, { values, before: null, after: cycle, source });
+  return cycle.id;
 }
 
 function applyChange(cycle: Cycle, request: Change): Cycle {

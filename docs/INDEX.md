@@ -52,6 +52,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
 - B6 · Thử J15–J18 tại máy: `docs/work_orders/B6_BATCH_LOCAL.md`
 - B6 · Rà độc lập phạm vi J15–J18: `docs/reviews/B6/batch/PREPARATION.md`
+- B6 · Kết quả nhập lịch theo nhóm: `docs/reviews/B6/batch/RESULT.md`
+- B6 · Rà độc lập nhập lịch theo nhóm: `docs/reviews/B6/batch/REVIEW.md`
 - B6 · Mẫu chu kỳ và nhập lịch theo lô: `docs/specs/B6_BATCH.md`
 - B6 · Thử J11–J14 tại máy: `docs/work_orders/B6_CYCLE_LOCAL.md`
 - B6 · Rà độc lập phạm vi J11–J14: `docs/reviews/B6/cycle/PREPARATION.md`

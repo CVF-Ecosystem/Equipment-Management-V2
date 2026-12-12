@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "batch") {
+  const { runBatch } = await import("/batch-probe.js");
+  return runBatch(accounts);
+ }
  if (accounts.catalogJourney === "cycle") {
   const { runCycle } = await import("/cycle-probe.js");
   return runCycle(accounts);

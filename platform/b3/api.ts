@@ -22,6 +22,7 @@ import { workshopOverview } from './workshop';
 import { appendRepairNote } from './journal';
 import { parsePlanRequest, planOverview, writePlan } from './plan';
 import { completeLinkedCycle, cycleOverview, parseCycleRequest, writeCycle } from './cycle';
+import { batchOverview, writeBatch } from './batch';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -42,6 +43,7 @@ let lifeInstalled = false;
 let journalInstalled = false;
 let planInstalled = false;
 let cycleInstalled = false;
+let batchInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -323,7 +325,7 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
   return { status: 201, body: result };
 }
 
-async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal' | 'plan' | 'cycle', key: string) {
+async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal' | 'plan' | 'cycle' | 'batch', key: string) {
   // Serialize attempts for the same key, including when no result row exists yet.
   const scope = `${user.site}:${user.member}:${operation}:${key}`;
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [scope]);
@@ -503,6 +505,27 @@ async function requireCatalog(db: PoolClient) {
 
 @Controller('v2')
 class IdentityController {
+  @Get('batch')
+  batch(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'batch', 'MANAGER', async (db, user) => {
+      requireInput(batchInstalled, 404, 'NOT_FOUND');
+      return { status: 200, body: await batchOverview(db, user) };
+    });
+  }
+
+  @Post('batch')
+  changeBatch(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'batch_write', 'MANAGER', async (db, user) => {
+      requireInput(batchInstalled, 404, 'NOT_FOUND');
+      const data = await readJson(request, 65536);
+      if (data.action === 'PREVIEW') return writeBatch(db, user, data, undefined);
+      const key = request.headers['idempotency-key'];
+      requireInput(identifier(key));
+      await lockRequest(db, user, 'batch', key);
+      return writeBatch(db, user, data, key);
+    });
+  }
+
   @Get('cycle')
   cycle(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'cycle', 'MANAGER', async (db, user) => {
@@ -876,13 +899,15 @@ export async function start() {
         to_regclass('public.life_period') IS NOT NULL AS life,
         to_regclass('public.repair_note') IS NOT NULL AS journal,
         to_regclass('public.repair_plan') IS NOT NULL AS plan,
-        to_regclass('public.maintenance_cycle') IS NOT NULL AS cycle`,
+        to_regclass('public.maintenance_cycle') IS NOT NULL AS cycle,
+        to_regclass('public.maintenance_template') IS NOT NULL AS batch`,
     );
     importInstalled = schema.installed;
     lifeInstalled = schema.life;
     journalInstalled = schema.journal;
     planInstalled = schema.plan;
     cycleInstalled = schema.cycle;
+    batchInstalled = schema.batch;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
