@@ -72,6 +72,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Từ báo hỏng có ảnh đến lịch sử và số liệu: `docs/specs/B6_FLOW.md`
 - B6 · Thử F10–F13 tại máy: `docs/work_orders/B6_HISTORY_LOCAL.md`
 - B6 · Rà độc lập phạm vi F10–F13: `docs/reviews/B6/history/PREPARATION.md`
+- B6 · Kết quả xung đột và lịch sử: `docs/reviews/B6/history/RESULT.md`
+- B6 · Rà độc lập lịch sử và thời gian dừng: `docs/reviews/B6/history/REVIEW.md`
 - B6 · Xung đột và lịch sử sửa chữa: `docs/specs/B6_HISTORY.md`
 - B6 · Thử J01–J06 tại máy: `docs/work_orders/B6_JOURNAL_LOCAL.md`
 - B6 · Rà độc lập phạm vi J01–J06: `docs/reviews/B6/journal/PREPARATION.md`

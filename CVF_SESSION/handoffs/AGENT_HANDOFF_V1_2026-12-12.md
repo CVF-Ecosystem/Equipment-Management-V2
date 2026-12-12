@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
+- Next allowed move: Prepare B6 physical-device verification plan and B7-C1 checklist input review within local-only scope. No network exposure or B7 implementation. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -880,3 +880,12 @@ CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW
 B6_HISTORY_LOCAL F10-F13 · Preparation only. Manager scoped history, two independent sessions, local samples only. No offline login. Same approved synthetic PNG, no camera. No implementation evidence yet.
 
 CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Commit F10-F13 reviewed scope only. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | IMPLEMENTATION_WORKER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. B6_HISTORY_LOCAL dispatch 9ed25f16d0787350d1a7622aa3035fb049667991 acknowledged before local F10-F13. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | SESSION_SYNC_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. F10-F13 evidence records only, awaiting independent final review. Core main verified 29/29.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | REVIEWER (b6review independent) | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Run B6_HISTORY_LOCAL F10-F13 on synthetic samples, then independent review. Keep B6 open. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Core main verified 29/29. Independent final B6_HISTORY_LOCAL 9ed25f1.
+B6_HISTORY_LOCAL F10-F13 · Reviewed two manager sessions and merged downtime from closed ticket intervals. See docs/reviews/B6/history/RESULT.md and REVIEW.md. B6 physical-device evidence pending. No deployment.
+
+CVF Agent Declaration — 2026-12-13 QLBT_TBI_V2 | CLOSER → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Prepare B6 physical-device verification plan and B7-C1 checklist input review within local-only scope. No network exposure or B7 implementation. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment. Accept F10-F13 after independent 8/8. B6 physical device verification remains open. Commit push V2 main. Core main verified 29/29.

@@ -2,12 +2,24 @@ import type { PoolClient } from 'pg';
 import type { User } from './http';
 
 export async function workshopOverview(db: PoolClient, user: User, journalInstalled: boolean) {
-  const item = `to_jsonb(i) - 'opened_ms'`;
+  const item = `to_jsonb(i) - 'opened_ms' - 'closed_ms'`;
   const journalItem = `${item} || jsonb_build_object('openedMs', i.opened_ms, 'notes', COALESCE((
     SELECT jsonb_agg(jsonb_build_object('id', n.id, 'actor', n.actor, 'atMs', n.at_ms, 'text', n.text)
       ORDER BY n.at_ms, n.sequence_no)
     FROM repair_note n WHERE n.site = $1 AND n.repair_id = i.id
   ), '[]'::jsonb))`;
+  const base = journalInstalled ? journalItem : item;
+  // Use the immutable actor id and, when available, today's catalog label.
+  const history = user.role === 'MANAGER' ? ` || jsonb_build_object(
+    'openedMs', i.opened_ms, 'closedMs', i.closed_ms,
+    'events', COALESCE((
+      SELECT jsonb_agg(jsonb_build_object('action', ev.action, 'actor', ev.actor,
+        'name', to_jsonb(emp)->>'display_name', 'atMs', ev.occurred_ms,
+        'version', ev.version) ORDER BY ev.version)
+      FROM event ev
+      LEFT JOIN employee emp ON emp.site = ev.site AND emp.member_id = ev.actor
+      WHERE ev.site = $1 AND ev.repair_id = i.id
+    ), '[]'::jsonb))` : '';
   // Keep the queue and vehicle counts on the same PostgreSQL statement snapshot.
   const { rows: [overview] } = await db.query(`
     WITH photo_counts AS (
@@ -16,7 +28,7 @@ export async function workshopOverview(db: PoolClient, user: User, journalInstal
       GROUP BY repair_id
     ), repair_items AS (
       SELECT r.id, r.equipment, e.code, r.description, r.assignee, r.state,
-        r.version, r.work, COALESCE(p.photos, 0) AS photos, r.opened_ms
+        r.version, r.work, COALESCE(p.photos, 0) AS photos, r.opened_ms, r.closed_ms
       FROM repair r
       JOIN equipment e ON (e.site, e.id) = (r.site, r.equipment)
       LEFT JOIN photo_counts p ON p.repair_id = r.id
@@ -30,7 +42,7 @@ export async function workshopOverview(db: PoolClient, user: User, journalInstal
       GROUP BY e.id, e.code
     )
     SELECT COALESCE((
-      SELECT jsonb_agg(${journalInstalled ? journalItem : item} ORDER BY i.opened_ms DESC, i.id)
+      SELECT jsonb_agg(${base}${history} ORDER BY i.opened_ms DESC, i.id)
       FROM repair_items i
     ), '[]'::jsonb) AS items,
     COALESCE((

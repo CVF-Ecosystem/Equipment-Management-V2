@@ -96,3 +96,10 @@ main{margin-top:25px}
 .retry-action button,.actions button{margin:0}
 .retry-action button{margin-top:12px}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
+.history-summary{padding:16px;border-radius:12px;background:#eef6f3}
+.history-summary strong{display:block;margin-top:12px;font-size:20px;color:#116051}
+.history-summary small,.history-entry time{display:block;color:#47645f}
+.history-summary input{min-width:0;max-width:100%}
+.history-entry{border-top:1px solid #d7e5e0;padding:8px 0;font-size:14px}
+.history-entry>div{border-left:3px solid #66a899;padding-left:10px;margin-bottom:10px}
+.history-entry time{font-size:13px}

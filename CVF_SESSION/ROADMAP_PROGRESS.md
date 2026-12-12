@@ -2,9 +2,9 @@
 
 [Roadmap chi tiết](../docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md) · [Bàn giao](handoffs/AGENT_HANDOFF_V1_2026-12-12.md) · [Thử API](../docs/work_orders/B2_LOCAL.md) · [Thử ảnh](../docs/work_orders/B2_PHOTO.md)
 
-**13/12/2026 · REVIEW** — B6-C1 đã chặn giờ đóng trước giờ mở trên mẫu. Còn kiểm tra xung đột và lịch sử. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
+**13/12/2026 · REVIEW** — B6-C1 đã thử F01–F13 tại máy. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — B6-C1 thử F10–F13 trên hai phiên, đối chiếu lịch sử và thời gian dừng. B6-C2 còn kiểm chứng trên các thiết bị riêng.
+**Việc tiếp theo** — Chuẩn bị kiểm tra B6 trên thiết bị riêng và rà đầu vào Checklist B7-C1. Chưa mở kết nối ngoài máy.
 
 ## Tiến độ
 
@@ -23,7 +23,7 @@
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
 | B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | VERIFIED | 12/12/2026 [Thiết kế](../docs/specs/B5_CATALOG.md) · [Mã xe và QR](../docs/reviews/B5/catalog/RESULT.md) · [Khởi tạo và nhập](../docs/reviews/B5/import/RESULT.md) · [Rà độc lập](../docs/reviews/B5/import/REVIEW.md). C01–C05 đạt trên mẫu tự tạo. [C06–C10](../docs/reviews/B5/life/RESULT.md) và [rà độc lập](../docs/reviews/B5/life/REVIEW.md) đạt trên máy thử. Chưa dùng dữ liệu thật. |
-| B6 | B6-C1 | IMPLEMENTED_UNPROVED | Mở lại 13/12/2026. [F07–F09](../docs/reviews/B6/close_time/RESULT.md) và [rà độc lập](../docs/reviews/B6/close_time/REVIEW.md) đạt về giờ đóng. Còn bước 3 và 5. 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
+| B6 | B6-C1 | IMPLEMENTED_UNPROVED | Mở lại 13/12/2026. [F07–F09](../docs/reviews/B6/close_time/RESULT.md) và [rà độc lập](../docs/reviews/B6/close_time/REVIEW.md) đạt về giờ đóng. [F10–F13](../docs/reviews/B6/history/RESULT.md) và [rà độc lập](../docs/reviews/B6/history/REVIEW.md) đạt bước 3 và 5 tại máy. Còn thiết bị thật. 13/12/2026 [F01–F06](../docs/specs/B6_FLOW.md) đạt trên mẫu. [Kết quả](../docs/reviews/B6/RESULT.md) và [rà độc lập](../docs/reviews/B6/REVIEW.md). Chrome 390/1200 px, mất phản hồi, đóng đồng thời, nhiều phiếu, phân trang. |
 | B6 | B6-C2 | IMPLEMENTED_UNPROVED | 13/12/2026 [J01–J06](../docs/reviews/B6/journal/RESULT.md) và [rà độc lập](../docs/reviews/B6/journal/REVIEW.md). Nhật ký, tồn đọng và hoàn thành nhiều phiếu đạt trên mẫu. [J07–J10](../docs/reviews/B6/plan/RESULT.md) và [rà độc lập](../docs/reviews/B6/plan/REVIEW.md) đạt trên mẫu lập phiếu kế hoạch, chuyển loại và gia hạn. [J11–J14](../docs/reviews/B6/cycle/RESULT.md) và [rà độc lập](../docs/reviews/B6/cycle/REVIEW.md) đạt trên mẫu lịch bảo dưỡng, đại tu, xác nhận giờ, chống trùng và khóa chỉnh khi đang làm. [J15–J18](../docs/reviews/B6/batch/RESULT.md) và [rà độc lập](../docs/reviews/B6/batch/REVIEW.md) đạt trên bảng nhập theo nhóm với hai phiên cùng máy. Còn kiểm chứng trên các thiết bị riêng. |
 | B6 | B6-C3 | IMPLEMENTED_UNPROVED | 13/12/2026 [D01–D04](../docs/reviews/B6/offline/RESULT.md) và [rà độc lập](../docs/reviews/B6/offline/REVIEW.md) đạt trên trang riêng cho người vận hành. [D05–D08](../docs/reviews/B6/queue/RESULT.md) và [rà độc lập](../docs/reviews/B6/queue/REVIEW.md) đạt trên trang chính. [D09–D12](../docs/reviews/B6/shell/RESULT.md) và [rà độc lập](../docs/reviews/B6/shell/REVIEW.md) đạt trên trang thử riêng khi mất kết nối. [D13–D16](../docs/reviews/B6/reconnect/RESULT.md) và [rà độc lập](../docs/reviews/B6/reconnect/REVIEW.md) đạt khi xe đổi người phụ trách. [D17–D20](../docs/reviews/B6/resolution/RESULT.md) và [rà độc lập](../docs/reviews/B6/resolution/REVIEW.md) đạt khi lưu riêng kết quả đối soát. [D21–D24](../docs/reviews/B6/legacy/RESULT.md) và [rà độc lập](../docs/reviews/B6/legacy/REVIEW.md) đạt với nháp V2 ca23255 trên cùng trình duyệt. Còn thiết bị thật. |
 | B7 | B7-C1 | NOT_STARTED | 12/12/2026 chỉ đối chiếu mẫu H2, chưa xây dựng kết nối Checklist. |
@@ -343,6 +343,9 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 13/12/2026 | B6-C1 | 44e8fad đã đẩy main. Mở F10–F13 kiểm tra xung đột hai phiên và lịch sử sau tải lại. | Đối chiếu T04, T05. | Rà B1 và quyền xem lịch sử. |
 | 13/12/2026 | B6-C1 | F10–F13 [phạm vi](../docs/specs/B6_HISTORY.md) kiểm tra trước giao, chờ liên kết rà độc lập. | T04 cắt theo ngày, T05 giữ nguyên. | Rà độc lập. |
 | 13/12/2026 | B6-C1 | F10–F13 rà độc lập và kiểm tra trước giao đạt 7/7. | Giữ quyền B5 và T05. | Ghi mã Git trước thử. |
+| 13/12/2026 | B6-C1 | 9ed25f1 đã đẩy main. Bắt đầu F10–F13. | Giữ T04, T05, quyền xem. | Thử hai phiên và dữ liệu giao ngày. |
+| 13/12/2026 | B6-C1 | F10–F13 lượt 2229713a0072 cổng máy thử bận, thử riêng 473b4490ab76 đạt 3 phiếu, 8 sự kiện, 420 phút. Bàn giao 7/7. | H2 24/24, F01–F09 đạt lại. | Rà độc lập. |
+| 13/12/2026 | B6-C1 | F10–F13 [kết quả](../docs/reviews/B6/history/RESULT.md) và [rà độc lập](../docs/reviews/B6/history/REVIEW.md) đạt trên mẫu tại máy. | T05 giữ quyền và hạn, H2 draft.2 khớp 24/24. | Chuẩn bị kiểm chứng thiết bị thật và rà đầu vào B7-C1. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

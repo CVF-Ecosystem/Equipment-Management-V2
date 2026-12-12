@@ -934,6 +934,20 @@
       "path": "docs/reviews/B6/history/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập phạm vi F10–F13"
+    },
+    {
+      "id": "b6-history-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/history/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả xung đột và lịch sử"
+    },
+    {
+      "id": "b6-history-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/history/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập lịch sử và thời gian dừng"
     }
   ]
 }

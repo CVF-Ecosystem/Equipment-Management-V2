@@ -1,5 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {History,type HistoryRow} from './History';
 import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
 import {read,unlock} from '../offline/store';
 import './flow.css';
@@ -33,7 +34,7 @@ function App(){
  const [user,setUser]=useState<User|null>(null),[busy,setBusy]=useState(false),[status,setStatus]=useState('Đăng nhập để bắt đầu.');
  const [equipment,setEquipment]=useState<Equipment[]>([]),[equipmentId,setEquipmentId]=useState(''),[description,setDescription]=useState(''),[hasPhoto,setHasPhoto]=useState(false),[locked,setLocked]=useState(false);
  const [view,setView]=useState<Workshop>(empty),[ticketId,setTicketId]=useState(''),[technician,setTechnician]=useState(''),[work,setWork]=useState('');
- const [history,setHistory]=useState<{id:string;state:string}[]|null>(null),[summary,setSummary]=useState<{open:number;closed:number}|null>(null);
+ const [history,setHistory]=useState<HistoryRow[]|null>(null),[summary,setSummary]=useState<{open:number;closed:number}|null>(null);
  const [filter,setFilter]=useState<'all'|'open'>('all'),[noteText,setNoteText]=useState(''),[journalLocked,setJournalLocked]=useState(false);
  const [chosen,setChosen]=useState<string[]>([]),[batchWork,setBatchWork]=useState<Record<string,string>>({}),[batch,setBatch]=useState<BatchItem[]>([]);
 
@@ -76,7 +77,8 @@ function App(){
      setEquipmentId(old=>rows.some(x=>x.id===old)?old:(rows[0]?.id||''));
    } else {
      const result=await call<Workshop>('/v2/workshop');
-     const counts=u.role==='MANAGER'?await call<{open:number;closed:number}>('/v1/reports/summary'):null;
+     const closed=result.items.filter(x=>x.state==='CLOSED').length;
+     const counts=u.role==='MANAGER'?{open:result.items.length-closed,closed}:null;
      // Selections are editable only for currently assigned work. A retry has
      // its own immutable payload and remains reachable even if the list empties.
      const assigned=new Set(result.items.filter(x=>x.state==='ASSIGNED').map(x=>x.id));
@@ -85,6 +87,7 @@ function App(){
      setView(result);
      setTicketId(old=>result.items.some(x=>x.id===old)?old:'');
      setSummary(counts);
+     return result;
    }
  }
  function login(e:React.FormEvent){
@@ -381,14 +384,11 @@ function App(){
     </label>
     <button id="close" className="primary wide" disabled={controlsLocked||chosen.length>0||!work.trim()} onClick={()=>action('close')}>Hoàn thành →</button>
     </>}<button id="history" className="secondary wide" disabled={controlsLocked} onClick={()=>run(async()=>
-    {const h=await allPages<{id:string;state:string}>('/v1/equipment/'+encodeURIComponent(historyEquipment)+'/repairs');setHistory(h);setStatus('Đã tải lịch sử.');})}>Xem lịch sử sửa chữa</button>
-    {history&&<div id="repairs">
-    <h3>Lịch sử sửa chữa</h3>
-    {history.length?history.map(x=>
-    <p key={x.id}>
-    {x.id} · {labels[x.state]||x.state}
-    </p>):<p>Chưa có phiếu.</p>}
-    </div>}
+    {const h=user.role==='MANAGER'?
+      (await refresh(user))!.items.filter(x=>x.equipment===historyEquipment):
+      await allPages<HistoryRow>('/v1/equipment/'+encodeURIComponent(historyEquipment)+'/repairs');
+      setHistory(h);setStatus('Đã tải lịch sử.');})}>Xem lịch sử sửa chữa</button>
+    {history&&<History rows={history} manager={user.role==='MANAGER'} labels={labels}/>}
     </>:<div className="empty detail-empty">Chọn một phiếu trong danh sách để xem thông tin và thao tác.</div>}
     </section>
     </div>

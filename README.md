@@ -6,6 +6,14 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Xem lịch sử xe và thời gian dừng theo phiếu
+
+1. Trong lượt thử sửa chữa bên dưới, đăng nhập bằng **A-M**, mở một phiếu và chọn **Xem lịch sử sửa chữa**.
+2. Xem các lần mở, phân công và hoàn thành theo giờ Việt Nam. Mỗi dòng có mã người thao tác và tên hiện tại nếu danh mục có tên.
+3. Chọn **Ngày tính thời gian dừng** để xem số phút trong ngày. Chọn **Tất cả các ngày** để trở về tổng. Khoảng thời gian chồng nhau chỉ tính một lần. Phiếu đang mở được đếm riêng.
+
+Nếu hai phiên cùng phân công, phiên dùng dữ liệu cũ phải bấm **Tải lại** để xem kết quả đã ghi. Để [kiểm tra tự động](docs/reviews/B6/history/RESULT.md), dừng lượt khác rồi chạy `python -B tests/b5/history_lab.py`. Dòng `F10-F13 stale assignment, scoped history, 420/240/180 min and logs OK` xác nhận bài thử đạt.
+
 ## Kiểm tra giờ đóng phiếu
 
 1. Dừng lượt thử khác. Trong môi trường B6 bên dưới, chạy `python -B tests/b5/close_time_lab.py`. Bài thử dùng thời gian riêng của dịch vụ mẫu.
