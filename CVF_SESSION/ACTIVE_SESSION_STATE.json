@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "B5-C1 policies approved (CS1-CS3). B3-C1 verified on Linux b47af7d. Prepare a bounded B5-C1 synthetic identity work order and independent review. Use the CS2 compatibility review before any role changes. Workspace update PARKED_BY_OPERATOR. No B5 build, production access or deployment.",
+  "nextAllowedMove": "Run B5_LOCAL synthetic identity I01-I10 and G01-G09 at loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

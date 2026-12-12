@@ -30,6 +30,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`
 - B4 · Năm ca kiểm tra giao diện: `docs/specs/B4_PREVIEW.md`
 - B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`
+- B5 · Giao tiếp và dữ liệu mẫu: `docs/reviews/B5/INTERFACES.md`
+- B5 · Kiểm tra quyền và phiên tại máy: `docs/work_orders/B5_LOCAL.md`
+- B5 · Phạm vi thử danh tính: `docs/decisions/B5_SCOPE.md`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`

@@ -360,6 +360,27 @@
       "path": "docs/reviews/B3/linux/REVIEW.md",
       "status": "ACTIVE",
       "description": "B3 · Rà soát độc lập kết quả Linux"
+    },
+    {
+      "id": "b5-scope",
+      "family": "policy",
+      "path": "docs/decisions/B5_SCOPE.md",
+      "status": "ACTIVE",
+      "description": "B5 · Phạm vi thử danh tính"
+    },
+    {
+      "id": "b5-local",
+      "family": "policy",
+      "path": "docs/work_orders/B5_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B5 · Kiểm tra quyền và phiên tại máy"
+    },
+    {
+      "id": "b5-interfaces",
+      "family": "policy",
+      "path": "docs/reviews/B5/INTERFACES.md",
+      "status": "ACTIVE",
+      "description": "B5 · Giao tiếp và dữ liệu mẫu"
     }
   ]
 }
