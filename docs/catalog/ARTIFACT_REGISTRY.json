@@ -177,7 +177,7 @@
       "family": "policy",
       "path": "docs/work_orders/B3_LOCAL.md",
       "status": "ACTIVE",
-      "description": "B3 · Dự thảo phạm vi, chưa giao triển khai"
+      "description": "B3 · Phạm vi thử nền tảng tại máy"
     },
     {
       "id": "b2-source-mapping",
@@ -283,6 +283,20 @@
       "path": "docs/reviews/B4/RESULT.md",
       "status": "ACTIVE",
       "description": "B4 · Kết quả kiểm tra giao diện trên Chrome"
+    },
+    {
+      "id": "b3-components",
+      "family": "policy",
+      "path": "docs/reviews/B3/PACKAGES.md",
+      "status": "ACTIVE",
+      "description": "B3 · Tệp khóa, nguồn và giấy phép gói thử"
+    },
+    {
+      "id": "b3-interfaces",
+      "family": "policy",
+      "path": "docs/reviews/B3/INTERFACES.md",
+      "status": "ACTIVE",
+      "description": "B3 · Quy ước tích hợp và phân chia môi trường"
     }
   ]
 }

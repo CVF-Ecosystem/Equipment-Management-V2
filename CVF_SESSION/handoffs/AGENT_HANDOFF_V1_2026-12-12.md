@@ -96,7 +96,7 @@ BOOTSTRAP_MIGRATION_PENDING. Installed profile 1.4.0 requires first-action asses
 - Current mode: REVIEW
 - Active phase: REVIEW
 - Active role: ORCHESTRATOR
-- Next allowed move: B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment.
+- Next allowed move: Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access.
 - Parked operator checkpoint: none
 
 ## Seven-Step Control Chain
@@ -421,3 +421,14 @@ Reviewer-local repair permitted: U3/U4 clear filters must preserve offline mode.
 SESSION_SYNC_STEWARD → ORCHESTRATOR. B4-C1 VERIFIED local prototype only after reviewer-local repair and repeat Chrome checks. B3 remains draft pending dependency rights and environment. REVIEW retained. No operational acceptance or release.
 
 CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR → COMMIT_STEWARD | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment. B4_PREVIEW acknowledged. Push reviewed B4 prototype only to V2 main. No deployment.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | ORCHESTRATOR | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment. B3_LOCAL acknowledged. Owner granted official package downloads, npm and existing Docker on this machine only for synthetic V2 tests. Loopback only. No system installation, release, migration or deployment.
+ORCHESTRATOR → SPEC_AUTHOR. B3_LOCAL initial test request, synthetic only. Package source and permissions assessed before application work.
+SPEC_AUTHOR → WORK_ORDER_AUTHOR. B3_LOCAL original criteria P01–P07. First local implementation. No production or deployment.
+WORK_ORDER_AUTHOR → ORCHESTRATOR. B3_LOCAL candidate. Independent Astra review requested. Local npm and Docker on owner machine only.
+ORCHESTRATOR → SPEC_AUTHOR. Document integration interfaces for B3_LOCAL workers. No BUILD until accepted binding.
+
+CVF Agent Declaration — 2026-12-12 QLBT_TBI_V2 | independent REVIEWER | REVIEW | R2 ceiling | live evidence required YES | ../.Controlled-Vibe-Framework-CVF @ 0daaeb87f48f6599177a0a0b7b35ae61cf378623 | CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md | parked none | BOOTSTRAP_MIGRATION_PENDING. Review B3_LOCAL admission for P01-P07. Owner permits official npm packages and local Docker only, synthetic data, loopback only. No deployment, production identities or migration. B3_LOCAL pre-dispatch independent review only. No activation or implementation.
+SPEC_AUTHOR → ORCHESTRATOR. Local component contracts documented in docs/reviews/B3/INTERFACES.md. Planned roles: Sol for API and SQL, Terra for React, orchestrator for runtime, worker, compose and integration. Astra independent reviewer.
+Orchestrator accepts independent Astra findings for all six B3_LOCAL controls and supplemental independence. Bind the reviewed local smoke test only. No real identity, operational data, deployment or external listeners.
+ORCHESTRATOR → COMMIT_STEWARD. B3_LOCAL admission rechecked 7/7, review scope only, no release.

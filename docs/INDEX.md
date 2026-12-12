@@ -14,8 +14,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B2 · Tiêu chí còn mở và hướng B3 trên máy chủ nội bộ: `docs/reviews/B2/READINESS.md`
 - B2 · Mặc định lưu trữ để cấu hình khi cài: `docs/specs/B2_RETENTION_DEFAULTS.json`
 - B2 · Đối chiếu mã nguồn, phiên bản và lịch sử điều chuyển H2 trên mẫu: `docs/specs/B2_SOURCE_MAPPING.md`
+- B3 · Tệp khóa, nguồn và giấy phép gói thử: `docs/reviews/B3/PACKAGES.md`
 - B3 · Thiết kế và bảy ca thử dự kiến: `docs/specs/B3_PLATFORM.md`
-- B3 · Dự thảo phạm vi, chưa giao triển khai: `docs/work_orders/B3_LOCAL.md`
+- B3 · Phạm vi thử nền tảng tại máy: `docs/work_orders/B3_LOCAL.md`
+- B3 · Quy ước tích hợp và phân chia môi trường: `docs/reviews/B3/INTERFACES.md`
 - B3 · Kiểm kê nguồn và giới hạn phiên thử: `docs/reviews/B3/PREFLIGHT.md`
 - B4 · Phạm vi mẫu tại máy: `docs/work_orders/B4_PREVIEW.md`
 - B4 · Kết quả kiểm tra giao diện trên Chrome: `docs/reviews/B4/RESULT.md`

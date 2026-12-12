@@ -1,0 +1,27 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B3_LOCAL.md",
+    "sha256": "bd89c393c227172c63ad820de844b05559937325816b88a45c8b4101f0a84759",
+    "criteria": [
+      "B3-C1"
+    ]
+  },
+  "reviewer": "Astra, independent REVIEWER",
+  "authority": "Owner permits official downloads and npm inside V2 plus existing Docker on this machine, synthetic data and 127.0.0.1 only. Independent assessment of B3_LOCAL requested in the active handoff 2026-12-12. No system installation, external listening, deployment or release.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B3/independent/pre-dispatch.json",
+    "sha256": "61ecb5308e0b662ca3d43a7c0289a144f1efe2f056cee84198e26d1a0699e736"
+  },
+  "configuredInvocation": {
+    "path": "docs/decisions/B3_SCOPE.md",
+    "sha256": "a7ac858c43c6c8e302860e2120a6abee083f4c47a08c61af4cd7a2cac3d0a1b8"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B3/prepared/pre-dispatch.json",
+    "sha256": "af553fabe3a6550820191ae9cb54a9e0378601181a06ad5fb2ab1761eae777ee"
+  },
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "decision": "ACCEPTED",
+  "reason": "The project uses CORE_ONLY. Application dependencies in PACKAGES and the existing local Docker tool are separate from any supplemental workspace pack. No supplemental governance artifact or upgrade is needed. PREFLIGHT and INTERFACES bound the trial to generated identities, server-side roles and isolated test and restore data. No B5 identity integration, actual employee, V1 runtime or deployment is admitted."
+}

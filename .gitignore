@@ -6,3 +6,10 @@ knowledge/_index.json
 __pycache__/
 *.py[cod]
 .ruff_cache/
+
+# B3 local-only dependencies, generated assets and synthetic runs
+/platform/b3/node_modules/
+/platform/b3/.runtime/
+/platform/b3/dist/
+/platform/b3/web-dist/
+/platform/b3/.env*

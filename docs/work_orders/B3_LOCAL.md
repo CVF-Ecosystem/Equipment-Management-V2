@@ -1,19 +1,13 @@
-# B3-C1 · Dự thảo kiểm tra nền tảng nội bộ
+# B3-C1 · Thử nền tảng tại máy
 
-Status: DRAFT
+Status: DISPATCH_READY
 dispatchKind: INITIAL
 
-[Thiết kế và ca P01–P07](../specs/B3_PLATFORM.md) · [Rà soát trước B3](../reviews/B2/READINESS.md)
+[Thiết kế và ca P01–P07](../specs/B3_PLATFORM.md) · [Giới hạn](../decisions/B3_SCOPE.md) · [Kiểm kê](../reviews/B3/PACKAGES.md)
 
-Phạm vi hiện tại chỉ lập kế hoạch trong 30 phút. Chưa giao thực hiện. Không thuộc danh sách công việc đang chạy. Không kế thừa quyền hoặc kết luận độc lập từ B2.
+B2-C1/C2 đã xác minh. Chủ dự án cho phép tải gói chính thức và dùng Docker, npm cục bộ. Chỉ chạy với dữ liệu giả trên 127.0.0.1. Dùng bản khóa đã kiểm kê, bỏ qua script cài gói. Chỉ tạo tài nguyên thử riêng, không phát hành, chuyển dữ liệu hoặc cài toàn hệ thống. Không thay đổi quyền V2. Người điều phối đồng bộ tài liệu, .gitignore, README, danh mục, bằng chứng trong docs/reviews/B3 và trạng thái. Người phụ trách Git lưu đợt đạt sau rà soát. Chuẩn phát triển dự án Core 0daaeb87f48f6599177a0a0b7b35ae61cf378623 ngày 2026-11-01.
 
-## Trước khi giao
-
-- Orchestrator phải có kết luận nghiệm thu B2-C1 và B2-C2 trước khi giao B3. Rà B0-C1/C2 và toàn bộ tiêu chí theo roadmap. Xử lý các dòng UNKNOWN, gồm quyền dùng thư viện và giới hạn phiên mẫu B5-C1, với đánh giá độc lập riêng.
-- Nhóm nền tảng xác minh máy đích, quyền tải và chạy gói, nơi ghi dữ liệu, phiên bản, giấy phép và mã băm. Cần nguồn Git đã lưu và quyền tạo môi trường cô lập. Chủ dự án cho phép lưu và đẩy các đợt đã rà soát đạt lên main của V2. Chưa được tải gói, cài phần mềm, tạo tài khoản, kết nối dịch vụ hoặc chạy container theo bản này.
-- Áp dụng CVF_PROJECT_DEVELOPMENT_APPLICATION_STANDARD, bản 2026-11-01 tại Core 0daaeb87f48f6599177a0a0b7b35ae61cf378623. Dùng công cụ nền tảng sẵn có sau kiểm kê. Kiểm tra trước giao, ghi xác nhận chuyển việc và đối chiếu lại mã băm khi thay đổi hồ sơ.
-
-## Sau khi đủ điều kiện và được giao riêng
+## Thực hiện
 
 Nhóm nền tảng chỉ tạo mã, cấu hình mẫu và tệp khóa trong platform/b3, bài thử trong tests/b3. Dữ liệu tạm dưới platform/b3/.runtime phải được loại khỏi Git trước khi ghi. Không thay đổi mã B2, hồ sơ điều khiển, V1 hoặc Original. Chỉ dữ liệu giả và PNG tự tạo trên máy thử. Không lấy bí mật, không nhập thật, không mở mạng nội bộ, không triển khai.
 
@@ -62,17 +56,17 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
       "decision": "Review bằng chứng, tiếp tục, sửa trong quyền hoặc giữ phần phụ thuộc"
     }
   },
-  "phase": "PLAN",
+  "phase": "DISPATCH",
   "action": {
-    "kind": "PLAN",
+    "kind": "IMPLEMENT",
     "selected": [
       "B3-C1"
     ],
     "owner": "Local",
-    "output": "Draft design, prerequisites and P01-P07 acceptance plan only",
-    "budgetMinutes": 30,
+    "output": "B3-C1 isolated web/API/PostgreSQL, file worker and P01-P07 evidence",
+    "budgetMinutes": 120,
     "stop": "Stop on scope change, failed prerequisite, missing permission, dependent failure or budget expiry",
-    "next": "Review draft and pending prerequisites before separate authorization"
+    "next": "Independent review, retain clean-machine limitations and any failed cases before further work"
   },
   "rows": [
     {
@@ -102,14 +96,18 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     },
     {
       "id": "B0-C2",
-      "state": "UNKNOWN",
-      "gap": "Đã kiểm kê tại c910d39. Còn phiên bản và quyền dùng từng gói B3, kể cả phụ thuộc.",
+      "state": "IMPLEMENTED_UNPROVED",
+      "gap": "B3 local-only components enumerated. Distribution and other assets remain separate.",
       "owner": "Chủ sản phẩm",
       "destination": "Kiểm tra trước mỗi lần nhận H1, H2, H3 hoặc thư viện",
       "evidence": [
         {
-          "path": "docs/reviews/B3/COMPONENTS.md",
-          "sha256": "cd4e48eed3f250443764b9a6c305eeb7e90cbffc19151ec27d8673a0334a7084"
+          "path": "docs/reviews/B3/PACKAGES.md",
+          "sha256": "1deb6bc4e2ab05d33c264c4ac569228b964155d4f3d81b02487978b5e534bbd7"
+        },
+        {
+          "path": "docs/reviews/B3/NPM_INVENTORY.json",
+          "sha256": "b9ae1f7528821cef0a9a2911088b999d03f661e5c46b0fed31f0106548e01d7f"
         }
       ]
     },
@@ -192,7 +190,7 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     {
       "id": "B3-C1",
       "state": "NOT_STARTED",
-      "gap": "Đã chọn React, NestJS, PostgreSQL. Chưa dựng máy sạch.",
+      "gap": "Local validation P01–P07 pending. No deployment.",
       "owner": "Nền tảng",
       "destination": "Sau B2-C1/C2 và xác nhận quyền thử tại máy",
       "evidence": []
@@ -352,7 +350,7 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
   "supportingWork": [],
   "conclusions": {
     "tranche": "PENDING",
-    "trancheSummary": "Dự thảo. Chưa giao B3.",
+    "trancheSummary": "B3 local verification requested. P01–P07 pending.",
     "trancheEvidence": [],
     "product": "PENDING",
     "productSummary": "B2 đã thử trên mẫu. Chưa có kết quả B3.",

@@ -49,8 +49,10 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). B4-C1 independent prototype verified. Resolve B0-C2 registry and Docker permissions and inspect selected package licenses before B3 dispatch. No live data, migration, release or deployment.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Run B3_LOCAL P01-P07 with local synthetic data, npm and Docker on loopback. Record limitations separately. No deployment or production access.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 
 12/12/2026 · Chủ dự án cho phép tự commit và push lên main của V2 sau mỗi đợt đã rà soát đạt trong phạm vi được giao. Không tự phát hành hoặc triển khai. Quyết định này thay việc giữ commit ở các đợt trước, không mở rộng quyền thực hiện công việc.
+
+12/12/2026 · Được tải gói chính thức, dùng npm và Docker sẵn có để chạy thử V2 trên máy này. Chỉ dữ liệu giả, chỉ truy cập tại máy. Không cài toàn hệ thống, không phát hành hoặc triển khai.

@@ -5,16 +5,18 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B4-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B3_LOCAL.md",
     "docs/work_orders/B4_PREVIEW.md",
     "docs/work_orders/B2_LOCAL.md",
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
     "B2 synthetic checks and B4 standalone browser preview only. No connected frontend or persistent drafts. No production identity or release.",
-    "B3 target selected for internal server: React, NestJS and PostgreSQL. B3_LOCAL planning draft only. B0-C1 verified at c910d39. B0-C2 dependencies and B5-C1 operational identity remain open. No B3 installation or implementation. Six additional checks cover non-ticket source keys in one synthetic snapshot. Cross-export stability remains unverified.",
+    "B3 target selected for internal server: React, NestJS and PostgreSQL. B3_LOCAL admitted for isolated loopback tests with official packages and existing Docker. B0-C1 verified at c910d39. B0-C2 dependencies and B5-C1 operational identity remain open. B3 implementation and verification pending. Six additional checks cover non-ticket source keys in one synthetic snapshot. Cross-export stability remains unverified.",
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/reviews/B3/checked/pre-dispatch.json", "docs/reviews/B3/PACKAGES.md", "docs/reviews/B3/INTERFACES.md", "docs/reviews/B3/NPM_INVENTORY.json",
     "docs/specs/B4_PREVIEW.html",
     "tests/b4/check_ui.py",
     "docs/reviews/B4/RESULT.md",
