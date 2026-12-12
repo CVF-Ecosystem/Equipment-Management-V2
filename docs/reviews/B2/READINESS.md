@@ -32,3 +32,11 @@ Chủ dự án chọn máy chủ nội bộ, giao diện React với TypeScript 
 | B3-C1 | Máy có lệnh Node, npm, Docker. Không tìm thấy psql trong đường dẫn lệnh. Kho chưa có HEAD. | Chưa chạy. Nhóm nền tảng cần nguồn có phiên bản để dựng lại, kiểm kê thư viện và xác minh môi trường sạch. Không suy ra dịch vụ đang chạy từ tên lệnh. |
 
 Tổng cộng 36/36 bài V2, Ruff đạt, H2 draft.2 khớp 24/24. Dùng kết quả làm mốc so sánh. Giữ nguyên đánh giá của từng nhóm, chưa đóng B2 hoặc giao triển khai B3.
+
+## Cập nhật sau khi lưu mốc Git đầu tiên
+
+Kho đã có phiên bản 787ebf9 và nhật ký ea818e9 trên main. Chưa dựng lại trên máy sạch. Đánh giá bên trên phản ánh thời điểm trước hai commit này.
+
+B2-C1 đã bổ sung [đối chiếu khóa ngoài phiếu](../../specs/B2_SOURCE_MAPPING.md) cho loại lỗi, chỉ số, yêu cầu và Checklist. Sáu bài mới đưa tổng số lên 42/42. Một mã sự kiện có thể dùng ở hai bảng khác nhau. Một câu trả lời phải thuộc đúng mẫu và phiên bản khi nộp. Không suy ra người gửi. Đã thử một bản chụp, còn kiểm tra liên đợt ở B10.
+
+Trước khi kết luận B2-C1/C2, nhóm dữ liệu và API rà lại kết quả theo tiêu chí gốc, gồm phạm vi các luật B1 liên quan, quyền sau điều chuyển, giao dịch, phiên bản và phản hồi lỗi. Tách phần đã thử khỏi phần cần chạy với PostgreSQL ở B3. Chưa giao triển khai B3.

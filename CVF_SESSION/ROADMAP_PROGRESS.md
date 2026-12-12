@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW · B1–B2** — Đã xác minh một phần tại máy. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Chốt khóa mã lỗi, chỉ số, yêu cầu và Checklist trên gói H2 mẫu theo [rà soát B2](../docs/reviews/B2/READINESS.md). Chưa cài đặt hoặc chạy B3.
+**Việc tiếp theo** — Rà soát bằng chứng B2-C1 và B2-C2 theo [rà soát B2](../docs/reviews/B2/READINESS.md). Chưa cài đặt hoặc chạy B3.
 
 ## Tiến độ
 
@@ -17,8 +17,8 @@
 | B0 | B0-C2 | UNKNOWN | Xét quyền từng tài sản và thư viện khi tiếp nhận. |
 | B0 | B0-C3 | IMPLEMENTED_UNPROVED | [Thiết kế](../docs/specs/B0_DESIGN.md) và [7 ca mô phỏng](../docs/specs/B0_PREVIEW.html). Đã chọn hướng thử B3 trên máy chủ nội bộ, chưa triển khai. |
 | B1 | B1-C1 | IMPLEMENTED_UNPROVED | [21 ví dụ](../docs/specs/B1_CASES.json) tự dựng. 12/12/2026 T04 giữ cả hai thứ tự xung đột để đối soát. Chưa xác nhận tương thích H1. |
-| B2 | B2-C1 | IMPLEMENTED_UNPROVED | [SQLite](../docs/specs/B2_SCHEMA.sql) thử giao dịch, tranh chấp và khôi phục. 12/12/2026 đã thử hoàn nguyên khi ảnh thứ hai thiếu. Gửi đồng thời và mở lại đạt trên mẫu. Đã thử hạn 24 giờ và phục hồi. Hai yêu cầu cùng lấy ảnh còn hạn chỉ tạo một phiếu. Chốt 24 giờ dùng ảnh nháp và gửi lại, không tự xóa. Đã phục hồi 6 ảnh. [Từ điển và chính sách](../docs/specs/B2_DATA_DICTIONARY.md) khớp 10 bảng, 53 trường. Đã thử [6 bảng đối chiếu riêng](../docs/specs/B2_SOURCE_MAPPING.md) với 8 ca. Còn khóa ngoài nhóm phiếu và cấu hình trong bộ cài. |
-| B2 | B2-C2 | IMPLEMENTED_UNPROVED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [23 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển và 8 bài ánh xạ đạt trên mẫu. |
+| B2 | B2-C1 | IMPLEMENTED_UNPROVED | [SQLite](../docs/specs/B2_SCHEMA.sql) thử giao dịch, tranh chấp và khôi phục. 12/12/2026 đã thử hoàn nguyên khi ảnh thứ hai thiếu. Gửi đồng thời và mở lại đạt trên mẫu. Đã thử hạn 24 giờ và phục hồi. Hai yêu cầu cùng lấy ảnh còn hạn chỉ tạo một phiếu. Chốt 24 giờ dùng ảnh nháp và gửi lại, không tự xóa. Đã phục hồi 6 ảnh. [Từ điển và chính sách](../docs/specs/B2_DATA_DICTIONARY.md) khớp 10 bảng, 53 trường. Đã thử [6 bảng đối chiếu riêng](../docs/specs/B2_SOURCE_MAPPING.md) với 8 ca. Đạt thêm [6 bài khóa nguồn](../tests/test_h2_keys.py). Cấu hình trong bộ cài còn ở mức thiết kế. |
+| B2 | B2-C2 | IMPLEMENTED_UNPROVED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [23 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
 | B3 | B3-C1 | NOT_STARTED | 12/12/2026 chọn [React, NestJS và PostgreSQL](../docs/reviews/B2/READINESS.md) trên máy chủ nội bộ. [7 kịch bản](../docs/specs/B3_PLATFORM.md) và [dự thảo](../docs/work_orders/B3_LOCAL.md) đã có. Chưa cài hay thử máy sạch. |
 | B4 | B4-C1 | NOT_STARTED | Kiểm tra giao diện theo vai trò trên máy tính và điện thoại. |
 | B5 | B5-C1 | UNKNOWN | Chốt phương thức xác thực, phiên và chính sách phân quyền. |
@@ -44,7 +44,7 @@
 | Mã | Bên giao → bên nhận | Nội dung đối chiếu | Trạng thái tại V2 |
 |---|---|---|---|
 | H1 | R4-C1 → B1-C1 | Luật, đơn vị, múi giờ, ngoại lệ và đáp án | V1 đã thử quy tắc gia hạn riêng, chưa giao đủ H1. Ví dụ B1 tự dựng |
-| H2 | R6-C1 → B2-C1, B2-C2, B7-C1 | Khóa, kiểu, giá trị rỗng, lịch sử và phiên bản | Đã nhận H2-V1-20261212-01 0.1.0-draft.2. [24/24 khớp trên mẫu](../docs/reviews/B2/h2-draft2/results.txt). V1 ghi nhận cùng phiên bản và mã băm. V2 đã thử tách phiên bản nguồn và sự kiện nội bộ, giữ đơn vị khi mở phiếu. Chưa xác nhận nhập dữ liệu vận hành. |
+| H2 | R6-C1 → B2-C1, B2-C2, B7-C1 | Khóa, kiểu, giá trị rỗng, lịch sử và phiên bản | Đã nhận H2-V1-20261212-01 0.1.0-draft.2. [24/24 khớp trên mẫu](../docs/reviews/B2/h2-draft2/results.txt). V1 ghi nhận cùng phiên bản và mã băm. V2 đã thử tách phiên bản nguồn và sự kiện nội bộ, giữ đơn vị khi mở phiếu. Đã đối chiếu khóa loại lỗi, chỉ số, yêu cầu và Checklist trên mẫu. Chưa xác nhận nhập dữ liệu vận hành. |
 | H3 | R10-C1 → B10-C1, B10-C2 | Gói xuất, nguồn, số dòng, tệp, sai lệch và chạy lặp | Chưa nhập |
 
 Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và thời điểm chốt. V1 kiểm chứng xuất trên bản sao được phép của đúng phiên bản. V2 đối soát trước khi nhận. Thiếu quyền thì chỉ dùng mẫu giả.
@@ -121,6 +121,11 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Chủ dự án yêu cầu commit và push hiện trạng V2. Đã xác minh origin V2 trống, nhánh main, kiểm tra danh sách tệp và hai ZIP mẫu. Bỏ chỉ mục sinh riêng cho máy. | Không thay đổi dữ liệu H2. | Lưu mốc hiện tại, giữ B2 mở và B3 ở dự thảo. |
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Kiểm tra trước commit trên đủ 159 tệp đạt, 36/36 bài thử và 24/24 ca H2. Git báo dòng trắng cuối 6 tệp khởi tạo, giữ nguyên bản mẫu. | H2 draft.2 không đổi. | Commit mốc V2 và đẩy lên origin/main theo yêu cầu. Tiếp tục B2-C1 sau đó. |
 | 12/12/2026 | B2-C1, B2-C2 → B3-C1 · Chuẩn bị | Đã xác minh mốc đầu 787ebf9 trên origin/main. Chạy thử quy trình GitHub tại máy với mốc trước là cây trống báo COV_REPAIR_BASE_REQUIRED. [Ghi nhận nguyên nhân](../docs/reviews/learnings/V2-INITIAL-BASE.json). Không sửa bộ kiểm tra. | Không thay đổi H2. | Đối chiếu lần ghi nhật ký với mốc đầu. B2 vẫn mở. |
+| 12/12/2026 | B2-C1 · B2_LOCAL | Bắt đầu đối chiếu khóa lỗi, chỉ số, yêu cầu và Checklist. Cập nhật hướng dẫn đọc kho riêng theo yêu cầu. | H2 draft.2 trên bản sao V2. | Kiểm tra khóa, tham chiếu và xung đột. |
+| 12/12/2026 | B2-C1 · B2_LOCAL | 6/6 bài khóa và 24/24 H2 đạt. Ruff báo 8 chỗ khởi tạo từ điển trong bài thử cần sửa cách viết. | Không đổi mã hoặc quyền V1. | Chạy lại toàn bộ sau khi sửa. |
+| 12/12/2026 | B2-C1 · B2_LOCAL | 42/42 V2, Ruff đạt. 21 mẫu B1, 10 mẫu API, liên kết README đạt. | H2-V1-20261212-01 draft.2 khớp 24/24. T05c trước giao 403/403, sau giao 200/409. | Chuyển rà soát độc lập. |
+| 12/12/2026 | B2-C1 · B2_LOCAL | Đã bàn giao 6 bài thử và hướng dẫn đọc kho. Kiểm tra trước và sau thực hiện đều đạt 7/7. Git xác nhận origin/main tại ea818e9, chưa đọc được Actions qua kết nối hiện có. | H2 không cần sửa gói. | Astra đánh giá độc lập. |
+| 12/12/2026 | B2-C1 · B2_LOCAL | Astra kiểm tra độc lập 42/42 V2, 24/24 H2 và 9 liên kết README. [Biên bản](../docs/reviews/B2/h2-keys/reviewer-fast.json) 7 đạt, 1 không áp dụng. | H2 mới kiểm tra một bản chụp. | Chủ dự án cho phép commit và push đợt này lên main. Tiếp tục rà tiêu chí B2. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

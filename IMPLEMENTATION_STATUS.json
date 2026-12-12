@@ -10,8 +10,8 @@
   ],
   "knownLimitations": [
     "Local B2 synthetic verification only. No production identity or release.",
-    "B3 target selected for internal server: React, NestJS and PostgreSQL. B3_LOCAL planning draft only. No B3 installation or implementation. B2-C1 non-ticket source keys remain open.",
-    "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 36/36 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
+    "B3 target selected for internal server: React, NestJS and PostgreSQL. B3_LOCAL planning draft only. No B3 installation or implementation. Six additional checks cover non-ticket source keys in one synthetic snapshot. Cross-export stability remains unverified.",
+    "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 42/42 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
     "docs/reviews/B2/DESIGN.md",
@@ -65,6 +65,11 @@
     "docs/reviews/B2/dictionary/final/worker-return.json",
     "docs/reviews/B2/dictionary/reviewer-fast.json",
     "docs/specs/B2_SOURCE_MAPPING.md",
+    "docs/specs/B2_source_keys.py",
+    "tests/test_h2_keys.py",
+    "docs/reviews/B2/h2-keys/pre-dispatch.json",
+    "docs/reviews/B2/h2-keys/worker-return.json",
+    "docs/reviews/B2/h2-keys/reviewer-fast.json",
     "docs/specs/B2_SOURCE_MAPPING.sql",
     "docs/specs/B2_mapping.py",
     "tests/test_source_mapping.py",

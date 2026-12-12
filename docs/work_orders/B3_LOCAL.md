@@ -128,13 +128,13 @@ foreseeableFileSplitDisposition: COVERED_BY_BOUNDED_PATH_FAMILY
     {
       "id": "B2-C1",
       "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Còn phải chốt khóa các nhóm H2 ngoài phiếu.",
+      "gap": "Đã thử khóa trong một bản chụp H2. Chờ kết luận theo tiêu chí B2-C1.",
       "owner": "Kiến trúc dữ liệu",
       "destination": "Sau B1 cho từng nhóm dữ liệu",
       "evidence": [
         {
           "path": "docs/reviews/B2/READINESS.md",
-          "sha256": "adfd03bdae88a3e022c4906ce431f2d02a407240157d281c43069c97776f00cc"
+          "sha256": "eb26e1a504acd48bccb872dc218b47930bb6f3998e2e5c35d527fd2c9ba0ad6f"
         }
       ]
     },

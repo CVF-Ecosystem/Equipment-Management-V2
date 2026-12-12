@@ -49,6 +49,6 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Complete B2-C1 synthetic key mapping for faults, readings, requests and checklist records using the pinned H2 draft.2 V2 copy. Keep B3_LOCAL in draft. No installs, live data, migration or deployment.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Review B2-C1 and B2-C2 against original criteria, checking B1 dependencies, rights after transfers, concurrency and API error responses. Keep B3_LOCAL in draft. No installs, migration or deployment.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.

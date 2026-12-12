@@ -183,3 +183,10 @@ Astra kiểm tra độc lập 10 bảng, 53 trường, 16 liên kết, hai khóa
 Đợt đầu 6/6. Sau khi bổ sung kiểm tra riêng xe, đơn vị, thời điểm, năm UTC+7 và hoàn tác trong giao dịch ngoài, đạt 8/8. Tổng cộng 36/36, Ruff đạt. Kiểm tra 21 ví dụ B1, 10 ví dụ API trên 8 đường dẫn và 24/24 ca H2 bản 2. Trước phân công cả hai lần đóng T05c bị từ chối (403, 403). Sau phân công chỉ một lần thành công (200, 409). Phiên bản nguồn giữ ở 1 trong khi V2 tới 3. Giữ nguyên phân quyền và 10 bảng nền. Sáu bảng phụ chỉ dùng để đối chiếu trong bộ nhớ. Còn phải kiểm tra tính duy nhất của khóa qua nhiều đợt với H3. Chưa có bộ nhập vận hành.
 Astra chạy lại độc lập 36/36, 21 mẫu B1, 10 mẫu API và 24/24 H2. [Rà soát](source-mapping/reviewer-fast.json) có 7 mục đạt, 1 không áp dụng. Không phát hiện lỗi cản trở trong phạm vi một bản chụp. Giữ B2 mở.
 Mức INVOKED theo từng mã xuất hiện trong ba biên bản của đợt này, trừ mục không áp dụng theo biên bản. Kiểm tra dự án sau đồng bộ đạt 29/29. Không kết luận về vận hành thật.
+
+## 12/12/2026 · B2-C1 · Khóa còn lại trong H2 bản 2
+
+[Đối chiếu](../../specs/B2_SOURCE_MAPPING.md) · [Bài thử](../../../tests/test_h2_keys.py) · [Trước khi giao](h2-keys/pre-dispatch.json) · [Trả việc](h2-keys/worker-return.json).
+
+Sáu bài mới đạt, đã sửa tám cảnh báo cách viết từ điển trong bài thử. Tổng 42/42, 21 ví dụ B1, 10 ví dụ API và 24/24 H2 đạt. T05c vẫn chặn cả hai lần trước giao và chỉ đóng một lần sau giao. Đối chiếu một loại lỗi, hai phiếu, hai yêu cầu, năm chỉ số, hai câu hỏi, một lượt nộp và hai câu trả lời. Không ghi vào dịch vụ. Không nhập dữ liệu vận hành.
+Astra xác minh 42/42 và 24/24, không phát hiện lỗi trong phạm vi thử. [Biên bản](h2-keys/reviewer-fast.json) ghi 7 mục đạt, 1 không áp dụng. Các mục đã chạy ở mức INVOKED. Chưa kiểm tra liên đợt.

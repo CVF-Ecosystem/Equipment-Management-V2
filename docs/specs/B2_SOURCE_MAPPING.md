@@ -24,3 +24,17 @@ Nạp [10 bảng nền](B2_SCHEMA.sql) rồi [6 bảng đối chiếu](B2_SOURCE
 3. Chạy python -B docs/specs/B2_h2_review.py draft.2 để đối chiếu lại 24 ca, gồm cả hai nhánh T05c.
 
 Ngày 12/12/2026 đạt 36/36 và khớp 24/24 trên mẫu. H1 chưa đủ, H3 chưa có gói xuất để kiểm chứng khóa qua nhiều đợt. B7 còn phần chỉ số. B10 phải xác nhận phạm vi khóa, đối soát lịch sử và thử chuyển dữ liệu. Chưa nhập dữ liệu thật, chưa chạy PostgreSQL, chưa mở B3.
+
+## B2-C1 · Khóa ngoài nhóm phiếu trong H2 bản 2
+
+[Bộ đối chiếu](B2_source_keys.py) nhận các dòng đã kiểm tra định dạng, kiểu, khóa và tham chiếu bằng [chương trình H2](B2_h2_review.py). Mỗi lần dựng lại chỉ mục trong bộ nhớ từ một bản chụp đầy đủ. Nếu có xung đột, không trả kết quả một phần. Đây là lớp đối chiếu nguồn, chưa tạo bảng vận hành hay cấp quyền.
+
+| Nhóm | Khóa và liên kết | Điều kiện từ chối |
+|---|---|---|
+| Lỗi | fault_id phân biệt hoa thường. repair_id nối tới fault_id hoặc để trống như REP-02. | Có mã nhưng không tìm được loại lỗi. Không ghép theo tên. |
+| Chỉ số | reading_id và cặp (source, source_key) duy nhất trong bảng chỉ số. Tra asset_id theo thời điểm ghi. Giữ chuỗi giờ ba số lẻ và previous rỗng. | Trùng một trong hai khóa hoặc không xác định được duy nhất một đơn vị. |
+| Yêu cầu | (site_id, operation, request_key) nối một repair_id duy nhất. Chỉ thử CREATE_REPAIR. | Sai xe, sai đơn vị, sai thao tác, trùng khóa hoặc trùng đích. Không suy ra actor để ghi request_result hay khôi phục hạn gửi lại. |
+| Checklist | submission_id và (source, source_key) duy nhất trong bảng lượt nộp. Tra đơn vị tại giờ nộp. | Đơn vị khác lịch sử hoặc có nhiều khoảng cùng hiệu lực. Mã sự kiện có thể xuất hiện riêng ở bảng chỉ số. |
+| Câu hỏi và trả lời | (form_id, form_version, question_id) xác định câu hỏi. (submission_id, question_id) lấy mẫu và phiên bản từ lượt nộp. | Thiếu dòng, thừa câu, sai phiên bản hoặc trùng khóa. Giữ riêng giá trị null và chuỗi “0”. |
+
+Giả định thử tại V2 là mỗi sự kiện có đúng một đơn vị tại thời điểm phát sinh. [Sáu bài thử](../../tests/test_h2_keys.py) kiểm tra cả đổi thứ tự dòng và thời điểm chuyển xe. Việc xác nhận khóa qua nhiều lần xuất chờ H3. Chưa thay đổi hạn 24 giờ, tính giờ ở B7 hay đồng bộ Checklist thật.

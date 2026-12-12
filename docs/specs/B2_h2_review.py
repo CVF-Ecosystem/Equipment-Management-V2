@@ -602,6 +602,11 @@ def run():
     print(manifest["handoff"], manifest["version"], zip_hash, manifest_hash)
     original = deepcopy(sample)
     tables = validate(sample)
+    if draft == 'draft.2':
+        from docs.specs.B2_source_keys import source_keys
+
+        keys = source_keys(tables)
+        print('Source keys:', {name: len(rows) for name, rows in keys.items()})
     print(
         "tables, fields, rows:",
         len(tables),
