@@ -381,6 +381,20 @@
       "path": "docs/reviews/B5/INTERFACES.md",
       "status": "ACTIVE",
       "description": "B5 · Giao tiếp và dữ liệu mẫu"
+    },
+    {
+      "id": "b5-result",
+      "family": "policy",
+      "path": "docs/reviews/B5/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B5 · Kết quả tài khoản và giao xe tạm"
+    },
+    {
+      "id": "b5-review",
+      "family": "policy",
+      "path": "docs/reviews/B5/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B5 · Rà soát độc lập tài khoản tại máy"
     }
   ]
 }

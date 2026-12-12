@@ -2,56 +2,33 @@ import 'reflect-metadata';
 import { Controller, Get, Module, Param, Post, Req, Res } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
 import { MIMEType } from 'node:util';
 import { crc32, inflateSync } from 'node:zlib';
 import type { PoolClient } from 'pg';
-import { files, log, matches, now, pool, port, ready, webRoot } from './runtime';
+import { files, log, matches, now, port, ready, sessionMode, webRoot } from './runtime';
+import { hash, id, identifier, note, Rejected, requireInput, transact } from './http';
+import type { BusinessRole, Result, Role, User } from './http';
+import {
+  changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
+  listAccounts, listGrants, login, logout, revokeGrant, validPassword,
+} from './identity';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
 const PNG_BODY_LIMIT = 68 * 1024;
 const PNG_PIXELS_LIMIT = 256 * 1024;
 
-type Role = 'OPERATOR' | 'MANAGER' | 'TECH';
 type Operation = 'photo' | 'report' | 'assign' | 'close';
-type User = { site: string; member: string; role: Role };
 type Body = Record<string, unknown>;
 type Repair = { id: string; state: 'REPORTED' | 'ASSIGNED' | 'CLOSED'; version: number };
-type Result = { status: number; body: object };
 type Reply = ServerResponse & { status(code: number): Reply; json(body: object): void };
 type Cursor = { scope: string; value: string; id: string };
 
 const cursors = new Map<string, Map<string, Cursor>>();
-
-class Rejected extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
-
-function requireInput(value: unknown, status = 400, code = 'INVALID'): asserts value {
-  if (!value) throw new Rejected(status, code);
-}
-
-function identifier(value: unknown): value is string {
-  return typeof value === 'string' && value.length >= 1 && value.length <= 80 && !/[^A-Za-z0-9_-]/.test(value);
-}
-
-function note(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0 && !value.includes('\0') && [...value].length <= 500;
-}
-
-function hash(value: Buffer | string) {
-  return createHash('sha256').update(value).digest('hex');
-}
-
-function id() {
-  return randomUUID().replaceAll('-', '');
-}
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -69,10 +46,10 @@ function paginate(request: IncomingMessage, user: User, scope: string) {
   const limit = params.get('limit') ?? '25';
   requireInput(limit.length <= 3 && !/\D/.test(limit) && Number(limit) >= 1 && Number(limit) <= 100);
   scope = `${user.site}:${user.role}:${scope}`;
-  let store = cursors.get(user.member);
+  let store = cursors.get(user.sessionKey);
   if (!store) {
     store = new Map();
-    cursors.set(user.member, store);
+    cursors.set(user.sessionKey, store);
   }
   const token = params.get('cursor');
   const cursor = token === null ? undefined : store.get(token);
@@ -94,27 +71,45 @@ function page<T extends { id: string }>(rows: T[], paging: ReturnType<typeof pag
   return { items, nextCursor };
 }
 
-async function authenticated(db: PoolClient, request: IncomingMessage): Promise<User> {
+async function authenticated(db: PoolClient, request: IncomingMessage, exclusive = false): Promise<User> {
   const token = request.headers.authorization;
+  if (sessionMode === 'identity') return identityUser(db, token, exclusive);
   const match = token?.match(/^Bearer ([AB])-([OMT])$/);
   requireInput(match && token === match[0], 401, 'SESSION');
   const [, site, suffix] = match;
   const member = `${site}-${suffix}`;
-  const { rows: [entry] } = await db.query<{ role: Role }>(
+  const { rows: [entry] } = await db.query<{ role: BusinessRole }>(
     'SELECT role FROM member WHERE site = $1 AND id = $2 AND active FOR SHARE', [site, member],
   );
   requireInput(entry, 401, 'INACTIVE');
-  return { site, member, role: entry.role };
+  return { site, member, role: entry.role, sessionKey: member };
 }
 
-async function equipmentAccess(db: PoolClient, user: User, equipment: string, activeOnly: boolean) {
+function operational(user: User) {
+  requireInput(user.role === 'OPERATOR' || user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
+}
+
+function temporaryAccess(actor: string, time: string, lock: boolean) {
+  if (sessionMode !== 'identity') return '';
+  return `OR (e.lifecycle = 'ACTIVE' AND EXISTS (
+    SELECT 1 FROM equipment_grant g WHERE g.site = e.site AND g.member = ${actor} AND g.equipment = e.id
+      AND g.starts_ms <= ${time}::bigint AND g.ends_ms > ${time}::bigint
+      AND (g.revoked_ms IS NULL OR g.revoked_ms > ${time}::bigint)
+      ${lock ? 'FOR SHARE OF g' : ''}
+  ))`;
+}
+
+async function equipmentAccess(db: PoolClient, user: User, equipment: string, activeOnly: boolean, timestamp: number) {
+  const values: unknown[] = [user.site, equipment, activeOnly, user.role, user.member];
+  if (sessionMode === 'identity') values.push(timestamp);
   const { rowCount } = await db.query(`
     SELECT 1 FROM equipment e WHERE e.site = $1 AND e.id = $2
       AND (NOT $3::boolean OR e.lifecycle = 'ACTIVE')
       AND ($4::text <> 'OPERATOR' OR EXISTS (
         SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = $5 AND a.equipment = e.id
-      ))
-    FOR SHARE OF e`, [user.site, equipment, activeOnly, user.role, user.member]);
+        ${sessionMode === 'identity' ? 'FOR SHARE OF a' : ''}
+      ) ${temporaryAccess('$5', '$6', true)})
+    FOR SHARE OF e`, values);
   requireInput(rowCount === 1, 404, 'NOT_FOUND');
 }
 
@@ -234,32 +229,13 @@ async function readPhoto(request: IncomingMessage) {
   return photo;
 }
 
-async function transact<T>(work: (db: PoolClient) => Promise<T>): Promise<T> {
-  const db = await pool.connect();
-  let discard = false;
-  try {
-    await db.query('BEGIN');
-    const result = await work(db);
-    await db.query('COMMIT');
-    return result;
-  } catch (error) {
-    try {
-      await db.query('ROLLBACK');
-    } catch {
-      discard = true;
-    }
-    throw error;
-  } finally {
-    db.release(discard);
-  }
-}
-
 async function execute(reply: Reply, operation: string, work: (requestId: string) => Promise<Result>) {
   const requestId = randomUUID();
   const start = performance.now();
   let status: number;
   let body: object;
   reply.setHeader('X-Request-Id', requestId);
+  reply.setHeader('Cache-Control', 'no-store');
   try {
     ({ status, body } = await work(requestId));
   } catch (error) {
@@ -274,8 +250,12 @@ async function execute(reply: Reply, operation: string, work: (requestId: string
 async function business(
   request: IncomingMessage, reply: Reply, operation: string,
   work: (db: PoolClient, user: User, requestId: string) => Promise<Result>,
+  options: { identity?: boolean; exclusive?: boolean } = {},
 ) {
-  await execute(reply, operation, (requestId) => transact(async (db) => work(db, await authenticated(db, request), requestId)));
+  await execute(reply, operation, (requestId) => transact(async (db) => {
+    requireInput(!options.identity || sessionMode === 'identity', 401, 'SESSION');
+    return work(db, await authenticated(db, request, options.exclusive), requestId);
+  }));
 }
 
 async function photoUpload(db: PoolClient, user: User, request: IncomingMessage): Promise<Result> {
@@ -285,6 +265,8 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
   requireInput(identifier(key));
   const contents = await readPhoto(request);
   const fingerprint = hash(contents);
+  await lockRequest(db, user, 'photo', key);
+  if (sessionMode === 'identity') await ensureSessionCurrent(db, user);
   const timestamp = now();
   const prior = await priorRequest(db, user, 'photo', key, fingerprint, timestamp);
   if (prior) {
@@ -304,12 +286,15 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
   return { status: 201, body: result };
 }
 
-async function priorRequest(
-  db: PoolClient, user: User, operation: Operation, key: string, fingerprint: string, timestamp: number,
-) {
+async function lockRequest(db: PoolClient, user: User, operation: Operation, key: string) {
   // Serialize attempts for the same key, including when no result row exists yet.
   const scope = `${user.site}:${user.member}:${operation}:${key}`;
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [scope]);
+}
+
+async function priorRequest(
+  db: PoolClient, user: User, operation: Operation, key: string, fingerprint: string, timestamp: number,
+) {
   const { rows: [prior] } = await db.query<{
     fingerprint: string; response: object; retry_until_ms: string; photo_id: string | null;
   }>(`SELECT fingerprint, response, retry_until_ms, photo_id FROM request_result
@@ -354,9 +339,11 @@ async function changeRepair(
   if (action === 'assign') {
     requireInput(identifier(data.assignee));
     requireInput(repair.state === 'REPORTED', 409, 'STATE');
-    const { rowCount } = await db.query(`SELECT 1 FROM member
-      WHERE site = $1 AND id = $2 AND active AND role = 'TECH' FOR SHARE`, [user.site, data.assignee]);
-    requireInput(rowCount === 1, 404, 'TECH');
+    if (sessionMode === 'synthetic') {
+      const { rowCount } = await db.query(`SELECT 1 FROM member
+        WHERE site = $1 AND id = $2 AND active AND role = 'TECH' FOR SHARE`, [user.site, data.assignee]);
+      requireInput(rowCount === 1, 404, 'TECH');
+    }
     const { rows: [updated] } = await db.query<Repair>(`UPDATE repair SET assignee = $3, state = 'ASSIGNED', version = version + 1
       WHERE site = $1 AND id = $2 RETURNING id, state, version`, [user.site, repair.id, data.assignee]);
     return updated;
@@ -377,11 +364,18 @@ async function repairWrite(
   const key = request.headers['idempotency-key'];
   requireInput(identifier(key));
   const data = await readJson(request);
+  await lockRequest(db, user, action, key);
   let current: (Repair & { assignee: string | null }) | undefined;
+  let reportedEquipment: string | undefined;
   if (action === 'report') {
     requireInput(Object.keys(data).every((key) => ['equipmentId', 'description', 'attachmentIds'].includes(key)));
     requireInput(identifier(data.equipmentId) && note(data.description));
-    await equipmentAccess(db, user, data.equipmentId, true);
+    reportedEquipment = data.equipmentId;
+    const accessTime = now();
+    await equipmentAccess(db, user, reportedEquipment, true, accessTime);
+    if (sessionMode === 'identity' && now() !== accessTime) {
+      await equipmentAccess(db, user, reportedEquipment, true, now());
+    }
   } else {
     requireInput(identifier(repairId));
     const { rows } = await db.query<Repair & { assignee: string | null }>(`SELECT id, state, version, assignee FROM repair
@@ -389,11 +383,19 @@ async function repairWrite(
     current = rows[0];
     requireInput(current, 404, 'NOT_FOUND');
     requireInput(action !== 'close' || current.assignee === user.member, 403, 'ASSIGNEE');
+    if (action === 'assign' && sessionMode === 'identity') {
+      requireInput(identifier(data.assignee));
+      const { rowCount } = await db.query(`SELECT 1 FROM member m
+        JOIN employee e ON (e.site, e.id) = (m.site, m.employee) AND e.active
+        WHERE m.site = $1 AND m.id = $2 AND m.active AND m.role = 'TECH' FOR SHARE OF m, e`, [user.site, data.assignee]);
+      requireInput(rowCount === 1, 404, 'TECH');
+    }
   }
 
   // Canonicalize object property order while preserving array order and field presence.
   const ordered = Object.entries(data).sort(([left], [right]) => left.localeCompare(right));
   const fingerprint = hash(JSON.stringify([repairId ?? null, ordered]));
+  if (sessionMode === 'identity') await ensureSessionCurrent(db, user);
   const timestamp = now();
   const prior = await priorRequest(db, user, action, key, fingerprint, timestamp);
   if (prior) return { status: 200, body: prior.response };
@@ -401,6 +403,11 @@ async function repairWrite(
   let repair: Repair;
   if (action === 'report') {
     repair = await createRepair(db, user, data, timestamp, requestId);
+    if (sessionMode === 'identity') {
+      requireInput(reportedEquipment);
+      await ensureSessionCurrent(db, user);
+      await equipmentAccess(db, user, reportedEquipment, true, now());
+    }
   } else {
     requireInput(current, 404, 'NOT_FOUND');
     repair = await changeRepair(db, user, current, action, data, timestamp);
@@ -412,6 +419,142 @@ async function repairWrite(
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
   [user.site, user.member, action, key, fingerprint, repair.id, repair.version, repair, timestamp + DAY_MS]);
   return { status: action === 'report' ? 201 : 200, body: repair };
+}
+
+function sessionView({ site, member, role }: User) {
+  return { site, member, role };
+}
+
+function fields(body: Body, ...names: string[]) {
+  requireInput(Object.keys(body).length === names.length && names.every((name) => Object.hasOwn(body, name)));
+}
+
+function validTimestamp(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value);
+}
+
+const ok = { status: 200, body: { ok: true } };
+
+async function identityBusiness(
+  request: IncomingMessage, reply: Reply, operation: string, role: Role | null,
+  work: (db: PoolClient, user: User, requestId: string) => Promise<Result>, exclusive = false,
+) {
+  return business(request, reply, operation, (db, user, requestId) => {
+    requireInput(role === null || user.role === role, 403, 'ROLE');
+    noQuery(request);
+    return work(db, user, requestId);
+  }, { identity: true, exclusive });
+}
+
+@Controller('v2')
+class IdentityController {
+  @Post('login')
+  signIn(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return execute(reply, 'login', async () => {
+      requireInput(sessionMode === 'identity', 401, 'SESSION');
+      noQuery(request);
+      const data = await readJson(request);
+      fields(data, 'site', 'username', 'password');
+      requireInput(identifier(data.site) && identifier(data.username) && validPassword(data.password));
+      const { site, username, password } = data;
+      return { status: 200, body: await transact((db) => login(db, site, username, password)) };
+    });
+  }
+
+  @Get('session')
+  session(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'identity_session', null, async (_db, user) => {
+      return { status: 200, body: sessionView(user) };
+    });
+  }
+
+  @Post('logout')
+  signOut(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return this.revokeOwn(request, reply, false);
+  }
+
+  @Post('logout-all')
+  signOutAll(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return this.revokeOwn(request, reply, true);
+  }
+
+  private revokeOwn(request: IncomingMessage, reply: Reply, all: boolean) {
+    return identityBusiness(request, reply, all ? 'logout_all' : 'logout', null, async (db, user) => {
+      fields(await readJson(request));
+      await ensureSessionCurrent(db, user);
+      for (const session of await logout(db, user, all)) cursors.delete(session.token_hash);
+      return ok;
+    }, true);
+  }
+
+  @Get('accounts')
+  accounts(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'accounts', 'ACCOUNT_ADMIN', async (db, user) => {
+      return { status: 200, body: { items: await listAccounts(db, user) } };
+    });
+  }
+
+  @Post('accounts')
+  create(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'account_create', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+      const data = await readJson(request);
+      fields(data, 'employee', 'username', 'password');
+      requireInput(identifier(data.employee) && identifier(data.username) && validPassword(data.password));
+      const member = await createAccount(db, user, requestId, data.employee, data.username, data.password);
+      return { status: 201, body: { member } };
+    });
+  }
+
+  @Post('accounts/:id/rename')
+  rename(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'account_rename', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+      const data = await readJson(request);
+      fields(data, 'username');
+      requireInput(identifier(member) && identifier(data.username));
+      await changeAccount(db, user, requestId, member, data.username);
+      return ok;
+    });
+  }
+
+  @Post('accounts/:id/lock')
+  lock(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'account_lock', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+      fields(await readJson(request));
+      requireInput(identifier(member));
+      for (const session of await changeAccount(db, user, requestId, member, null)) cursors.delete(session.token_hash);
+      return ok;
+    });
+  }
+
+  @Get('grants')
+  grants(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'grants', 'MANAGER', async (db, user) => {
+      return { status: 200, body: { items: await listGrants(db, user) } };
+    });
+  }
+
+  @Post('grants')
+  grant(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'grant_create', 'MANAGER', async (db, user, requestId) => {
+      const data = await readJson(request);
+      fields(data, 'member', 'equipment', 'startMs', 'endMs', 'reason');
+      const { member, equipment, startMs, endMs, reason } = data;
+      requireInput(identifier(member) && identifier(equipment) && note(reason)
+        && validTimestamp(startMs) && validTimestamp(endMs) && endMs > startMs);
+      const grant = await createGrant(db, user, requestId, member, equipment, startMs, endMs, reason.trim());
+      return { status: 201, body: { id: grant } };
+    });
+  }
+
+  @Post('grants/:id/revoke')
+  revoke(@Param('id') grant: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'grant_revoke', 'MANAGER', async (db, user, requestId) => {
+      fields(await readJson(request));
+      requireInput(identifier(grant));
+      await revokeGrant(db, user, requestId, grant);
+      return ok;
+    });
+  }
 }
 
 @Controller()
@@ -428,26 +571,30 @@ class LocalController {
   @Get('v1/session')
   session(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return business(request, reply, 'session', async (_db, user) => {
+      operational(user);
       noQuery(request);
-      return { status: 200, body: user };
+      return { status: 200, body: sessionView(user) };
     });
   }
 
   @Get('v1/equipment')
   equipment(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return business(request, reply, 'equipment', async (db, user) => {
+      operational(user);
       const paging = paginate(request, user, 'equipment');
+      const values = [user.site, user.role, user.member, paging.cursor?.value ?? null, paging.cursor?.id ?? null, paging.limit + 1];
+      if (sessionMode === 'identity') values.push(now());
       const { rows } = await db.query<{ id: string; code: string; lifecycle: string }>(`
         SELECT e.id, e.code, e.lifecycle FROM equipment e WHERE e.site = $1
           AND ($2::text <> 'OPERATOR' OR EXISTS (
             SELECT 1 FROM operator_equipment a WHERE a.site = e.site AND a.actor = $3 AND a.equipment = e.id
-          ))
+          ) ${temporaryAccess('$3', '$7', false)})
           AND ($2 <> 'TECH' OR EXISTS (
             SELECT 1 FROM repair r WHERE r.site = e.site AND r.equipment = e.id AND r.assignee = $3
           ))
           AND ($4::text IS NULL OR (e.code, e.id) > ($4, $5::text))
         ORDER BY e.code, e.id LIMIT $6`,
-      [user.site, user.role, user.member, paging.cursor?.value ?? null, paging.cursor?.id ?? null, paging.limit + 1]);
+      values);
       return { status: 200, body: page(rows, paging, (row) => row.code) };
     });
   }
@@ -455,8 +602,9 @@ class LocalController {
   @Get('v1/equipment/:id/repairs')
   history(@Param('id') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
     return business(request, reply, 'history', async (db, user) => {
+      operational(user);
       requireInput(identifier(equipment));
-      await equipmentAccess(db, user, equipment, false);
+      await equipmentAccess(db, user, equipment, false, now());
       const paging = paginate(request, user, `history:${equipment}`);
       const { rows } = await db.query<Repair & { opened_ms: string }>(`
         SELECT id, state, version, opened_ms FROM repair WHERE site = $1 AND equipment = $2
@@ -502,10 +650,11 @@ class LocalController {
   }
 }
 
-@Module({ controllers: [LocalController] })
+@Module({ controllers: [LocalController, IdentityController] })
 class LocalModule {}
 
 export async function start() {
+  if (sessionMode === 'identity') await initializeAccounts();
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
   app.useStaticAssets(webRoot, { dotfiles: 'deny' });

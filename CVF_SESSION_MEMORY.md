@@ -49,7 +49,7 @@ Initial active handoff: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 
 Provider-local files may assist execution but are not project source authority.
 
-2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Run B5_LOCAL synthetic identity I01-I10 and G01-G09 at loopback, then independent review. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access.
+2026-12-12 · B2_LOCAL · [Kết quả kiểm tra](docs/reviews/B2/RESULT.md). Prepare B5-C2 catalog, synthetic Excel preview and QR lookup under separate reviewed scope. Workspace update PARKED_BY_OPERATOR. No real accounts, deployment or production access.
 
 Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương án đề xuất, nêu lý do, lựa chọn thay thế và tác động. [Chính sách lưu](docs/specs/B2_DATA_DICTIONARY.md) và [hướng B3](docs/reviews/B2/READINESS.md) đã được chọn ngày 12/12/2026.
 

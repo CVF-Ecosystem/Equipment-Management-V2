@@ -32,6 +32,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B5 · Chính sách tài khoản, quản trị và giao xe tạm đã chốt: `docs/specs/B5_IDENTITY.md`
 - B5 · Giao tiếp và dữ liệu mẫu: `docs/reviews/B5/INTERFACES.md`
 - B5 · Kiểm tra quyền và phiên tại máy: `docs/work_orders/B5_LOCAL.md`
+- B5 · Kết quả tài khoản và giao xe tạm: `docs/reviews/B5/RESULT.md`
+- B5 · Rà soát độc lập tài khoản tại máy: `docs/reviews/B5/REVIEW.md`
 - B5 · Phạm vi thử danh tính: `docs/decisions/B5_SCOPE.md`
 - B5 · Tương thích phiên quản trị tài khoản: `docs/reviews/B5/SESSION_COMPATIBILITY.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`

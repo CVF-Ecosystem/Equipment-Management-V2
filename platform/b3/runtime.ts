@@ -16,7 +16,8 @@ function numberOf(name: string) {
 }
 const env = required('B3_ENV')
 if (!['test','restore'].includes(env)) throw Error('B3_ENV')
-if (required('B3_SESSION_MODE') !== 'synthetic') throw Error('B3_SESSION_MODE')
+export const sessionMode = required('B3_SESSION_MODE')
+if (sessionMode !== 'synthetic' && (sessionMode !== 'identity' || env !== 'test')) throw Error('B3_SESSION_MODE')
 export const port = numberOf('B3_PORT')
 const dbPort = numberOf('B3_DB_PORT')
 if (dbPort === port) throw Error('B3_DB_PORT')
@@ -56,6 +57,11 @@ export async function verify() {
   await access(files,constants.R_OK|constants.W_OK)
   const db=await pool.query('SELECT current_database() AS name')
   if(db.rows[0].name!=='b3_'+env) throw Error('B3_DB_PORT')
+  const { rows: [schema] } = await pool.query("SELECT to_regclass('public.b5_schema') IS NOT NULL AS identity")
+  if (schema.identity !== (sessionMode === 'identity')) throw Error('B3_SESSION_MODE')
+  if (schema.identity && (await pool.query('SELECT 1 FROM b5_schema WHERE version = 1')).rowCount !== 1) {
+    throw Error('B5_SCHEMA')
+  }
   for (const row of (await pool.query('SELECT id,digest FROM photo WHERE repair_id IS NOT NULL')).rows)
     if (!await matches(row.id,row.digest)) throw Error('PHOTO_MISMATCH')
 }

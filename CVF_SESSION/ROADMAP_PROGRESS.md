@@ -4,7 +4,7 @@
 
 **12/12/2026 · REVIEW** — B2-C1 và B2-C2 đạt theo tiêu chí trên mẫu. B3-C1 đạt trên máy Ubuntu mới. Chưa đủ điều kiện phát hành.
 
-**Việc tiếp theo** — Thực hiện [B5_LOCAL](../docs/work_orders/B5_LOCAL.md) theo ba chính sách đã chốt, thử với tài khoản giả và giữ nguyên quyền B3. Chưa cấp tài khoản thật hay triển khai.
+**Việc tiếp theo** — Chuẩn bị B5-C2 từ đơn vị trống, xem trước nhập Excel và tra cứu QR sau đăng nhập. Chỉ dùng dữ liệu mẫu.
 
 ## Tiến độ
 
@@ -21,7 +21,7 @@
 | B2 | B2-C2 | VERIFIED | [Đánh giá độc lập](../docs/reviews/B2/RESULT.md). Đã sửa lặp và thiếu dòng khi thêm phiếu hoặc thu hồi xe giữa hai trang. 12/12/2026 đã đối chiếu các phản hồi mẫu của 7 thao tác JSON. [Bản 0.1.3](../docs/specs/B2_OPENAPI.json) khớp mã gửi lại, T05 đạt trên mẫu. H2 bản 2 khớp cả hai nhánh T05c, giữ nguyên kiểm tra quyền. Giới hạn 128 mã đọc tiếp mỗi phiên mẫu. Đã thử tham số trên 7 đường dẫn JSON. Đã thử ảnh PNG tự tạo. [26 bài API và ảnh](../docs/reviews/B2/RESULT.md) cùng 5 bài từ điển, 8 bài ánh xạ và 6 bài khóa nguồn đạt trên mẫu. |
 | B3 | B3-C1 | VERIFIED | 12/12/2026 [P01–P07](../docs/reviews/B3/RESULT.md) trên bản sao sạch và [rà soát độc lập](../docs/reviews/B3/REVIEW.md). Đã diễn tập [quy trình máy sạch](../docs/reviews/B3/CLEAN_HOST.md) từ aac2fbd trên máy hiện có. [Ubuntu mới b47af7d](../docs/reviews/B3/LINUX.md) đạt P01–P07, [đã rà độc lập](../docs/reviews/B3/linux/REVIEW.md). Chưa thử Windows mới. [Quyền mẫu](../docs/reviews/B3/ROLE_MATRIX.md) đạt 48/48, thêm ca thu hồi giữa hai trang. |
 | B4 | B4-C1 | VERIFIED | [Mẫu độc lập](../docs/specs/B4_PREVIEW.html) và [U1–U5](../docs/reviews/B4/RESULT.md) đạt 4 khung Chrome, gồm CSS 200%. Chưa thử máy thật hoặc nối API. |
-| B5 | B5-C1 | NOT_STARTED | 12/12/2026 đã chốt [CS1–CS3](../docs/specs/B5_IDENTITY.md). Tài khoản riêng không cần email, quản trị tài khoản tách khỏi quyền phiếu, giao xe tạm có lý do và tự hết hạn. Đã rà soát [phạm vi thử tại máy](../docs/decisions/B5_SCOPE.md) và [giao tiếp](../docs/reviews/B5/INTERFACES.md). [Đối chiếu phiên quản trị](../docs/reviews/B5/SESSION_COMPATIBILITY.md). Chưa chạy I01–I10. |
+| B5 | B5-C1 | VERIFIED | 12/12/2026 [CS1–CS3](../docs/specs/B5_IDENTITY.md) đạt với hai máy khách độc lập trên cùng máy thử. [I01–I10, G01–G09, 64 ô quyền](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Chưa dùng thiết bị vật lý riêng hoặc tài khoản thật. |
 | B5 | B5-C2 | NOT_STARTED | Danh mục, nhập dữ liệu, phân công theo thời gian và QR. |
 | B6 | B6-C1 | NOT_STARTED | Chạy trọn luồng từ báo hỏng có ảnh đến lịch sử và số liệu. |
 | B6 | B6-C2 | NOT_STARTED | Mở rộng sửa chữa và bảo dưỡng. |
@@ -190,6 +190,15 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 12/12/2026 | B5-C1 · B5_LOCAL | Lần đầu 5/7 do hai mã băm dùng xuống dòng Windows và chưa có đánh giá riêng B5. Đã chuẩn hóa LF trong hồ sơ B5, không sửa bằng chứng B3. | Giữ hợp đồng | Giao Astra đánh giá độc lập trước thực hiện. |
 | 12/12/2026 | B5-C1 · B5_LOCAL | Astra đối chiếu độc lập 6/7, chỉ thiếu liên kết B5_LOCAL. Đã sửa số tài khoản mẫu, giữ cả hai biên nhận. Đã xem sáu đánh giá và tính độc lập tại docs/reviews/B5. | Không thêm quyền ngoài CS1–CS3 | Gắn đúng mã băm 551d5ea1 vào hồ sơ riêng V2 và kiểm tra lại. |
 | 12/12/2026 | B5-C1 · B5_LOCAL | B5_LOCAL qua kiểm tra 7/7 sau rà soát. | Chưa đổi T05c | Lưu hồ sơ giao việc rồi bắt đầu thử tại máy. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | Giao thực hiện tại 5b776f2. Sol phụ trách API và dữ liệu, Terra phụ trách web, điều phối kiểm tra độc lập bằng hai máy khách. | Giữ B3 và H2 | Chạy thử, rồi rà độc lập. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | Dựng thử hai trang web và kiểm tra Python đạt. PostgreSQL 16.14 tạo bảy nhân viên, sáu thành viên mỗi nơi. Từ chối B5_DOWNGRADE_INCOMPATIBLE khi quay về cấu trúc cũ. | Không chạm dữ liệu thật | Kiểm tra API và chuyển đổi có lịch sử sau khi ghép. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | 45/45 kiểm tra Python, 21 ví dụ, 10 mẫu API, B4 bốn khung Chrome đạt. | H2-V1-20261212-01 draft.2 qua Python 24/24. T05c 403/403 trước giao, 200/409 sau giao. | Giữ riêng bằng chứng NestJS B5. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | f00556a32ca7 giữ dữ liệu và từ chối chế độ cũ, 060e4c49bdf2 đạt 64 ô, 912a3f49529c Chrome đạt. | T05c ở cả hai nơi 403/403 rồi 200/409. | Thử lại sau bổ sung kiểm tra phiên và G09. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | f8f913806376 đạt phiên cũ khi kích hoạt lại, thiếu xác thực, G09 và 24 giờ. | Không đổi H2. | Bổ sung ca đóng phiếu với quyền xe tạm và chuyển rà soát. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | B3 e0cb2b4db947 đạt P01–P07 gồm phục hồi, 4 SHA-256. B5 b781fb0fd145 chạy serve với đầu ra giả lập terminal, đăng nhập, dừng và dọn. Worker-return 7/7. | Giữ T05c và 24 giờ. | Rà độc lập và thử lại toàn bộ B5. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | Rà độc lập ghi nhận vai trò lạ và thiếu thử con trỏ riêng D2 sau khi D1 đăng xuất. Astra sửa màn hình và kiểm tra, điều phối thêm ca I02. | Không đổi giao tiếp hoặc quyền. | Kiểm tra lại trên Chrome và API. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | 083371d457b5 chuyển đổi, 761ff4329995 API, a676f355bffd API có I02 bổ sung, f8ed0cea744a Chrome chặn vai trò lạ đều đạt. Kiểm tra sau sửa 7/7. | Hai nơi T05c đúng quyền. | Ghi nhận kết luận độc lập. |
+| 12/12/2026 | B5-C1 · B5_LOCAL | B5-C1 đạt theo [kết quả](../docs/reviews/B5/RESULT.md) và [rà độc lập](../docs/reviews/B5/REVIEW.md). Hai phiên riêng trên một máy. | H2 draft.2 giữ nguyên, chưa thay đổi xuất nhập. | B5-C2 lập phạm vi danh mục, Excel mẫu và QR. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

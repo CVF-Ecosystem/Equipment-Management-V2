@@ -27,6 +27,16 @@ Mẫu B4 ở trên chạy độc lập. Bộ thử B2 dùng Python và SQLite. �
 3. Vẫn ở A, đổi sang **Quản lý**, chọn **Phân công xử lý**. Đổi sang **Kỹ thuật viên**, nhập nội dung xử lý và chọn **Hoàn thành phiếu**. Quay lại quản lý để xem số phiếu đã đóng. Đổi sang quản lý B để kiểm tra xe cùng mã có lịch sử riêng.
 4. Nhấn Ctrl+C trong PowerShell để dừng và dọn cơ sở dữ liệu thử. Ảnh mẫu và nhật ký cục bộ còn trong `platform/b3/.runtime/`, được loại khỏi Git.
 
+## Thử đăng nhập và giao xe tạm ở B5
+
+B5 dùng cùng môi trường với B3 và tạo dữ liệu riêng cho mỗi lần chạy. Chỉ dùng tài khoản và ảnh mẫu trên máy. [Xem phạm vi kiểm tra](docs/reviews/B5/RESULT.md).
+
+1. Chuẩn bị các gói bằng lệnh `npm.cmd ci` kèm các tham số ở bước 1 phía trên nếu chưa có. Dừng B3 rồi chạy `python -B tests/b5/run.py --serve` trong PowerShell.
+2. Mở địa chỉ có đuôi `/identity.html` hiện trong cửa sổ đó. Nhập đơn vị **A**, tên **A-O** và mật khẩu ngẫu nhiên bên cạnh **A-O**. Chọn **Đăng nhập**.
+3. Nhập mô tả, chọn **Tạo ảnh thử**, đợi tải xong rồi **Gửi báo hỏng**. Chọn **Đăng xuất**.
+4. Đăng nhập lại bằng **A-M** để xem phiếu và giao xe **X** cho **A-O2** trong một khoảng thời gian có lý do. Tài khoản **A-D** chỉ quản trị tài khoản của A.
+5. Nhấn Ctrl+C trong PowerShell để dừng. Mỗi lượt dùng mật khẩu mới. Không chia sẻ màn hình chứa mật khẩu.
+
 ## Cấu trúc thư mục chính
 
 ```text
