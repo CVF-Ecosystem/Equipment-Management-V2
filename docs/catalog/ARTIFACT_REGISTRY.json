@@ -1060,6 +1060,34 @@
       "path": "docs/reviews/B6/conflict/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập xung đột và đối soát tại máy"
+    },
+    {
+      "id": "b6-local-coverage",
+      "family": "policy",
+      "path": "docs/reviews/B6/LOCAL_COVERAGE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Tổng hợp kiểm tra tại máy và P01–P04"
+    },
+    {
+      "id": "b7-checklist-design",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_DESIGN.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thiết kế Checklist và giờ máy"
+    },
+    {
+      "id": "b7-checklist-cases",
+      "family": "policy",
+      "path": "docs/specs/B7_CHECKLIST_CASES.json",
+      "status": "ACTIVE",
+      "description": "B7 · Dữ liệu mẫu và đáp án K01–K09"
+    },
+    {
+      "id": "b7-design-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/DESIGN_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà thiết kế và phạm vi B6"
     }
   ]
 }

@@ -100,6 +100,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả hai hồ sơ tại máy: `docs/reviews/B6/linked/RESULT.md`
 - B6 · Rà độc lập hai hồ sơ tại máy: `docs/reviews/B6/linked/REVIEW.md`
 - B6 · Bàn giao phiếu kế hoạch gắn lịch: `docs/specs/B6_LINKED.md`
+- B6 · Tổng hợp kiểm tra tại máy và P01–P04: `docs/reviews/B6/LOCAL_COVERAGE.md`
 - B6 · Thử D01–D04 tại máy: `docs/work_orders/B6_OFFLINE_LOCAL.md`
 - B6 · Rà độc lập phạm vi D01–D04: `docs/reviews/B6/offline/PREPARATION.md`
 - B6 · Kết quả thử nháp báo hỏng: `docs/reviews/B6/offline/RESULT.md`
@@ -130,7 +131,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả mở lại trang khi mất mạng: `docs/reviews/B6/shell/RESULT.md`
 - B6 · Rà độc lập trang khi mất mạng: `docs/reviews/B6/shell/REVIEW.md`
 - B6 · Mở lại trang sửa chữa khi mất mạng: `docs/specs/B6_SHELL.md`
+- B7 · Dữ liệu mẫu và đáp án K01–K09: `docs/specs/B7_CHECKLIST_CASES.json`
+- B7 · Thiết kế Checklist và giờ máy: `docs/specs/B7_CHECKLIST_DESIGN.md`
 - B7 · Đầu vào Checklist từ B1 và H2: `docs/specs/B7_CHECKLIST_INPUTS.md`
+- B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

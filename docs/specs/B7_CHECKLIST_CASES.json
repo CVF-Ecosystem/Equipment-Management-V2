@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "scope": "B7-C1 · Ví dụ đề xuất, chưa chạy ứng dụng. Mỗi nhánh dùng lại dữ liệu ban đầu. Xe 001 đơn vị A, giờ Việt Nam, nguồn nội bộ và lượt hợp lệ nếu không ghi khác. deltaHours gồm chỉ số đầu, cuối và số giờ dự kiến.",
+  "cases": [
+    {
+      "id": "K01",
+      "input": "2027-01-01 06:00 = 90. Ngày 02, A và B cùng 06:05:10 cho 100 và 101, C lúc 06:05:11 cho 103.",
+      "expected": "Đảo A/B vẫn giữ 3 lượt ngày 02, 1 xung đột, giờ rỗng. Chọn B kèm lý do được 11 giờ. Loại A và B kèm lý do được 13 giờ từ C. Thiếu lý do không thay đổi.",
+      "deltaHours": [
+        [
+          90,
+          101,
+          11
+        ],
+        [
+          90,
+          103,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "K02",
+      "input": "Mốc 31/12/2026 = 100. Ngày 01/01/2027 có 105 lúc 05:59:59.999 và 125 lúc 06:00:00.000 (+07), tương ứng 23:00 UTC ngày 31 cho lượt sau.",
+      "expected": "Chỉ lấy 125. Lặp với hai mã cùng số vẫn một mốc. Thay 125 bằng 125.001 trên mẫu riêng, chuyển từ không báo sang báo vượt 25.",
+      "deltaHours": [
+        [
+          100,
+          125,
+          25
+        ],
+        [
+          100,
+          125.001,
+          25.001
+        ]
+      ]
+    },
+    {
+      "id": "K03",
+      "input": "Nội bộ đến trước 08:00 ngày 02/01/2027, nguồn mẫu X từ 08:00. Lượt nội bộ lúc 07:59:59.999 đến lúc 09:00, X lúc 08:00 đến trước.",
+      "expected": "Nhận cả hai theo giờ phát sinh. Đảo nguồn thì cả hai chờ đối soát. Xe 002 dùng nội bộ vẫn ghi được khi tắt X. Không tự chuyển nguồn.",
+      "deltaHours": []
+    },
+    {
+      "id": "K04",
+      "input": "Hai quản lý A cùng sửa lịch nguồn phiên bản 4, đổi từ nội bộ sang X hoặc Y cùng lúc 08:00. Lý do chuyển ca.",
+      "expected": "Chỉ một bản 5, một nguồn hiệu lực, một sự kiện có người và lý do. Phiên còn lại tải lại. Quản lý B, quản trị, vận hành, kỹ thuật và lý do trống đều bị chặn.",
+      "deltaHours": []
+    },
+    {
+      "id": "K05",
+      "input": "Vị trí 40, nguồn X mã 0007, mẫu F phiên bản 1, Q1=Đạt, Q2=0. Dừng sau câu đầu. Thử lại rồi lặp sau mất phản hồi.",
+      "expected": "Lỗi giữ vị trí 40 và không ghi lượt hoặc câu. Thử lại đạt vị trí 41, một lượt hai câu. Lặp không tăng. Sửa Q1 cùng khóa phải đối soát. Sau đổi mẫu và chuyển xe chỉ xem bản 1 theo quyền nơi lập.",
+      "deltaHours": []
+    },
+    {
+      "id": "K06",
+      "input": "01/01 = 100, 03/01 = 125, sau đó nhận 02/01 = 110. Mỗi mốc 06:10. Nhánh riêng không có 02/01, nhận thêm 03/01 lúc 06:05 = 126.",
+      "expected": "Kỳ mở thay 25 bằng 10 và 15, lưu lịch sử. Kỳ chốt giữ 25 đến khi duyệt, không cộng thành 50. Duyệt lặp không tăng, từ chối giữ 25. Nhánh riêng đề nghị 26, chênh +1 và báo vượt.",
+      "deltaHours": [
+        [
+          100,
+          125,
+          25
+        ],
+        [
+          100,
+          110,
+          10
+        ],
+        [
+          110,
+          125,
+          15
+        ],
+        [
+          100,
+          126,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "K07",
+      "input": "Xe 001 thuộc A giao NV01, chuyển NV02 trước khi NV01 gửi. Thử quản lý A, quản lý B, kỹ thuật, quản trị và NV02.",
+      "expected": "Chỉ NV02 ghi mới sau bàn giao. NV01 không ghi từ trang cũ. Quản lý A quản lý mẫu và đối soát, không ghi thay. B không xem được kể cả có mã.",
+      "deltaHours": []
+    },
+    {
+      "id": "K08",
+      "input": "Chỉ số giảm 125 xuống 4 rồi tăng 6. Quản lý xác nhận 7 giờ đã chạy và chỉ số 6 với lý do thay đồng hồ. Mốc sau 9. Thay tiếp xuống 1.",
+      "expected": "Trước xác nhận không tính âm hoặc tự gỡ cảnh báo. Sau xác nhận có thêm 3 giờ từ 6 đến 9. Lần thay hai chờ xác nhận mới. Thiếu đầu trả rỗng với lý do riêng. Giữ hạn tháng.",
+      "deltaHours": [
+        [
+          6,
+          9,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "K09",
+      "input": "F phiên bản 1 có Q1 bắt buộc, Q2 tùy chọn. Thử riêng Q1 thiếu, null, khoảng trắng, chuỗi 0. Q2 trống. Thử thêm Q3 hoặc phiên bản 99.",
+      "expected": "Ba biến thể đầu báo bất thường Q1, chuỗi 0 không báo. Q2 không báo. Q3 lạ hoặc phiên bản 99 từ chối toàn lượt.",
+      "deltaHours": []
+    }
+  ]
+}

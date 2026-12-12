@@ -6,6 +6,11 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Tiến độ sửa chữa và Checklist
+
+- [B6 đã thử trên máy](docs/reviews/B6/LOCAL_COVERAGE.md) với hai hồ sơ Chrome. Bốn ca P01–P04 còn chờ điện thoại thử và mạng riêng.
+- [B7 đang thiết kế](docs/specs/B7_CHECKLIST_DESIGN.md). Người vận hành ghi Checklist cho xe được giao. Quản lý xử lý chỉ số mâu thuẫn và duyệt chênh lệch của kỳ đã chốt. Chưa có chức năng nhập Checklist để sử dụng.
+
 ## Thử bàn giao phiếu qua hai hồ sơ Chrome
 
 1. Dừng các lượt thử khác. Từ thư mục gốc V2 trên máy thử đã chuẩn bị, chạy `python -B tests/b5/device_lab.py`.

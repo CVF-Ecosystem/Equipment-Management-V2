@@ -31,6 +31,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
+    "B6 reviewed 16 local evidence sets at 111041f. P01-P04 pending. B7-C1 design only, K01-K09 proposed. No Checklist implementation or external source.",
     "B6-C3 partial. D01-D04 verified on a separate operator page with encrypted IndexedDB, local synthetic PNG and explicit retry. D05-D08 verified integrated operator queue, in-page manual assignment and closure retries and history on local samples. D09-D12 static fallback verified for the dedicated local sample only. D13-D16 local vehicle reassignment conflicts verified. D17-D20 local owner-only resolution verified. D21-D24 verified drafts from V2 ca23255 on the same origin. G01-G04 verified isolated Chrome restarts on one host and same-origin draft isolation across profiles. G11-G12 isolated resolution across restarts after reassignment. Physical devices remain open.",
     "B6-C2 partial. J01-J04 synthetic journal and per-ticket batch closure. J05 and J07-J10 synthetic planned repairs, conversion, persisted extensions and history. J06 and J11-J14 local recurring maintenance, meter confirmation, independent overhaul, duplicate prevention and linked closure. J15-J18 local group templates, preview and atomic batch creation verified with two sessions on one machine. G05-G08 planned repair verified across two local profiles with isolated overhaul and post-close hour confirmation. Physical cross-device verification remains open.",
     "B6-C1 partial. F01-F06 rerun and F07-F09 verified server time guard after 712bd07e476a. F10-F13 two-session conflicts, scoped history and merged closed intervals verified locally. G09-G10 competing authenticated writes verified across midnight locally. Physical phones, fresh deployment and large loads not verified. See B6-C2 and B6-C3 for separate samples.",
@@ -69,6 +70,7 @@
     "docs/reviews/B6/conflict/RESULT.md", "docs/reviews/B6/conflict/REVIEW.md", "tests/b5/conflict_lab.py",
     "docs/reviews/B6/conflict/returned/worker-return.json", "docs/reviews/B6/conflict/final/reviewer-fast.json",
     "docs/specs/B6_CONFLICT.md", "docs/reviews/B6/conflict/PREPARATION.md", "docs/reviews/B6/conflict/checked/pre-dispatch.json",
+    "docs/reviews/B6/LOCAL_COVERAGE.md", "docs/specs/B7_CHECKLIST_DESIGN.md", "docs/specs/B7_CHECKLIST_CASES.json", "docs/reviews/B7/DESIGN_REVIEW.md",
     "docs/specs/B7_CHECKLIST_INPUTS.md", "docs/specs/B6_DEVICE.md", "docs/reviews/B6/device/PREPARATION.md", "docs/reviews/B6/device/checked/pre-dispatch.json",
     "docs/reviews/B6/linked/RESULT.md", "docs/reviews/B6/linked/REVIEW.md", "tests/b5/linked_lab.py",
     "docs/reviews/B6/linked/returned/worker-return.json", "docs/reviews/B6/linked/final/reviewer-fast.json",
