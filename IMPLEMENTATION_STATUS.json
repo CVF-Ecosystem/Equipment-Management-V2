@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
   "activeWorkOrders": [
+    "docs/work_orders/B7_METER_LOCAL.md",
     "docs/work_orders/B7_RESOLUTION_LOCAL.md",
     "docs/work_orders/B7_LINK_LOCAL.md",
     "docs/work_orders/B7_CONFLICTS_LOCAL.md",
@@ -92,6 +93,7 @@
     "docs/specs/B7_CONFLICTS.md", "docs/reviews/B7/conflicts/PREPARATION.md",
     "docs/specs/B7_LINK.md", "docs/reviews/B7/link/PREPARATION.md",
     "docs/specs/B7_RESOLUTION.md", "docs/reviews/B7/resolution/PREPARATION.md",
+    "docs/specs/B7_METER.md", "docs/reviews/B7/meter/PREPARATION.md",
     "docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md", "docs/specs/B7_HOURS.md", "docs/reviews/B7/hours/PREPARATION.md", "docs/reviews/B7/hours/admitted/pre-dispatch.json",
     "docs/specs/B7_CHECKLIST_SCREENS.md", "docs/specs/B7_SCREEN_FIELDS.json", "docs/reviews/B7/SCREENS_REVIEW.md",
     "docs/specs/B7_CHECKLIST_API.md", "docs/specs/B7_CHECKLIST_API.json", "docs/reviews/B7/API_REVIEW.md",

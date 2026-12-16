@@ -82,3 +82,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · B7-C1 K01, K02, K06, K06b theo docs/work_orders/B7_RESOLUTION_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
 
 16/12/2026 · Đã thử riêng chuyển quyết định xử lý xung đột sang kỳ. Xem docs/reviews/B7/resolution/REVIEW.md. Tiếp theo chuẩn bị mốc sau thay đồng hồ và đối chiếu lịch sử. Chưa ghép ứng dụng.
+
+16/12/2026 · B7-C1 K08, K01, K06 theo docs/work_orders/B7_METER_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
