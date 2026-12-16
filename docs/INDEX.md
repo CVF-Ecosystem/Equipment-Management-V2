@@ -162,6 +162,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
 - B7 · K03–K05, K07, K09 tại máy: `docs/work_orders/B7_LINK_LOCAL.md`
 - B7 · Rà phạm vi liên kết chỉ số và lượt Checklist: `docs/reviews/B7/link/PREPARATION.md`
+- B7 · Kết quả liên kết chỉ số và lượt Checklist: `docs/reviews/B7/link/RESULT.md`
+- B7 · Rà độc lập liên kết chỉ số và lượt Checklist: `docs/reviews/B7/link/REVIEW.md`
 - B7 · Thử liên kết chỉ số và lượt Checklist độc lập: `docs/specs/B7_LINK.md`
 - B7 · K06, K06b tại máy: `docs/work_orders/B7_PERIODS_LOCAL.md`
 - B7 · Rà phạm vi đối soát kỳ giờ máy: `docs/reviews/B7/periods/PREPARATION.md`

@@ -1,3 +1,5 @@
+import type { Reading } from './hours.mts';
+
 // Sequential model over synthetic fixtures. Access arguments represent current, trusted session facts.
 type Scope = { site: string; asset: string };
 type Actor = {
@@ -25,15 +27,36 @@ type Form = {
 };
 type Answer = { question: string; value: string | null };
 type Draft = Scope & { form: string; version: number; answers: readonly Answer[] };
-type Internal = Draft & { key: string; at: number };
-type Imported = Draft & {
+type Internal = Draft & { key: string; at: number; meter?: string; sourceRevision?: number };
+type ImportPosition = {
   namespace: string;
   stream: string;
   position: number;
   source: string;
+};
+type ImportIdentity = {
   key: string;
   originalId: string;
   at: string;
+};
+type ReadingInput = Scope & ImportIdentity & {
+  source: string;
+  value: string;
+  previous: string | null;
+  valid: boolean;
+  submissionId?: string;
+};
+type Imported = Draft & ImportPosition & ImportIdentity & { reading?: ReadingInput };
+type ImportedReading = ReadingInput & ImportPosition;
+type Fault = 'after-first-answer' | 'after-reading';
+type MeterReading = Reading & {
+  previous: string | null;
+  source: string;
+  sourceRevision: number;
+  namespace: string | null;
+  key: string;
+  originalId: string | null;
+  submission: number | null;
 };
 type Stream = { namespace: string; id: string; source: string; position: number; enabled: boolean };
 type SourceChange = Scope & {
@@ -49,6 +72,8 @@ type Entry = Scope & {
   form: Form;
   answers: Answer[];
   missing: string[];
+  meter?: string;
+  reading?: MeterReading;
   origin: {
     source: string;
     revision: number;
@@ -70,7 +95,7 @@ type Hold = {
   digest: string;
   reason: 'SOURCE' | 'CONTENT';
 };
-type Status = 'DENIED' | 'RELOAD' | 'INVALID' | 'OFFLINE' | 'POSITION' | 'FAILED' | 'RECONCILE';
+type Status = 'DENIED' | 'RELOAD' | 'INVALID' | 'OFFLINE' | 'POSITION' | 'FAILED' | 'RECONCILE' | 'KEY_REUSED';
 type Accepted = { status: 'ACCEPTED' | 'REPLAY'; entry: Entry };
 
 const INTERNAL = 'INTERNAL';
@@ -79,6 +104,17 @@ const sameScope = (left: Scope, right: Scope) => left.site === right.site && lef
 const covers = (interval: { from: number; until: number | null }, at: number) =>
   interval.from <= at && (interval.until === null || at < interval.until);
 const keyOf = (...parts: (string | number)[]) => JSON.stringify(parts);
+const isHours = (value: string) => typeof value === 'string' && /^(0|[1-9]\d{0,12})\.\d{3}$/.test(value) &&
+  Number.isSafeInteger(Number(value.replace('.', '')));
+const embeddedReadingFields = new Set(['site', 'asset', 'source', 'key', 'originalId', 'at', 'value', 'previous', 'valid', 'submissionId']);
+
+function digestReading(reading: ReadingInput) {
+  if (!reading || !validId(reading.key) || !validId(reading.originalId) || !Number.isSafeInteger(parseImportedTime(reading.at)) ||
+      !isHours(reading.value) || (reading.previous !== null && !isHours(reading.previous)) ||
+      typeof reading.valid !== 'boolean' || (reading.submissionId !== undefined && !validId(reading.submissionId))) return null;
+  return JSON.stringify([reading.site, reading.asset, reading.source, reading.key, reading.originalId, reading.at,
+    reading.value, reading.previous, reading.valid, reading.submissionId ?? null]);
+}
 
 export function selectSource(windows: readonly Window[], scope: Scope, at: number, source: string) {
   const matches = windows.filter(window => window.asset === scope.asset && covers(window, at));
@@ -117,6 +153,9 @@ export class Sources {
   #forms: Form[];
   #streams: Map<string, Stream>;
   #entries: Entry[] = [];
+  #readings: MeterReading[] = [];
+  #readingReceipts = new Map<string, { reading: MeterReading; digest: string }>();
+  #readingEvents: { reading: string; actor: string; recorded: number }[] = [];
   #receipts = new Map<string, Receipt>();
   #originSites = new Map<string, string>();
   #originalIds = new Map<string, string>();
@@ -186,7 +225,7 @@ export class Sources {
   }
 
   #store(actor: Actor, input: Draft, at: number, form: Form, origin: Entry['origin'],
-    content: NonNullable<ReturnType<typeof normalizeAnswers>>, key: string, digest: string, now: number) {
+    content: NonNullable<ReturnType<typeof normalizeAnswers>>, key: string, digest: string, now: number, reading?: MeterReading) {
     const entry: Entry = {
       id: this.#entries.length + 1,
       site: input.site,
@@ -196,34 +235,107 @@ export class Sources {
       form: structuredClone(form),
       ...content,
       origin,
+      ...(reading && { meter: reading.value, reading }),
     };
+    const result = structuredClone(entry);
     this.#entries.push(entry);
     this.#receipts.set(key, { entry, digest });
     this.#entryEvents.push({ entry: entry.id, site: input.site, asset: input.asset, actor: actor.id, recorded: now });
-    return { status: 'ACCEPTED' as const, entry: structuredClone(entry) };
+    if (reading) this.#recordReading(actor, reading, now);
+    return { status: 'ACCEPTED' as const, entry: result };
   }
 
-  submitInternal(actor: Actor, input: Internal, now: number): Accepted | { status: Status } {
+  #recordReading(actor: Actor, reading: MeterReading, now: number) {
+    this.#readings.push(reading);
+    this.#readingEvents.push({ reading: reading.id, actor: actor.id, recorded: now });
+  }
+
+  #meter(scope: Scope, fields: Omit<MeterReading, keyof Scope | 'id'>): MeterReading {
+    return { site: scope.site, asset: scope.asset, id: 'R' + (this.#readings.length + 1), ...fields };
+  }
+
+  submitInternal(actor: Actor, input: Internal, now: number, fault?: Fault): Accepted | { status: Status } {
     if (!actor.active || actor.role !== 'operator' || actor.site !== input.site ||
         !actor.assigned.includes(input.asset) || !this.#locatedAt(input, now)) return { status: 'DENIED' };
-    if (!validId(input.key) || !Number.isSafeInteger(input.at)) return { status: 'INVALID' };
+    const occurrence = new Date(input.at);
+    if (!validId(input.key) || !Number.isSafeInteger(input.at) || !Number.isFinite(occurrence.valueOf())) return { status: 'INVALID' };
+    if (['source', 'sourceId', 'valid', 'previous', 'reading', 'submission', 'submissionId',
+      'originalId', 'readingId', 'readingKey', 'namespace', 'operator', 'operatorId', 'replaced']
+      .some(field => Object.hasOwn(input, field))) return { status: 'INVALID' };
+    const readingAt = occurrence.toISOString();
+    if ((input.meter !== undefined && (!isHours(input.meter) || input.sourceRevision === undefined ||
+      input.at > now || !/^\d{4}-/.test(readingAt))) ||
+        (input.sourceRevision !== undefined && (!Number.isSafeInteger(input.sourceRevision) || input.sourceRevision < 1))) {
+      return { status: 'INVALID' };
+    }
     const key = keyOf('internal', input.site, actor.id, input.key);
     const prior = this.#receipts.get(key);
-    if (prior && prior.entry.asset !== input.asset) return { status: 'RECONCILE' };
+    const changed = () => ({ status: input.meter !== undefined || prior?.entry.reading ? 'KEY_REUSED' : 'RECONCILE' } as const);
+    if (prior && prior.entry.asset !== input.asset) return changed();
     const form = this.#forms.find(item => item.site === input.site && item.id === input.form && item.version === input.version);
     const content = form && normalizeAnswers(form, input.answers, false);
     if (!form || !content) return { status: 'INVALID' };
-    const digest = JSON.stringify([input.asset, input.at, input.form, input.version, content.answers]);
-    if (prior) return prior.digest === digest ? { status: 'REPLAY', entry: structuredClone(prior.entry) } : { status: 'RECONCILE' };
+    const digest = JSON.stringify([input.asset, input.at, input.form, input.version, content.answers, input.meter ?? null, input.sourceRevision ?? null]);
+    if (prior) return prior.digest === digest ? { status: 'REPLAY', entry: structuredClone(prior.entry) } : changed();
     if (this.#effectiveForm(input, now)?.version !== input.version) return { status: 'RELOAD' };
     const source = selectSource(this.#windows, input, input.at, INTERNAL);
     if (source.status !== 'MATCH' || !this.#locatedAt(input, input.at)) return { status: 'RECONCILE' };
+    if (input.sourceRevision !== undefined && input.sourceRevision !== source.revision) return { status: 'RELOAD' };
+    if (fault === 'after-first-answer' && content.answers.length) return { status: 'FAILED' };
+    const reading = input.meter === undefined ? undefined : this.#meter(input, {
+      at: readingAt, value: input.meter, previous: null, valid: true,
+      source: INTERNAL, sourceRevision: source.revision, key: input.key, namespace: null,
+      originalId: null, submission: this.#entries.length + 1,
+    });
+    if (fault === 'after-reading' && reading) return { status: 'FAILED' };
     return this.#store(actor, input, input.at, form,
       { source: INTERNAL, revision: source.revision, key: input.key, namespace: null, originalId: null, originalAt: null },
-      content, key, digest, now);
+      content, key, digest, now, reading);
   }
 
-  importSubmission(actor: Actor, input: Imported, now: number, fault?: 'after-first-answer'): Accepted | { status: Status } {
+  #cursor(input: ImportPosition, stream: Stream, key: string, digest: string) {
+    const next = input.position === stream.position + 1;
+    const streamKey = keyOf(input.namespace, input.stream);
+    const positionKey = keyOf(input.namespace, input.stream, input.position);
+    return {
+      next,
+      allowed: next || this.#positionKeys.get(positionKey) === key,
+      blocked: this.#holds.some(item => item.stream === streamKey && item.position === input.position),
+      advance: () => {
+        this.#positionKeys.set(positionKey, key);
+        stream.position = input.position;
+      },
+      hold: (reason: Hold['reason']) => {
+        if (!this.#holds.some(item => item.stream === streamKey && item.position === input.position &&
+          item.key === key && item.digest === digest)) {
+          this.#holds.push({ stream: streamKey, position: input.position, key, digest, reason });
+        }
+        return { status: 'RECONCILE' as const };
+      },
+    };
+  }
+
+  #readingKeys(namespace: string, input: ReadingInput) {
+    return { key: keyOf('reading', namespace, input.source, input.key), original: keyOf(namespace, 'reading', input.originalId) };
+  }
+
+  #sourceReading(namespace: string, input: ReadingInput, submission: number | null) {
+    const at = parseImportedTime(input.at);
+    const source = selectSource(this.#windows, input, at, input.source);
+    if (source.status !== 'MATCH' || !this.#locatedAt(input, at)) return undefined;
+    return this.#meter(input, {
+      at: input.at, value: input.value, previous: input.previous, valid: input.valid,
+      source: input.source, sourceRevision: source.revision, key: input.key, namespace, originalId: input.originalId, submission,
+    });
+  }
+
+  #registerReading(namespace: string, input: ReadingInput, reading: MeterReading, digest: string) {
+    const { key, original } = this.#readingKeys(namespace, input);
+    this.#readingReceipts.set(key, { reading, digest });
+    this.#originalIds.set(original, key);
+  }
+
+  importSubmission(actor: Actor, input: Imported, now: number, fault?: Fault): Accepted | { status: Status } {
     if (!actor.active || actor.role !== 'manager' || actor.site !== input.site) return { status: 'DENIED' };
     const streamKey = keyOf(input.namespace, input.stream);
     const stream = this.#streams.get(streamKey);
@@ -240,21 +352,13 @@ export class Sources {
     const form = this.#forms.find(item => item.site === input.site && item.id === input.form && item.version === input.version);
     const content = form && normalizeAnswers(form, input.answers, true);
     if (!form || !content) return { status: 'INVALID' };
-    const digest = JSON.stringify([input.originalId, input.asset, input.site, at, input.form, input.version, content.answers]);
-    const next = input.position === stream.position + 1;
-    const positionKey = keyOf(input.namespace, input.stream, input.position);
-    if (!next && this.#positionKeys.get(positionKey) !== key) return { status: 'POSITION' };
-    const advance = () => {
-      this.#positionKeys.set(positionKey, key);
-      stream.position = input.position;
-    };
-    const hold = (reason: Hold['reason']) => {
-      if (!this.#holds.some(item => item.stream === streamKey && item.position === input.position && item.key === key && item.digest === digest)) {
-        this.#holds.push({ stream: streamKey, position: input.position, key, digest, reason });
-      }
-      return { status: 'RECONCILE' as const };
-    };
-    const blocked = this.#holds.some(item => item.stream === streamKey && item.position === input.position);
+    const readingDigest = input.reading === undefined ? null : digestReading(input.reading);
+    if (input.reading !== undefined && (readingDigest === null ||
+        Object.keys(input.reading).some(field => !embeddedReadingFields.has(field)))) return { status: 'INVALID' };
+    const digest = JSON.stringify([input.originalId, input.asset, input.site, at, input.form, input.version,
+      content.answers, readingDigest]);
+    const { allowed, next, blocked, advance, hold } = this.#cursor(input, stream, key, digest);
+    if (!allowed) return { status: 'POSITION' };
     if (prior?.digest === digest) {
       if (next && blocked) return { status: 'RECONCILE' };
       if (next) advance();
@@ -273,13 +377,57 @@ export class Sources {
       staged.push(answer);
       if (fault === 'after-first-answer') return { status: 'FAILED' };
     }
+    let reading: MeterReading | undefined;
+    if (input.reading && readingDigest) {
+      const { key: readingKey, original: readingOriginal } = this.#readingKeys(input.namespace, input.reading);
+      if (input.reading.submissionId !== input.originalId ||
+          !sameScope(input.reading, input) || input.reading.source !== input.source) {
+        return hold('SOURCE');
+      }
+      if (this.#readingReceipts.has(readingKey) || this.#originalIds.has(readingOriginal)) return hold('CONTENT');
+      reading = this.#sourceReading(input.namespace, input.reading, this.#entries.length + 1);
+      if (!reading) return hold('SOURCE');
+      if (fault === 'after-reading') return { status: 'FAILED' };
+    }
     const result = this.#store(actor, input, at, form,
       { source: input.source, revision: source.revision, namespace: input.namespace, key: input.key, originalId: input.originalId, originalAt: input.at },
-      { ...content, answers: staged }, key, digest, now);
+      { ...content, answers: staged }, key, digest, now, reading);
+    if (input.reading && reading && readingDigest) this.#registerReading(input.namespace, input.reading, reading, readingDigest);
     this.#originSites.set(originKey, input.site);
     this.#originalIds.set(original, key);
     advance();
     return result;
+  }
+
+  importReading(actor: Actor, input: ImportedReading, now: number, fault?: 'after-reading'):
+    { status: 'ACCEPTED' | 'REPLAY'; reading: MeterReading } | { status: Status } {
+    if (!actor.active || actor.role !== 'manager' || actor.site !== input.site) return { status: 'DENIED' };
+    const stream = this.#streams.get(keyOf(input.namespace, input.stream));
+    if (!stream?.enabled) return { status: 'OFFLINE' };
+    const digest = digestReading(input);
+    if (stream.source !== input.source || digest === null || input.submissionId !== undefined ||
+        !Number.isSafeInteger(input.position) || input.position < 1) {
+      return { status: 'INVALID' };
+    }
+    const { key, original } = this.#readingKeys(input.namespace, input);
+    const receipt = this.#readingReceipts.get(key);
+    if (receipt && receipt.reading.site !== actor.site) return { status: 'DENIED' };
+    const { allowed, next, blocked, advance, hold } = this.#cursor(input, stream, key, digest);
+    if (!allowed) return { status: 'POSITION' };
+    if (receipt?.digest === digest) {
+      if (next && blocked) return { status: 'RECONCILE' };
+      if (next) advance();
+      return { status: 'REPLAY', reading: structuredClone(receipt.reading) };
+    }
+    if (receipt || this.#originalIds.has(original)) return hold('CONTENT');
+    const reading = this.#sourceReading(input.namespace, input, null);
+    if (!reading) return hold('SOURCE');
+    if (blocked) return { status: 'RECONCILE' };
+    if (fault) return { status: 'FAILED' };
+    this.#registerReading(input.namespace, input, reading, digest);
+    this.#recordReading(actor, reading, now);
+    advance();
+    return { status: 'ACCEPTED', reading: structuredClone(reading) };
   }
 
   view(actor: Actor, site: string, id: number, now: number) {
@@ -296,7 +444,8 @@ export class Sources {
       windows: this.#windows, streams: [...this.#streams.values()], entryCount: this.#entries.length,
       receipts: this.#receipts.size, originalIds: this.#originalIds.size, originSites: this.#originSites.size,
       positions: this.#positionKeys.size, sourceEvents: this.#sourceEvents,
-      entryEvents: this.#entryEvents, holds: this.#holds.length,
+      entryEvents: this.#entryEvents, holds: this.#holds.length, readings: this.#readings,
+      readingEvents: this.#readingEvents, readingReceipts: this.#readingReceipts.size,
     });
   }
 }

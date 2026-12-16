@@ -22,11 +22,12 @@ export class Handover {
     return { id: session.id, site: session.site, role: session.role, active: session.active, assigned };
   }
 
-  submit(session: Session, draft: Parameters<Sources['submitInternal']>[1], now: number) {
+  submit(session: Session, draft: Parameters<Sources['submitInternal']>[1], now: number,
+    fault?: Parameters<Sources['submitInternal']>[3]) {
     if (Number.isSafeInteger(draft.at) && !this.#actor(session, draft.at).assigned.includes(draft.asset)) {
       return denied;
     }
-    return this.#sources.submitInternal(this.#actor(session, now), draft, now);
+    return this.#sources.submitInternal(this.#actor(session, now), draft, now, fault);
   }
 
   view(session: Session, site: string, id: number, now: number) {

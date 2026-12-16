@@ -18,6 +18,8 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ## Thử Checklist độc lập
 
+[Chỉ số kèm lượt Checklist](docs/reviews/B7/link/RESULT.md) · [Rà độc lập](docs/reviews/B7/link/REVIEW.md)
+
 [Xử lý xung đột và bảng đối chiếu K01–K09](docs/reviews/B7/conflicts/RESULT.md) · [Rà độc lập](docs/reviews/B7/conflicts/REVIEW.md)
 
 [Lượt đến muộn và kỳ chốt](docs/reviews/B7/periods/RESULT.md) · [Rà độc lập](docs/reviews/B7/periods/REVIEW.md)
@@ -27,7 +29,7 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 [Lịch nguồn và phiên bản mẫu](docs/reviews/B7/sources/RESULT.md) · [Rà độc lập](docs/reviews/B7/sources/REVIEW.md)
 
 1. Từ thư mục gốc V2 với Node 24.19.0, chạy `node --test tests/b7/*.test.mjs`.
-2. Kiểm tra 51 ca đạt và 0 lỗi. Bộ thử dùng dữ liệu mẫu, không cần máy chủ hoặc cơ sở dữ liệu.
+2. Kiểm tra 59 ca đạt và 0 lỗi. Bộ thử dùng dữ liệu mẫu, không cần máy chủ hoặc cơ sở dữ liệu.
 
 ## Thử bàn giao phiếu qua hai hồ sơ Chrome
 
