@@ -1321,6 +1321,13 @@
       "description": "B7 · Kết quả liên kết chỉ số và lượt Checklist"
     },
       {
+      "id": "b7-resolution-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/resolution/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả chuyển quyết định xung đột sang kỳ"
+    },
+      {
       "id": "b7-handover-result",
       "family": "policy",
       "path": "docs/reviews/B7/handover/RESULT.md",
@@ -1368,6 +1375,13 @@
       "path": "docs/reviews/B7/link/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập liên kết chỉ số và lượt Checklist"
+    },
+      {
+      "id": "b7-resolution-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/resolution/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập chuyển quyết định xung đột sang kỳ"
     },
       {
       "id": "b7-handover-review",

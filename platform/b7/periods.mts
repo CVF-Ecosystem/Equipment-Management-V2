@@ -1,5 +1,6 @@
 import { calculate, pairTotal } from './hours.mts';
 import type { Reading, Scope } from './hours.mts';
+import { Conflicts } from './conflicts.mts';
 
 type Session = { id: string; site: string; role: string; active: boolean };
 type Calculation = ReturnType<typeof calculate>;
@@ -27,7 +28,6 @@ type Event = { action: 'LOCK' | Decide['action']; actor: string; at: number; rea
   before: Version; after: Version[] };
 type Receipt = { content: string; event: Event };
 type State = {
-  readings: Reading[];
   current: Version[];
   history: Version[];
   proposals: Proposal[];
@@ -87,11 +87,13 @@ function blockingConflictsBetween(result: Calculation, from: string, through: st
 // One scope with synthetic trusted input and a staged commit for each state change.
 export class Periods {
   #scope: Scope;
-  #state: State = { readings: [], current: [], history: [], proposals: [], events: [], receipts: new Map() };
+  #calculationAccess = Symbol();
+  #conflicts: Conflicts;
+  #state: State = { current: [], history: [], proposals: [], events: [], receipts: new Map() };
 
   constructor(scope: Scope) {
-    calculate(scope, []);
     this.#scope = structuredClone(scope);
+    this.#conflicts = new Conflicts(scope, this.#calculationAccess);
   }
 
   #authorized(session: Session) {
@@ -106,7 +108,8 @@ export class Periods {
     const candidateTotal = total(this.#scope, proposed);
     const blocked = proposed.at(0)?.start?.day !== from || proposed.at(-1)?.day !== target.day ||
       conflicts.length > 0 || candidateTotal === null;
-    const base = JSON.stringify([state.current[index - 1], target, state.current[index + 1], proposed, conflicts]);
+    const decisions = result.conflicts.filter(conflict => conflict.resolved && from <= conflict.day && conflict.day <= target.day);
+    const base = JSON.stringify([state.current[index - 1], target, state.current[index + 1], proposed, conflicts, decisions]);
     return { base, proposed, blocked, delta: candidateTotal === null ? null : format(milli(candidateTotal) - milli(target.hours!)) };
   }
 
@@ -123,16 +126,30 @@ export class Periods {
   }
 
   receive(reading: Reading, fault?: 'before-commit') {
-    if (reading.site !== this.#scope.site || reading.asset !== this.#scope.asset) return { status: 'OUT_OF_SCOPE' };
+    const conflicts = this.#conflicts.fork();
+    const response = conflicts.receive(reading);
+    if (response.status !== 'ACCEPTED') return response;
+    const next = this.#recalculate(conflicts.calculation(this.#calculationAccess));
+    if (fault) return { status: 'FAILED' };
+    this.#conflicts = conflicts;
+    this.#state = next;
+    return response;
+  }
+
+  resolve(session: Session, request: Parameters<Conflicts['resolve']>[1], now: number, fault?: 'before-commit') {
+    if (!this.#authorized(session)) return denied;
+    const conflicts = this.#conflicts.fork();
+    const response = conflicts.resolve(session, request, now);
+    if (response.status !== 'RESOLVED') return response;
+    const next = this.#recalculate(conflicts.calculation(this.#calculationAccess));
+    if (fault) return { status: 'FAILED' as const };
+    this.#conflicts = conflicts;
+    this.#state = next;
+    return response;
+  }
+
+  #recalculate(result: Calculation) {
     const next = structuredClone(this.#state);
-    next.readings.push(structuredClone(reading));
-    let result: Calculation;
-    try {
-      result = calculate(this.#scope, next.readings);
-    } catch (error) {
-      if (error instanceof RangeError) return { status: 'INVALID' };
-      throw error;
-    }
     const closed = next.current.filter(row => row.state === 'CLOSED');
     const open = result.periods.filter(row => !closed.some(lock => lock.start!.day < row.day && row.day <= lock.day));
     next.current = closed.concat(open.map(row => {
@@ -140,9 +157,7 @@ export class Periods {
       return prior && samePeriod(prior, row) ? prior : remember(next, row);
     })).sort((a, b) => a.day.localeCompare(b.day));
     this.#updateProposals(next, result);
-    if (fault) return { status: 'FAILED' };
-    this.#state = next;
-    return { status: 'ACCEPTED' };
+    return next;
   }
 
   view(session: Session, range?: { from: string; through: string }) {
@@ -151,13 +166,20 @@ export class Periods {
     const inRange = (day: string) => !range || (range.from <= day && day <= range.through);
     const rows = state.current.filter(row => inRange(row.day));
     const selected = rows.filter((row, index) => index !== 0 || row.reason !== 'MISSING_START' || !!range);
-    const result = calculate(this.#scope, state.readings);
+    const result = this.#conflicts.calculation(this.#calculationAccess);
+    const conflictView = this.#conflicts.view(session);
+    if (conflictView.status !== 'FOUND') return denied;
+    const inRangeIssues = conflictView.issues.filter(issue => inRange(issue.day));
+    const closed = state.current.filter(row => row.state === 'CLOSED');
     const blocked = selected.some(row => row.state === 'CLOSED' ? this.#basis(state, row, result).blocked :
-      blockingConflictsBetween(result, row.start?.day ?? row.day, row.day).length > 0);
+      blockingConflictsBetween(result, row.start?.day ?? row.day, row.day).length > 0 ||
+      closed.some(lock => row.start && row.start.day < lock.day && lock.start!.day < row.day));
     const verifiedTotal = blocked ? null : total(this.#scope, selected);
     return { status: 'FOUND' as const, ...structuredClone({
       rows, verifiedTotal, needsReconciliation: selected.length > 0 && verifiedTotal === null,
       conflicts: result.conflicts.filter(conflict => inRange(conflict.day)),
+      issues: inRangeIssues,
+      conflictHistory: conflictView.history.filter(decision => inRangeIssues.some(issue => issue.id === decision.issue)),
       history: state.history.filter(row => inRange(row.day)),
       proposals: state.proposals.filter(proposal => inRange(proposal.day)),
       events: state.events.filter(event => inRange(event.before.day)),
@@ -187,7 +209,7 @@ export class Periods {
       const index = state.current.findIndex(row => row.day === request.day);
       const before = state.current[index];
       if (!before || before.revision !== request.expectedRevision || before.state !== 'OPEN') return 'STALE';
-      const result = calculate(this.#scope, state.readings);
+      const result = this.#conflicts.calculation(this.#calculationAccess);
       if (!before.start || !before.end || before.hours === null ||
           blockingConflictsBetween(result, before.start.day, before.day).length) return 'BLOCKED';
       // A neighbouring closed result may use a different reading at the shared boundary.
@@ -213,7 +235,7 @@ export class Periods {
         const index = state.current.findIndex(row => row.day === proposal.day && row.state === 'CLOSED');
         if (index < 0) return 'STALE';
         const before = state.current[index];
-        const result = calculate(this.#scope, state.readings);
+        const result = this.#conflicts.calculation(this.#calculationAccess);
         const basis = this.#basis(state, before, result);
         if (basis.base !== proposal.base) return 'STALE';
         if (request.action === 'APPROVE' && basis.blocked) return 'BLOCKED';

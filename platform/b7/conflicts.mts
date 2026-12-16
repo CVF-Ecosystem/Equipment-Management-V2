@@ -30,14 +30,25 @@ const denied = { status: 'DENIED' } as const;
 // Sequential model. The feed, session and receive clock come from trusted synthetic fixtures.
 export class Conflicts {
   #scope: Scope;
+  #calculationAccess: symbol | undefined;
   #readings: Reading[] = [];
   #groups = new Map<number, Current>();
   #history: Decision[] = [];
   #receipts = new Map<string, { content: string; decision: Decision }>();
 
-  constructor(scope: Scope) {
+  constructor(scope: Scope, calculationAccess?: symbol) {
     calculate(scope, []);
     this.#scope = structuredClone(scope);
+    this.#calculationAccess = calculationAccess;
+  }
+
+  fork() {
+    const copy = new Conflicts(this.#scope, this.#calculationAccess);
+    copy.#readings = structuredClone(this.#readings);
+    copy.#groups = structuredClone(this.#groups);
+    copy.#history = structuredClone(this.#history);
+    copy.#receipts = structuredClone(this.#receipts);
+    return copy;
   }
 
   #canManage(session: Session) {
@@ -75,7 +86,30 @@ export class Conflicts {
 
   #calculate(groups: Map<number, Current>) {
     const resolutions = [...groups.values()].flatMap(group => group.resolution ? [group.resolution] : []);
-    return calculate(this.#scope, this.#readings, resolutions);
+    const result = calculate(this.#scope, this.#readings, resolutions);
+    const replaced = new Set(this.#readings.filter(reading => reading.replaced).map(reading => reading.id));
+    const firstSuppressed = [...groups.entries()].filter(([, group]) =>
+      group.resolution && !replaced.has(group.resolution.select ?? '') &&
+      group.issue.candidates.some(candidate => replaced.has(candidate.id)))
+      .sort(([left], [right]) => left - right)[0];
+    if (firstSuppressed) {
+      const [at, { issue }] = firstSuppressed;
+      // Selecting a value or excluding a group does not confirm a flagged meter change.
+      for (const period of result.periods) {
+        if (period.day > issue.day || (period.day === issue.day && period.end && period.end.ms >= at)) {
+          period.reason = 'REPLACED';
+          period.hours = null;
+          period.over25 = false;
+        }
+      }
+    }
+    return result;
+  }
+
+  // Periods owns this read capability. Actor-facing observations still require view(session).
+  calculation(access: symbol) {
+    if (typeof access !== 'symbol' || access !== this.#calculationAccess) throw new RangeError('calculation access');
+    return this.#calculate(this.#groups);
   }
 
   view(session: Session) {
@@ -91,7 +125,8 @@ export class Conflicts {
   resolve(session: Session, request: Request, now: number, fault?: 'before-commit') {
     if (!this.#canManage(session)) return denied;
     const reason = typeof request.reason === 'string' ? request.reason.trim().normalize('NFC') : '';
-    if (!reason || typeof request.key !== 'string' || !request.key.trim() || !Number.isSafeInteger(now)) {
+    if (!reason || typeof request.key !== 'string' || !request.key.trim() || !Number.isSafeInteger(now) ||
+        Object.keys(request).some(field => !['action', 'selectedId', 'issue', 'key', 'expectedRevision', 'reason'].includes(field))) {
       return { status: 'INVALID' as const };
     }
     // The shape checks also apply to untyped callers before a receipt can match.
