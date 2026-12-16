@@ -1174,6 +1174,13 @@
       "description": "B7 · Thử xử lý xung đột chỉ số độc lập"
     },
       {
+      "id": "b7-link-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_LINK.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử liên kết chỉ số và lượt Checklist độc lập"
+    },
+      {
       "id": "b7-handover-spec",
       "family": "policy",
       "path": "docs/specs/B7_HANDOVER.md",
@@ -1193,6 +1200,13 @@
       "path": "docs/work_orders/B7_CONFLICTS_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K01, K02 tại máy"
+    },
+      {
+      "id": "b7-link-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_LINK_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · K03–K05, K07, K09 tại máy"
     },
       {
       "id": "b7-handover-local",
@@ -1249,6 +1263,13 @@
       "path": "docs/reviews/B7/conflicts/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi xử lý xung đột chỉ số"
+    },
+      {
+      "id": "b7-link-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/link/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi liên kết chỉ số và lượt Checklist"
     },
       {
       "id": "b7-handover-prep",
