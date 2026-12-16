@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
   "activeWorkOrders": [
+    "docs/work_orders/B7_INTAKE_LOCAL.md",
     "docs/work_orders/B7_METER_LOCAL.md",
     "docs/work_orders/B7_RESOLUTION_LOCAL.md",
     "docs/work_orders/B7_LINK_LOCAL.md",
@@ -81,6 +82,7 @@
     "platform/b7/meter.mts", "tests/b7/meter.test.mjs", "docs/reviews/B7/meter/RESULT.md", "docs/reviews/B7/meter/REVIEW.md",
     "tests/b7/resolution.test.mjs", "docs/reviews/B7/resolution/RESULT.md", "docs/reviews/B7/resolution/REVIEW.md",
     "tests/b7/link.test.mjs", "docs/reviews/B7/link/RESULT.md", "docs/reviews/B7/link/REVIEW.md",
+    "docs/reviews/B7/intake/PREPARATION.md",
     "docs/specs/B7_INTAKE.md", "docs/reviews/B7/INTAKE_REVIEW.md",
     "docs/reviews/B7/RECHECK.md", "docs/reviews/B7/RECHECK_PROBES.md", "docs/reviews/B7/RECHECK_REVIEW.md",
     "docs/reviews/B7/CROSS_CHECK.md", "docs/reviews/B7/CROSS_CHECK_REVIEW.md", "docs/reviews/B7/CROSS_CHECK_PROBES.md",

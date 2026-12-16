@@ -1230,6 +1230,13 @@
       "description": "B7 · K01, K02, K06, K06b tại máy"
     },
       {
+      "id": "b7-intake-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_INTAKE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · Một đầu nhận N1–N5 tại máy"
+    },
+      {
       "id": "b7-meter-local",
       "family": "policy",
       "path": "docs/work_orders/B7_METER_LOCAL.md",
@@ -1305,6 +1312,13 @@
       "path": "docs/reviews/B7/resolution/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi chuyển quyết định xung đột sang kỳ"
+    },
+      {
+      "id": "b7-intake-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/intake/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi một đầu nhận N1–N5"
     },
       {
       "id": "b7-meter-prep",

@@ -90,3 +90,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · Đã đối chiếu lại K01–K09 tại 263fd24. Xem docs/reviews/B7/RECHECK.md. Hai đầu nhận có thể trùng mã. Tiếp theo đặc tả và rà một đầu nhận, kiểm nguồn và gửi lại sau gián đoạn. Chưa ghép ứng dụng.
 
 16/12/2026 · Đã rà thiết kế docs/specs/B7_INTAKE.md. Tiếp theo chuẩn bị và rà phạm vi thử N1–N5. Chưa thực hiện.
+
+16/12/2026 · Phạm vi B7_INTAKE_LOCAL đã rà theo thiết kế 7e73e6d. Chỉ thử N1–N5 trên mẫu sau khi kiểm trước giao đạt và ghi Git. Chưa thực hiện, cần rà độc lập kết quả.
