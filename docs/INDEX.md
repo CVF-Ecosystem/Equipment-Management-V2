@@ -170,6 +170,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Kết quả đối soát kỳ giờ máy: `docs/reviews/B7/periods/RESULT.md`
 - B7 · Rà độc lập đối soát kỳ giờ máy: `docs/reviews/B7/periods/REVIEW.md`
 - B7 · Thử đối soát kỳ giờ máy độc lập: `docs/specs/B7_PERIODS.md`
+- B7 · K01, K02, K06, K06b tại máy: `docs/work_orders/B7_RESOLUTION_LOCAL.md`
+- B7 · Rà phạm vi chuyển quyết định xung đột sang kỳ: `docs/reviews/B7/resolution/PREPARATION.md`
+- B7 · Thử chuyển quyết định xung đột sang kỳ độc lập: `docs/specs/B7_RESOLUTION.md`
 - B7 · Dữ liệu hiển thị theo quyền: `docs/specs/B7_SCREEN_FIELDS.json`
 - B7 · Rà màn hình Checklist: `docs/reviews/B7/SCREENS_REVIEW.md`
 - B7 · Phụ lục thứ tự thử 1.1: `docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md`

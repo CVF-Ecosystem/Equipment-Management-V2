@@ -1181,6 +1181,13 @@
       "description": "B7 · Thử liên kết chỉ số và lượt Checklist độc lập"
     },
       {
+      "id": "b7-resolution-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_RESOLUTION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử chuyển quyết định xung đột sang kỳ độc lập"
+    },
+      {
       "id": "b7-handover-spec",
       "family": "policy",
       "path": "docs/specs/B7_HANDOVER.md",
@@ -1207,6 +1214,13 @@
       "path": "docs/work_orders/B7_LINK_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K03–K05, K07, K09 tại máy"
+    },
+      {
+      "id": "b7-resolution-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_RESOLUTION_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · K01, K02, K06, K06b tại máy"
     },
       {
       "id": "b7-handover-local",
@@ -1270,6 +1284,13 @@
       "path": "docs/reviews/B7/link/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi liên kết chỉ số và lượt Checklist"
+    },
+      {
+      "id": "b7-resolution-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/resolution/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi chuyển quyết định xung đột sang kỳ"
     },
       {
       "id": "b7-handover-prep",
