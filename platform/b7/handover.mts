@@ -6,7 +6,13 @@ import type { Confirm, MeterDecision, Point, ServiceFacts } from './meter.mts';
 
 type SourceActor = Parameters<Sources['submitInternal']>[0];
 type Session = Omit<SourceActor, 'assigned'>;
-type Assignment = Scope & { operator: string; from: number; until: number | null };
+export type Assignment = Scope & { operator: string; from: number; until: number | null };
+
+export function actorAt(session: Session, assignments: readonly Assignment[], now: number): SourceActor {
+  const assigned = assignments.filter(item => item.site === session.site && item.operator === session.id &&
+    item.from <= now && (item.until === null || now < item.until)).map(item => item.asset);
+  return { id: session.id, site: session.site, role: session.role, active: session.active, assigned };
+}
 
 // Sessions, assignments and the receive clock are trusted synthetic model inputs.
 export class Handover {
@@ -19,9 +25,7 @@ export class Handover {
   }
 
   #actor(session: Session, now: number): SourceActor {
-    const assigned = this.#assignments.filter(item => item.site === session.site && item.operator === session.id &&
-      item.from <= now && (item.until === null || now < item.until)).map(item => item.asset);
-    return { id: session.id, site: session.site, role: session.role, active: session.active, assigned };
+    return actorAt(session, this.#assignments, now);
   }
 
   submit(session: Session, draft: Parameters<Sources['submitInternal']>[1], now: number,

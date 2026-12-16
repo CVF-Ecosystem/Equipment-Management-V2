@@ -106,6 +106,20 @@ export class Periods {
     this.#maintenance = structuredClone(maintenance);
   }
 
+  fork() {
+    const copy = new Periods(this.#scope, this.#maintenance);
+    copy.#calculationAccess = this.#calculationAccess;
+    copy.#conflicts = this.#conflicts.fork();
+    copy.#meterRevision = this.#meterRevision;
+    copy.#anchor = structuredClone(this.#anchor);
+    copy.#historicalReadings = structuredClone(this.#historicalReadings);
+    copy.#frozen = structuredClone(this.#frozen);
+    copy.#meterDecisions = structuredClone(this.#meterDecisions);
+    copy.#meterReceipts = structuredClone(this.#meterReceipts);
+    copy.#state = structuredClone(this.#state);
+    return copy;
+  }
+
   #authorized(session: Session) {
     return session.active && session.role === 'manager' && session.site === this.#scope.site;
   }
@@ -145,6 +159,11 @@ export class Periods {
       if (fault) return { status: 'FAILED' };
       this.#historicalReadings.push(structuredClone(reading));
       return { status: 'HISTORICAL' };
+    }
+    if (!reading.valid) {
+      if (fault) return { status: 'FAILED' };
+      this.#conflicts = conflicts;
+      return response;
     }
     const next = this.#recalculate(this.#combined(conflicts));
     if (fault) return { status: 'FAILED' };

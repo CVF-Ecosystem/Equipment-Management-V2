@@ -1363,6 +1363,13 @@
       "description": "B7 · Kết quả chuyển quyết định xung đột sang kỳ"
     },
       {
+      "id": "b7-intake-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/intake/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả một đầu nhận N1–N5"
+    },
+      {
       "id": "b7-meter-result",
       "family": "policy",
       "path": "docs/reviews/B7/meter/RESULT.md",
@@ -1459,6 +1466,13 @@
       "path": "docs/reviews/B7/resolution/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập chuyển quyết định xung đột sang kỳ"
+    },
+      {
+      "id": "b7-intake-review-return",
+      "family": "policy",
+      "path": "docs/reviews/B7/intake/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập một đầu nhận N1–N5"
     },
       {
       "id": "b7-meter-review",

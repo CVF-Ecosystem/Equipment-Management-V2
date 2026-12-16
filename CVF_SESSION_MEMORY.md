@@ -92,3 +92,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · Đã rà thiết kế docs/specs/B7_INTAKE.md. Tiếp theo chuẩn bị và rà phạm vi thử N1–N5. Chưa thực hiện.
 
 16/12/2026 · Phạm vi B7_INTAKE_LOCAL đã rà theo thiết kế 7e73e6d. Chỉ thử N1–N5 trên mẫu sau khi kiểm trước giao đạt và ghi Git. Chưa thực hiện, cần rà độc lập kết quả.
+
+17/12/2026 · Đã rà N1–N5 trên mẫu, 95/95 ca mỗi múi giờ. Xem docs/reviews/B7/intake/RESULT.md. Tiếp theo đối chiếu bằng chứng theo tiêu chí B7-C1. Chưa tích hợp.

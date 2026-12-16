@@ -58,7 +58,7 @@ type MeterReading = Reading & {
   originalId: string | null;
   submission: number | null;
 };
-type Stream = { namespace: string; id: string; source: string; position: number; enabled: boolean };
+type Stream = { namespace: string; id: string; source: string; position: number; enabled: boolean; site?: string };
 type SourceChange = Scope & {
   source: string;
   from: number;
@@ -89,6 +89,7 @@ type SourceEvent = Scope & {
 type EntryEvent = Scope & { actor: string; recorded: number; entry: number };
 type Receipt = { entry: Entry; digest: string };
 type Hold = {
+  site: string;
   stream: string;
   position: number;
   key: string;
@@ -169,12 +170,38 @@ export class Sources {
     locations: Location[];
     forms: Form[];
     streams: Stream[];
-  }) {
+  }, readingAccess?: symbol) {
     const { windows, locations, forms, streams } = structuredClone(fixtures);
     this.#windows = windows;
     this.#locations = locations;
     this.#forms = forms;
     this.#streams = new Map(streams.map(stream => [keyOf(stream.namespace, stream.id), stream]));
+    this.#lastReadingAccess = readingAccess;
+  }
+
+  fork() {
+    const copy = new Sources({ windows: this.#windows, locations: this.#locations, forms: this.#forms,
+      streams: [...this.#streams.values()] }, this.#lastReadingAccess);
+    copy.#entries = structuredClone(this.#entries);
+    copy.#readings = structuredClone(this.#readings);
+    copy.#readingReceipts = structuredClone(this.#readingReceipts);
+    copy.#readingEvents = structuredClone(this.#readingEvents);
+    copy.#receipts = structuredClone(this.#receipts);
+    copy.#originSites = new Map(this.#originSites);
+    copy.#originalIds = new Map(this.#originalIds);
+    copy.#positionKeys = new Map(this.#positionKeys);
+    copy.#holds = structuredClone(this.#holds);
+    copy.#sourceEvents = structuredClone(this.#sourceEvents);
+    copy.#entryEvents = structuredClone(this.#entryEvents);
+    return copy;
+  }
+
+  #lastReadingAccess?: symbol;
+
+  // Intake reads only the record created on the still-private staged store.
+  stagedReading(access: symbol, id: string) {
+    if (access !== this.#lastReadingAccess || typeof access !== 'symbol') throw new RangeError('reading access');
+    return structuredClone(this.#readings.at(-1)?.id === id ? this.#readings.at(-1) : undefined);
   }
 
   #locatedAt(scope: Scope, at: number) {
@@ -293,7 +320,7 @@ export class Sources {
       content, key, digest, now, reading);
   }
 
-  #cursor(input: ImportPosition, stream: Stream, key: string, digest: string) {
+  #cursor(input: ImportPosition & Scope, stream: Stream, key: string, digest: string) {
     const next = input.position === stream.position + 1;
     const streamKey = keyOf(input.namespace, input.stream);
     const positionKey = keyOf(input.namespace, input.stream, input.position);
@@ -308,7 +335,7 @@ export class Sources {
       hold: (reason: Hold['reason']) => {
         if (!this.#holds.some(item => item.stream === streamKey && item.position === input.position &&
           item.key === key && item.digest === digest)) {
-          this.#holds.push({ stream: streamKey, position: input.position, key, digest, reason });
+          this.#holds.push({ site: input.site, stream: streamKey, position: input.position, key, digest, reason });
         }
         return { status: 'RECONCILE' as const };
       },
@@ -339,6 +366,7 @@ export class Sources {
     if (!actor.active || actor.role !== 'manager' || actor.site !== input.site) return { status: 'DENIED' };
     const streamKey = keyOf(input.namespace, input.stream);
     const stream = this.#streams.get(streamKey);
+    if (stream?.site !== undefined && stream.site !== actor.site) return { status: 'DENIED' };
     if (!stream?.enabled) return { status: 'OFFLINE' };
     if (stream.source !== input.source) return { status: 'INVALID' };
     const at = parseImportedTime(input.at);
@@ -403,6 +431,7 @@ export class Sources {
     { status: 'ACCEPTED' | 'REPLAY'; reading: MeterReading } | { status: Status } {
     if (!actor.active || actor.role !== 'manager' || actor.site !== input.site) return { status: 'DENIED' };
     const stream = this.#streams.get(keyOf(input.namespace, input.stream));
+    if (stream?.site !== undefined && stream.site !== actor.site) return { status: 'DENIED' };
     if (!stream?.enabled) return { status: 'OFFLINE' };
     const digest = digestReading(input);
     if (stream.source !== input.source || digest === null || input.submissionId !== undefined ||
@@ -436,6 +465,34 @@ export class Sources {
     if (!entry || (actor.role === 'operator' && (entry.operator !== actor.id ||
       !actor.assigned.includes(entry.asset) || !this.#locatedAt(entry, now)))) return { status: 'DENIED' };
     return { status: 'FOUND', entry: structuredClone(entry) };
+  }
+
+  // Scoped observations for the synthetic integration checks.
+  snapshot(actor: Actor) {
+    if (!actor.active || actor.role !== 'manager') return { status: 'DENIED' as const };
+    const { site } = actor;
+    const windows = this.#windows.filter(window => window.site === site);
+    const entries = this.#entries.filter(entry => entry.site === site);
+    const readings = this.#readings.filter(reading => reading.site === site);
+    const readingIds = new Set(readings.map(reading => reading.id));
+    const sourceKeys = new Set([...this.#receipts].filter(([, receipt]) => receipt.entry.site === site).map(([key]) => key));
+    const readingKeys = new Set([...this.#readingReceipts].filter(([, receipt]) => receipt.reading.site === site).map(([key]) => key));
+    const ownsKey = (key: string) => sourceKeys.has(key) || readingKeys.has(key);
+    const streams = [...this.#streams.values()].filter(stream => {
+      if (stream.site !== undefined) return stream.site === site;
+      const sites = new Set(this.#windows.filter(window => window.source === stream.source).map(window => window.site));
+      return sites.size === 1 && sites.has(site);
+    });
+    return { status: 'FOUND' as const, ...structuredClone({
+      windows, streams, entryCount: entries.length, receipts: sourceKeys.size,
+      originalIds: [...this.#originalIds.values()].filter(ownsKey).length,
+      originSites: [...this.#originSites.values()].filter(owner => owner === site).length,
+      positions: [...this.#positionKeys.values()].filter(ownsKey).length,
+      sourceEvents: this.#sourceEvents.filter(event => event.site === site),
+      entryEvents: this.#entryEvents.filter(event => event.site === site),
+      holds: this.#holds.filter(hold => hold.site === site).length, readings,
+      readingEvents: this.#readingEvents.filter(event => readingIds.has(event.reading)), readingReceipts: readingKeys.size,
+    }) };
   }
 
   // An observation of synthetic state for local assertions, outside the actor-facing operations.

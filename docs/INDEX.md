@@ -161,7 +161,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Thử tính giờ độc lập: `docs/specs/B7_HOURS.md`
 - B7 · Một đầu nhận N1–N5 tại máy: `docs/work_orders/B7_INTAKE_LOCAL.md`
 - B7 · Rà phạm vi một đầu nhận N1–N5: `docs/reviews/B7/intake/PREPARATION.md`
+- B7 · Kết quả một đầu nhận N1–N5: `docs/reviews/B7/intake/RESULT.md`
 - B7 · Rà thiết kế một đầu nhận chỉ số: `docs/reviews/B7/INTAKE_REVIEW.md`
+- B7 · Rà độc lập một đầu nhận N1–N5: `docs/reviews/B7/intake/REVIEW.md`
 - B7 · Một đầu nhận chỉ số cho Checklist: `docs/specs/B7_INTAKE.md`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
 - B7 · K03–K05, K07, K09 tại máy: `docs/work_orders/B7_LINK_LOCAL.md`
