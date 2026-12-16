@@ -1167,6 +1167,13 @@
       "description": "B7 · Thử đối soát kỳ giờ máy độc lập"
     },
       {
+      "id": "b7-conflicts-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_CONFLICTS.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử xử lý xung đột chỉ số độc lập"
+    },
+      {
       "id": "b7-handover-spec",
       "family": "policy",
       "path": "docs/specs/B7_HANDOVER.md",
@@ -1179,6 +1186,13 @@
       "path": "docs/work_orders/B7_PERIODS_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K06, K06b tại máy"
+    },
+      {
+      "id": "b7-conflicts-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_CONFLICTS_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · K01, K02 tại máy"
     },
       {
       "id": "b7-handover-local",
@@ -1228,6 +1242,13 @@
       "path": "docs/reviews/B7/periods/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi đối soát kỳ giờ máy"
+    },
+      {
+      "id": "b7-conflicts-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/conflicts/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi xử lý xung đột chỉ số"
     },
       {
       "id": "b7-handover-prep",
