@@ -1286,6 +1286,27 @@
       "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
     },
       {
+      "id": "b7-cross-summary",
+      "family": "policy",
+      "path": "docs/reviews/B7/CROSS_CHECK.md",
+      "status": "ACTIVE",
+      "description": "B7 · Đối chiếu K01–K09 và ba phần cần nối"
+    },
+      {
+      "id": "b7-cross-probes",
+      "family": "policy",
+      "path": "docs/reviews/B7/CROSS_CHECK_PROBES.md",
+      "status": "ACTIVE",
+      "description": "B7 · Cách lặp lại phép đối chiếu K01–K09"
+    },
+      {
+      "id": "b7-cross-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/CROSS_CHECK_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập giữa các phần Checklist"
+    },
+      {
       "id": "b7-conflicts-review",
       "family": "policy",
       "path": "docs/reviews/B7/conflicts/REVIEW.md",

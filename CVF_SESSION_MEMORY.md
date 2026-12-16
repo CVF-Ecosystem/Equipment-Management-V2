@@ -72,3 +72,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · B7-C1 K01, K02 theo docs/work_orders/B7_CONFLICTS_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
 
 16/12/2026 · B7-C1 đã thử riêng K01, K02. Xem docs/reviews/B7/conflicts/REVIEW.md. Tiếp theo đối chiếu giữa các phần thử K01–K09, chưa ghép ứng dụng.
+
+16/12/2026 · Đã đối chiếu K01–K09 tại c5590a4. Xem docs/reviews/B7/CROSS_CHECK.md. Trước tiên chuẩn bị phạm vi riêng cho chỉ số kèm lượt. Hai việc còn lại là chuyển quyết định xung đột và xác nhận thay đồng hồ đến kỳ. Không ghép ứng dụng.
