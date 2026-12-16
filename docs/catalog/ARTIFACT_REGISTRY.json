@@ -1237,6 +1237,13 @@
       "description": "B7 · Rà phạm vi đổi người và thay đồng hồ"
     },
     {
+      "id": "b7-periods-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/periods/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả đối soát kỳ giờ máy"
+    },
+      {
       "id": "b7-handover-result",
       "family": "policy",
       "path": "docs/reviews/B7/handover/RESULT.md",
@@ -1244,6 +1251,13 @@
       "description": "B7 · Kết quả đổi người và thay đồng hồ"
     },
     {
+      "id": "b7-periods-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/periods/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
+    },
+      {
       "id": "b7-handover-review",
       "family": "policy",
       "path": "docs/reviews/B7/handover/REVIEW.md",
