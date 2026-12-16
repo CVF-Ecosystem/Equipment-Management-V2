@@ -1216,6 +1216,20 @@
       "description": "B7 · Rà phạm vi đổi người và thay đồng hồ"
     },
     {
+      "id": "b7-handover-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/handover/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả đổi người và thay đồng hồ"
+    },
+    {
+      "id": "b7-handover-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/handover/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập đổi người và thay đồng hồ"
+    },
+    {
       "id": "b7-hours-spec",
       "family": "policy",
       "path": "docs/specs/B7_HOURS.md",
