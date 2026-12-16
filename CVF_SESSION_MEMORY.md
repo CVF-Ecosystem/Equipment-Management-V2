@@ -86,3 +86,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · B7-C1 K08, K01, K06 theo docs/work_orders/B7_METER_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
 
 16/12/2026 · Đã thử riêng mốc sau thay đồng hồ trong kỳ. Xem docs/reviews/B7/meter/REVIEW.md. Tiếp theo đối chiếu lại K01–K09 trên mẫu. Chưa ghép ứng dụng.
+
+16/12/2026 · Đã đối chiếu lại K01–K09 tại 263fd24. Xem docs/reviews/B7/RECHECK.md. Hai đầu nhận có thể trùng mã. Tiếp theo đặc tả và rà một đầu nhận, kiểm nguồn và gửi lại sau gián đoạn. Chưa ghép ứng dụng.

@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Recheck K01-K09 across synthetic B7-C1 models after the three linkage changes, including submission through period close, evidence only. Scope any further changes separately. B6 P01-P04 require separate device and private network permission. No B7 integration. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
+  "nextAllowedMove": "Specify and independently review one synthetic B7-C1 intake boundary for shared reading identity, source revision, submission linkage and retry before and after period receipt. Design only, no implementation. B6 P01-P04 require separate device and private network permission. No B7 integration. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

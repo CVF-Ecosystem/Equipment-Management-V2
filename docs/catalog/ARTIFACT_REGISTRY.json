@@ -1370,6 +1370,13 @@
       "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
     },
       {
+      "id": "b7-recheck-summary",
+      "family": "policy",
+      "path": "docs/reviews/B7/RECHECK.md",
+      "status": "ACTIVE",
+      "description": "B7 · Từ gửi Checklist đến chốt kỳ"
+    },
+      {
       "id": "b7-cross-summary",
       "family": "policy",
       "path": "docs/reviews/B7/CROSS_CHECK.md",
@@ -1377,11 +1384,25 @@
       "description": "B7 · Đối chiếu K01–K09 và ba phần cần nối"
     },
       {
+      "id": "b7-recheck-probes",
+      "family": "policy",
+      "path": "docs/reviews/B7/RECHECK_PROBES.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử hai đường nhận và trùng mã"
+    },
+      {
       "id": "b7-cross-probes",
       "family": "policy",
       "path": "docs/reviews/B7/CROSS_CHECK_PROBES.md",
       "status": "ACTIVE",
       "description": "B7 · Cách lặp lại phép đối chiếu K01–K09"
+    },
+      {
+      "id": "b7-recheck-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/RECHECK_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà lại từ gửi Checklist đến chốt kỳ"
     },
       {
       "id": "b7-cross-review",
