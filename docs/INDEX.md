@@ -159,6 +159,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Kết quả tính giờ tại máy: `docs/reviews/B7/hours/RESULT.md`
 - B7 · Rà độc lập phép tính giờ: `docs/reviews/B7/hours/REVIEW.md`
 - B7 · Thử tính giờ độc lập: `docs/specs/B7_HOURS.md`
+- B7 · Rà thiết kế một đầu nhận chỉ số: `docs/reviews/B7/INTAKE_REVIEW.md`
+- B7 · Một đầu nhận chỉ số cho Checklist: `docs/specs/B7_INTAKE.md`
 - B7 · Hai lượt muộn liên tiếp: `docs/specs/B7_K06B.json`
 - B7 · K03–K05, K07, K09 tại máy: `docs/work_orders/B7_LINK_LOCAL.md`
 - B7 · Rà phạm vi liên kết chỉ số và lượt Checklist: `docs/reviews/B7/link/PREPARATION.md`

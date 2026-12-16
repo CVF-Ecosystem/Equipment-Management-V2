@@ -1370,6 +1370,13 @@
       "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
     },
       {
+      "id": "b7-intake-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_INTAKE.md",
+      "status": "ACTIVE",
+      "description": "B7 · Một đầu nhận chỉ số cho Checklist"
+    },
+      {
       "id": "b7-recheck-summary",
       "family": "policy",
       "path": "docs/reviews/B7/RECHECK.md",
@@ -1396,6 +1403,13 @@
       "path": "docs/reviews/B7/CROSS_CHECK_PROBES.md",
       "status": "ACTIVE",
       "description": "B7 · Cách lặp lại phép đối chiếu K01–K09"
+    },
+      {
+      "id": "b7-intake-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/INTAKE_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà thiết kế một đầu nhận chỉ số"
     },
       {
       "id": "b7-recheck-review",
