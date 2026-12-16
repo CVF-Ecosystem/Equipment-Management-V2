@@ -70,3 +70,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · B7-C1 đã thử riêng K06, K06b. Xem docs/reviews/B7/periods/REVIEW.md. Rà phần còn thiếu K01 và K02 trên bằng chứng đã có. Chưa tích hợp.
 
 16/12/2026 · B7-C1 K01, K02 theo docs/work_orders/B7_CONFLICTS_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
+
+16/12/2026 · B7-C1 đã thử riêng K01, K02. Xem docs/reviews/B7/conflicts/REVIEW.md. Tiếp theo đối chiếu giữa các phần thử K01–K09, chưa ghép ứng dụng.

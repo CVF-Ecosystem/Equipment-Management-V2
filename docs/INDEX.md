@@ -141,6 +141,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Màn hình Checklist: `docs/specs/B7_CHECKLIST_SCREENS.md`
 - B7 · K01, K02 tại máy: `docs/work_orders/B7_CONFLICTS_LOCAL.md`
 - B7 · Rà phạm vi xử lý xung đột chỉ số: `docs/reviews/B7/conflicts/PREPARATION.md`
+- B7 · Kết quả xử lý xung đột chỉ số: `docs/reviews/B7/conflicts/RESULT.md`
+- B7 · Rà độc lập xử lý xung đột chỉ số: `docs/reviews/B7/conflicts/REVIEW.md`
 - B7 · Thử xử lý xung đột chỉ số độc lập: `docs/specs/B7_CONFLICTS.md`
 - B7 · Rà dữ liệu và ca K06b: `docs/reviews/B7/DATA_REVIEW.md`
 - B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`

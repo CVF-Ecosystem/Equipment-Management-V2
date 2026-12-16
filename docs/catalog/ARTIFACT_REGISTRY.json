@@ -1265,6 +1265,13 @@
       "description": "B7 · Kết quả đối soát kỳ giờ máy"
     },
       {
+      "id": "b7-conflicts-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/conflicts/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả xử lý xung đột chỉ số"
+    },
+      {
       "id": "b7-handover-result",
       "family": "policy",
       "path": "docs/reviews/B7/handover/RESULT.md",
@@ -1277,6 +1284,13 @@
       "path": "docs/reviews/B7/periods/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
+    },
+      {
+      "id": "b7-conflicts-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/conflicts/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập xử lý xung đột chỉ số"
     },
       {
       "id": "b7-handover-review",
