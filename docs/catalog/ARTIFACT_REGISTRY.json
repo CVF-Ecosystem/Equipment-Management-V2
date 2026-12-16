@@ -1181,6 +1181,20 @@
       "description": "B7 · Rà phạm vi lịch nguồn và mẫu"
     },
     {
+      "id": "b7-sources-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/sources/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả thử lịch nguồn và phiên bản mẫu"
+    },
+    {
+      "id": "b7-sources-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/sources/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập lịch nguồn và phiên bản mẫu"
+    },
+    {
       "id": "b7-hours-spec",
       "family": "policy",
       "path": "docs/specs/B7_HOURS.md",

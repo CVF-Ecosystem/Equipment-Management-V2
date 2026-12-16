@@ -152,6 +152,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Phụ lục thứ tự thử 1.1: `docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md`
 - B7 · K03–K05, K09 tại máy: `docs/work_orders/B7_SOURCES_LOCAL.md`
 - B7 · Rà phạm vi lịch nguồn và mẫu: `docs/reviews/B7/sources/PREPARATION.md`
+- B7 · Kết quả thử lịch nguồn và phiên bản mẫu: `docs/reviews/B7/sources/RESULT.md`
+- B7 · Rà độc lập lịch nguồn và phiên bản mẫu: `docs/reviews/B7/sources/REVIEW.md`
 - B7 · Thử lịch nguồn và mẫu độc lập: `docs/specs/B7_SOURCES.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
