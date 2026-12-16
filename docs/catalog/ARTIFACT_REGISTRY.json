@@ -1398,6 +1398,13 @@
       "description": "B7 · Một đầu nhận chỉ số cho Checklist"
     },
       {
+      "id": "b7-coverage-summary",
+      "family": "policy",
+      "path": "docs/reviews/B7/LOCAL_COVERAGE.md",
+      "status": "ACTIVE",
+      "description": "B7 · Đối chiếu từng điều kiện B7-C1"
+    },
+      {
       "id": "b7-recheck-summary",
       "family": "policy",
       "path": "docs/reviews/B7/RECHECK.md",
@@ -1410,6 +1417,13 @@
       "path": "docs/reviews/B7/CROSS_CHECK.md",
       "status": "ACTIVE",
       "description": "B7 · Đối chiếu K01–K09 và ba phần cần nối"
+    },
+      {
+      "id": "b7-coverage-probes",
+      "family": "policy",
+      "path": "docs/reviews/B7/LOCAL_COVERAGE_PROBES.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kiểm nguồn ngoài tắt và trường hợp thay đồng hồ"
     },
       {
       "id": "b7-recheck-probes",
@@ -1431,6 +1445,13 @@
       "path": "docs/reviews/B7/INTAKE_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà thiết kế một đầu nhận chỉ số"
+    },
+      {
+      "id": "b7-coverage-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/LOCAL_COVERAGE_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập độ bao phủ B7-C1"
     },
       {
       "id": "b7-recheck-review",

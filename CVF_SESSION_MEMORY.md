@@ -94,3 +94,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · Phạm vi B7_INTAKE_LOCAL đã rà theo thiết kế 7e73e6d. Chỉ thử N1–N5 trên mẫu sau khi kiểm trước giao đạt và ghi Git. Chưa thực hiện, cần rà độc lập kết quả.
 
 17/12/2026 · Đã rà N1–N5 trên mẫu, 95/95 ca mỗi múi giờ. Xem docs/reviews/B7/intake/RESULT.md. Tiếp theo đối chiếu bằng chứng theo tiêu chí B7-C1. Chưa tích hợp.
+
+17/12/2026 · Đối chiếu B7-C1 tại 0fe4d7b trong docs/reviews/B7/LOCAL_COVERAGE.md. Còn thiếu đường đưa sự kiện thay đồng hồ đã xác minh vào kỳ khi số tăng. Tiếp theo đối chiếu J12 và K08, thiết kế và rà độc lập. Chưa ghép ứng dụng.

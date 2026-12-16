@@ -144,6 +144,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Kết quả xử lý xung đột chỉ số: `docs/reviews/B7/conflicts/RESULT.md`
 - B7 · Rà độc lập xử lý xung đột chỉ số: `docs/reviews/B7/conflicts/REVIEW.md`
 - B7 · Thử xử lý xung đột chỉ số độc lập: `docs/specs/B7_CONFLICTS.md`
+- B7 · Kiểm nguồn ngoài tắt và trường hợp thay đồng hồ: `docs/reviews/B7/LOCAL_COVERAGE_PROBES.md`
+- B7 · Rà độc lập độ bao phủ B7-C1: `docs/reviews/B7/LOCAL_COVERAGE_REVIEW.md`
+- B7 · Đối chiếu từng điều kiện B7-C1: `docs/reviews/B7/LOCAL_COVERAGE.md`
 - B7 · Cách lặp lại phép đối chiếu K01–K09: `docs/reviews/B7/CROSS_CHECK_PROBES.md`
 - B7 · Rà độc lập giữa các phần Checklist: `docs/reviews/B7/CROSS_CHECK_REVIEW.md`
 - B7 · Đối chiếu K01–K09 và ba phần cần nối: `docs/reviews/B7/CROSS_CHECK.md`
