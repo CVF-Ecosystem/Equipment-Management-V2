@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
   "activeWorkOrders": [
+    "docs/work_orders/B7_HANDOVER_LOCAL.md",
     "docs/work_orders/B7_SOURCES_LOCAL.md",
     "docs/work_orders/B7_HOURS_LOCAL.md",
     "docs/work_orders/B6_CONFLICT_LOCAL.md",
@@ -76,6 +77,7 @@
     "platform/b7/hours.mts", "tests/b7/hours.test.mjs", "docs/reviews/B7/hours/RESULT.md", "docs/reviews/B7/hours/REVIEW.md",
     "docs/reviews/B7/hours/updated/worker-return.json", "docs/reviews/B7/hours/final/reviewer-fast.json",
     "docs/specs/B7_SOURCES.md", "docs/reviews/B7/sources/PREPARATION.md",
+    "docs/specs/B7_HANDOVER.md", "docs/reviews/B7/handover/PREPARATION.md",
     "docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md", "docs/specs/B7_HOURS.md", "docs/reviews/B7/hours/PREPARATION.md", "docs/reviews/B7/hours/admitted/pre-dispatch.json",
     "docs/specs/B7_CHECKLIST_SCREENS.md", "docs/specs/B7_SCREEN_FIELDS.json", "docs/reviews/B7/SCREENS_REVIEW.md",
     "docs/specs/B7_CHECKLIST_API.md", "docs/specs/B7_CHECKLIST_API.json", "docs/reviews/B7/API_REVIEW.md",

@@ -141,6 +141,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Màn hình Checklist: `docs/specs/B7_CHECKLIST_SCREENS.md`
 - B7 · Rà dữ liệu và ca K06b: `docs/reviews/B7/DATA_REVIEW.md`
 - B7 · Rà thiết kế và phạm vi B6: `docs/reviews/B7/DESIGN_REVIEW.md`
+- B7 · K07, K08 tại máy: `docs/work_orders/B7_HANDOVER_LOCAL.md`
+- B7 · Rà phạm vi đổi người và thay đồng hồ: `docs/reviews/B7/handover/PREPARATION.md`
+- B7 · Thử đổi người và thay đồng hồ độc lập: `docs/specs/B7_HANDOVER.md`
 - B7 · L01–L04 tại máy: `docs/work_orders/B7_HOURS_LOCAL.md`
 - B7 · Rà phạm vi và phụ lục: `docs/reviews/B7/hours/PREPARATION.md`
 - B7 · Kết quả tính giờ tại máy: `docs/reviews/B7/hours/RESULT.md`

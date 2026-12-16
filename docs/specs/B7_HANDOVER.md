@@ -1,0 +1,9 @@
+# B7-C1 · Đổi người phụ trách và xác nhận thay đồng hồ
+
+16/12/2026 · [Phụ lục 1.1](../roadmaps/V2_B7_LOCAL_SEQUENCE.md) · [K07, K08](B7_CHECKLIST_CASES.json) · [Dữ liệu](B7_CHECKLIST_DATA.md) · [Quyền và phiên bản](B7_CHECKLIST_API.md) · [Lịch theo tháng](B6_CYCLE.md).
+
+Chỉ thử mô hình tuần tự với xe và danh tính tự tạo. Dùng lại Sources cho lượt nội bộ và quy tắc hours cho mốc giờ khi phù hợp. Không thay hai mô-đun đã rà. Không đổi H1–H3, T01–T06, lược đồ hay quyền thật.
+
+- K07. Xe 001 tại A chuyển từ NV01 sang NV02 sau khi mở mẫu. Tra lại phân công hiện hành theo xe và đơn vị từ trạng thái tin cậy tại từng lần ghi, đọc và phát lại. Trang cũ và người mất quyền không được nhận lại kết quả. Chỉ NV02 được ghi mới. Không cho quản lý ghi thay, kỹ thuật viên, quản trị hoặc người khác đơn vị truy cập trái quyền dù biết mã. Quản lý A vẫn quản lý mẫu và xem lịch sử tại nơi lập. Không để dữ liệu cũ hoặc đầu vào tự khai khôi phục quyền.
+- K08. Dùng mốc ngày đã chọn theo giờ Việt Nam từ 06 giờ, theo đúng xe và đơn vị. Thiếu đầu thì rỗng. Từ 125 xuống 4 rồi lên 6 vẫn chờ xác nhận. Cờ thay đồng hồ cũng chặn khi chỉ số tăng. Không tự bỏ qua xung đột. Chỉ quản lý đúng đơn vị, đúng vấn đề còn mở, đúng phiên bản và có lý do mới được xác nhận. Ví dụ confirm chuyển bản 2 lên 3. Lưu riêng 7.000 giờ đã chạy và 6.000 làm mốc mới, tiếp đến 9.000 tính 3.000, xuống 1.000 phải chờ lần nữa. Giữ nguyên hạn tháng và cảnh báo tháng, không đổi lịch đại tu. Kiểm ngưỡng 25.000 và 25.001, số âm, sai độ chính xác, xác nhận cũ, gửi lặp và đổi nội dung cùng khóa. Lịch sử giữ người, lý do và phiên bản. Không ghi dở khi từ chối.
+- Chạy node --test tests/b7/*.test.mjs với UTC và Asia/Ho_Chi_Minh, TypeScript strict, B1, H2 và Python. Rà độc lập trước nhận. Chưa kiểm đăng nhập, phân quyền thật, tranh chấp đồng thời, ghi bền, kỳ chốt K06, thiết bị hoặc ghép ứng dụng. Nhóm tích hợp giữ các phần này sau B6.
