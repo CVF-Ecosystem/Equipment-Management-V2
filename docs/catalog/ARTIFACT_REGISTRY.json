@@ -1160,6 +1160,13 @@
       "description": "B7 · Phụ lục thứ tự thử 1.1"
     },
     {
+      "id": "b7-periods-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_PERIODS.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử đối soát kỳ giờ máy độc lập"
+    },
+      {
       "id": "b7-handover-spec",
       "family": "policy",
       "path": "docs/specs/B7_HANDOVER.md",
@@ -1167,6 +1174,13 @@
       "description": "B7 · Thử đổi người và thay đồng hồ độc lập"
     },
     {
+      "id": "b7-periods-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_PERIODS_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · K06, K06b tại máy"
+    },
+      {
       "id": "b7-handover-local",
       "family": "policy",
       "path": "docs/work_orders/B7_HANDOVER_LOCAL.md",
@@ -1209,6 +1223,13 @@
       "description": "B7 · Rà độc lập lịch nguồn và phiên bản mẫu"
     },
     {
+      "id": "b7-periods-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/periods/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi đối soát kỳ giờ máy"
+    },
+      {
       "id": "b7-handover-prep",
       "family": "policy",
       "path": "docs/reviews/B7/handover/PREPARATION.md",

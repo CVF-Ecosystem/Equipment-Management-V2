@@ -64,3 +64,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 16/12/2026 · B7-C1 K07, K08 theo docs/work_orders/B7_HANDOVER_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
 
 16/12/2026 · B7-C1 đã thử riêng K07, K08. Xem docs/reviews/B7/handover/REVIEW.md. Tiếp theo chuẩn bị K06, K06b. Chưa tích hợp.
+
+16/12/2026 · B7-C1 K06, K06b theo docs/work_orders/B7_PERIODS_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.
