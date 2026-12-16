@@ -56,3 +56,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 12/12/2026 · Chủ dự án cho phép tự commit và push lên main của V2 sau mỗi đợt đã rà soát đạt trong phạm vi được giao. Không tự phát hành hoặc triển khai. Quyết định này thay việc giữ commit ở các đợt trước, không mở rộng quyền thực hiện công việc.
 
 12/12/2026 · Được tải gói chính thức, dùng npm và Docker sẵn có để chạy thử V2 trên máy này. Chỉ dữ liệu giả, chỉ truy cập tại máy. Không cài toàn hệ thống, không phát hành hoặc triển khai.
+
+16/12/2026 · B7-C1 K03–K05, K09 theo docs/work_orders/B7_SOURCES_LOCAL.md. Chỉ dữ liệu mẫu trong bộ nhớ. Giữ mở B6 và B7.

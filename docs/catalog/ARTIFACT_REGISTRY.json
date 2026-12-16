@@ -1160,6 +1160,27 @@
       "description": "B7 · Phụ lục thứ tự thử 1.1"
     },
     {
+      "id": "b7-sources-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_SOURCES.md",
+      "status": "ACTIVE",
+      "description": "B7 · Thử lịch nguồn và mẫu độc lập"
+    },
+    {
+      "id": "b7-sources-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_SOURCES_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · K03–K05, K09 tại máy"
+    },
+    {
+      "id": "b7-sources-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/sources/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi lịch nguồn và mẫu"
+    },
+    {
       "id": "b7-hours-spec",
       "family": "policy",
       "path": "docs/specs/B7_HOURS.md",

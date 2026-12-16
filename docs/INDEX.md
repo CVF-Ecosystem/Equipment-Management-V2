@@ -150,6 +150,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Dữ liệu hiển thị theo quyền: `docs/specs/B7_SCREEN_FIELDS.json`
 - B7 · Rà màn hình Checklist: `docs/reviews/B7/SCREENS_REVIEW.md`
 - B7 · Phụ lục thứ tự thử 1.1: `docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md`
+- B7 · K03–K05, K09 tại máy: `docs/work_orders/B7_SOURCES_LOCAL.md`
+- B7 · Rà phạm vi lịch nguồn và mẫu: `docs/reviews/B7/sources/PREPARATION.md`
+- B7 · Thử lịch nguồn và mẫu độc lập: `docs/specs/B7_SOURCES.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`
