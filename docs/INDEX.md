@@ -167,6 +167,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Thử liên kết chỉ số và lượt Checklist độc lập: `docs/specs/B7_LINK.md`
 - B7 · K08, K01, K06 tại máy: `docs/work_orders/B7_METER_LOCAL.md`
 - B7 · Rà phạm vi chuyển mốc thay đồng hồ sang kỳ: `docs/reviews/B7/meter/PREPARATION.md`
+- B7 · Kết quả chuyển mốc thay đồng hồ sang kỳ: `docs/reviews/B7/meter/RESULT.md`
+- B7 · Rà độc lập chuyển mốc thay đồng hồ sang kỳ: `docs/reviews/B7/meter/REVIEW.md`
 - B7 · Thử chuyển mốc thay đồng hồ sang kỳ độc lập: `docs/specs/B7_METER.md`
 - B7 · K06, K06b tại máy: `docs/work_orders/B7_PERIODS_LOCAL.md`
 - B7 · Rà phạm vi đối soát kỳ giờ máy: `docs/reviews/B7/periods/PREPARATION.md`

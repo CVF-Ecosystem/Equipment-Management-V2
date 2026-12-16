@@ -1,5 +1,6 @@
 import { calculate } from './hours.mts';
 import type { Reading, Resolution, Scope } from './hours.mts';
+import type { Point } from './meter.mts';
 
 type Session = { id: string; site: string; role: string; active: boolean };
 type Choice = { action: 'SELECT'; selectedId: string } | { action: 'EXCLUDE_ALL'; selectedId?: never };
@@ -31,6 +32,8 @@ const denied = { status: 'DENIED' } as const;
 export class Conflicts {
   #scope: Scope;
   #calculationAccess: symbol | undefined;
+  #anchor: Point | null = null;
+  #confirmedAtAnchor = new Set<string>();
   #readings: Reading[] = [];
   #groups = new Map<number, Current>();
   #history: Decision[] = [];
@@ -48,6 +51,8 @@ export class Conflicts {
     copy.#groups = structuredClone(this.#groups);
     copy.#history = structuredClone(this.#history);
     copy.#receipts = structuredClone(this.#receipts);
+    copy.#anchor = structuredClone(this.#anchor);
+    copy.#confirmedAtAnchor = new Set(this.#confirmedAtAnchor);
     return copy;
   }
 
@@ -85,10 +90,21 @@ export class Conflicts {
   }
 
   #calculate(groups: Map<number, Current>) {
-    const resolutions = [...groups.values()].flatMap(group => group.resolution ? [group.resolution] : []);
-    const result = calculate(this.#scope, this.#readings, resolutions);
-    const replaced = new Set(this.#readings.filter(reading => reading.replaced).map(reading => reading.id));
-    const firstSuppressed = [...groups.entries()].filter(([, group]) =>
+    const anchor = this.#anchor;
+    const readings = !anchor ? this.#readings : this.#readings.filter(reading => Date.parse(reading.at) >= anchor.ms)
+      .map(reading => this.#confirmedAtAnchor.has(reading.id) ? { ...reading, replaced: false } : reading);
+    const activeGroups = [...groups.entries()].filter(([at]) => !anchor || at >= anchor.ms);
+    const resolutions = activeGroups.flatMap(([at, group]) => {
+      if (!group.resolution) return [];
+      if (at !== anchor?.ms) return [group.resolution];
+      // Clear only known flags for calculation, keeping the original decision bound to its complete raw group.
+      const candidates = readings.filter(reading => group.issue.candidates.some(candidate => candidate.id === reading.id));
+      const snapshot = calculate(this.#scope, candidates).conflicts[0].snapshot;
+      return [{ ...group.resolution, snapshot }];
+    });
+    const result = calculate(this.#scope, readings, resolutions);
+    const replaced = new Set(readings.filter(reading => reading.replaced).map(reading => reading.id));
+    const firstSuppressed = activeGroups.filter(([, group]) =>
       group.resolution && !replaced.has(group.resolution.select ?? '') &&
       group.issue.candidates.some(candidate => replaced.has(candidate.id)))
       .sort(([left], [right]) => left - right)[0];
@@ -103,6 +119,23 @@ export class Conflicts {
         }
       }
     }
+    if (anchor) {
+      const point = result.periods.find(period => period.day === anchor.day)?.end;
+      const group = groups.get(anchor.ms);
+      // Equal observations alone cannot silently substitute an already confirmed identity.
+      if (!group && point?.ms === anchor.ms && point.milli === anchor.milli) {
+        for (const period of result.periods) {
+          if (period.end === point) period.end = { ...point, id: anchor.id };
+          if (period.start === point) period.start = { ...point, id: anchor.id };
+        }
+      } else if (point?.id !== anchor.id) {
+        for (const period of result.periods) {
+          if (period.reason !== 'CONFLICT') period.reason = 'REPLACED';
+          period.hours = null;
+          period.over25 = false;
+        }
+      }
+    }
     return result;
   }
 
@@ -110,6 +143,12 @@ export class Conflicts {
   calculation(access: symbol) {
     if (typeof access !== 'symbol' || access !== this.#calculationAccess) throw new RangeError('calculation access');
     return this.#calculate(this.#groups);
+  }
+
+  confirmAnchor(access: symbol, anchor: Point) {
+    if (typeof access !== 'symbol' || access !== this.#calculationAccess) throw new RangeError('calculation access');
+    this.#anchor = structuredClone(anchor);
+    this.#confirmedAtAnchor = new Set(this.#readings.filter(reading => Date.parse(reading.at) === anchor.ms).map(reading => reading.id));
   }
 
   view(session: Session) {

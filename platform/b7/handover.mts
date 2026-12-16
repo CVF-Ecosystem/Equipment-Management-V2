@@ -1,6 +1,8 @@
 import { calculate } from './hours.mts';
 import type { Reading, Scope } from './hours.mts';
 import { Sources } from './sources.mts';
+import { meterConfirmation, meterIssue, validateConfirmation } from './meter.mts';
+import type { Confirm, MeterDecision, Point, ServiceFacts } from './meter.mts';
 
 type SourceActor = Parameters<Sources['submitInternal']>[0];
 type Session = Omit<SourceActor, 'assigned'>;
@@ -39,39 +41,9 @@ export class Handover {
   }
 }
 
-type ServiceFacts = {
-  monthlyDue: string;
-  monthlyAlert: boolean;
-  overhaul: { due: string; completed: string | null };
-};
-type Confirm = {
-  issue: string;
-  expectedRevision: number;
-  key: string;
-  reason: string;
-  elapsed: string;
-  current: string;
-};
-type Decision = {
-  issue: string;
-  before: number;
-  revision: number;
-  actor: string;
-  reason: string;
-  recorded: number;
-  elapsed: string;
-  current: string;
-  anchor: string;
-};
 type Period = ReturnType<typeof calculate>['periods'][number];
-type Point = NonNullable<Period['end']>;
 const denied = { status: 'DENIED' } as const;
 const sameScope = (scope: Scope, point: Scope) => scope.site === point.site && scope.asset === point.asset;
-
-function isHours(value: string) {
-  return typeof value === 'string' && /^(0|[1-9]\d{0,12})\.\d{3}$/.test(value) &&
-    Number.isSafeInteger(Number(value.replace('.', '')));
-}
 
 // One vehicle/site, with a frozen history and one live span after the last confirmation.
 export class MeterHistory {
@@ -82,8 +54,8 @@ export class MeterHistory {
   #anchor: Point | null = null;
   #anchorReadings = new Set<string>();
   #history: Period[] = [];
-  #decisions: Decision[] = [];
-  #receipts = new Map<string, { content: string; decision: Decision }>();
+  #decisions: MeterDecision[] = [];
+  #receipts = new Map<string, { content: string; decision: MeterDecision }>();
 
   constructor(scope: Scope, readings: readonly Reading[], facts: ServiceFacts, revision = 1) {
     if (!Number.isSafeInteger(revision) || revision < 1) throw new RangeError('revision');
@@ -106,12 +78,7 @@ export class MeterHistory {
         ? { ...reading, replaced: false }
         : reading);
     const result = calculate(this.#scope, reads);
-    const firstHold = result.periods.find(period => period.reason === 'DECREASE' || period.reason === 'REPLACED');
-    const issue = firstHold && {
-      id: JSON.stringify([this.#scope.site, this.#scope.asset, firstHold.day, firstHold.end?.id ?? null, firstHold.reason]),
-      revision: this.#revision,
-      reason: firstHold.reason,
-    };
+    const issue = meterIssue(this.#scope, result.periods, this.#revision);
     const periods = anchor && result.periods[0]?.day === anchor.day
       ? result.periods.slice(1)
       : result.periods;
@@ -148,26 +115,18 @@ export class MeterHistory {
 
   confirm(session: Session, request: Confirm, now: number) {
     if (!this.#canManage(session)) return denied;
-    const reason = typeof request.reason === 'string' ? request.reason.trim() : '';
-    if (!reason || typeof request.key !== 'string' || !request.key.trim() ||
-        !isHours(request.elapsed) || !isHours(request.current) || !Number.isSafeInteger(now)) return { status: 'INVALID' as const };
-    const key = JSON.stringify([session.id, request.key]);
-    const content = JSON.stringify([request.issue, request.expectedRevision, reason, request.elapsed, request.current]);
+    const values = validateConfirmation(session.id, request, now);
+    if (!values) return { status: 'INVALID' as const };
+    const { key, content, reason } = values;
     const receipt = this.#receipts.get(key);
     if (receipt) return receipt.content === content
       ? { status: 'REPLAY' as const, decision: structuredClone(receipt.decision) }
       : { status: 'KEY_REUSED' as const };
     const live = this.#live();
-    if (!live.issue || live.issue.id !== request.issue || request.expectedRevision !== this.#revision) {
-      return { status: 'STALE' as const };
-    }
-    if (live.conflicts.some(conflict => !conflict.resolved)) return { status: 'CONFLICT' as const };
-    const anchor = live.latestPoint;
-    if (!anchor || anchor.ms > now || anchor.milli !== Number(request.current.replace('.', ''))) return { status: 'INVALID' as const };
-    const decision: Decision = {
-      issue: live.issue.id, before: this.#revision, revision: this.#revision + 1, actor: session.id,
-      reason, recorded: now, elapsed: request.elapsed, current: request.current, anchor: anchor.id,
-    };
+    const confirmation = meterConfirmation(session.id, request, reason, now, live.issue, live.latestPoint,
+      live.conflicts.some(conflict => !conflict.resolved));
+    if (confirmation.status !== 'CONFIRMED') return confirmation;
+    const { anchor, decision } = confirmation;
     this.#history.push(...live.periods);
     this.#anchor = anchor;
     this.#anchorReadings = new Set(this.#readings.filter(reading => Date.parse(reading.at) === anchor.ms).map(reading => reading.id));

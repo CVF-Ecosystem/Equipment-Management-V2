@@ -1,6 +1,8 @@
 import { calculate, pairTotal } from './hours.mts';
 import type { Reading, Scope } from './hours.mts';
 import { Conflicts } from './conflicts.mts';
+import { meterConfirmation, meterIssue, validateConfirmation } from './meter.mts';
+import type { Confirm, MeterDecision, Point, ServiceFacts } from './meter.mts';
 
 type Session = { id: string; site: string; role: string; active: boolean };
 type Calculation = ReturnType<typeof calculate>;
@@ -89,11 +91,19 @@ export class Periods {
   #scope: Scope;
   #calculationAccess = Symbol();
   #conflicts: Conflicts;
+  #maintenance: ServiceFacts | undefined;
+  #meterRevision = 1;
+  #anchor: Point | null = null;
+  #historicalReadings: Reading[] = [];
+  #frozen: Calculation = { periods: [], conflicts: [] };
+  #meterDecisions: MeterDecision[] = [];
+  #meterReceipts = new Map<string, { decision: MeterDecision; content: string }>();
   #state: State = { current: [], history: [], proposals: [], events: [], receipts: new Map() };
 
-  constructor(scope: Scope) {
+  constructor(scope: Scope, maintenance?: ServiceFacts) {
     this.#scope = structuredClone(scope);
     this.#conflicts = new Conflicts(scope, this.#calculationAccess);
+    this.#maintenance = structuredClone(maintenance);
   }
 
   #authorized(session: Session) {
@@ -126,13 +136,21 @@ export class Periods {
   }
 
   receive(reading: Reading, fault?: 'before-commit') {
+    if (reading.site !== this.#scope.site || reading.asset !== this.#scope.asset) return { status: 'OUT_OF_SCOPE' };
+    if (this.#historicalReadings.some(item => item.id === reading.id)) return { status: 'INVALID' };
     const conflicts = this.#conflicts.fork();
     const response = conflicts.receive(reading);
     if (response.status !== 'ACCEPTED') return response;
-    const next = this.#recalculate(conflicts.calculation(this.#calculationAccess));
+    if (this.#anchor && Date.parse(reading.at) < this.#anchor.ms) {
+      if (fault) return { status: 'FAILED' };
+      this.#historicalReadings.push(structuredClone(reading));
+      return { status: 'HISTORICAL' };
+    }
+    const next = this.#recalculate(this.#combined(conflicts));
     if (fault) return { status: 'FAILED' };
     this.#conflicts = conflicts;
     this.#state = next;
+    this.#meterRevision += 1;
     return response;
   }
 
@@ -141,11 +159,57 @@ export class Periods {
     const conflicts = this.#conflicts.fork();
     const response = conflicts.resolve(session, request, now);
     if (response.status !== 'RESOLVED') return response;
-    const next = this.#recalculate(conflicts.calculation(this.#calculationAccess));
+    const next = this.#recalculate(this.#combined(conflicts));
     if (fault) return { status: 'FAILED' as const };
     this.#conflicts = conflicts;
     this.#state = next;
+    this.#meterRevision += 1;
     return response;
+  }
+
+  #combined(conflicts = this.#conflicts, frozen = this.#frozen, anchor = this.#anchor): Calculation {
+    const live = conflicts.calculation(this.#calculationAccess);
+    return {
+      periods: [...frozen.periods, ...live.periods.filter(row => !anchor || row.day > anchor.day)],
+      conflicts: [...frozen.conflicts, ...live.conflicts],
+    };
+  }
+
+  confirm(session: Session, request: Confirm, now: number, fault?: 'before-commit') {
+    if (!this.#authorized(session)) return denied;
+    const validated = validateConfirmation(session.id, request, now);
+    if (!validated) return { status: 'INVALID' as const };
+    const { key, content, reason } = validated;
+    const receipt = this.#meterReceipts.get(key);
+    if (receipt) return receipt.content === content ? { status: 'REPLAY' as const, decision: structuredClone(receipt.decision) }
+      : { status: 'KEY_REUSED' as const };
+
+    const live = this.#conflicts.calculation(this.#calculationAccess);
+    const issue = meterIssue(this.#scope, live.periods, this.#meterRevision);
+    const confirmation = meterConfirmation(session.id, request, reason, now, issue, live.periods.at(-1)?.end,
+      live.conflicts.some(conflict => !conflict.resolved));
+    if (confirmation.status !== 'CONFIRMED') return confirmation;
+    const { anchor, decision } = confirmation;
+    const conflictView = this.#conflicts.view(session);
+    if (conflictView.status !== 'FOUND') return denied;
+    const earlierGroups = new Set(conflictView.issues.filter(item => Date.parse(item.at) < anchor.ms)
+      .map(item => item.candidates[0].id));
+    const frozen: Calculation = {
+      periods: [...this.#frozen.periods, ...live.periods.filter(row => !this.#anchor || row.day > this.#anchor.day)],
+      conflicts: [...this.#frozen.conflicts, ...live.conflicts.filter(conflict => earlierGroups.has(conflict.ids[0]))],
+    };
+    const conflicts = this.#conflicts.fork();
+    conflicts.confirmAnchor(this.#calculationAccess, anchor);
+    const next = this.#recalculate(this.#combined(conflicts, frozen, anchor));
+    if (fault) return { status: 'FAILED' as const };
+    this.#conflicts = conflicts;
+    this.#state = next;
+    this.#frozen = frozen;
+    this.#anchor = anchor;
+    this.#meterRevision = decision.revision;
+    this.#meterDecisions.push(decision);
+    this.#meterReceipts.set(key, { content, decision });
+    return { status: 'CONFIRMED' as const, decision: structuredClone(decision) };
   }
 
   #recalculate(result: Calculation) {
@@ -166,7 +230,7 @@ export class Periods {
     const inRange = (day: string) => !range || (range.from <= day && day <= range.through);
     const rows = state.current.filter(row => inRange(row.day));
     const selected = rows.filter((row, index) => index !== 0 || row.reason !== 'MISSING_START' || !!range);
-    const result = this.#conflicts.calculation(this.#calculationAccess);
+    const result = this.#combined();
     const conflictView = this.#conflicts.view(session);
     if (conflictView.status !== 'FOUND') return denied;
     const inRangeIssues = conflictView.issues.filter(issue => inRange(issue.day));
@@ -180,6 +244,8 @@ export class Periods {
       conflicts: result.conflicts.filter(conflict => inRange(conflict.day)),
       issues: inRangeIssues,
       conflictHistory: conflictView.history.filter(decision => inRangeIssues.some(issue => issue.id === decision.issue)),
+      meterIssue: meterIssue(this.#scope, conflictView.periods, this.#meterRevision),
+      meterDecisions: this.#meterDecisions, maintenance: this.#maintenance, historicalReadings: this.#historicalReadings,
       history: state.history.filter(row => inRange(row.day)),
       proposals: state.proposals.filter(proposal => inRange(proposal.day)),
       events: state.events.filter(event => inRange(event.before.day)),
@@ -209,7 +275,7 @@ export class Periods {
       const index = state.current.findIndex(row => row.day === request.day);
       const before = state.current[index];
       if (!before || before.revision !== request.expectedRevision || before.state !== 'OPEN') return 'STALE';
-      const result = this.#conflicts.calculation(this.#calculationAccess);
+      const result = this.#combined();
       if (!before.start || !before.end || before.hours === null ||
           blockingConflictsBetween(result, before.start.day, before.day).length) return 'BLOCKED';
       // A neighbouring closed result may use a different reading at the shared boundary.
@@ -235,7 +301,7 @@ export class Periods {
         const index = state.current.findIndex(row => row.day === proposal.day && row.state === 'CLOSED');
         if (index < 0) return 'STALE';
         const before = state.current[index];
-        const result = this.#conflicts.calculation(this.#calculationAccess);
+        const result = this.#combined();
         const basis = this.#basis(state, before, result);
         if (basis.base !== proposal.base) return 'STALE';
         if (request.action === 'APPROVE' && basis.blocked) return 'BLOCKED';
