@@ -1,4 +1,4 @@
-﻿# Project Documentation Index
+# Project Documentation Index
 
 Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 
@@ -131,6 +131,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả mở lại trang khi mất mạng: `docs/reviews/B6/shell/RESULT.md`
 - B6 · Rà độc lập trang khi mất mạng: `docs/reviews/B6/shell/REVIEW.md`
 - B6 · Mở lại trang sửa chữa khi mất mạng: `docs/specs/B6_SHELL.md`
+- B6 · Phạm vi sửa S01–S16 tại máy: `docs/work_orders/B6_USABLE_LOCAL.md`
+- B6 · Rà phạm vi S01–S16: `docs/reviews/B6/usable/PREPARATION.md`
+- B6 · Quy tắc sửa các điểm chặn S01–S16: `docs/specs/B6_USABLE.md`
 - B7 · Rà bảng quyền và ví dụ giao tiếp: `docs/reviews/B7/API_REVIEW.md`
 - B7 · Giao tiếp và quyền Checklist: `docs/specs/B7_CHECKLIST_API.md`
 - B7 · Mẫu yêu cầu và phản hồi: `docs/specs/B7_CHECKLIST_API.json`

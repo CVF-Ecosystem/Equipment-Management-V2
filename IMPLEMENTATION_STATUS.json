@@ -3,8 +3,9 @@
   "projectName": "QLBT_TBI_V2",
   "overallStatus": "REVIEW",
   "currentPhase": "REVIEW",
-  "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1", "B5-C2"],
+  "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B6_USABLE_LOCAL.md",
     "docs/work_orders/B7_INTAKE_LOCAL.md",
     "docs/work_orders/B7_METER_LOCAL.md",
     "docs/work_orders/B7_RESOLUTION_LOCAL.md",

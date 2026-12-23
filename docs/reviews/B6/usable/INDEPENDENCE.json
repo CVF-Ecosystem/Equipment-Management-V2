@@ -1,0 +1,72 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_USABLE_LOCAL.md",
+    "sha256": "e189b5a6aa3bd7f0eabfadf0fa5aaf259f42e0963c1ef1fa3a9b15fda6bbc79f",
+    "criteria": [
+      "B5-C2",
+      "B6-C1",
+      "B6-C2",
+      "B6-C3"
+    ]
+  },
+  "reviewer": "Opus 5.6 Medium, independent pre-build REVIEWER",
+  "authority": "Owner approved on 2026-12-23 the priorities of the independent assessment, manager reassignment with a mandatory reason, and schedules moving with a transferred vehicle. S01-S16 in three independently reviewed stages on synthetic local data. No device, camera, HTTPS, real data, new packages, V1 changes, B7 integration, workspace update, release or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/usable/initial/pre-dispatch.json",
+    "sha256": "e29f6d4f05cf377dc87a7f81ff5ec88a29ec3de08d6a24699eaa43a5dddc0b78"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_USABLE.md",
+    "sha256": "be4293dd98334e74ac4dafd88d0e5c7c661ffdbf526ed8c770176a193813f3a1"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/usable/initial/pre-dispatch.json",
+    "sha256": "e29f6d4f05cf377dc87a7f81ff5ec88a29ec3de08d6a24699eaa43a5dddc0b78"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_USABLE.md",
+      "sha256": "be4293dd98334e74ac4dafd88d0e5c7c661ffdbf526ed8c770176a193813f3a1"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    },
+    {
+      "path": "docs/milestone-coverage-authority.json",
+      "sha256": "9edb5528b5f387a8beaba772bc748d630e1f360caeb71fbb1d4d3f94c7b33199"
+    },
+    {
+      "path": "docs/specs/B6_FLOW.md",
+      "sha256": "51fc5970f251b2a0e97902a80df617e577e219040d4771520db4e050bdfa8d5b"
+    },
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/specs/B6_OFFLINE.md",
+      "sha256": "aba51198f77497e14147b64354d887cb125e594c471c900465c4b564a4a68d46"
+    },
+    {
+      "path": "docs/specs/B5_CATALOG.md",
+      "sha256": "0da856796dd467f488f9fb8c9fb4f6c126d65ec49a1577f8870f79362d66cd65"
+    },
+    {
+      "path": "docs/specs/B5_IDENTITY.md",
+      "sha256": "09c4c2e8f36655673731781fb7ebb95919737a50a5d9302bd89afc0706617f6e"
+    },
+    {
+      "path": "docs/specs/B2_OPENAPI.json",
+      "sha256": "a76fe32f824d03fc7d5b6ed1c44a6786302f63b5996e07ce7c45e486bfb5cc10"
+    },
+    {
+      "path": "docs/reviews/B6/usable/PREPARATION.md",
+      "sha256": "fa28b6ab066768b32b9c92895e7fc177025528b2ec04c3ebebe6affdc7d81be0"
+    }
+  ],
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "decision": "ACCEPTED",
+  "reason": "Opus 5.6 reviewed as an agent separate from the specification and work order author and will not implement; it edited the specification only to correct and tighten rules. Pinned public core only, no supplemental pack used."
+}

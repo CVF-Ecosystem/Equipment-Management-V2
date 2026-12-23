@@ -1166,35 +1166,35 @@
       "status": "ACTIVE",
       "description": "B7 · Thử đối soát kỳ giờ máy độc lập"
     },
-      {
+    {
       "id": "b7-conflicts-spec",
       "family": "policy",
       "path": "docs/specs/B7_CONFLICTS.md",
       "status": "ACTIVE",
       "description": "B7 · Thử xử lý xung đột chỉ số độc lập"
     },
-      {
+    {
       "id": "b7-link-spec",
       "family": "policy",
       "path": "docs/specs/B7_LINK.md",
       "status": "ACTIVE",
       "description": "B7 · Thử liên kết chỉ số và lượt Checklist độc lập"
     },
-      {
+    {
       "id": "b7-resolution-spec",
       "family": "policy",
       "path": "docs/specs/B7_RESOLUTION.md",
       "status": "ACTIVE",
       "description": "B7 · Thử chuyển quyết định xung đột sang kỳ độc lập"
     },
-      {
+    {
       "id": "b7-meter-spec",
       "family": "policy",
       "path": "docs/specs/B7_METER.md",
       "status": "ACTIVE",
       "description": "B7 · Thử chuyển mốc thay đồng hồ sang kỳ độc lập"
     },
-      {
+    {
       "id": "b7-handover-spec",
       "family": "policy",
       "path": "docs/specs/B7_HANDOVER.md",
@@ -1208,49 +1208,49 @@
       "status": "ACTIVE",
       "description": "B7 · K06, K06b tại máy"
     },
-      {
+    {
       "id": "b7-conflicts-local",
       "family": "policy",
       "path": "docs/work_orders/B7_CONFLICTS_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K01, K02 tại máy"
     },
-      {
+    {
       "id": "b7-link-local",
       "family": "policy",
       "path": "docs/work_orders/B7_LINK_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K03–K05, K07, K09 tại máy"
     },
-      {
+    {
       "id": "b7-resolution-local",
       "family": "policy",
       "path": "docs/work_orders/B7_RESOLUTION_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K01, K02, K06, K06b tại máy"
     },
-      {
+    {
       "id": "b7-intake-local",
       "family": "policy",
       "path": "docs/work_orders/B7_INTAKE_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · Một đầu nhận N1–N5 tại máy"
     },
-      {
+    {
       "id": "b7-meter-local",
       "family": "policy",
       "path": "docs/work_orders/B7_METER_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K08, K01, K06 tại máy"
     },
-      {
+    {
       "id": "b7-handover-local",
       "family": "policy",
       "path": "docs/work_orders/B7_HANDOVER_LOCAL.md",
       "status": "ACTIVE",
       "description": "B7 · K07, K08 tại máy"
     },
-      {
+    {
       "id": "b7-sources-spec",
       "family": "policy",
       "path": "docs/specs/B7_SOURCES.md",
@@ -1292,42 +1292,42 @@
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi đối soát kỳ giờ máy"
     },
-      {
+    {
       "id": "b7-conflicts-prep",
       "family": "policy",
       "path": "docs/reviews/B7/conflicts/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi xử lý xung đột chỉ số"
     },
-      {
+    {
       "id": "b7-link-prep",
       "family": "policy",
       "path": "docs/reviews/B7/link/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi liên kết chỉ số và lượt Checklist"
     },
-      {
+    {
       "id": "b7-resolution-prep",
       "family": "policy",
       "path": "docs/reviews/B7/resolution/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi chuyển quyết định xung đột sang kỳ"
     },
-      {
+    {
       "id": "b7-intake-prep",
       "family": "policy",
       "path": "docs/reviews/B7/intake/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi một đầu nhận N1–N5"
     },
-      {
+    {
       "id": "b7-meter-prep",
       "family": "policy",
       "path": "docs/reviews/B7/meter/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi chuyển mốc thay đồng hồ sang kỳ"
     },
-      {
+    {
       "id": "b7-handover-prep",
       "family": "policy",
       "path": "docs/reviews/B7/handover/PREPARATION.md",
@@ -1341,42 +1341,42 @@
       "status": "ACTIVE",
       "description": "B7 · Kết quả đối soát kỳ giờ máy"
     },
-      {
+    {
       "id": "b7-conflicts-result",
       "family": "policy",
       "path": "docs/reviews/B7/conflicts/RESULT.md",
       "status": "ACTIVE",
       "description": "B7 · Kết quả xử lý xung đột chỉ số"
     },
-      {
+    {
       "id": "b7-link-result",
       "family": "policy",
       "path": "docs/reviews/B7/link/RESULT.md",
       "status": "ACTIVE",
       "description": "B7 · Kết quả liên kết chỉ số và lượt Checklist"
     },
-      {
+    {
       "id": "b7-resolution-result",
       "family": "policy",
       "path": "docs/reviews/B7/resolution/RESULT.md",
       "status": "ACTIVE",
       "description": "B7 · Kết quả chuyển quyết định xung đột sang kỳ"
     },
-      {
+    {
       "id": "b7-intake-result",
       "family": "policy",
       "path": "docs/reviews/B7/intake/RESULT.md",
       "status": "ACTIVE",
       "description": "B7 · Kết quả một đầu nhận N1–N5"
     },
-      {
+    {
       "id": "b7-meter-result",
       "family": "policy",
       "path": "docs/reviews/B7/meter/RESULT.md",
       "status": "ACTIVE",
       "description": "B7 · Kết quả chuyển mốc thay đồng hồ sang kỳ"
     },
-      {
+    {
       "id": "b7-handover-result",
       "family": "policy",
       "path": "docs/reviews/B7/handover/RESULT.md",
@@ -1390,119 +1390,119 @@
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập đối soát kỳ giờ máy"
     },
-      {
+    {
       "id": "b7-intake-spec",
       "family": "policy",
       "path": "docs/specs/B7_INTAKE.md",
       "status": "ACTIVE",
       "description": "B7 · Một đầu nhận chỉ số cho Checklist"
     },
-      {
+    {
       "id": "b7-coverage-summary",
       "family": "policy",
       "path": "docs/reviews/B7/LOCAL_COVERAGE.md",
       "status": "ACTIVE",
       "description": "B7 · Đối chiếu từng điều kiện B7-C1"
     },
-      {
+    {
       "id": "b7-recheck-summary",
       "family": "policy",
       "path": "docs/reviews/B7/RECHECK.md",
       "status": "ACTIVE",
       "description": "B7 · Từ gửi Checklist đến chốt kỳ"
     },
-      {
+    {
       "id": "b7-cross-summary",
       "family": "policy",
       "path": "docs/reviews/B7/CROSS_CHECK.md",
       "status": "ACTIVE",
       "description": "B7 · Đối chiếu K01–K09 và ba phần cần nối"
     },
-      {
+    {
       "id": "b7-coverage-probes",
       "family": "policy",
       "path": "docs/reviews/B7/LOCAL_COVERAGE_PROBES.md",
       "status": "ACTIVE",
       "description": "B7 · Kiểm nguồn ngoài tắt và trường hợp thay đồng hồ"
     },
-      {
+    {
       "id": "b7-recheck-probes",
       "family": "policy",
       "path": "docs/reviews/B7/RECHECK_PROBES.md",
       "status": "ACTIVE",
       "description": "B7 · Thử hai đường nhận và trùng mã"
     },
-      {
+    {
       "id": "b7-cross-probes",
       "family": "policy",
       "path": "docs/reviews/B7/CROSS_CHECK_PROBES.md",
       "status": "ACTIVE",
       "description": "B7 · Cách lặp lại phép đối chiếu K01–K09"
     },
-      {
+    {
       "id": "b7-intake-review",
       "family": "policy",
       "path": "docs/reviews/B7/INTAKE_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà thiết kế một đầu nhận chỉ số"
     },
-      {
+    {
       "id": "b7-coverage-review",
       "family": "policy",
       "path": "docs/reviews/B7/LOCAL_COVERAGE_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập độ bao phủ B7-C1"
     },
-      {
+    {
       "id": "b7-recheck-review",
       "family": "policy",
       "path": "docs/reviews/B7/RECHECK_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà lại từ gửi Checklist đến chốt kỳ"
     },
-      {
+    {
       "id": "b7-cross-review",
       "family": "policy",
       "path": "docs/reviews/B7/CROSS_CHECK_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập giữa các phần Checklist"
     },
-      {
+    {
       "id": "b7-conflicts-review",
       "family": "policy",
       "path": "docs/reviews/B7/conflicts/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập xử lý xung đột chỉ số"
     },
-      {
+    {
       "id": "b7-link-review",
       "family": "policy",
       "path": "docs/reviews/B7/link/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập liên kết chỉ số và lượt Checklist"
     },
-      {
+    {
       "id": "b7-resolution-review",
       "family": "policy",
       "path": "docs/reviews/B7/resolution/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập chuyển quyết định xung đột sang kỳ"
     },
-      {
+    {
       "id": "b7-intake-review-return",
       "family": "policy",
       "path": "docs/reviews/B7/intake/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập một đầu nhận N1–N5"
     },
-      {
+    {
       "id": "b7-meter-review",
       "family": "policy",
       "path": "docs/reviews/B7/meter/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập chuyển mốc thay đồng hồ sang kỳ"
     },
-      {
+    {
       "id": "b7-handover-review",
       "family": "policy",
       "path": "docs/reviews/B7/handover/REVIEW.md",
@@ -1543,6 +1543,27 @@
       "path": "docs/reviews/B7/hours/REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập phép tính giờ"
+    },
+    {
+      "id": "b6-usable-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_USABLE.md",
+      "status": "ACTIVE",
+      "description": "B6 · Quy tắc sửa các điểm chặn S01–S16"
+    },
+    {
+      "id": "b6-usable-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_USABLE_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Phạm vi sửa S01–S16 tại máy"
+    },
+    {
+      "id": "b6-usable-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/usable/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà phạm vi S01–S16"
     }
   ]
 }

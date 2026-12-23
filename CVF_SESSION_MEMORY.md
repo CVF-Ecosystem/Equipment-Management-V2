@@ -98,3 +98,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 17/12/2026 · Đối chiếu B7-C1 tại 0fe4d7b trong docs/reviews/B7/LOCAL_COVERAGE.md. Còn thiếu đường đưa sự kiện thay đồng hồ đã xác minh vào kỳ khi số tăng. Tiếp theo đối chiếu J12 và K08, thiết kế và rà độc lập. Chưa ghép ứng dụng.
 
 23/12/2026 · Đã đồng bộ phiên bản CVF cho V2 theo quyền chủ dự án. Kiểm tra workspace đạt 29/29. Tiếp theo đối chiếu J12 và K08 để thiết kế cách tiếp nhận thông tin thay đồng hồ.
+
+23/12/2026 · Chủ dự án đồng ý ưu tiên luồng báo hỏng theo docs/work_orders/B6_USABLE_LOCAL.md, quản lý được đổi người làm kèm lý do, lịch bảo dưỡng chuyển theo xe và nơi mới xác nhận giờ. Tạm gác thiết kế J12/K08. Mở lại B5-C2.
