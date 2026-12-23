@@ -2,10 +2,10 @@
   "schemaVersion": "cvf.workspaceActivation@1.0.0",
   "identity": {
     "projectRootSha256": "db794882087998fc814f8c7562519bb7fb4449821ef54b45134a7f5c9c12939c",
-    "manifestSha256": "ab5ffbb16dccf1e0ef2c1f849bcff73da668264130e9e78d6259421bb632a258",
+    "manifestSha256": "950e74f3988dbee0515de9b2ef700c6e64112b6089d96798a525bff6254012f7",
     "policySha256": "9cdac0bb42f5ffa6128512c92e34fcfa54f448c5b9636c6eaac0055de904e042",
     "lockSha256": "c916d099cf5edcef6e4a153e8fbce10f37ad7c5ac246093d8c8bd5f742c7046c",
-    "coreCommit": "0daaeb87f48f6599177a0a0b7b35ae61cf378623",
+    "coreCommit": "ab5e933695cce625e472343810c4b0e62c140a61",
     "profileId": "cvf.downstreamGateProfile@1.4.0",
     "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
     "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",

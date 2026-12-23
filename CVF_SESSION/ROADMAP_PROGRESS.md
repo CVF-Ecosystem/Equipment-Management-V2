@@ -497,6 +497,8 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 17/12/2026 | B7-C1 | [Rà hồ sơ](../docs/reviews/B7/coverage/verified/reviewer-fast.json) 8/8, kiểm lại liên kết và đoạn thử đạt. | Nhóm tích hợp giữ B7-C1. | Thiết kế nguồn sự kiện thay đồng hồ, không đổi H2. |
 | 17/12/2026 | B7-C1 | [Kiểm trước ghi](../docs/reviews/B7/coverage/verified/pre-commit.json) 7/7. | Chỉ ghi bằng chứng. | Rà nguồn sự kiện theo J12 và K08. |
 
+| 23/12/2026 | B7-C1 | Đồng bộ CVF V2 lên ab5e9336, kiểm tra workspace 29/29. | Bộ kiểm tra giữ nguyên phiên bản và nội dung. | Tiếp tục thiết kế J12 và K08. |
+
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
 ```text

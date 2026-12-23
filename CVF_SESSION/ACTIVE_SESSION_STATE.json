@@ -14,9 +14,9 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Review B6 J12 and B7 K08 authority and specify a trusted replacement event path for rising readings on synthetic inputs, including late or replayed events, closed periods and month-based maintenance. Design and independent review only. Preserve H2 and existing permissions. No implementation. B6 P01-P04 require separate device and private network permission. No B7 integration. Workspace update PARKED_BY_OPERATOR. No camera, real data or deployment.",
+  "nextAllowedMove": "Review B6 J12 and B7 K08 authority and specify a trusted replacement event path for rising readings on synthetic inputs, including late or replayed events, closed periods and month-based maintenance. Design and independent review only. Preserve H2 and existing permissions. No implementation. B6 P01-P04 require separate device and private network permission. No B7 integration. No camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
-  "updatedAt": "2026-12-17"
+  "updatedAt": "2026-12-23"
 }

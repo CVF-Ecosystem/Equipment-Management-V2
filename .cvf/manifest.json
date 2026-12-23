@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  "2.0",
     "cvfCoreRepository":  "https://github.com/Blackbird081/Controlled-Vibe-Framework-CVF.git",
-    "cvfCoreCommit":  "0daaeb87f48f6599177a0a0b7b35ae61cf378623",
+    "cvfCoreCommit":  "ab5e933695cce625e472343810c4b0e62c140a61",
     "workspaceLayout":  "SIBLING_HIDDEN_CORE",
     "cvfCoreRelativePath":  "../.Controlled-Vibe-Framework-CVF",
     "workspaceRulesRelativePath":  "../WORKSPACE_RULES.md",
