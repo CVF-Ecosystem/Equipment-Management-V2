@@ -14,9 +14,9 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B6_USABLE_LOCAL stage 1 (S01-S07) on synthetic local data after pre-dispatch and dispatch commit, then independent review before commit. Stages 2 and 3 open only after the previous stage is accepted. Owner approved on 2026-12-23 the repair flow priorities, manager reassignment with a reason and schedules moving with the vehicle. B7 J12/K08 design parked by owner until the flow is usable. B6 P01-P04 require separate device and private network permission. No B7 integration, camera, real data or deployment.",
+  "nextAllowedMove": "Run B6_USABLE_LOCAL stage 2 (S08-S13, with docs/decisions/B6_REPORTER_VIEW.md) on synthetic local data, then independent review before commit. Stage 1 (S01-S07) accepted on 2026-12-24. Stage 3 opens after stage 2 is accepted. Owner delegated completion to a usable MVP. B7 J12/K08 design parked by owner. B6 P01-P04 require separate device and private network permission. No B7 integration, camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-24"
 }

@@ -9,13 +9,20 @@ import { join } from 'node:path';
 import { MIMEType } from 'node:util';
 import { crc32, inflateSync } from 'node:zlib';
 import type { PoolClient } from 'pg';
+import { describeError } from './diagnostics';
+import { limitRequestTime, readBytes, readJson } from './intake';
+import type { Body } from './intake';
 import { files, log, matches, now, pool, port, ready, sessionMode, webRoot } from './runtime';
 import { hash, id, identifier, note, Rejected, requireInput, transact } from './http';
 import type { BusinessRole, Result, Role, User } from './http';
 import {
   changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
-  listAccounts, listGrants, login, logout, revokeGrant, validPassword,
+  listAccounts, listGrants, login, logout, revokeGrant, validNewPassword, validPassword,
 } from './identity';
+import { admitPasswordWork, loginName, loginThrottle, newSecret } from './passwords';
+import { resetPassword, unlockAccount } from './recovery';
+import { parseReassignment, reassignRepair } from './reassign';
+import { lockRequest, priorRequest } from './requests';
 import { confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
 import { workshopOverview } from './workshop';
@@ -31,8 +38,6 @@ const PNG_PIXELS_LIMIT = 256 * 1024;
 // The largest allowed JSON workbook can contain 2,600 cells using escaped Unicode.
 const IMPORT_BODY_LIMIT = 7 * 1024 * 1024;
 
-type Operation = 'photo' | 'report' | 'assign' | 'close';
-type Body = Record<string, unknown>;
 type Repair = { id: string; state: 'REPORTED' | 'ASSIGNED' | 'CLOSED'; version: number };
 type Reply = ServerResponse & { status(code: number): Reply; json(body: object): void };
 type Cursor = { scope: string; value: string; id: string };
@@ -45,6 +50,9 @@ let planInstalled = false;
 let cycleInstalled = false;
 let batchInstalled = false;
 let offlineInstalled = false;
+let reassignInstalled = false;
+let recoveryInstalled = false;
+let carryInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -153,38 +161,6 @@ async function equipmentAccess(db: PoolClient, user: User, equipment: string, ac
   requireInput(rowCount === 1, 404, 'NOT_FOUND');
 }
 
-async function readBytes(request: IncomingMessage, maximum: number) {
-  const length = request.headers['content-length'];
-  requireInput(length === undefined || Number(length) <= maximum, 413, 'SIZE');
-  const chunks: Buffer[] = [];
-  let size = 0;
-  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
-    const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-    size += bytes.length;
-    if (size > maximum) {
-      request.resume();
-      throw new Rejected(413, 'SIZE');
-    }
-    chunks.push(bytes);
-  }
-  requireInput(size > 0);
-  return Buffer.concat(chunks, size);
-}
-
-async function readJson(request: IncomingMessage, limit = 16_384): Promise<Body> {
-  const type = request.headers['content-type']?.split(';')[0].trim().toLowerCase();
-  requireInput(type === 'application/json', 415, 'TYPE');
-  const bytes = await readBytes(request, limit);
-  let data: unknown;
-  try {
-    data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  } catch {
-    throw new Rejected(400, 'INVALID');
-  }
-  requireInput(data !== null && typeof data === 'object' && !Array.isArray(data));
-  return data as Body;
-}
-
 function parseMime(value: string) {
   try {
     return new MIMEType(value);
@@ -269,6 +245,12 @@ async function readPhoto(request: IncomingMessage) {
   return photo;
 }
 
+function idempotencyKey(request: IncomingMessage) {
+  const key = request.headers['idempotency-key'];
+  requireInput(identifier(key));
+  return key;
+}
+
 async function execute(reply: Reply, operation: string, work: (requestId: string) => Promise<Result>) {
   const requestId = randomUUID();
   const start = performance.now();
@@ -280,30 +262,60 @@ async function execute(reply: Reply, operation: string, work: (requestId: string
     ({ status, body } = await work(requestId));
   } catch (error) {
     const rejection = error instanceof Rejected ? error : new Rejected(500, 'INTERNAL');
+    if (rejection.status >= 500) log({ event: 'error', operation, requestId, ...describeError(error) });
     status = rejection.status;
     body = { code: rejection.code, message: rejection.code, requestId };
+    if (rejection.retryAfter !== undefined) {
+      reply.setHeader('Retry-After', String(rejection.retryAfter));
+      body = { ...body, retryAfter: rejection.retryAfter };
+    }
   }
   log({ event: 'http', operation, status, requestId, durationMs: Math.round(performance.now() - start) });
   reply.status(status).json(body);
 }
 
+async function entered(db: PoolClient, request: IncomingMessage, identity?: boolean, exclusive?: boolean) {
+  requireInput(!identity || sessionMode === 'identity', 401, 'SESSION');
+  return authenticated(db, request, exclusive);
+}
+
 async function business(
   request: IncomingMessage, reply: Reply, operation: string,
   work: (db: PoolClient, user: User, requestId: string) => Promise<Result>,
-  options: { identity?: boolean; exclusive?: boolean } = {},
+  options: { identity?: boolean } = {},
 ) {
-  await execute(reply, operation, (requestId) => transact(async (db) => {
-    requireInput(!options.identity || sessionMode === 'identity', 401, 'SESSION');
-    return work(db, await authenticated(db, request, options.exclusive), requestId);
-  }));
+  await execute(reply, operation, (requestId) => transact(async (db) =>
+    work(db, await entered(db, request, options.identity), requestId)));
 }
 
-async function photoUpload(db: PoolClient, user: User, request: IncomingMessage): Promise<Result> {
+// For routes with a body. admit() holds every check made before the body is read and returns its reader.
+// The first transaction ends before reading, so a slow upload holds no pooled connection or lock.
+// The write transaction authenticates again: a lock or sign-out made during the upload still applies.
+async function submission<T>(
+  request: IncomingMessage, reply: Reply, operation: string,
+  admit: (user: User) => () => Promise<T>,
+  work: (db: PoolClient, user: User, input: T, requestId: string) => Promise<Result>,
+  options: { identity?: boolean; exclusive?: boolean } = {},
+) {
+  await execute(reply, operation, async (requestId) => {
+    const read = await transact(async (db) => admit(await entered(db, request, options.identity)));
+    const input = await read();
+    return transact(async (db) => {
+      const user = await entered(db, request, options.identity, options.exclusive);
+      admit(user);
+      return work(db, user, input, requestId);
+    });
+  });
+}
+
+function admitPhoto(request: IncomingMessage, user: User) {
   requireInput(user.role === 'OPERATOR', 403, 'ROLE');
   noQuery(request);
-  const key = request.headers['idempotency-key'];
-  requireInput(identifier(key));
-  const contents = await readPhoto(request);
+  const key = idempotencyKey(request);
+  return async () => ({ key, contents: await readPhoto(request) });
+}
+
+async function photoUpload(db: PoolClient, user: User, key: string, contents: Buffer): Promise<Result> {
   const fingerprint = hash(contents);
   await lockRequest(db, user, 'photo', key);
   if (sessionMode === 'identity') await ensureSessionCurrent(db, user);
@@ -324,27 +336,6 @@ async function photoUpload(db: PoolClient, user: User, request: IncomingMessage)
     VALUES ($1, $2, 'photo', $3, $4, $5, $6, $7)`,
     [user.site, user.member, key, fingerprint, photoId, result, timestamp + DAY_MS]);
   return { status: 201, body: result };
-}
-
-async function lockRequest(db: PoolClient, user: User, operation: Operation | 'journal' | 'plan' | 'cycle' | 'batch', key: string) {
-  // Serialize attempts for the same key, including when no result row exists yet.
-  const scope = `${user.site}:${user.member}:${operation}:${key}`;
-  await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [scope]);
-}
-
-async function priorRequest(
-  db: PoolClient, user: User, operation: Operation, key: string, fingerprint: string, timestamp: number,
-) {
-  const { rows: [prior] } = await db.query<{
-    fingerprint: string; response: object; retry_until_ms: string; photo_id: string | null;
-  }>(`SELECT fingerprint, response, retry_until_ms, photo_id FROM request_result
-    WHERE site = $1 AND actor = $2 AND operation = $3 AND request_key = $4`,
-  [user.site, user.member, operation, key]);
-  if (prior) {
-    requireInput(prior.fingerprint === fingerprint, 409, 'KEY_REUSED');
-    requireInput(timestamp < Number(prior.retry_until_ms), 409, 'RETRY_EXPIRED');
-  }
-  return prior;
 }
 
 async function createRepair(db: PoolClient, user: User, data: Body, timestamp: number, requestId: string): Promise<Repair> {
@@ -405,15 +396,19 @@ async function changeRepair(
   return updated;
 }
 
-async function repairWrite(
-  db: PoolClient, user: User, requestId: string, request: IncomingMessage, action: 'report' | 'assign' | 'close', repairId?: string,
-): Promise<Result> {
+type RepairAction = 'report' | 'assign' | 'close';
+
+function admitRepair(request: IncomingMessage, user: User, action: RepairAction) {
   const role = { report: 'OPERATOR', assign: 'MANAGER', close: 'TECH' }[action];
   requireInput(user.role === role, 403, 'ROLE');
   noQuery(request);
-  const key = request.headers['idempotency-key'];
-  requireInput(identifier(key));
-  const data = await readJson(request);
+  const key = idempotencyKey(request);
+  return async () => ({ key, data: await readJson(request) });
+}
+
+async function repairWrite(
+  db: PoolClient, user: User, requestId: string, action: RepairAction, key: string, data: Body, repairId?: string,
+): Promise<Result> {
   await lockRequest(db, user, action, key);
   let current: (Repair & { assignee: string | null }) | undefined;
   let reportedEquipment: string | undefined;
@@ -488,15 +483,31 @@ function validTimestamp(value: unknown): value is number {
 
 const ok = { status: 200, body: { ok: true } };
 
+function requireRole(request: IncomingMessage, user: User, role: Role | null) {
+  requireInput(role === null || user.role === role, 403, 'ROLE');
+  noQuery(request);
+}
+
 async function identityBusiness(
   request: IncomingMessage, reply: Reply, operation: string, role: Role | null,
-  work: (db: PoolClient, user: User, requestId: string) => Promise<Result>, exclusive = false,
+  work: (db: PoolClient, user: User, requestId: string) => Promise<Result>,
 ) {
   return business(request, reply, operation, (db, user, requestId) => {
-    requireInput(role === null || user.role === role, 403, 'ROLE');
-    noQuery(request);
+    requireRole(request, user, role);
     return work(db, user, requestId);
-  }, { identity: true, exclusive });
+  }, { identity: true });
+}
+
+async function identitySubmission<T>(
+  request: IncomingMessage, reply: Reply, operation: string, role: Role | null,
+  admit: (user: User) => () => Promise<T>,
+  work: (db: PoolClient, user: User, input: T, requestId: string) => Promise<Result>,
+  exclusive = false,
+) {
+  return submission(request, reply, operation, (user) => {
+    requireRole(request, user, role);
+    return admit(user);
+  }, work, { identity: true, exclusive });
 }
 
 async function requireCatalog(db: PoolClient) {
@@ -510,9 +521,10 @@ async function requireCatalog(db: PoolClient) {
 class IdentityController {
   @Post('offline-key')
   offlineKey(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'offline_key', 'OPERATOR', async (db, user) => {
+    return identitySubmission(request, reply, 'offline_key', 'OPERATOR', () => {
       requireInput(offlineInstalled, 404, 'NOT_FOUND');
-      requireInput(Object.keys(await readJson(request)).length === 0);
+      return async () => requireInput(Object.keys(await readJson(request)).length === 0);
+    }, async (db, user) => {
       await db.query(`INSERT INTO offline_owner(site,member,owner_id,material)
         VALUES ($1,$2,$3,$4) ON CONFLICT (site,member) DO NOTHING`,
         [user.site,user.member,id(),randomBytes(32)]);
@@ -534,12 +546,12 @@ class IdentityController {
 
   @Post('batch')
   changeBatch(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'batch_write', 'MANAGER', async (db, user) => {
+    return identitySubmission(request, reply, 'batch_write', 'MANAGER', () => {
       requireInput(batchInstalled, 404, 'NOT_FOUND');
-      const data = await readJson(request, 65536);
+      return () => readJson(request, 65536);
+    }, async (db, user, data) => {
       if (data.action === 'PREVIEW') return writeBatch(db, user, data, undefined);
-      const key = request.headers['idempotency-key'];
-      requireInput(identifier(key));
+      const key = idempotencyKey(request);
       await lockRequest(db, user, 'batch', key);
       return writeBatch(db, user, data, key);
     });
@@ -549,17 +561,17 @@ class IdentityController {
   cycle(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'cycle', 'MANAGER', async (db, user) => {
       requireInput(cycleInstalled, 404, 'NOT_FOUND');
-      return { status: 200, body: await cycleOverview(db, user) };
+      return { status: 200, body: await cycleOverview(db, user, carryInstalled) };
     });
   }
 
   @Post('cycle')
   changeCycle(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'cycle_write', 'MANAGER', async (db, user) => {
+    return identitySubmission(request, reply, 'cycle_write', 'MANAGER', () => {
       requireInput(cycleInstalled, 404, 'NOT_FOUND');
-      const key = request.headers['idempotency-key'];
-      requireInput(identifier(key));
-      const data = parseCycleRequest(await readJson(request));
+      const key = idempotencyKey(request);
+      return async () => ({ key, data: parseCycleRequest(await readJson(request)) });
+    }, async (db, user, { key, data }) => {
       await lockRequest(db, user, 'cycle', key);
       return writeCycle(db, user, data, key);
     });
@@ -575,11 +587,11 @@ class IdentityController {
 
   @Post('plan')
   changePlan(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'plan_write', 'MANAGER', async (db, user, requestId) => {
+    return identitySubmission(request, reply, 'plan_write', 'MANAGER', () => {
       requireInput(planInstalled, 404, 'NOT_FOUND');
-      const key = request.headers['idempotency-key'];
-      requireInput(identifier(key));
-      const data = parsePlanRequest(await readJson(request));
+      const key = idempotencyKey(request);
+      return async () => ({ key, data: parsePlanRequest(await readJson(request)) });
+    }, async (db, user, { key, data }, requestId) => {
       await lockRequest(db, user, 'plan', key);
       return writePlan(db, user, data, key, async (equipmentId, description, timestamp) => {
         const repair = await createRepair(db, user, { equipmentId, description }, timestamp, requestId);
@@ -595,22 +607,37 @@ class IdentityController {
       requireInput(user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
       noQuery(request);
       await requireCatalog(db);
-      return { status: 200, body: await workshopOverview(db, user, journalInstalled) };
+      return { status: 200, body: await workshopOverview(db, user, journalInstalled, reassignInstalled) };
     }, { identity: true });
   }
 
   @Post('journal')
   journal(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'journal', 'TECH', async (db, user) => {
+    return identitySubmission(request, reply, 'journal', 'TECH', () => {
       requireInput(journalInstalled, 404, 'NOT_FOUND');
-      const key = request.headers['idempotency-key'];
-      requireInput(identifier(key));
-      const data = await readJson(request);
-      fields(data, 'repairId', 'text');
-      const { repairId, text } = data;
-      requireInput(identifier(repairId) && note(text));
+      const key = idempotencyKey(request);
+      return async () => {
+        const data = await readJson(request);
+        fields(data, 'repairId', 'text');
+        const { repairId, text } = data;
+        requireInput(identifier(repairId) && note(text));
+        return { key, repairId, text };
+      };
+    }, async (db, user, { key, repairId, text }) => {
       await lockRequest(db, user, 'journal', key);
       return appendRepairNote(db, user, repairId, text, key);
+    });
+  }
+
+  @Post('repairs/:id/reassign')
+  reassign(@Param('id') repairId: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identitySubmission(request, reply, 'reassign', 'MANAGER', () => {
+      requireInput(reassignInstalled, 404, 'NOT_FOUND');
+      const key = idempotencyKey(request);
+      return async () => ({ key, data: parseReassignment(await readJson(request)) });
+    }, async (db, user, { key, data }, requestId) => {
+      requireInput(identifier(repairId), 404, 'NOT_FOUND');
+      return reassignRepair(db, user, repairId, data, key, requestId);
     });
   }
 
@@ -624,11 +651,11 @@ class IdentityController {
 
   @Post('life/:action')
   modify(@Param('action') action:string,@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request,reply,'life_write','MANAGER',async (db,user)=>{
+    return identitySubmission(request, reply, 'life_write', 'MANAGER', () => {
       requireInput(lifeInstalled && ['assign','propose','decide'].includes(action),404,'NOT_FOUND');
-      const body=await readJson(request);
-      return action==='decide' ? decide(db,user,body) : change(db,user,body,action==='assign');
-    });
+      return () => readJson(request);
+    }, async (db, user, body) => action==='decide'
+      ? decide(db,user,body,carryInstalled) : change(db,user,body,action==='assign'));
   }
 
   @Post('login')
@@ -640,7 +667,7 @@ class IdentityController {
       fields(data, 'site', 'username', 'password');
       requireInput(identifier(data.site) && identifier(data.username) && validPassword(data.password));
       const { site, username, password } = data;
-      return { status: 200, body: await transact((db) => login(db, site, username, password)) };
+      return { status: 200, body: await login(site, username, password) };
     });
   }
 
@@ -663,51 +690,98 @@ class IdentityController {
   }
 
   private revokeOwn(request: IncomingMessage, reply: Reply, all: boolean) {
-    return identityBusiness(request, reply, all ? 'logout_all' : 'logout', null, async (db, user) => {
-      fields(await readJson(request));
-      await ensureSessionCurrent(db, user);
-      for (const session of await logout(db, user, all)) cursors.delete(session.token_hash);
-      return ok;
-    }, true);
+    return identitySubmission(request, reply, all ? 'logout_all' : 'logout', null,
+      () => async () => fields(await readJson(request)),
+      async (db, user) => {
+        await ensureSessionCurrent(db, user);
+        for (const session of await logout(db, user, all)) cursors.delete(session.token_hash);
+        return ok;
+      }, true);
   }
 
   @Get('accounts')
   accounts(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'accounts', 'ACCOUNT_ADMIN', async (db, user) => {
-      return { status: 200, body: { items: await listAccounts(db, user) } };
+      return { status: 200, body: { items: await listAccounts(db, user), ...(recoveryInstalled && { recovery: true }) } };
     });
   }
 
   @Post('accounts')
   create(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'account_create', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+    return identitySubmission(request, reply, 'account_create', 'ACCOUNT_ADMIN', () => async () => {
       const data = await readJson(request);
       fields(data, 'employee', 'username', 'password');
-      requireInput(identifier(data.employee) && identifier(data.username) && validPassword(data.password));
-      const member = await createAccount(db, user, requestId, data.employee, data.username, data.password);
+      const { employee, username, password } = data;
+      requireInput(identifier(employee) && identifier(username) && validNewPassword(password));
+      // The administrator is already authenticated. Hashing happens outside both transactions.
+      return { employee, username, secret: await admitPasswordWork(() => newSecret(password)) };
+    }, async (db, user, { employee, username, secret }, requestId) => {
+      const member = await createAccount(db, user, requestId, employee, username, secret);
       return { status: 201, body: { member } };
     });
   }
 
   @Post('accounts/:id/rename')
   rename(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'account_rename', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+    return identitySubmission(request, reply, 'account_rename', 'ACCOUNT_ADMIN', () => async () => {
       const data = await readJson(request);
       fields(data, 'username');
       requireInput(identifier(member) && identifier(data.username));
-      await changeAccount(db, user, requestId, member, data.username);
+      return data.username;
+    }, async (db, user, username, requestId) => {
+      await changeAccount(db, user, requestId, member, username);
       return ok;
     });
   }
 
   @Post('accounts/:id/lock')
   lock(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'account_lock', 'ACCOUNT_ADMIN', async (db, user, requestId) => {
+    return identitySubmission(request, reply, 'account_lock', 'ACCOUNT_ADMIN', () => async () => {
       fields(await readJson(request));
       requireInput(identifier(member));
+    }, async (db, user, _input, requestId) => {
       for (const session of await changeAccount(db, user, requestId, member, null)) cursors.delete(session.token_hash);
       return ok;
     });
+  }
+
+  @Post('accounts/:id/unlock')
+  async unlock(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    let name: string | undefined;
+    await identitySubmission(request, reply, 'account_unlock', 'ACCOUNT_ADMIN', () => {
+      requireInput(recoveryInstalled, 404, 'NOT_FOUND');
+      return async () => {
+        fields(await readJson(request));
+        requireInput(identifier(member));
+      };
+    }, async (db, user, _input, requestId) => {
+      const result = await unlockAccount(db, user, requestId, member);
+      for (const session of result.revoked) cursors.delete(session.token_hash);
+      name = loginName(user.site, result.username);
+      return ok;
+    });
+    if (name && reply.statusCode === 200) loginThrottle.clear(name);
+  }
+
+  @Post('accounts/:id/password')
+  async password(@Param('id') member: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    let name: string | undefined;
+    await identitySubmission(request, reply, 'account_password', 'ACCOUNT_ADMIN', () => {
+      requireInput(recoveryInstalled, 404, 'NOT_FOUND');
+      return async () => {
+        const data = await readJson(request);
+        fields(data, 'password');
+        const { password } = data;
+        requireInput(identifier(member) && validNewPassword(password));
+        return admitPasswordWork(() => newSecret(password));
+      };
+    }, async (db, user, secret, requestId) => {
+      const result = await resetPassword(db, user, requestId, member, secret);
+      for (const session of result.revoked) cursors.delete(session.token_hash);
+      name = loginName(user.site, result.username);
+      return ok;
+    });
+    if (name && reply.statusCode === 200) loginThrottle.clear(name);
   }
 
   @Get('grants')
@@ -719,50 +793,52 @@ class IdentityController {
 
   @Post('grants')
   grant(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'grant_create', 'MANAGER', async (db, user, requestId) => {
-      const data = await readJson(request);
-      fields(data, 'member', 'equipment', 'startMs', 'endMs', 'reason');
-      const { member, equipment, startMs, endMs, reason } = data;
-      requireInput(identifier(member) && identifier(equipment) && note(reason)
-        && validTimestamp(startMs) && validTimestamp(endMs) && endMs > startMs);
-      const grant = await createGrant(db, user, requestId, member, equipment, startMs, endMs, reason.trim());
-      return { status: 201, body: { id: grant } };
-    });
+    return identitySubmission(request, reply, 'grant_create', 'MANAGER', () => () => readJson(request),
+      async (db, user, data, requestId) => {
+        fields(data, 'member', 'equipment', 'startMs', 'endMs', 'reason');
+        const { member, equipment, startMs, endMs, reason } = data;
+        requireInput(identifier(member) && identifier(equipment) && note(reason)
+          && validTimestamp(startMs) && validTimestamp(endMs) && endMs > startMs);
+        const grant = await createGrant(db, user, requestId, member, equipment, startMs, endMs, reason.trim());
+        return { status: 201, body: { id: grant } };
+      });
   }
 
   @Post('grants/:id/revoke')
   revoke(@Param('id') grant: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'grant_revoke', 'MANAGER', async (db, user, requestId) => {
-      fields(await readJson(request));
-      requireInput(identifier(grant));
-      await revokeGrant(db, user, requestId, grant);
-      return ok;
-    });
+    return identitySubmission(request, reply, 'grant_revoke', 'MANAGER', () => () => readJson(request),
+      async (db, user, data, requestId) => {
+        fields(data);
+        requireInput(identifier(grant));
+        await revokeGrant(db, user, requestId, grant);
+        return ok;
+      });
   }
 
   @Post('qr')
   issueQr(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'qr_issue', 'MANAGER', async (db, user) => {
-      const data = await readJson(request);
-      fields(data, 'equipment');
-      requireInput(identifier(data.equipment));
-      await requireCatalog(db);
-      await equipmentAccess(db, user, data.equipment, true, now());
-      await ensureSessionCurrent(db, user);
-      await db.query(`INSERT INTO equipment_qr(site, equipment, token) VALUES ($1, $2, $3)
-        ON CONFLICT (site, equipment) DO NOTHING`, [user.site, data.equipment, randomBytes(16).toString('hex')]);
-      const { rows: [label] } = await db.query<{ token: string }>(
-        'SELECT token FROM equipment_qr WHERE site = $1 AND equipment = $2', [user.site, data.equipment],
-      );
-      return { status: 200, body: { code: `V2:${label.token}` } };
-    });
+    return identitySubmission(request, reply, 'qr_issue', 'MANAGER', () => () => readJson(request),
+      async (db, user, data) => {
+        fields(data, 'equipment');
+        requireInput(identifier(data.equipment));
+        await requireCatalog(db);
+        await equipmentAccess(db, user, data.equipment, true, now());
+        await ensureSessionCurrent(db, user);
+        await db.query(`INSERT INTO equipment_qr(site, equipment, token) VALUES ($1, $2, $3)
+          ON CONFLICT (site, equipment) DO NOTHING`, [user.site, data.equipment, randomBytes(16).toString('hex')]);
+        const { rows: [label] } = await db.query<{ token: string }>(
+          'SELECT token FROM equipment_qr WHERE site = $1 AND equipment = $2', [user.site, data.equipment],
+        );
+        return { status: 200, body: { code: `V2:${label.token}` } };
+      });
   }
 
   @Post('lookup')
   lookup(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'qr_lookup', null, async (db, user) => {
+    return identitySubmission(request, reply, 'qr_lookup', null, (user) => {
       operational(user);
-      const data = await readJson(request);
+      return () => readJson(request);
+    }, async (db, user, data) => {
       fields(data, 'code');
       requireInput(typeof data.code === 'string' && data.code.length === 35 && /^V2:[0-9a-f]{32}$/.test(data.code));
       await requireCatalog(db);
@@ -780,26 +856,28 @@ class IdentityController {
 
   @Post('import/preview')
   preview(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'import_preview', 'MANAGER', async (db, user) => {
+    return identitySubmission(request, reply, 'import_preview', 'MANAGER', () => {
       requireInput(importInstalled, 404, 'NOT_FOUND');
-      let data: Body;
-      try {
-        data = await readJson(request, IMPORT_BODY_LIMIT);
-      } catch (error) {
-        if (error instanceof Rejected && error.status === 400) {
-          return { status: 400, body: { code: 'IMPORT_INVALID', errors: ['Dữ liệu xem trước không hợp lệ'] } };
+      // Unreadable content is answered like an invalid workbook.
+      return async () => {
+        try {
+          return await readJson(request, IMPORT_BODY_LIMIT);
+        } catch (error) {
+          if (error instanceof Rejected && error.status === 400) return null;
+          throw error;
         }
-        throw error;
-      }
-      return previewImport(db, user, data);
-    });
+      };
+    }, async (db, user, data) => data === null
+      ? { status: 400, body: { code: 'IMPORT_INVALID', errors: ['Dữ liệu xem trước không hợp lệ'] } }
+      : previewImport(db, user, data));
   }
 
   @Post('import/confirm')
   confirm(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return identityBusiness(request, reply, 'import_confirm', 'MANAGER', async (db, user) => {
+    return identitySubmission(request, reply, 'import_confirm', 'MANAGER', () => {
       requireInput(importInstalled, 404, 'NOT_FOUND');
-      const data = await readJson(request, IMPORT_BODY_LIMIT);
+      return () => readJson(request, IMPORT_BODY_LIMIT);
+    }, async (db, user, data) => {
       fields(data, 'previewId', 'tables');
       requireInput(typeof data.previewId === 'string' && data.previewId.length === 32 && /^[a-f0-9]{32}$/.test(data.previewId));
       return confirmImport(db, user, data.previewId, data.tables);
@@ -889,22 +967,28 @@ class LocalController {
 
   @Post('v1/photos')
   stage(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return business(request, reply, 'photo', (db, user) => photoUpload(db, user, request));
+    return submission(request, reply, 'photo', (user) => admitPhoto(request, user),
+      (db, user, { key, contents }) => photoUpload(db, user, key, contents));
   }
 
   @Post('v1/repairs')
   report(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return business(request, reply, 'report', (db, user, requestId) => repairWrite(db, user, requestId, request, 'report'));
+    return this.writeRepair(request, reply, 'report');
   }
 
   @Post('v1/repairs/:id/assign')
   assign(@Param('id') repairId: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
-    return business(request, reply, 'assign', (db, user, requestId) => repairWrite(db, user, requestId, request, 'assign', repairId));
+    return this.writeRepair(request, reply, 'assign', repairId);
   }
 
   @Post('v1/repairs/:id/close')
   close(@Param('id') repairId: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
-    return business(request, reply, 'close', (db, user, requestId) => repairWrite(db, user, requestId, request, 'close', repairId));
+    return this.writeRepair(request, reply, 'close', repairId);
+  }
+
+  private writeRepair(request: IncomingMessage, reply: Reply, action: RepairAction, repairId?: string) {
+    return submission(request, reply, action, (user) => admitRepair(request, user, action),
+      (db, user, { key, data }, requestId) => repairWrite(db, user, requestId, action, key, data, repairId));
   }
 }
 
@@ -921,7 +1005,13 @@ export async function start() {
         to_regclass('public.repair_plan') IS NOT NULL AS plan,
         to_regclass('public.maintenance_cycle') IS NOT NULL AS cycle,
         to_regclass('public.maintenance_template') IS NOT NULL AS batch,
-        to_regclass('public.offline_owner') IS NOT NULL AS offline`,
+        to_regclass('public.offline_owner') IS NOT NULL AS offline,
+        EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.repair')
+          AND attname = 'reassignments') AS reassign,
+        EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.account')
+          AND attname = 'reset_ms') AS recovery,
+        EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.maintenance_cycle')
+          AND attname = 'arrived_ms') AS carry`,
     );
     importInstalled = schema.installed;
     lifeInstalled = schema.life;
@@ -930,10 +1020,14 @@ export async function start() {
     cycleInstalled = schema.cycle;
     batchInstalled = schema.batch;
     offlineInstalled = schema.offline;
+    reassignInstalled = schema.reassign;
+    recoveryInstalled = schema.recovery;
+    carryInstalled = schema.carry;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
   app.useStaticAssets(webRoot, { dotfiles: 'deny' });
+  limitRequestTime(app.getHttpServer());
   await app.listen(port, '127.0.0.1');
   return app;
 }

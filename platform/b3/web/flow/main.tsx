@@ -1,12 +1,13 @@
 import React, {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {History,type HistoryRow} from './History';
+import {loginWait} from '../loginWait';
 import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
 import {read,unlock} from '../offline/store';
 import './flow.css';
 import '../offline/queue.css';
 
-type TicketCommand={kind:'assign'|'close';id:string;key:string;body:object};
+type TicketCommand={kind:'assign'|'close'|'reassign';id:string;key:string;body:object};
 
 type User={site:string;member:string;role:string};
 type Equipment={id:string;code:string};
@@ -14,13 +15,13 @@ type Note={id:string;actor:string;atMs:number;text:string};
 type Ticket={id:string;equipment:string;code:string;description:string;assignee:string|null;state:string;version:number;work:string|null;photos:number;openedMs?:number;notes?:Note[]};
 type BatchItem={id:string;description:string;version:number;work:string;key:string;result:'waiting'|'unknown'|'success'|'error';message:string};
 type Asset={id:string;code:string;open:number;status:string};
-type Workshop={items:Ticket[];assets:Asset[];technicians:string[]};
+type Workshop={items:Ticket[];assets:Asset[];technicians:string[];reassign?:boolean};
 type Pending={equipmentId:string;description:string;photoKey:string;reportKey:string;photoId?:string;bytes:Uint8Array<ArrayBuffer>};
 const empty:Workshop={items:[],assets:[],technicians:[]};
 const labels:Record<string,string>={REPORTED:'Chờ phân công',ASSIGNED:'Đang xử lý',CLOSED:'Đã hoàn thành',OPEN:'Còn phiếu mở',CHECK_RELEASE:'Cần kiểm tra trước khi vận hành'};
 const errors:Record<string,string>={
  TIME_ORDER:'Giờ đóng trước giờ mở phiếu. Chưa hoàn thành. Hãy nhờ quản lý kiểm tra giờ máy chủ.',
- SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền thực hiện.',NOT_FOUND:'Không tìm thấy dữ liệu được phép xem.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Phiếu không còn ở trạng thái phù hợp.',TECH:'Không tìm thấy kỹ thuật viên hợp lệ.',PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng. Cần đối soát trước khi tiếp tục.',KEY_REUSED:'Nội dung không khớp lần gửi trước. Cần đối soát.',RETRY_EXPIRED:'Đã hết thời hạn gửi lại. Cần đối soát.',ASSIGNEE:'Phiếu không được giao cho tài khoản này.',TYPE:'Ảnh mẫu không hợp lệ.'};
+ SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền thực hiện.',NOT_FOUND:'Không tìm thấy dữ liệu được phép xem.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Phiếu không còn ở trạng thái phù hợp.',TECH:'Không tìm thấy kỹ thuật viên hợp lệ.',PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng. Cần đối soát trước khi tiếp tục.',KEY_REUSED:'Nội dung không khớp lần gửi trước. Cần đối soát.',RETRY_EXPIRED:'Đã hết thời hạn gửi lại. Cần đối soát.',ASSIGNEE:'Phiếu không được giao cho tài khoản này.',SAME_ASSIGNEE:'Người mới phải khác người đang làm.',TYPE:'Ảnh mẫu không hợp lệ.'};
 const makeKey=()=>crypto.randomUUID();
 const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
 
@@ -36,6 +37,7 @@ function App(){
  const [view,setView]=useState<Workshop>(empty),[ticketId,setTicketId]=useState(''),[technician,setTechnician]=useState(''),[work,setWork]=useState('');
  const [history,setHistory]=useState<HistoryRow[]|null>(null),[summary,setSummary]=useState<{open:number;closed:number}|null>(null);
  const [filter,setFilter]=useState<'all'|'open'>('all'),[noteText,setNoteText]=useState(''),[journalLocked,setJournalLocked]=useState(false);
+ const [reassignee,setReassignee]=useState(''),[reassignReason,setReassignReason]=useState('');
  const [chosen,setChosen]=useState<string[]>([]),[batchWork,setBatchWork]=useState<Record<string,string>>({}),[batch,setBatch]=useState<BatchItem[]>([]);
 
  const journalEnabled=view.items.some(x=>Array.isArray(x.notes)&&typeof x.openedMs==='number');
@@ -44,7 +46,7 @@ function App(){
  const unresolved=batch.some(x=>x.result==='unknown'||x.result==='waiting');
  const controlsLocked=busy||journalLocked||unresolved||!!retry||needsReload;
  const localTime=(ms:number)=>new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
- function clear(){queueEnabled.current=false;setQueue(null);setRetry(null);setNeedsReload(false);token.current='';pending.current=null;journalPending.current=null;batchPending.current=[];setFilter('all');setNoteText('');setJournalLocked(false);setChosen([]);setBatchWork({});setBatch([]);setUser(null);setPassword('');setEquipment([]);setEquipmentId('');setDescription('');setHasPhoto(false);setLocked(false);setView(empty);setTicketId('');setTechnician('');setWork('');setHistory(null);setSummary(null);}
+ function clear(){queueEnabled.current=false;setQueue(null);setRetry(null);setNeedsReload(false);token.current='';pending.current=null;journalPending.current=null;batchPending.current=[];setFilter('all');setNoteText('');setJournalLocked(false);setChosen([]);setBatchWork({});setBatch([]);setUser(null);setPassword('');setEquipment([]);setEquipmentId('');setDescription('');setHasPhoto(false);setLocked(false);setView(empty);setTicketId('');setTechnician('');setWork('');setHistory(null);setSummary(null);setReassignee('');setReassignReason('');}
  async function call<T>(url:string, body?:object|FormData, key?:string):Promise<T>{
   const headers=new Headers(); if(token.current)headers.set('Authorization','Bearer '+token.current);
   if(key)headers.set('Idempotency-Key',key);
@@ -54,6 +56,7 @@ function App(){
   if(url==='/v2/session')queueEnabled.current=response.headers.get('X-Operator-Queue')==='1';
   if(response.status>=500)throw new TypeError('Chưa nhận được kết quả từ máy chủ.');
   const value=await response.json();
+  if(response.status===429)throw new Error(loginWait(response,value.code));
   if(!response.ok)throw new Error(errors[value.code]||`Không thể thực hiện (${value.code||response.status}). Cần kiểm tra lại.`);
   return value as T;
  }
@@ -128,13 +131,14 @@ function App(){
    pending.current=null;setLocked(false);setDescription('');setHasPhoto(false);setStatus('Đã gửi báo hỏng.');
   }catch(e){if(!token.current)throw e;const message=e instanceof Error?e.message:'';if(e instanceof TypeError || message.includes('JSON'))throw new Error('Chưa nhận được kết quả. Nội dung và ảnh được giữ lại. Bấm Gửi lại.');throw new Error(message+' Nội dung và ảnh được giữ lại để đối soát hoặc gửi lại.');}
  });}
- function action(kind:'assign'|'close'){
+ function action(kind:TicketCommand['kind']){
    if(!ticket||!user)return;
    const cmd=retry??{id:ticket.id,kind,key:makeKey(),body:kind==='assign'?
-     {version:ticket.version,assignee:technician}:{version:ticket.version,work:work.trim()}};
+     {version:ticket.version,assignee:technician}:kind==='reassign'?
+     {version:ticket.version,assignee:reassignee,reason:reassignReason.trim()}:{version:ticket.version,work:work.trim()}};
    run(async()=>{
      try{
-       await call('/v1/repairs/'+encodeURIComponent(cmd.id)+'/'+cmd.kind,cmd.body,cmd.key);
+       await call((cmd.kind==='reassign'?'/v2':'/v1')+'/repairs/'+encodeURIComponent(cmd.id)+'/'+cmd.kind,cmd.body,cmd.key);
      }catch(e){
        if(!token.current)throw e;
        if(e instanceof TypeError||e instanceof SyntaxError){
@@ -144,8 +148,8 @@ function App(){
        setRetry(null);setNeedsReload(true);
        throw new Error((e instanceof Error?e.message:'Không ghi được.')+' Hãy tải lại để đối chiếu.');
      }
-     setRetry(null);setWork('');setHistory(null);setTechnician('');
-     const saved=cmd.kind==='assign'?'Đã phân công.':'Đã hoàn thành.';
+     setRetry(null);setWork('');setHistory(null);setTechnician('');setReassignee('');setReassignReason('');
+     const saved={assign:'Đã phân công.',close:'Đã hoàn thành.',reassign:'Đã đổi người làm.'}[cmd.kind];
      try{await refresh(user);setStatus(saved);}
      catch(e){
        if(!token.current)throw e;
@@ -224,7 +228,7 @@ function App(){
  {retry&&<div className="retry-action">
     <p>Chỉ giữ yêu cầu này trong trang đang mở. Nếu tải lại trang hoặc đăng xuất, hãy kiểm tra lịch sử trước khi tiếp tục.</p>
     <button id="retry-action" className="primary" disabled={busy} onClick={()=>action(retry.kind)}>
-      {retry.kind==='assign'?'Gửi lại phân công':'Gửi lại hoàn thành'}
+      {{assign:'Gửi lại phân công',close:'Gửi lại hoàn thành',reassign:'Gửi lại đổi người làm'}[retry.kind]}
     </button>
  </div>}
  {!user?<form className="login card" onSubmit={login}>
@@ -319,7 +323,7 @@ function App(){
     <div className="ticket-row" key={x.id}>
     {journalEnabled&&user.role==='TECH'&&x.state==='ASSIGNED'&&<label className="check"><input type="checkbox" data-batch-select={x.id} disabled={controlsLocked} checked={chosen.includes(x.id)} onChange={e=>setChosen(e.target.checked?[...chosen,x.id]:chosen.filter(id=>id!==x.id))}/><span>Chọn</span></label>}
     <button disabled={controlsLocked} data-ticket={x.id} key={x.id} className={'ticket '+(ticketId===x.id?'selected':'')} onClick={()=>
-    {setTicketId(x.id);setNoteText('');setHistory(null);setTechnician('');setWork('');}}>
+    {setTicketId(x.id);setNoteText('');setHistory(null);setTechnician('');setWork('');setReassignee('');setReassignReason('');}}>
     <span>
     <strong>
     {x.code}
@@ -379,6 +383,20 @@ function App(){
     </label>
     <button id="assign" className="primary wide" disabled={controlsLocked||!technician} onClick={()=>action('assign')}>Phân công →</button>
     </>}
+    {user.role==='MANAGER'&&view.reassign&&ticket.state==='ASSIGNED'&&<div className="reassign">
+    <h3>Đổi người làm</h3>
+    <label>Người làm mới<select id="reassignee" disabled={controlsLocked} value={reassignee} onChange={e=>setReassignee(e.target.value)}>
+    <option value="">Chọn kỹ thuật viên</option>
+    {view.technicians.filter(x=>x!==ticket.assignee).map(x=>
+    <option key={x} value={x}>
+    {x}
+    </option>)}
+    </select>
+    </label>
+    <label>Lý do đổi người (bắt buộc)<textarea id="reassign-reason" disabled={controlsLocked} maxLength={500} value={reassignReason} onChange={e=>setReassignReason(e.target.value)}/>
+    </label>
+    <button id="reassign" className="secondary wide" disabled={controlsLocked||!reassignee||!reassignReason.trim()} onClick={()=>action('reassign')}>Đổi người làm</button>
+    </div>}
     {user.role==='TECH'&&ticket.state==='ASSIGNED'&&<>
     <label>Nội dung xử lý<textarea id="work" disabled={controlsLocked} maxLength={500} value={work} onChange={e=>setWork(e.target.value)} placeholder="Ghi lại công việc đã thực hiện"/>
     </label>

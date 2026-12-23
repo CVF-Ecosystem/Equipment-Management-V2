@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {createRoot} from 'react-dom/client';
 import './life.css';
+import {loginWait} from '../loginWait';
 
 type User = {member:string;site:string;role:string};
 type Asset = {id:string;code:string;name:string;version:number;lifecycle:string;member:string|null};
@@ -46,6 +47,7 @@ function App(){
     const res=await fetch(url,{headers,method:body?'POST':'GET',body:JSON.stringify(body)});
     if(res.status===401) clear();
     const value=await res.json();
+    if(res.status===429)throw new Error(loginWait(res,value.code));
     if(!res.ok)throw new Error(messages[value.code]||'Không thể thực hiện. Kiểm tra thông tin và tải lại danh sách.');
     return value;
   }

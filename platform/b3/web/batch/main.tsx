@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './batch.css';
+import {loginWait} from '../loginWait';
 
 type User={member:string;
   site:string;
@@ -85,6 +86,7 @@ function App(){
   const response=await fetch(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
   if(response.status===401){clear();
   throw new Error(errors.SESSION);}const value=await response.json();
+  if(response.status===429)throw new ApiError(loginWait(response,value.code));
   if(!response.ok)throw new ApiError(errors[value.code]||`Không thể thực hiện (${value.code||response.status}). Hãy kiểm tra lại.`);
   return value as T;
  }

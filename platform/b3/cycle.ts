@@ -24,7 +24,8 @@ type Cycle = Omit<Create, 'action' | 'reason'> & {
   id: string; revision: number; repairId: string | null; meterReview: boolean;
   confirmedMeter: number | null; confirmedElapsed: number | null;
 };
-type History = { revision: number; action: CycleRequest['action'] | 'COMPLETE'; actor: string; atMs: number; reason: string; data: object };
+type History = { revision: number; action: CycleRequest['action'] | 'COMPLETE' | 'TRANSFER_IN'; actor: string;
+  atMs: number; reason: string; data: object };
 
 const RETRY_WINDOW_MS = 86_400_000;
 const siteDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh',
@@ -121,14 +122,15 @@ const cycleColumns = `c.id, c.equipment, c.system, c.kind, c.job, c.months, c.ho
   c.confirmed_meter::float8 AS "confirmedMeter", c.confirmed_elapsed::float8 AS "confirmedElapsed",
   c.meter_review AS "meterReview", c.revision, c.repair_id AS "repairId"`;
 
-export async function cycleOverview(db: PoolClient, user: User) {
+export async function cycleOverview(db: PoolClient, user: User, carryInstalled: boolean) {
   const today = vietnamDate(now());
   const { rows: [view] } = await db.query<{
     assets: { id: string; code: string }[];
     repairs: { id: string; equipment: string; description: string }[];
-    items: (Cycle & { history: History[] })[];
+    items: (Cycle & { history: History[]; lifecycle?: string; code?: string })[];
   }>(`WITH cycles AS (
-    SELECT ${cycleColumns}, COALESCE((SELECT jsonb_agg(jsonb_build_object(
+    SELECT ${cycleColumns}, ${carryInstalled ? `(SELECT jsonb_build_object('lifecycle', e.lifecycle, 'code', e.code)
+      FROM equipment e WHERE (e.site, e.id) = (c.site, c.equipment)) AS vehicle,` : ''} COALESCE((SELECT jsonb_agg(jsonb_build_object(
       'revision', h.revision, 'action', h.action, 'actor', h.actor, 'atMs', h.at_ms, 'reason', h.reason, 'data', h.data
     ) ORDER BY h.revision) FROM maintenance_cycle_event h WHERE (h.site, h.cycle_id) = (c.site, c.id)), '[]'::jsonb) AS history
     FROM maintenance_cycle c WHERE c.site = $1
@@ -142,12 +144,15 @@ export async function cycleOverview(db: PoolClient, user: User) {
       WHERE r.site = $1 AND r.state = 'ASSIGNED' AND p.kind = 'PLANNED' AND e.lifecycle = 'ACTIVE'
         AND NOT EXISTS (SELECT 1 FROM maintenance_cycle_link l WHERE (l.site, l.repair_id) = (r.site, r.id))
     ), '[]'::jsonb) AS repairs,
-    COALESCE((SELECT jsonb_agg(to_jsonb(c) ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items`,
+    COALESCE((SELECT jsonb_agg(to_jsonb(c) ${carryInstalled ? "- 'vehicle' || c.vehicle" : ''}
+      ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items`,
   [user.site]);
 
   return { today, ...view, items: view.items.map(cycle => {
     const { completedMeter, meterReview, confirmedMeter, confirmedElapsed, ...item } = cycle;
-    return { ...item, due: getDue(cycle, today) };
+    // A vehicle that left or was retired keeps its history here but is never due.
+    const active = item.lifecycle === undefined || item.lifecycle === 'ACTIVE';
+    return { ...item, ...(carryInstalled && { active }), due: active ? getDue(cycle, today) : null };
   }) };
 }
 
@@ -214,18 +219,19 @@ function applyChange(cycle: Cycle, request: Change): Cycle {
 }
 
 export async function writeCycle(db: PoolClient, user: User, request: CycleRequest, key: string): Promise<Result> {
-  // Acquire the repair lock before the cycle lock, in the same order as closure.
+  // Lock order: repair (as closure does), then equipment (as transfer does), then the schedule.
   const repair = request.action === 'LINK' ? (await db.query<{ equipment: string; state: string }>(
     'SELECT equipment, state FROM repair WHERE site = $1 AND id = $2 FOR UPDATE', [user.site, request.repairId])).rows[0] : null;
   if (request.action === 'LINK') requireInput(repair, 404, 'NOT_FOUND');
-  const previous = request.action !== 'CREATE' ? (await db.query<Cycle & { lifecycle: string }>(`
-    SELECT ${cycleColumns}, e.lifecycle FROM maintenance_cycle c
-    JOIN equipment e ON (e.site, e.id) = (c.site, c.equipment)
-    WHERE c.site = $1 AND c.id = $2 FOR UPDATE OF c FOR SHARE OF e`, [user.site, request.id])).rows[0] : null;
-  const lifecycle = request.action === 'CREATE' ? (await db.query<{ lifecycle: string }>(
-    'SELECT lifecycle FROM equipment WHERE site = $1 AND id = $2 FOR SHARE', [user.site, request.equipment])).rows[0]?.lifecycle
-    : previous?.lifecycle;
+  const equipment = request.action === 'CREATE' ? request.equipment : (await db.query<{ equipment: string }>(
+    'SELECT equipment FROM maintenance_cycle WHERE site = $1 AND id = $2', [user.site, request.id])).rows[0]?.equipment;
+  const lifecycle = (await db.query<{ lifecycle: string }>(
+    'SELECT lifecycle FROM equipment WHERE site = $1 AND id = $2 FOR SHARE', [user.site, equipment])).rows[0]?.lifecycle;
   requireInput(lifecycle, 404, 'NOT_FOUND');
+  const stored = request.action !== 'CREATE' ? (await db.query<Cycle>(
+    `SELECT ${cycleColumns} FROM maintenance_cycle c WHERE c.site = $1 AND c.id = $2 FOR UPDATE`,
+    [user.site, request.id])).rows[0] : null;
+  const previous = stored && { ...stored, lifecycle };
   await ensureSessionCurrent(db, user);
   const timestamp = now();
   const fingerprint = hash(JSON.stringify(request));
@@ -260,6 +266,44 @@ export async function writeCycle(db: PoolClient, user: User, request: CycleReque
   await db.query(`INSERT INTO maintenance_cycle_request (site, actor, request_key, fingerprint, cycle_id, revision, retry_until_ms)
     VALUES ($1,$2,$3,$4,$5,$6,$7)`, [user.site, user.member, key, fingerprint, cycle.id, cycle.revision, timestamp + RETRY_WINDOW_MS]);
   return { status: 201, body: { id: cycle.id, revision: cycle.revision } };
+}
+
+type Source = { site: string; equipment: string };
+
+// S07. Runs inside the transaction that moves the vehicle, after both equipment rows are locked.
+// Only the work description, intervals and last completion date travel. Meter figures, history and
+// ticket numbers stay at the site that recorded them.
+export async function carryCycles(
+  db: PoolClient, user: User, source: Source, equipment: string, timestamp: number, reason: string,
+) {
+  const read = async (site: string, id: string, lock: 'SHARE' | 'UPDATE') => (await db.query<Cycle>(
+    `SELECT ${cycleColumns} FROM maintenance_cycle c WHERE c.site = $1 AND c.equipment = $2
+      ORDER BY c.system, c.kind FOR ${lock}`, [site, id])).rows;
+  const incoming = await read(source.site, source.equipment, 'SHARE');
+  const kept = await read(user.site, equipment, 'UPDATE');
+  const unread = { completedMeter: null, currentMeter: null, confirmedMeter: null, confirmedElapsed: null,
+    meterReview: true, repairId: null };
+  const save = async (before: Cycle | null, after: Cycle, origin: object) => {
+    if (before) await update(db, user.site, after);
+    else await db.query(`INSERT INTO maintenance_cycle (site, id, equipment, system, kind, job, months, hours,
+      completed, meter_review, revision) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,true,1)`,
+    [user.site, after.id, equipment, after.system, after.kind, after.job, after.months, after.hours, after.completed]);
+    await db.query('UPDATE maintenance_cycle SET job = $3, arrived_ms = $4 WHERE site = $1 AND id = $2',
+      [user.site, after.id, after.job, timestamp]);
+    await record(db, user, after, 'TRANSFER_IN', timestamp, reason, { source: origin, before, after });
+  };
+  for (const from of incoming) {
+    const own = kept.find(x => x.system === from.system && x.kind === from.kind) ?? null;
+    const after = { ...(own ?? { id: id(), equipment, system: from.system, kind: from.kind }),
+      job: from.job, months: from.months, hours: from.hours, completed: from.completed, ...unread,
+      revision: (own?.revision ?? 0) + 1 };
+    await save(own, after, { site: source.site, cycle: from.id, revision: from.revision });
+  }
+  // A schedule kept from an earlier stay that did not come back: only its hours need confirming again.
+  for (const own of kept) {
+    if (incoming.some(x => x.system === own.system && x.kind === own.kind)) continue;
+    await save(own, { ...own, ...unread, revision: own.revision + 1 }, { site: source.site });
+  }
 }
 
 export async function completeLinkedCycle(db: PoolClient, user: User, repairId: string, timestamp: number, work: string) {

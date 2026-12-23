@@ -100,3 +100,9 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 23/12/2026 · Đã đồng bộ phiên bản CVF cho V2 theo quyền chủ dự án. Kiểm tra workspace đạt 29/29. Tiếp theo đối chiếu J12 và K08 để thiết kế cách tiếp nhận thông tin thay đồng hồ.
 
 23/12/2026 · Chủ dự án đồng ý ưu tiên luồng báo hỏng theo docs/work_orders/B6_USABLE_LOCAL.md, quản lý được đổi người làm kèm lý do, lịch bảo dưỡng chuyển theo xe và nơi mới xác nhận giờ. Tạm gác thiết kế J12/K08. Mở lại B5-C2.
+
+23/12/2026 · Chủ dự án cho người báo xem tiếp phiếu và ảnh của chính mình khi xe không còn giao cho họ, chỉ xem. Theo docs/decisions/B6_REPORTER_VIEW.md, áp dụng ở chặng 2.
+
+23/12/2026 · Chủ dự án giao đội phát triển tự hoàn tất dự án thành bản MVP, tự chuyển từ chặng 1 sang 2 và 3 khi từng chặng rà đạt, không chờ xác nhận. Điện thoại thật, mạng riêng, dữ liệu thật, triển khai và phát hành vẫn cần quyền riêng.
+
+24/12/2026 · Chặng 1 S01–S07 đạt sau rà độc lập. Xem docs/reviews/B6/usable/STAGE1_RESULT.md. Tiếp theo chặng 2 S08–S13 theo docs/work_orders/B6_USABLE_LOCAL.md.

@@ -1,24 +1,27 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './cycle.css';
+import {loginWait} from '../loginWait';
 
 type User={member:string;site:string;role:string};
 type Event={revision:number;action:string;actor:string;atMs:number;reason:string;data:unknown};
-type Cycle={id:string;equipment:string;system:string;kind:string;job:string;months:number|null;hours:number|null;completed:string;currentMeter:number|null;revision:number;repairId:string|null;due:{date:string|null;meter:number|null;byDate:boolean;byHours:boolean;confirmHours:boolean;status:string};history:Event[]};
+type Cycle={id:string;equipment:string;system:string;kind:string;job:string;months:number|null;hours:number|null;completed:string;currentMeter:number|null;revision:number;repairId:string|null;due:{date:string|null;meter:number|null;byDate:boolean;byHours:boolean;confirmHours:boolean;status:string}|null;history:Event[];active?:boolean;lifecycle?:string;code?:string};
 type Data={today:string;assets:{id:string;code:string}[];repairs:{id:string;equipment:string;description:string}[];items:Cycle[]};
 type Request={body:object;key:string;message:string};
 const empty:Data={today:'',assets:[],repairs:[],items:[]};
-const labels:Record<string,string>={CREATE:'Tạo lịch',READ:'Ghi chỉ số',CONFIRM:'Xác nhận giờ',ADJUST:'Điều chỉnh chu kỳ',LINK:'Gắn phiếu',COMPLETE:'Hoàn thành'};
+const labels:Record<string,string>={CREATE:'Tạo lịch',READ:'Ghi chỉ số',CONFIRM:'Xác nhận giờ',ADJUST:'Điều chỉnh chu kỳ',LINK:'Gắn phiếu',COMPLETE:'Hoàn thành',TRANSFER_IN:'Nhận theo xe chuyển đến'};
+const departed=(x:{lifecycle?:string})=>x.lifecycle==='RETIRED'?'Xe đã thanh lý':'Xe đã chuyển đi';
 const errors:Record<string,string>={SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền quản lý lịch.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Không thể thực hiện với trạng thái hiện tại.',NOT_FOUND:'Không tìm thấy dữ liệu trong phạm vi được phép.',KEY_REUSED:'Nội dung không khớp. Cần đối soát.',RETRY_EXPIRED:'Đã hết hạn gửi lại. Cần đối soát.',DUPLICATE:'Đã có lịch cho thiết bị, phân hệ và loại việc này.',OPEN_REPAIR:'Phiếu đang mở. Không thể điều chỉnh chu kỳ hoặc gắn thêm phiếu.'};
 class ApiError extends Error{}
 const numberOrNull=(v:string)=>v.trim()===''?null:Number(v);
 const time=(ms:number)=>new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
 function eventValues(data:unknown):string {
- const root=data as {values?:Record<string,unknown>;after?:Record<string,unknown>;repairId?:string}|null;
+ const root=data as {values?:Record<string,unknown>;after?:Record<string,unknown>;repairId?:string;source?:{site:string}}|null;
  // Completion clears the live link. The event retains the completed ticket.
  const values:Record<string,unknown>=root?.values||(root?.repairId?{...root.after,repairId:root.repairId}:root?.after)||{};
  const names:Record<string,string>={months:'Tháng',hours:'Giờ',completed:'Ngày hoàn tất',completedMeter:'Chỉ số hoàn tất',currentMeter:'Chỉ số hiện tại',elapsed:'Giờ đã chạy',changed:'Thay đồng hồ',repairId:'Phiếu'};
- return Object.entries(names).filter(([k])=>Object.hasOwn(values,k)).map(([k,label])=>label+': '+(values[k]===null?'không có':values[k]===true?'có':values[k]===false?'không':String(values[k]))).join(' · ');
+ const origin=root?.source?['Từ đơn vị '+root.source.site]:[];
+ return origin.concat(Object.entries(names).filter(([k])=>Object.hasOwn(values,k)).map(([k,label])=>label+': '+(values[k]===null?'không có':values[k]===true?'có':values[k]===false?'không':String(values[k])))).join(' · ');
 }
 function App(){
  const token=useRef(''),pending=useRef<Request|null>(null);
@@ -35,6 +38,7 @@ function App(){
   const headers=new Headers();if(token.current)headers.set('Authorization','Bearer '+token.current);if(body)headers.set('Content-Type','application/json');if(key)headers.set('Idempotency-Key',key);
   const response=await fetch(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
   if(response.status===401){clear();throw new Error(errors.SESSION);}const value=await response.json();
+  if(response.status===429)throw new ApiError(loginWait(response,value.code));
   if(!response.ok)throw new ApiError(errors[value.code]||`Không thể thực hiện (${value.code||response.status}). Hãy kiểm tra lại.`);return value as T;
  }
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);try{await fn();}catch(e){setStatus(e instanceof Error?e.message:'Không nhận được kết quả.');}finally{setBusy(false);}}
@@ -48,7 +52,22 @@ function App(){
  });}
  function create(){send({action:'CREATE',equipment,system:system.trim(),kind,job:job.trim(),months:numberOrNull(months),hours:numberOrNull(hours),completed,completedMeter:numberOrNull(completedMeter),currentMeter:numberOrNull(currentMeter),reason:reason.trim()},'Đã tạo lịch.');}
  function action(name:string,extra:object,message:string){if(item)send({action:name,id:item.id,revision:item.revision,...extra,reason:opReason.trim()},message);}
+ const current=view.items.filter(x=>x.active!==false), left=view.items.filter(x=>x.active===false);
  const lockedControls=busy||locked;
+ const row=(x:Cycle)=><button key={x.id} data-cycle={x.id} disabled={lockedControls} className={'ticket '+(selected===x.id?'selected':'')} onClick={()=>
+    {setSelected(x.id);setOpReason('');setReading('');setElapsed('');setChanged(false);setAdjustMonths(x.months===null?'':String(x.months));setAdjustHours(x.hours===null?'':String(x.hours));setRepair('');}}>
+    <span>
+    <strong>
+    {view.assets.find(a=>a.id===x.equipment)?.code||x.code||x.equipment} · {x.system}
+    </strong>
+    <small>
+    {x.job} · {x.kind==='SERVICE'?'Bảo dưỡng':'Đại tu'}{x.due?.status==='DUE'&&x.due.confirmHours?' · Chờ xác nhận giờ':''}
+    </small>
+    </span>
+    <em>
+    {!x.due?departed(x):x.due.status==='DUE'?'Đến hạn':x.due.confirmHours?'Chờ xác nhận giờ':'Chưa đến hạn'}
+    </em>
+    </button>;
  const actionLocked=lockedControls||inactive;
  const numeric=(v:string)=>v===''||Number.isFinite(Number(v));
  const field=(id:string,label:string,value:string,set:(s:string)=>void,type='text')=><label>{label}<input id={id} type={type} disabled={lockedControls} value={value} onChange={e=>set(e.target.value)} {...(type==='number'?{min:0,step:'any'}:{})}/></label>;
@@ -125,26 +144,17 @@ function App(){
     <section className="card list">
     <div className="eyebrow">THEO DÕI TẠI ĐỊA ĐIỂM</div>
     <h2>Danh sách lịch <span className="count">
-    {view.items.length}
+    {current.length}
     </span>
     </h2>
     <p>Chọn lịch để xem hạn và điều chỉnh.</p>
-    {!view.items.length&&<div className="empty">Chưa có lịch bảo dưỡng.</div>}
-    {view.items.map(x=>
-    <button key={x.id} data-cycle={x.id} disabled={lockedControls} className={'ticket '+(selected===x.id?'selected':'')} onClick={()=>
-    {setSelected(x.id);setOpReason('');setReading('');setElapsed('');setChanged(false);setAdjustMonths(x.months===null?'':String(x.months));setAdjustHours(x.hours===null?'':String(x.hours));setRepair('');}}>
-    <span>
-    <strong>
-    {view.assets.find(a=>a.id===x.equipment)?.code||x.equipment} · {x.system}
-    </strong>
-    <small>
-    {x.job} · {x.kind==='SERVICE'?'Bảo dưỡng':'Đại tu'}
-    </small>
-    </span>
-    <em>
-    {x.due.status==='DUE'?'Đến hạn':x.due.confirmHours?'Chờ xác nhận giờ':'Chưa đến hạn'}
-    </em>
-    </button>)}
+    {!current.length&&<div className="empty">Chưa có lịch bảo dưỡng.</div>}
+    {current.map(row)}
+    {left.length>0&&<div className="departed">
+    <h3>Lịch sử xe không còn ở đơn vị</h3>
+    <p>Chỉ để xem lại, không tính đến hạn.</p>
+    {left.map(row)}
+    </div>}
     </section>
  {item&&<section className="card detail">
     <div className="eyebrow">CHI TIẾT LỊCH</div>
@@ -176,7 +186,10 @@ function App(){
     </strong>
     </div>
     </div>
-    <div id="due" className="due">
+    {!item.due?<div id="due" className="due">
+    <strong>{departed(item)}</strong>
+    <p>Lịch được giữ để xem lại, không tính đến hạn.</p>
+    </div>:<div id="due" className="due">
     <strong>
     {item.due.status==='DUE'?'Đến hạn':item.due.confirmHours?'Chờ xác nhận giờ':'Chưa đến hạn'}
     </strong>
@@ -187,7 +200,7 @@ function App(){
     {item.due.byHours?' · Đã đến hạn theo giờ':''}
     </p>
     {item.due.confirmHours&&<p className="warning">Cần xác nhận giờ đã chạy và chỉ số hiện tại.</p>}
-    </div>
+    </div>}
  <div className="operation">
     <h3>Cập nhật lịch</h3>
     {inactive&&<p className="warning">Thiết bị không còn hoạt động tại địa điểm này; chỉ xem lịch sử.</p>}

@@ -1,4 +1,5 @@
 import { trimCell } from './catalog-import';
+import { carryCycles } from './cycle';
 import type { PoolClient } from 'pg';
 import { id, identifier, note, Rejected, requireInput } from './http';
 import type { Result, User } from './http';
@@ -124,7 +125,7 @@ async function arrive(db:PoolClient,a:Asset,target:string,code:string,time:numbe
   return dest;
 }
 
-export async function decide(db:PoolClient,user:User,body:Body) {
+export async function decide(db:PoolClient,user:User,body:Body,carryInstalled:boolean) {
   const {id:request,action,reason,code}=body;
   requireInput(identifier(request) && note(reason) &&
     (action==='ACCEPT'||action==='REJECT'||action==='CANCEL'));
@@ -161,6 +162,8 @@ export async function decide(db:PoolClient,user:User,body:Body) {
         if((err as {code?:string}).code==='23505')throw new Rejected(409,'CODE_CONFLICT');
         throw err;
       }
+      // Same transaction: if the schedules cannot be written the vehicle does not move.
+      if(carryInstalled)await carryCycles(db,user,{site:a.site,equipment:a.equipment},equipment,time,reason);
     }
     await db.query(`UPDATE catalog_import_state s SET version=version+1,
       counts[4]=(SELECT count(*) FROM catalog_equipment WHERE site=s.site)

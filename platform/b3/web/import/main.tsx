@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '../style.css';
 import '../identity.css';
 import './import.css';
+import {loginWait} from '../loginWait';
 
 type Session = {site:string; member:string; role:string};
 type Tables = string[][][];
@@ -23,7 +24,7 @@ function App(){
    if(response.ok)throw new TypeError('Không đọc được đầy đủ phản hồi.');
    return {};
   });
-  if(!response.ok){if(response.status===401&&token.current&&epoch===generation.current)reset(); const messages=Array.isArray(data.errors)?data.errors.map(String):[]; setErrors(messages); throw new Error(messages.length?'Dữ liệu chưa hợp lệ. Xem chi tiết bên dưới.':response.status===403?'Tài khoản không có quyền thực hiện thao tác này.':response.status===409?'Dữ liệu đã thay đổi hoặc bản xem trước không còn hiệu lực.':data.message||'Không thể hoàn tất yêu cầu.');} return data as T;
+  if(!response.ok){if(response.status===401&&token.current&&epoch===generation.current)reset(); const messages=Array.isArray(data.errors)?data.errors.map(String):[]; setErrors(messages); throw new Error(response.status===429?loginWait(response,data.code):messages.length?'Dữ liệu chưa hợp lệ. Xem chi tiết bên dưới.':response.status===403?'Tài khoản không có quyền thực hiện thao tác này.':response.status===409?'Dữ liệu đã thay đổi hoặc bản xem trước không còn hiệu lực.':data.message||'Không thể hoàn tất yêu cầu.');} return data as T;
  }
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);setErrors([]);try{await fn();}catch(e){setStatus(e instanceof Error?e.message:'Không thể hoàn tất yêu cầu.');}finally{setBusy(false);}}
  function login(e:React.FormEvent){

@@ -240,6 +240,10 @@ Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfi
 3. Giữ mã nội bộ **X**, chọn **Tạo ảnh QR**. Liên kết **Tải ảnh PNG** chứa ảnh vừa tạo. Dùng ô **Ảnh QR PNG** để đọc ảnh mẫu. Kết quả đúng là **XN-01**. Ảnh được đọc trong trình duyệt, máy chủ kiểm tra quyền tra cứu.
 4. Đăng xuất, đăng nhập đơn vị **B** bằng **B-M** rồi chọn lại ảnh vừa tạo. Dù B cũng có xe mang mã **XN-01**, ảnh của A không mở hồ sơ xe của B. Nhấn Ctrl+C để dừng.
 
+### Đổi người làm, mở khóa tài khoản và lịch theo xe
+
+Chạy `python -B tests/b5/usable_lab.py` khi đã chuẩn bị môi trường B3. Bộ thử tự tạo dữ liệu mẫu rồi kiểm tra đổi người làm có lý do, mở khóa và đặt lại mật khẩu, tạm chặn khi nhập sai nhiều lần, lịch bảo dưỡng đi theo xe khi chuyển đơn vị. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE1_RESULT.md).
+
 ## Cấu trúc thư mục chính
 
 ```text

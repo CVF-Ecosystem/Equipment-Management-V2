@@ -8,7 +8,7 @@ export type User = { site: string; member: string; role: Role; sessionKey: strin
 export type Result = { status: number; body: object };
 
 export class Rejected extends Error {
-  constructor(readonly status: number, readonly code: string) {
+  constructor(readonly status: number, readonly code: string, readonly retryAfter?: number) {
     super(code);
   }
 }
@@ -36,6 +36,10 @@ export function id() {
 export async function transact<T>(work: (db: PoolClient) => Promise<T>): Promise<T> {
   const db = await pool.connect();
   let discard = false;
+  // The pool drops its own listener while a client is checked out. Without one, a connection
+  // ended by the database between two statements would stop the process.
+  const broken = () => { discard = true; };
+  db.on('error', broken);
   try {
     await db.query('BEGIN');
     const result = await work(db);
@@ -49,6 +53,7 @@ export async function transact<T>(work: (db: PoolClient) => Promise<T>): Promise
     }
     throw error;
   } finally {
+    db.off('error', broken);
     db.release(discard);
   }
 }

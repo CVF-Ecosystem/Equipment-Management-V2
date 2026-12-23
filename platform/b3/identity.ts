@@ -1,18 +1,19 @@
-import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
-import { promisify } from 'node:util';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { hash, id, identifier, Rejected, requireInput, transact } from './http';
 import type { Role, User } from './http';
+import { admitPasswordWork, loginName, loginThrottle, newSecret, oneAtATime, passwordHash } from './passwords';
+import type { Secret } from './passwords';
 import { now } from './runtime';
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
-const derive = promisify(scrypt);
 const dummySalt = randomBytes(16);
 const dummyHash = randomBytes(64);
 
 type Credentials = { password_salt: Buffer; password_hash: Buffer };
 type Membership = { site: string; member: string };
-type IdentityAction = 'ACCOUNT_CREATE' | 'ACCOUNT_RENAME' | 'ACCOUNT_LOCK' | 'GRANT_CREATE' | 'GRANT_REVOKE';
+type IdentityAction = 'ACCOUNT_CREATE' | 'ACCOUNT_RENAME' | 'ACCOUNT_LOCK' | 'ACCOUNT_UNLOCK' | 'ACCOUNT_PASSWORD'
+  | 'GRANT_CREATE' | 'GRANT_REVOKE';
 
 export function validPassword(value: unknown): value is string {
   if (typeof value !== 'string' || !value || value.includes('\0')) return false;
@@ -20,15 +21,14 @@ export function validPassword(value: unknown): value is string {
   return bytes.length <= 1024 && bytes.toString('utf8') === value;
 }
 
-async function passwordHash(password: string, salt: Buffer) {
-  return await derive(password, salt, 64) as Buffer;
+// Applies to passwords being set. Existing shorter ones still sign in.
+export function validNewPassword(value: unknown): value is string {
+  return validPassword(value) && [...value].length >= 8;
 }
 
-async function storeAccount(db: PoolClient, site: string, member: string, username: string, password: string) {
-  const salt = randomBytes(16);
-  const digest = await passwordHash(password, salt);
+async function storeAccount(db: PoolClient, site: string, member: string, username: string, secret: Secret) {
   const result = await db.query(`INSERT INTO account(site, member, username, password_salt, password_hash)
-    VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`, [site, member, username, salt, digest]);
+    VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`, [site, member, username, secret.salt, secret.digest]);
   requireInput(result.rowCount === 1, 409, 'CONFLICT');
 }
 
@@ -54,26 +54,54 @@ export async function initializeAccounts() {
       const password = mapping[member];
       if (!Object.hasOwn(mapping, member) || !validPassword(password) || used.has(password)) throw invalid;
       used.add(password);
-      await storeAccount(db, site, member, member, password);
+      await storeAccount(db, site, member, member, await newSecret(password));
     }
     await db.query('UPDATE b5_schema SET seeded = true WHERE version = 1');
   });
 }
 
-export async function login(db: PoolClient, site: string, username: string, password: string) {
-  const { rows: [account] } = await db.query<Credentials & { member: string; auth_version: number }>(
-    `SELECT a.member, a.password_salt, a.password_hash, e.auth_version
+// The password is checked outside any transaction. Nothing is trusted from that read until the
+// session-creating transaction has seen the same salt and hash on a still active account.
+async function openSession(db: PoolClient, site: string, username: string, secret: Secret) {
+  const { rows: [account] } = await db.query<{ member: string; auth_version: number }>(`
+    SELECT a.member, e.auth_version
     FROM member m JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
     JOIN account a ON (a.site, a.member) = (m.site, m.id)
-    WHERE a.site = $1 AND a.username = $2 AND m.active AND e.active
-    FOR SHARE OF m, e, a`, [site, username]);
-  const digest = await passwordHash(password, account?.password_salt ?? dummySalt);
-  requireInput(timingSafeEqual(digest, account?.password_hash ?? dummyHash) && account, 401, 'SESSION');
+    WHERE a.site = $1 AND a.username = $2 AND a.password_salt = $3 AND a.password_hash = $4 AND m.active AND e.active
+    FOR SHARE OF m, e, a`, [site, username, secret.salt, secret.digest]);
+  requireInput(account, 401, 'SESSION');
   const token = randomBytes(32).toString('hex');
   const expiresAt = now() + SESSION_MS;
   await db.query(`INSERT INTO identity_session(token_hash, site, member, expires_ms, employee_version)
     VALUES ($1, $2, $3, $4, $5)`, [hash(token), site, account.member, expiresAt, account.auth_version]);
   return { token, expiresAt };
+}
+
+async function attemptLogin(name: string, site: string, username: string, password: string) {
+  const account = await transact(async (db) => (await db.query<Credentials>(`
+    SELECT a.password_salt, a.password_hash
+    FROM member m JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
+    JOIN account a ON (a.site, a.member) = (m.site, m.id)
+    WHERE a.site = $1 AND a.username = $2 AND m.active AND e.active`, [site, username])).rows[0]);
+  // Unknown, locked and foreign names cost one computation and count like any other.
+  const salt = account?.password_salt ?? dummySalt;
+  const digest = await passwordHash(password, salt);
+  if (!(timingSafeEqual(digest, account?.password_hash ?? dummyHash) && account)) {
+    loginThrottle.fail(name, now());
+    throw new Rejected(401, 'SESSION');
+  }
+  const session = await transact((db) => openSession(db, site, username, { salt, digest }));
+  loginThrottle.clear(name);
+  return session;
+}
+
+export async function login(site: string, username: string, password: string) {
+  // A name blocked meanwhile is refused before it takes a place in the shared queue.
+  const name = loginName(site, username);
+  return oneAtATime(name, async () => {
+    loginThrottle.check(name, now());
+    return admitPasswordWork(() => attemptLogin(name, site, username, password));
+  });
 }
 
 export async function identityUser(db: PoolClient, authorization: string | undefined, exclusive: boolean): Promise<User> {
@@ -103,7 +131,7 @@ export async function ensureSessionCurrent(db: PoolClient, user: User) {
   requireInput(current.rowCount === 1, 401, 'SESSION');
 }
 
-async function revokeSessions(db: PoolClient, site: string, member: string, timestamp: number, tokenHash: string | null = null) {
+export async function revokeSessions(db: PoolClient, site: string, member: string, timestamp: number, tokenHash: string | null = null) {
   return db.query<{ token_hash: string }>(`UPDATE identity_session SET revoked_ms = $3
     WHERE site = $1 AND member = $2 AND revoked_ms IS NULL AND ($4::text IS NULL OR token_hash = $4)
     RETURNING token_hash`, [site, member, timestamp, tokenHash]);
@@ -113,7 +141,7 @@ export async function logout(db: PoolClient, user: User, all: boolean) {
   return (await revokeSessions(db, user.site, user.member, now(), all ? null : user.sessionKey)).rows;
 }
 
-async function recordChange(db: PoolClient, user: User, requestId: string, action: IdentityAction, target: string, timestamp: number) {
+export async function recordChange(db: PoolClient, user: User, requestId: string, action: IdentityAction, target: string, timestamp: number) {
   await db.query(`INSERT INTO identity_event(site, actor, target, action, occurred_ms, request_id)
     VALUES ($1, $2, $3, $4, $5, $6)`, [user.site, user.member, target, action, timestamp, requestId]);
 }
@@ -127,7 +155,7 @@ export async function listAccounts(db: PoolClient, user: User) {
   return rows;
 }
 
-export async function createAccount(db: PoolClient, user: User, requestId: string, employee: string, username: string, password: string) {
+export async function createAccount(db: PoolClient, user: User, requestId: string, employee: string, username: string, secret: Secret) {
   const { rows: [target] } = await db.query<{ role: Role; member_id: string }>(`SELECT role, member_id FROM employee
     WHERE site = $1 AND id = $2 AND active FOR UPDATE`, [user.site, employee]);
   requireInput(target, 404, 'NOT_FOUND');
@@ -135,7 +163,7 @@ export async function createAccount(db: PoolClient, user: User, requestId: strin
   const inserted = await db.query(`INSERT INTO member(site, id, role, employee) VALUES ($1, $2, $3, $4)
     ON CONFLICT DO NOTHING`, [user.site, target.member_id, target.role, employee]);
   requireInput(inserted.rowCount === 1, 409, 'CONFLICT');
-  await storeAccount(db, user.site, target.member_id, username, password);
+  await storeAccount(db, user.site, target.member_id, username, secret);
   await ensureSessionCurrent(db, user);
   await recordChange(db, user, requestId, 'ACCOUNT_CREATE', target.member_id, now());
   return target.member_id;

@@ -121,6 +121,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kết quả đối soát khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/RESULT.md`
 - B6 · Rà độc lập khi xe đổi người phụ trách: `docs/reviews/B6/reconnect/REVIEW.md`
 - B6 · Đối soát nháp khi xe đổi người phụ trách: `docs/specs/B6_RECONNECT.md`
+- B6 · Người báo xem tiếp phiếu của mình: `docs/decisions/B6_REPORTER_VIEW.md`
 - B6 · Thử D17–D20 tại máy: `docs/work_orders/B6_RESOLUTION_LOCAL.md`
 - B6 · Rà độc lập phạm vi D17–D20: `docs/reviews/B6/resolution/PREPARATION.md`
 - B6 · Kết quả lưu bản đối soát riêng: `docs/reviews/B6/resolution/RESULT.md`
@@ -134,6 +135,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Phạm vi sửa S01–S16 tại máy: `docs/work_orders/B6_USABLE_LOCAL.md`
 - B6 · Rà phạm vi S01–S16: `docs/reviews/B6/usable/PREPARATION.md`
 - B6 · Quy tắc sửa các điểm chặn S01–S16: `docs/specs/B6_USABLE.md`
+- B6 · Kết quả chặng 1 S01–S07: `docs/reviews/B6/usable/STAGE1_RESULT.md`
+- B6 · Rà độc lập chặng 1: `docs/reviews/B6/usable/STAGE1_REVIEW.md`
 - B7 · Rà bảng quyền và ví dụ giao tiếp: `docs/reviews/B7/API_REVIEW.md`
 - B7 · Giao tiếp và quyền Checklist: `docs/specs/B7_CHECKLIST_API.md`
 - B7 · Mẫu yêu cầu và phản hồi: `docs/specs/B7_CHECKLIST_API.json`

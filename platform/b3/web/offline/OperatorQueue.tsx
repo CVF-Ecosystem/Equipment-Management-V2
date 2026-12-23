@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {commit, read, unlock, type Draft, type Vault} from './store';
+import {loginWait} from '../loginWait';
 
 
 type User = {member:string;site:string;role:string};
@@ -80,6 +81,7 @@ export function OperatorQueue({initial,onExit}:Props){
       body:body instanceof FormData?body:body?JSON.stringify(body):undefined});
     if(res.status===401){clear();onExit?.(messages.SESSION);throw new Refusal(messages.SESSION);}
     const result=await res.json();
+    if(res.status===429)throw new Refusal(loginWait(res,result.code));
     if(res.status>=500)throw new TypeError();
     if(!res.ok&&url==='/v1/repairs'&&result.code==='NOT_FOUND')throw new VehicleUnavailable(messages.NOT_FOUND);
     if(!res.ok)throw new Refusal(messages[result.code]||'Không thể thực hiện yêu cầu.');

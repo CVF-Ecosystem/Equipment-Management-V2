@@ -1,6 +1,7 @@
 import React, {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './plan.css';
+import {loginWait} from '../loginWait';
 
 type User={site:string;member:string;role:string};
 type History={id:string;action:string;actor:string;atMs:number;reason:string;kind:string;previousMs:number|null;dueMs:number|null;revision:number;sequence:number|null};
@@ -31,6 +32,7 @@ function App(){
   const response=await fetch(url,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
   if(response.status===401){clear();throw new Error(messages.SESSION);}
   const result=await response.json();
+  if(response.status===429)throw new ApiError(loginWait(response,result.code));
   if(!response.ok)throw new ApiError(messages[result.code]||`Không thể thực hiện (${result.code||response.status}). Hãy kiểm tra lại.`);
   return result as T;
  }

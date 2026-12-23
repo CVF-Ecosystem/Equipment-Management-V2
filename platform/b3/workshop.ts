@@ -1,7 +1,7 @@
 import type { PoolClient } from 'pg';
 import type { User } from './http';
 
-export async function workshopOverview(db: PoolClient, user: User, journalInstalled: boolean) {
+export async function workshopOverview(db: PoolClient, user: User, journalInstalled: boolean, reassignInstalled: boolean) {
   const item = `to_jsonb(i) - 'opened_ms' - 'closed_ms'`;
   const journalItem = `${item} || jsonb_build_object('openedMs', i.opened_ms, 'notes', COALESCE((
     SELECT jsonb_agg(jsonb_build_object('id', n.id, 'actor', n.actor, 'atMs', n.at_ms, 'text', n.text)
@@ -9,13 +9,21 @@ export async function workshopOverview(db: PoolClient, user: User, journalInstal
     FROM repair_note n WHERE n.site = $1 AND n.repair_id = i.id
   ), '[]'::jsonb))`;
   const base = journalInstalled ? journalItem : item;
+  // Who handed the ticket to whom, and why. Only reassignment events carry these.
+  const manager = user.role === 'MANAGER';
+  const handover = reassignInstalled ? `|| CASE WHEN ev.action = 'REASSIGN' THEN jsonb_build_object(
+          'reason', ev.reason, 'previous', ev.previous_assignee, 'assignee', ev.assignee,
+          'previousName', (SELECT to_jsonb(p)->>'display_name' FROM employee p
+            WHERE p.site = ev.site AND p.member_id = ev.previous_assignee),
+          'assigneeName', (SELECT to_jsonb(n)->>'display_name' FROM employee n
+            WHERE n.site = ev.site AND n.member_id = ev.assignee)) ELSE '{}'::jsonb END` : '';
   // Use the immutable actor id and, when available, today's catalog label.
-  const history = user.role === 'MANAGER' ? ` || jsonb_build_object(
+  const history = manager ? ` || jsonb_build_object(
     'openedMs', i.opened_ms, 'closedMs', i.closed_ms,
     'events', COALESCE((
       SELECT jsonb_agg(jsonb_build_object('action', ev.action, 'actor', ev.actor,
         'name', to_jsonb(emp)->>'display_name', 'atMs', ev.occurred_ms,
-        'version', ev.version) ORDER BY ev.version)
+        'version', ev.version) ${handover} ORDER BY ev.version)
       FROM event ev
       LEFT JOIN employee emp ON emp.site = ev.site AND emp.member_id = ev.actor
       WHERE ev.site = $1 AND ev.repair_id = i.id
@@ -57,6 +65,6 @@ export async function workshopOverview(db: PoolClient, user: User, journalInstal
       JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
       JOIN account a ON (a.site, a.member) = (m.site, m.id)
       WHERE $2 AND m.site = $1 AND m.role = 'TECH' AND m.active AND e.active
-    ), ARRAY[]::text[]) AS technicians`, [user.site, user.role === 'MANAGER', user.member]);
-  return overview;
+    ), ARRAY[]::text[]) AS technicians`, [user.site, manager, user.member]);
+  return manager && reassignInstalled ? { ...overview, reassign: true } : overview;
 }

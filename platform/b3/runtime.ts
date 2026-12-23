@@ -3,6 +3,7 @@ import {access, readFile, realpath} from 'node:fs/promises'
 import {readFileSync, constants, realpathSync} from 'node:fs'
 import {join, resolve, dirname, basename, isAbsolute} from 'node:path'
 import {createHash} from 'node:crypto'
+import {describeError} from './diagnostics'
 
 function required(name: string) {
   const value = process.env[name]
@@ -32,12 +33,15 @@ if (!isAbsolute(files) || !/^[a-f0-9]{12}$/.test(basename(run))
 
 export const pool = new Pool({
   host:'127.0.0.1', port:dbPort, user:'b3', database:'b3_'+env, password,
-  connectionTimeoutMillis:1500, query_timeout:5000, max:8, ssl:false
+  connectionTimeoutMillis:1500, query_timeout:5000, max:8, ssl:false,
+  // The database gives up before the client does, so no abandoned statement or lock stays behind.
+  statement_timeout:4000, lock_timeout:3000, idle_in_transaction_session_timeout:5000
 })
 export function log(data: object) {
-  console.log(JSON.stringify({env,...data}))
+  // Machine time, not the fixture clock.
+  console.log(JSON.stringify({time:new Date().toISOString(),env,...data}))
 }
-pool.on('error',()=>log({event:'database_unavailable'}))
+pool.on('error',error=>log({event:'database_unavailable',...describeError(error)}))
 export function now():number {
   if(env==='test' && process.env.B3_CLOCK==='fixture'){
     const ms=Number(readFileSync(join(dirname(files),'clock'),'utf8'))

@@ -4,6 +4,7 @@ import qrcode from 'qrcode-generator';
 import jsQR from 'jsqr';
 import '../style.css';
 import '../identity.css';
+import {loginWait} from '../loginWait';
 import './qr.css';
 
 type Session = { site: string; member: string; role: string };
@@ -38,6 +39,7 @@ function App() {
     const data = await response.json().catch(()=>({}));
     if (!response.ok) {
       if (response.status===401 && token.current && epoch===generation.current) reset();
+      if (response.status===429) throw new Error(loginWait(response,data.code));
       throw new Error(response.status===404 ? 'Không tìm thấy thiết bị trong phạm vi được phép.' : data.message || 'Không thể hoàn tất yêu cầu.');
     }
     return data as T;
