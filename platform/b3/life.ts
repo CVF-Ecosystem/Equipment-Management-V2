@@ -3,7 +3,8 @@ import { carryCycles } from './cycle';
 import type { PoolClient } from 'pg';
 import { id, identifier, note, Rejected, requireInput } from './http';
 import type { Result, User } from './http';
-import { ensureSessionCurrent } from './identity';
+import { assignableOperators, ensureSessionCurrent } from './identity';
+import { memberNames } from './names';
 import { now } from './runtime';
 
 type Body = Record<string, unknown>;
@@ -36,7 +37,10 @@ export async function overview(db: PoolClient, user: User) {
     SELECT l.actor,l.action,l.reason,l.occurred_ms AS "at",l.version,c.equipment
     FROM life_event l JOIN catalog_equipment c ON c.asset=l.asset AND c.site=$1
     WHERE l.site=$1 ORDER BY seq DESC LIMIT 50`,[user.site]);
-  return success({assets:assets.rows,requests:requests.rows,events:events.rows});
+  const operators = await assignableOperators(db, user.site);
+  const names = await memberNames(db, user.site, [...operators,
+    ...assets.rows.map(asset => asset.member), ...events.rows.map(event => event.actor)]);
+  return success({assets:assets.rows,requests:requests.rows,events:events.rows,operators,...names});
 }
 
 async function lockAsset(db: PoolClient, site: string, equipment: string): Promise<Asset> {

@@ -15,8 +15,8 @@ form{max-width:440px}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
 .bar,.request{align-items:end}
 label{display:block;font-weight:600;font-size:14px;flex:1 1 230px;min-width:0}
-input,button{font:inherit;font-size:16px;border:1px solid #acbfba;padding:10px 12px;background:white;color:inherit;border-radius:8px;max-width:100%}
-input{display:block;width:100%;margin:5px 0 14px}
+input,select,button{font:inherit;font-size:16px;border:1px solid #acbfba;padding:10px 12px;background:white;color:inherit;border-radius:8px;max-width:100%}
+input,select{display:block;width:100%;margin:5px 0 14px}
 button{font-weight:600;cursor:pointer;color:#155c52;margin:0 6px 6px 0}
 button:hover:enabled,.selected{background:#def0e9;border-color:#15836e;color:#10483c}
 button:disabled{opacity:.55;cursor:default}

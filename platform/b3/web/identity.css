@@ -13,3 +13,4 @@ input{width:100%;border:1px solid #dce7df;border-radius:8px;background:#fbfcfa;c
 @media(max-width:700px){.content:has(.login-card){display:block;padding:26px 16px}.content:has(.login-card) .heading{margin:0 0 20px}.content:has(.login-card) .heading h1{font-size:29px}.content:has(.login-card) .heading p{font-size:14px}.content:has(.login-card) .login-card{padding:22px}.content:has(.login-card) footer{margin-top:30px}}
 .recovery{margin-top:18px}.recovery label,.recovery input{font-size:14px}.recovery .button{font-size:14px;min-height:44px;margin-top:10px}
 .approve .section-kicker,.approve p,.approve label,.approve input,.approve select,.approve .button{font-size:14px}.approve input,.approve select,.approve .button{display:block;width:100%;min-height:44px}.approve label{display:block;margin-top:16px}
+.none{margin:10px 0 0;color:#7a5f22}

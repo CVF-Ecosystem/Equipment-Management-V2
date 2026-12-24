@@ -12,6 +12,8 @@ import {ImportPage} from '../import/ImportPage';
 import {LifePage} from '../life/LifePage';
 import {QrPage} from '../qr/QrPage';
 import {IdentityPage} from '../IdentityPage';
+import {OverviewPage} from '../overview/OverviewPage';
+import {GrantPage} from '../grant/GrantPage';
 import './app.css';
 // Page styles use the same plain class names, so only those of the page on screen are applied.
 import flowCss from '../flow/flow.css?inline';
@@ -25,6 +27,8 @@ import identityCss from '../identity.css?inline';
 import importCss from '../import/import.css?inline';
 import lifeCss from '../life/life.css?inline';
 import qrCss from '../qr/qr.css?inline';
+import overviewCss from '../overview/overview.css?inline';
+import grantCss from '../grant/grant.css?inline';
 
 type User = Embedded['user'];
 type Session = {app: Embedded; expiresAt: number; queue?: QueueStart};
@@ -39,9 +43,10 @@ const menus: Record<string, {name: string; entries: Entry[]}> = {
     ['work', 'Việc của tôi', [flowCss, queueCss]], ['journal', 'Nhật ký', [flowCss, queueCss]],
   ]},
   MANAGER: {name: 'Quản lý', entries: [
-    ['flow', 'Điều phối', [flowCss, queueCss]], ['plan', 'Kế hoạch', [planCss]],
+    ['overview', 'Tổng quan', [planCss, overviewCss]], ['flow', 'Điều phối', [flowCss, queueCss]], ['plan', 'Kế hoạch', [planCss]],
     ['cycle', 'Lịch bảo dưỡng', [cycleCss]], ['batch', 'Nhập theo nhóm', [batchCss]],
     ['import', 'Danh mục', [baseCss, identityCss, importCss]], ['life', 'Xe', [lifeCss]],
+    ['grant', 'Giao xe tạm', [planCss, grantCss]],
     ['qr', 'Mã QR', [baseCss, identityCss, qrCss]],
   ]},
   ACCOUNT_ADMIN: {name: 'Quản trị tài khoản', entries: [
@@ -98,6 +103,10 @@ function App() {
   const live = useRef<Session | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [page, setPage] = useState('');
+  // The item a figure of the overview led to. Choosing from the menu forgets it.
+  const [target, setTarget] = useState<{page: string; id: string} | null>(null);
+  // Counts presses of the menu, so that a page can read its data again when it is asked for again.
+  const [visit, setVisit] = useState(0);
   const [held, setHeld] = useState(false);
   const [notice, setNotice] = useState('Đăng nhập bằng tài khoản được cấp.');
 
@@ -135,7 +144,7 @@ function App() {
         hold: pending => { if (live.current === next) setHeld(pending); },
       }};
       live.current = next;
-      setPage(menus[user.role].entries[0][0]); setHeld(false); setSession(next);
+      setPage(menus[user.role].entries[0][0]); setTarget(null); setHeld(false); setSession(next);
     } catch (error) {
       await post('/v2/logout', token, {}).catch(() => {});
       throw error;
@@ -201,23 +210,29 @@ function App() {
       </div>
       <div className="app-menu">
         {role.entries.map(([id, label]) => <button key={id} data-menu={id} aria-current={id === page ? 'page' : undefined}
-          disabled={held && id !== page} onClick={() => setPage(id)}>{label}</button>)}
+          disabled={held && id !== page} onClick={() => open(id)}>{label}</button>)}
       </div>
       {held && <p id="app-held" role="status">Còn thao tác chưa rõ kết quả. Hãy gửi lại trước khi chuyển mục.</p>}
     </nav>
     <div className="app-page" data-page={page}>{content(session, page)}</div>
   </>;
 
+  function open(id: string) { setTarget(null); setVisit(count => count + 1); setPage(id); }
+
   function content(current: Session, at: string) {
     const {app} = current;
+    const start = target?.page === at ? target.id : undefined;
     if (current.queue) return <OperatorQueue initial={current.queue} onExit={message => end(current, message)}
-      shell={{token: app.token, section: at as 'report' | 'drafts' | 'mine', onSaved: () => setPage('drafts')}}/>;
-    if (at === 'work' || at === 'journal' || at === 'flow') return <FlowPage key={at} app={app} journalOnly={at === 'journal'}/>;
-    if (at === 'plan') return <PlanPage key={at} app={app}/>;
-    if (at === 'cycle') return <CyclePage key={at} app={app}/>;
+      shell={{token: app.token, section: at as 'report' | 'drafts' | 'mine', visit, onSaved: () => setPage('drafts')}}/>;
+    if (at === 'overview') return <OverviewPage key={at} app={app} visit={visit}
+      go={(to, id) => { setTarget({page: to, id}); setPage(to); }}/>;
+    if (at === 'grant') return <GrantPage key={at} app={app}/>;
+    if (at === 'work' || at === 'journal' || at === 'flow') return <FlowPage key={at} app={app} journalOnly={at === 'journal'} start={start}/>;
+    if (at === 'plan') return <PlanPage key={at} app={app} start={start}/>;
+    if (at === 'cycle') return <CyclePage key={at} app={app} start={start}/>;
     if (at === 'batch') return <BatchPage key={at} app={app}/>;
     if (at === 'import') return <ImportPage key={at} app={app}/>;
-    if (at === 'life') return <LifePage key={at} app={app}/>;
+    if (at === 'life') return <LifePage key={at} app={app} start={start}/>;
     if (at === 'qr') return <QrPage key={at} app={app}/>;
     return <IdentityPage key={at} app={app} section={at as 'accounts' | 'approve'}/>;
   }

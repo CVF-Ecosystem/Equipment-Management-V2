@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {loginWait} from '../loginWait';
 import {said, useEmbedded, useReveal, type Embedded} from '../embedded';
+import {namer, type Names} from '../text';
 
 type User={member:string;
   site:string;
@@ -21,7 +22,7 @@ type Template={id:string;
   hours:number|null;
   revision:number;
   history:History[]};
-type Data={today:string;
+type Data={names?:Names;today:string;
   groups:{code:string;
   name:string}[];
   templates:Template[]};
@@ -161,6 +162,8 @@ export function BatchPage({app}:{app?:Embedded}){
  function editRow(key:string,field:keyof Row,value:string){setRows(old=>old.map(r=>r.key===key?{...r,[field]:value}:r));
   setPreview(null);}
  const field=(id:string,label:string,value:string,set:(v:string)=>void,type='text',disabled=blocked)=><label>{label}<input id={id} type={type} disabled={disabled} value={value} onChange={e=>set(e.target.value)} {...(type==='number'?{min:0,step:'any'}:{})}/></label>;
+ // Names are added only inside the one application; the separate page keeps the codes alone.
+ const who=namer(app?view.names:undefined);
  useReveal(app,selected,'.batch');
  useEmbedded(app,()=>run(async()=>{await refresh();setStatus('Chọn hoặc tạo một mẫu để nhập lịch.');}),locked);
  return <>{!app&&<header>
@@ -254,7 +257,7 @@ export function BatchPage({app}:{app?:Embedded}){
     {template.history.map(h=>
     <article className="history" key={h.revision}>
     <div>
-    <strong>Lần {h.revision} · {h.actor}
+    <strong>Lần {h.revision} · {who(h.actor)}
     </strong>
     <time>
     {new Date(h.atMs).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}

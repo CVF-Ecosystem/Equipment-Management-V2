@@ -4,7 +4,8 @@ import {loginWait} from '../loginWait';
 import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
 import {openQueue} from '../offline/open';
 import {Photos} from '../Photos';
-import {said, useEmbedded, useReveal, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {namer,type Names} from '../text';
 
 type TicketCommand={kind:'assign'|'close'|'reassign';id:string;key:string;body:object};
 
@@ -14,7 +15,7 @@ type Note={id:string;actor:string;atMs:number;text:string};
 type Ticket={id:string;equipment:string;code:string;description:string;assignee:string|null;state:string;version:number;work:string|null;photos:number;photoIds?:string[];openedMs?:number;notes?:Note[]};
 type BatchItem={id:string;description:string;version:number;work:string;key:string;result:'waiting'|'unknown'|'success'|'error';message:string};
 type Asset={id:string;code:string;open:number;status:string};
-type Workshop={items:Ticket[];assets:Asset[];technicians:string[];reassign?:boolean};
+type Workshop={items:Ticket[];assets:Asset[];technicians:string[];reassign?:boolean;names?:Names};
 type Pending={equipmentId:string;description:string;photoKey:string;reportKey:string;photoId?:string;bytes:Uint8Array<ArrayBuffer>};
 const empty:Workshop={items:[],assets:[],technicians:[]};
 const labels:Record<string,string>={REPORTED:'Chờ phân công',ASSIGNED:'Đang xử lý',CLOSED:'Đã hoàn thành',OPEN:'Còn phiếu mở',CHECK_RELEASE:'Cần kiểm tra trước khi vận hành'};
@@ -25,7 +26,8 @@ const makeKey=()=>crypto.randomUUID();
 const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
 
 // journalOnly: the technician's journal entry of the menu, the same tickets with only their journal.
-export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean}){
+// start: the ticket a figure of the overview led to.
+export function FlowPage({app,journalOnly,start}:{app?:Embedded;journalOnly?:boolean;start?:string}){
  const queueEnabled=useRef(false), realInput=useRef(false);
  const [queue,setQueue]=useState<QueueStart|null>(null);
  const [retry,setRetry]=useState<TicketCommand|null>(null);
@@ -40,6 +42,7 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
  const [history,setHistory]=useState<HistoryRow[]|null>(null),[summary,setSummary]=useState<{open:number;closed:number}|null>(null);
  const [filter,setFilter]=useState<'all'|'open'>('all'),[noteText,setNoteText]=useState(''),[journalLocked,setJournalLocked]=useState(false);
  const [reassignee,setReassignee]=useState(''),[reassignReason,setReassignReason]=useState('');
+ const [arrived,setArrived]=useState('');
  const [chosen,setChosen]=useState<string[]>([]),[batchWork,setBatchWork]=useState<Record<string,string>>({}),[batch,setBatch]=useState<BatchItem[]>([]);
 
  const journalEnabled=view.items.some(x=>Array.isArray(x.notes)&&typeof x.openedMs==='number');
@@ -203,10 +206,20 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
    await refresh(user);setHistory(null);setStatus(unknown?'Có phiếu chưa rõ kết quả. Gửi lại phần chưa rõ.':'Đã xử lý các phiếu đã chọn.');
  });}
  useReveal(app,ticketId,'.detail');
- useEmbedded(app,()=>run(async()=>{await refresh(app!.user);setStatus('Chọn một phiếu để xem chi tiết.');}),
+ useShow(arrived);
+ useEmbedded(app,()=>run(async()=>{
+   const result=await refresh(app!.user);
+   if(!start)return setStatus('Chọn một phiếu để xem chi tiết.');
+   const found=result?.items.find(x=>x.id===start);
+   if(!found)return setStatus('Phiếu này không còn trong danh sách. Hãy xem lại Tổng quan.');
+   setTicketId(found.id);setArrived('.detail');
+   setStatus(found.state==='CLOSED'?'Phiếu này đã được hoàn thành.':'Đang xem phiếu đã chọn.');
+ }),
    !!retry||journalLocked||unresolved||sending);
  if(queue)return <OperatorQueue initial={queue} onExit={message=>{clear();setStatus(message);}}/>;
  const historyEquipment=ticket?.equipment||equipmentId;
+ // Names are added only inside the one application; the separate page keeps the codes alone.
+ const who=namer(app?view.names:undefined);
  return <>
     {!app&&<header>
     <div className="brand">
@@ -370,7 +383,7 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
     <div>
     <span>Người xử lý</span>
     <strong>
-    {ticket.assignee||'Chưa phân công'}
+    {ticket.assignee?who(ticket.assignee):'Chưa phân công'}
     </strong>
     </div>
     <div>
@@ -381,7 +394,7 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
     </div>
     </div>
     {!journalOnly&&!!ticket.photoIds?.length&&<Photos key={ticket.id} ids={ticket.photoIds} load={photoBlob}/>}
-    {Array.isArray(ticket.notes)&&typeof ticket.openedMs==='number'&&<div className="journal"><h3>Nhật ký công việc</h3><p>Ngày mở: {localTime(ticket.openedMs)}</p>{ticket.notes.length?ticket.notes.map(n=><div className="note" key={n.id}><strong>{n.actor}</strong><time>{localTime(n.atMs)}</time><p>{n.text}</p></div>):<p>Chưa có nhật ký.</p>}{user.role==='TECH'&&ticket.state==='ASSIGNED'&&<><label>Nội dung nhật ký<textarea id="journal-text" disabled={controlsLocked} maxLength={500} value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Ghi lại công việc trong ngày"/></label><button id="journal-save" className="secondary wide" disabled={busy||unresolved||!!retry||needsReload||(!journalLocked&&!noteText.trim())} onClick={saveJournal}>{journalLocked?'Gửi lại nhật ký':'Lưu nhật ký'}</button></>}</div>}
+    {Array.isArray(ticket.notes)&&typeof ticket.openedMs==='number'&&<div className="journal"><h3>Nhật ký công việc</h3><p>Ngày mở: {localTime(ticket.openedMs)}</p>{ticket.notes.length?ticket.notes.map(n=><div className="note" key={n.id}><strong>{who(n.actor)}</strong><time>{localTime(n.atMs)}</time><p>{n.text}</p></div>):<p>Chưa có nhật ký.</p>}{user.role==='TECH'&&ticket.state==='ASSIGNED'&&<><label>Nội dung nhật ký<textarea id="journal-text" disabled={controlsLocked} maxLength={500} value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Ghi lại công việc trong ngày"/></label><button id="journal-save" className="secondary wide" disabled={busy||unresolved||!!retry||needsReload||(!journalLocked&&!noteText.trim())} onClick={saveJournal}>{journalLocked?'Gửi lại nhật ký':'Lưu nhật ký'}</button></>}</div>}
     {ticket.work&&<p>
     <strong>Nội dung xử lý:</strong> {ticket.work}
     </p>}
@@ -390,7 +403,7 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
     <option value="">Chọn kỹ thuật viên</option>
     {view.technicians.map(x=>
     <option key={x} value={x}>
-    {x}
+    {who(x)}
     </option>)}
     </select>
     </label>
@@ -402,7 +415,7 @@ export function FlowPage({app,journalOnly}:{app?:Embedded;journalOnly?:boolean})
     <option value="">Chọn kỹ thuật viên</option>
     {view.technicians.filter(x=>x!==ticket.assignee).map(x=>
     <option key={x} value={x}>
-    {x}
+    {who(x)}
     </option>)}
     </select>
     </label>

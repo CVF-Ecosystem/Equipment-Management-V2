@@ -1669,6 +1669,20 @@
       "path": "docs/reviews/B6/guide/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà phạm vi V01–V04"
+    },
+    {
+      "id": "b6-guide-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/guide/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả V01–V04"
+    },
+    {
+      "id": "b6-guide-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/guide/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập V01–V04"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {person} from '../text';
 
 type Change={actor:string;name:string|null;atMs:number;version:number;action:string;
   reason?:string;previous?:string;previousName?:string|null;assignee?:string;assigneeName?:string|null};
@@ -6,7 +7,6 @@ export type HistoryRow={
   id:string;state:string;openedMs?:number;closedMs?:number|null;events?:Change[];
 };
 const actions:Record<string,string>={REPORT:'Mở phiếu',ASSIGN:'Phân công',REASSIGN:'Đổi người làm',CLOSE:'Hoàn thành'};
-const person=(name:string|null|undefined,member?:string)=>name?name+' ('+member+')':member;
 const formatTime=new Intl.DateTimeFormat('vi-VN',{
   dateStyle:'short',timeStyle:'medium',hourCycle:'h23',timeZone:'Asia/Ho_Chi_Minh'
 });
@@ -52,7 +52,7 @@ export function History({rows,manager,labels,plain}:{rows:HistoryRow[];manager:b
       {manager&&x.events?.map(ev=><div key={ev.version} data-event={ev.action}>
         <b>{actions[ev.action]||ev.action}</b> · {person(ev.name,ev.actor)}
         <time dateTime={new Date(ev.atMs).toISOString()}>{formatTime.format(ev.atMs)}</time>
-        {ev.action==='REASSIGN'&&<div className="handover">Từ {person(ev.previousName,ev.previous)} sang {person(ev.assigneeName,ev.assignee)}. Lý do: {ev.reason}</div>}
+        {ev.action==='REASSIGN'&&<div className="handover">Từ {person(ev.previousName,ev.previous!)} sang {person(ev.assigneeName,ev.assignee!)}. Lý do: {ev.reason}</div>}
       </div>)}
     </section>):<p>Chưa có phiếu.</p>}
   </div>;

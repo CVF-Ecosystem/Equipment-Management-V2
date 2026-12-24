@@ -3,6 +3,7 @@ import { hash, id, identifier, note, requireInput } from './http';
 import type { Result, User } from './http';
 import { ensureSessionCurrent } from './identity';
 import { resolveDeadline } from './maintenance-rules';
+import { memberNames } from './names';
 import { now } from './runtime';
 import { requireUnlinkedCycle } from './cycle';
 
@@ -47,14 +48,14 @@ export function parsePlanRequest(data: Record<string, unknown>): PlanRequest {
   return { action, id, revision, dueMs, reason };
 }
 
-function currentDeadline(plan: PlanState) {
+export function currentDeadline(plan: PlanState) {
   return resolveDeadline(plan.id, plan.baseDueMs, plan.history.filter(row => row.action === 'EXTEND').map(row => ({
     ticket: plan.id, id: row.extensionId, recorded: row.atMs, previous: row.previousMs,
     due: row.dueMs, sequence: row.sequence, reason: row.reason,
   })));
 }
 
-const planColumns = `COALESCE(p.kind, 'BREAKDOWN') AS kind,
+export const planColumns = `COALESCE(p.kind, 'BREAKDOWN') AS kind,
   p.base_due_ms AS "baseDueMs", COALESCE(p.revision, 0) AS revision,
   COALESCE((SELECT jsonb_agg(jsonb_build_object(
     'id', h.id, 'action', h.action, 'actor', h.actor, 'atMs', h.at_ms, 'reason', h.reason,
@@ -80,11 +81,13 @@ export async function planOverview(db: PoolClient, user: User) {
       JOIN account a ON (a.site, a.member) = (m.site, m.id)
       WHERE m.site = $1 AND m.role = 'TECH' AND m.active AND e.active), ARRAY[]::text[]) AS technicians`, [user.site]);
 
-  return { ...view, items: view.items.map(item => {
+  const items = view.items.map(item => {
     const { deadline, review } = currentDeadline(item);
     const { baseDueMs, history, ...fields } = item;
     return { ...fields, dueMs: deadline, review, history: history.map(({ extensionId, ...event }) => event) };
-  }) };
+  });
+  return { ...view, items, ...await memberNames(db, user.site, [...view.technicians,
+    ...view.items.flatMap(item => [item.assignee, ...item.history.map(event => event.actor)])]) };
 }
 
 export async function writePlan(

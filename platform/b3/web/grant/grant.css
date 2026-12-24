@@ -1,0 +1,10 @@
+/* On top of the plan page's styles. */
+.workspace form { margin: 0; }
+.grant { border: 1px solid #e0eae4; border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.grant p { margin: 6px 0 0; color: #3f5a52; }
+.grant button { margin-top: 10px; }
+.grant-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.grant-head strong { min-width: 0; }
+.grant-state { border-radius: 20px; padding: 4px 10px; font-size: 14px; background: #eef1f0; color: #4d625b; }
+.grant-state.active { background: #e7f3ea; color: #1f6644; }
+.grant-state.upcoming { background: #fff4dc; color: #7a5f22; }

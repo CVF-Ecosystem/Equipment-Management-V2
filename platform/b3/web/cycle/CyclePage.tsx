@@ -1,11 +1,12 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {loginWait} from '../loginWait';
-import {said, useEmbedded, useReveal, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {namer, type Names} from '../text';
 
 type User={member:string;site:string;role:string};
 type Event={revision:number;action:string;actor:string;atMs:number;reason:string;data:unknown};
 type Cycle={id:string;equipment:string;system:string;kind:string;job:string;months:number|null;hours:number|null;completed:string;currentMeter:number|null;revision:number;repairId:string|null;due:{date:string|null;meter:number|null;byDate:boolean;byHours:boolean;confirmHours:boolean;status:string}|null;history:Event[];active?:boolean;lifecycle?:string;code?:string};
-type Data={today:string;assets:{id:string;code:string}[];repairs:{id:string;equipment:string;description:string}[];items:Cycle[]};
+type Data={today:string;assets:{id:string;code:string}[];repairs:{id:string;equipment:string;description:string}[];items:Cycle[];names?:Names};
 type Request={body:object;key:string;message:string};
 const empty:Data={today:'',assets:[],repairs:[],items:[]};
 const labels:Record<string,string>={CREATE:'Tạo lịch',READ:'Ghi chỉ số',CONFIRM:'Xác nhận giờ',ADJUST:'Điều chỉnh chu kỳ',LINK:'Gắn phiếu',COMPLETE:'Hoàn thành',TRANSFER_IN:'Nhận theo xe chuyển đến'};
@@ -23,13 +24,17 @@ function eventValues(data:unknown,plain:boolean):string {
  const origin=root?.source?['Từ đơn vị '+root.source.site]:[];
  return origin.concat(Object.entries(names).filter(([k])=>Object.hasOwn(values,k)&&!(plain&&k==='repairId')).map(([k,label])=>label+': '+(values[k]===null?'không có':values[k]===true?'có':values[k]===false?'không':String(values[k])))).join(' · ');
 }
-export function CyclePage({app}:{app?:Embedded}){
+// start: the schedule a figure of the overview led to.
+export function CyclePage({app,start}:{app?:Embedded;start?:string}){
  const own=useRef(''),token=app?.token??own,pending=useRef<Request|null>(null);
  const [site,setSite]=useState('A'),[username,setUsername]=useState(''),[password,setPassword]=useState(''),[user,setUser]=useState<User|null>(app?.user??null);
  const [view,setView]=useState<Data>(empty),[selected,setSelected]=useState(''),[busy,setBusy]=useState(false),[locked,setLocked]=useState(false),[status,setStatus]=useState(app?'Đang tải…':'Đăng nhập bằng tài khoản quản lý để bắt đầu.');
  const [equipment,setEquipment]=useState(''),[system,setSystem]=useState(''),[kind,setKind]=useState('SERVICE'),[job,setJob]=useState(''),[months,setMonths]=useState(''),[hours,setHours]=useState(''),[completed,setCompleted]=useState(''),[completedMeter,setCompletedMeter]=useState(''),[currentMeter,setCurrentMeter]=useState(''),[reason,setReason]=useState('');
  const [opReason,setOpReason]=useState(''),[reading,setReading]=useState(''),[changed,setChanged]=useState(false),[elapsed,setElapsed]=useState(''),[adjustMonths,setAdjustMonths]=useState(''),[adjustHours,setAdjustHours]=useState(''),[repair,setRepair]=useState('');
  const item=view.items.find(x=>x.id===selected);
+ const [arrived,setArrived]=useState('');
+ // Names are added only inside the one application; the separate page keeps the codes alone.
+ const who=namer(app?view.names:undefined);
  const availableRepairs=view.repairs.filter(x=>x.equipment===item?.equipment);
  const inactive=!!item&&!view.assets.some(a=>a.id===item.equipment);
  useEffect(()=>{if(item){setAdjustMonths(item.months===null?'':String(item.months));setAdjustHours(item.hours===null?'':String(item.hours));}},[item?.id,item?.revision]);
@@ -42,7 +47,7 @@ export function CyclePage({app}:{app?:Embedded}){
   if(!response.ok)throw new ApiError(errors[value.code]||'Không thể thực hiện. Hãy tải lại và kiểm tra.');return value as T;
  }
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);try{await fn();}catch(e){setStatus(said(e));}finally{setBusy(false);}}
- async function refresh(){const data=await call<Data>('/v2/cycle');setView(data);setEquipment(old=>data.assets.some(x=>x.id===old)?old:(data.assets[0]?.id||''));setSelected(old=>data.items.some(x=>x.id===old)?old:'');}
+ async function refresh(){const data=await call<Data>('/v2/cycle');setView(data);setEquipment(old=>data.assets.some(x=>x.id===old)?old:(data.assets[0]?.id||''));setSelected(old=>data.items.some(x=>x.id===old)?old:'');return data;}
  function login(e:React.FormEvent){e.preventDefault();run(async()=>{clear();try{token.current=(await call<{token:string}>('/v2/login',{site,username,password})).token;const u=await call<User>('/v2/session');if(u.role!=='MANAGER'){try{await call('/v2/logout',{});}finally{clear();}throw new Error(errors.ROLE);}await refresh();setUser(u);setStatus('Đã đăng nhập.');}catch(e){clear();throw e;}});}
  function send(body?:object,message?:string){run(async()=>{
   if(body&&!pending.current){pending.current={body,key:crypto.randomUUID(),message:message||'Đã lưu.'};setLocked(true);}
@@ -72,7 +77,15 @@ export function CyclePage({app}:{app?:Embedded}){
  const numeric=(v:string)=>v===''||Number.isFinite(Number(v));
  const field=(id:string,label:string,value:string,set:(s:string)=>void,type='text')=><label>{label}<input id={id} type={type} disabled={lockedControls} value={value} onChange={e=>set(e.target.value)} {...(type==='number'?{min:0,step:'any'}:{})}/></label>;
  useReveal(app,selected,'.detail');
- useEmbedded(app,()=>run(async()=>{await refresh();setStatus('Chọn lịch để xem hạn và cập nhật.');}),locked);
+ useShow(arrived);
+ useEmbedded(app,()=>run(async()=>{
+  const data=await refresh();
+  if(!start)return setStatus('Chọn lịch để xem hạn và cập nhật.');
+  const found=data.items.find(x=>x.id===start);
+  if(!found)return setStatus('Lịch này không còn trong danh sách. Hãy xem lại Tổng quan.');
+  setSelected(start);setArrived('.detail');
+  setStatus(found.active===false?'Xe của lịch này không còn ở địa điểm. Chỉ xem được lịch sử.':'Đang xem lịch đã chọn.');
+ }),locked);
  return <>
     {!app&&<header>
     <div className="brand">
@@ -255,7 +268,7 @@ export function CyclePage({app}:{app?:Embedded}){
     {h.reason}
     </p>
     <small>
-    {h.actor} · Lần {h.revision}
+    {who(h.actor)} · Lần {h.revision}
     </small>
     {eventValues(h.data,!!app)&&<p>{eventValues(h.data,!!app)}</p>}
     </article>)}

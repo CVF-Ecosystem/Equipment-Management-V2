@@ -33,7 +33,7 @@ const storage = 'Không lưu được trên máy. Kiểm tra dung lượng và q
 
 export type QueueStart = {token:string;session:Session;assets:Asset[];rows:Draft[]};
 // Inside the one application it owns the sign-in, the header and which part is on screen.
-type Shell = {token:{current:string};section:'report'|'drafts'|'mine';onSaved:()=>void};
+type Shell = {token:{current:string};section:'report'|'drafts'|'mine';visit:number;onSaved:()=>void};
 type Props = {initial?: QueueStart; onExit?: (message:string)=>void; shell?: Shell};
 const titles = {report:'Báo hỏng thiết bị',drafts:'Phiếu nháp chờ gửi',mine:'Phiếu của tôi'};
 const hints = {report:'Chọn xe, mô tả tình trạng rồi lưu nháp để gửi.',drafts:'Phiếu đã lưu nằm ở đây. Khi có mạng, bấm Gửi phiếu.',
@@ -88,6 +88,20 @@ export function OperatorQueue({initial,onExit,shell}:Props){
       window.removeEventListener('pageshow',restored);
     };
   },[]);
+  // A vehicle lent or handed over since sign-in appears when the report form is opened again while
+  // online. A list that cannot be read leaves the old one; drafts and what was typed are not touched.
+  const signedIn=useRef(true), asked=useRef(0);
+  useEffect(()=>{
+    if(signedIn.current){signedIn.current=false;return;}
+    if(shell?.section!=='report'||!navigator.onLine||!session)return;
+    const mine=++asked.current;
+    vehicles(call).then(list=>{
+      if(mine!==asked.current||!token.current)return;
+      setAssets(list);
+      // Another vehicle is never picked in place of one that is gone.
+      setVehicle(id=>list.some(x=>x.id===id)?id:assets.length?'':list[0]?.id??'');
+    }).catch(()=>{});
+  },[shell?.section,shell?.visit]);
   async function call<T>(url:string, body?:object, key?:string):Promise<T>{
     const headers=new Headers(), used=token.current;
     if(token.current)headers.set('Authorization','Bearer '+token.current);

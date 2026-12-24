@@ -18,7 +18,7 @@ nav.app-bar .app-who { min-width: 0; font-size: 14px; }
 nav.app-bar .app-who strong { display: block; font-size: 16px; letter-spacing: .02em; }
 nav.app-bar .app-who span { display: block; color: #cde5da; }
 nav.app-bar .app-leave { display: flex; flex-wrap: wrap; gap: 8px; }
-nav.app-bar .app-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; width: 100%; }
+nav.app-bar .app-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; width: 100%; }
 nav.app-bar button { box-sizing: border-box; width: auto; min-height: 44px; margin: 0; padding: 8px 12px; font: inherit;
   font-size: 15px; font-weight: 650; border: 1px solid #6f978a; border-radius: 9px; background: transparent; color: #fff; cursor: pointer; }
 nav.app-bar button:hover:enabled { background: #285451; border-color: #9fc5b9; color: #fff; }
@@ -31,7 +31,7 @@ div.app-page [hidden] { display: none; }
 div.app-page main { margin-top: 24px; }
 /* The result of an action stays in sight, however far down the button was. */
 div.app-page #status { position: sticky; top: 0; z-index: 2; }
-div.app-page .detail, div.app-page .batch, div.app-page .grid section { scroll-margin-top: 90px; }
+div.app-page .detail, div.app-page .batch, div.app-page .grid section, div.app-page .request { scroll-margin-top: 90px; }
 div.app-page .ticket span { max-width: 100%; }
 div.app-page .actions label.pick { margin-top: 0; }
 div.app-page .content { padding-top: 24px; }

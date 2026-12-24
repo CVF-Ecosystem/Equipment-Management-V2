@@ -3,6 +3,7 @@ import { hash, id, identifier, note, Rejected, requireInput, type Result, type U
 import { ensureSessionCurrent } from './identity';
 import { now } from './runtime';
 import { trimCell } from './catalog-import';
+import { memberNames } from './names';
 import { cycleInterval, cycleLabels, parseCycleRequest, previewCycleDue, createBatchCycle, vietnamDate } from './cycle';
 
 type Body = Record<string, unknown>;
@@ -27,7 +28,8 @@ export async function batchOverview(db: PoolClient, user: User) {
       'atMs',h.at_ms,'reason',h.reason,'job',h.job,'months',h.months,'hours',h.hours) ORDER BY h.revision)
       FROM maintenance_template_event h WHERE (h.site,h.template_id)=(t.site,t.id)) AS history
     FROM maintenance_template t WHERE t.site=$1 ORDER BY t.group_code,t.system,t.kind`,[user.site]);
-  return { today:vietnamDate(now()), groups, templates };
+  const actors = templates.flatMap(template => (template.history as { actor: string }[] | null)?.map(event => event.actor) ?? []);
+  return { today:vietnamDate(now()), groups, templates, ...await memberNames(db, user.site, actors) };
 }
 
 async function save(db: PoolClient, user: User, data: Body, reason: string) {

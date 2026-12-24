@@ -1,0 +1,12 @@
+/* On top of the plan page's styles. */
+.figures { margin-bottom: 20px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
+.tiles button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; }
+.tiles strong { font-size: 30px; line-height: 1.2; color: #143f36; }
+.tiles span { font-size: 14px; }
+.tiles button[aria-expanded="true"] { background: #e3f4ea; border-color: #2f8a66; }
+.rows { margin-top: 18px; scroll-margin-top: 90px; }
+.row { display: block; width: 100%; text-align: left; margin-top: 10px; padding: 14px 16px; font-weight: 400; }
+.row strong { display: block; font-size: 15px; color: #143f36; }
+.row span { display: block; margin-top: 3px; font-size: 14px; color: #4d665d; }
+.assumption { font-size: 14px; margin: 12px 0 0; color: #4d665d; }

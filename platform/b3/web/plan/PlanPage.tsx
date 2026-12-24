@@ -1,11 +1,12 @@
 import React, {useRef, useState} from 'react';
 import {loginWait} from '../loginWait';
-import {said, useEmbedded, useReveal, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {namer, toMs, type Names} from '../text';
 
 type User={site:string;member:string;role:string};
 type History={id:string;action:string;actor:string;atMs:number;reason:string;kind:string;previousMs:number|null;dueMs:number|null;revision:number;sequence:number|null};
 type Plan={id:string;equipment:string;code:string;description:string;state:string;version:number;assignee:string|null;kind:string;revision:number;dueMs:number|null;review:boolean;history:History[]};
-type Data={assets:{id:string;code:string}[];items:Plan[];technicians:string[]};
+type Data={assets:{id:string;code:string}[];items:Plan[];technicians:string[];names?:Names};
 type Request={url:string;body:object;key:string;message:string};
 const empty:Data={assets:[],items:[],technicians:[]};
 const stateLabels:Record<string,string>={REPORTED:'Chờ phân công',ASSIGNED:'Đang xử lý',CLOSED:'Đã hoàn thành'};
@@ -13,10 +14,10 @@ const kindLabels:Record<string,string>={PLANNED:'Theo kế hoạch',BREAKDOWN:'�
 const actionLabels:Record<string,string>={CREATE:'Lập kế hoạch',CONVERT:'Chuyển loại',EXTEND:'Gia hạn'};
 const messages:Record<string,string>={SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền quản lý kế hoạch.',STALE:'Phiếu đã thay đổi. Hãy tải lại để kiểm tra.',STATE:'Trạng thái phiếu không cho phép thao tác này.',NOT_FOUND:'Không tìm thấy dữ liệu trong phạm vi được phép.',KEY_REUSED:'Nội dung không khớp lần gửi trước. Cần đối soát.',RETRY_EXPIRED:'Đã hết thời hạn gửi lại. Cần đối soát.'};
 class ApiError extends Error {}
-const toMs=(value:string)=>value?Date.parse(value+':00+07:00'):NaN;
 const dateLabel=(value:number|null)=>value===null?'Chưa có':new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
 
-export function PlanPage({app}:{app?:Embedded}){
+// start: the ticket a figure of the overview led to.
+export function PlanPage({app,start}:{app?:Embedded;start?:string}){
  const own=useRef(''), token=app?.token??own, pending=useRef<Request|null>(null);
  const [site,setSite]=useState('A'),[username,setUsername]=useState(''),[password,setPassword]=useState('');
  const [user,setUser]=useState<User|null>(app?.user??null),[view,setView]=useState<Data>(empty),[busy,setBusy]=useState(false),[locked,setLocked]=useState(false);
@@ -24,6 +25,9 @@ export function PlanPage({app}:{app?:Embedded}){
  const [selected,setSelected]=useState(''),[equipment,setEquipment]=useState(''),[description,setDescription]=useState(''),[due,setDue]=useState(''),[reason,setReason]=useState('');
  const [tech,setTech]=useState(''),[changeReason,setChangeReason]=useState(''),[changeDue,setChangeDue]=useState('');
  const item=view.items.find(x=>x.id===selected);
+ const [arrived,setArrived]=useState('');
+ // Names are added only inside the one application; the separate page keeps the codes alone.
+ const who=namer(app?view.names:undefined);
  function clear(){token.current='';pending.current=null;setUser(null);setView(empty);setPassword('');setSelected('');setEquipment('');setDescription('');setDue('');setReason('');setTech('');setChangeReason('');setChangeDue('');setLocked(false);}
  async function call<T>(url:string,body?:object,key?:string):Promise<T>{
   const headers=new Headers();if(token.current)headers.set('Authorization','Bearer '+token.current);
@@ -36,7 +40,7 @@ export function PlanPage({app}:{app?:Embedded}){
   return result as T;
  }
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);try{await fn();}catch(e){setStatus(said(e));}finally{setBusy(false);}}
- async function refresh(){const data=await call<Data>('/v2/plan');setView(data);setEquipment(old=>data.assets.some(x=>x.id===old)?old:(data.assets[0]?.id||''));setSelected(old=>data.items.some(x=>x.id===old)?old:'');}
+ async function refresh(){const data=await call<Data>('/v2/plan');setView(data);setEquipment(old=>data.assets.some(x=>x.id===old)?old:(data.assets[0]?.id||''));setSelected(old=>data.items.some(x=>x.id===old)?old:'');return data;}
  function login(e:React.FormEvent){e.preventDefault();run(async()=>{clear();try{token.current=(await call<{token:string}>('/v2/login',{site,username,password})).token;const u=await call<User>('/v2/session');if(u.role!=='MANAGER'){await call('/v2/logout',{});throw new Error(messages.ROLE);}await refresh();setUser(u);setStatus('Đã đăng nhập.');}catch(err){clear();throw err;}});}
  function send(request?:Request){run(async()=>{
   if(request&&!pending.current){pending.current=request;setLocked(true);}
@@ -62,7 +66,13 @@ export function PlanPage({app}:{app?:Embedded}){
  function extend(){if(item)send({url:'/v2/plan',body:{action:'EXTEND',id:item.id,revision:item.revision,dueMs:toMs(changeDue),reason:changeReason.trim()},key:crypto.randomUUID(),message:'Đã gia hạn.'});}
  const validDate=(v:string)=>Number.isFinite(toMs(v));
  useReveal(app,selected,'.detail');
- useEmbedded(app,()=>run(async()=>{await refresh();setStatus('Chọn phiếu để xem và cập nhật.');}),locked);
+ useShow(arrived);
+ useEmbedded(app,()=>run(async()=>{
+  const data=await refresh();
+  if(!start)return setStatus('Chọn phiếu để xem và cập nhật.');
+  if(!data.items.some(x=>x.id===start))return setStatus('Phiếu này không còn trong danh sách. Hãy xem lại Tổng quan.');
+  setSelected(start);setArrived('.detail');setStatus('Đang xem phiếu đã chọn.');
+ }),locked);
  return <>
     {!app&&<header>
     <div className="brand">
@@ -184,7 +194,7 @@ export function PlanPage({app}:{app?:Embedded}){
     <div>
     <small>Người xử lý</small>
     <strong>
-    {item.assignee||'Chưa phân công'}
+    {item.assignee?who(item.assignee):'Chưa phân công'}
     </strong>
     </div>
     <div>
@@ -200,7 +210,7 @@ export function PlanPage({app}:{app?:Embedded}){
     <option value="">Chọn kỹ thuật viên</option>
     {view.technicians.map(x=>
     <option key={x} value={x}>
-    {x}
+    {who(x)}
     </option>)}
     </select>
     </label>
@@ -238,7 +248,7 @@ export function PlanPage({app}:{app?:Embedded}){
     {h.reason}
     </p>
     <small>
-    {h.actor} · Lần {h.revision}
+    {who(h.actor)} · Lần {h.revision}
     {h.sequence!==null?' · Gia hạn '+h.sequence:''} · {kindLabels[h.kind]||h.kind}
     {h.dueMs!==null?' · Hạn '+dateLabel(h.dueMs):''}
     </small>

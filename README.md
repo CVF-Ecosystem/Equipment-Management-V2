@@ -13,7 +13,7 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 1. Cài một lần khi có mạng, từ thư mục gốc V2: `npm ci --prefix platform/b3` rồi `npm ci --prefix platform/b3/web/qr`.
 2. Mở Docker Desktop và đợi sẵn sàng.
 3. Chạy `node scripts/app/app.mjs`. Màn hình lệnh hiện bảng tài khoản mẫu, cũng lưu tại `platform/b3/.runtime/a00000000001/tai-khoan-mau.txt`.
-4. Mở http://127.0.0.1:8480/ và đăng nhập tại địa điểm **A**. **A-NV11** báo hỏng rồi gửi, **A-M** giao việc cho **A-NV13**, **A-NV13** ghi việc và đóng phiếu, **A-NV11** xem kết quả trong Phiếu của tôi.
+4. Mở http://127.0.0.1:8480/ và đăng nhập tại địa điểm **A**. **A-NV11** báo hỏng rồi gửi, **A-M** xem Tổng quan rồi giao việc cho **A-NV13**, **A-NV13** ghi việc và đóng phiếu, **A-NV11** xem kết quả trong Phiếu của tôi.
 5. Dừng bằng Ctrl+C hoặc `node scripts/app/app.mjs stop`. Dữ liệu được giữ cho lần sau.
 
 Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật khẩu nằm ở đó. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE3_RESULT.md)

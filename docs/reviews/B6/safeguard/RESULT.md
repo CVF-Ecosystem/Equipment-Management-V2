@@ -15,7 +15,7 @@
 
 ## Còn mở
 
-- Kết quả trên GitHub (Linux) chỉ có sau khi đẩy lên.
+- Trên GitHub (Ubuntu), lượt [b204fad](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51517885215) đạt toàn bộ trong khoảng 13 phút.
 - Bản sao không mã hóa. Bản do người khác cố ý tạo có thể chạy lệnh trong cơ sở dữ liệu, nên chỉ khôi phục bản do mình tạo.
 - Dữ liệu giữ lại sau mỗi lần khôi phục dồn dần, chưa có lệnh dọn.
 - Chưa thử mất điện thật, ổ đĩa đầy thật, ổ mạng và dữ liệu lớn.

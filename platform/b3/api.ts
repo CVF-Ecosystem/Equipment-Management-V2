@@ -19,8 +19,8 @@ import { ownRepairs, readRepairPhoto } from './operator';
 import { hash, id, identifier, note, Rejected, requireInput, transact } from './http';
 import type { BusinessRole, Download, Result, Role, User } from './http';
 import {
-  changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
-  listAccounts, listGrants, login, logout, revokeGrant, validNewPassword, validPassword,
+  changeAccount, createAccount, createGrant, ensureSessionCurrent, grantOverview, identityUser, initializeAccounts,
+  listAccounts, login, logout, revokeGrant, validNewPassword, validPassword,
 } from './identity';
 import { admitPasswordWork, loginName, loginThrottle, newSecret, sourceOf } from './passwords';
 import { resetPassword, unlockAccount } from './recovery';
@@ -29,6 +29,7 @@ import { lockRequest, priorRequest } from './requests';
 import { approveEmployee, code as normalizeCode, confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
 import { workshopOverview } from './workshop';
+import { managerOverview } from './overview';
 import { appendRepairNote } from './journal';
 import { parsePlanRequest, planOverview, writePlan } from './plan';
 import { completeLinkedCycle, cycleOverview, parseCycleRequest, writeCycle } from './cycle';
@@ -625,6 +626,14 @@ class IdentityController {
     });
   }
 
+  @Get('overview')
+  figures(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'overview', 'MANAGER', async (db, user) => ({
+      status: 200,
+      body: await managerOverview(db, user, { plan: planInstalled, cycle: cycleInstalled, life: lifeInstalled }),
+    }));
+  }
+
   @Get('batch')
   batch(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'batch', 'MANAGER', async (db, user) => {
@@ -880,7 +889,7 @@ class IdentityController {
   @Get('grants')
   grants(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'grants', 'MANAGER', async (db, user) => {
-      return { status: 200, body: { items: await listGrants(db, user) } };
+      return { status: 200, body: await grantOverview(db, user) };
     });
   }
 

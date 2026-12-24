@@ -2,6 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { hash, id, identifier, Rejected, requireInput, transact } from './http';
 import type { Role, User } from './http';
+import { memberNames } from './names';
 import { admitPasswordWork, loginName, loginThrottle, newSecret, oneAtATime, passwordHash, refuseFor, sourceThrottle }
   from './passwords';
 import type { Secret } from './passwords';
@@ -160,8 +161,10 @@ export async function recordChange(db: PoolClient, user: User, requestId: string
 }
 
 export async function listAccounts(db: PoolClient, user: User) {
+  // canCreate: createAccount accepts only an active employee who has no member row yet.
   const { rows } = await db.query(`SELECT e.id AS employee, e.member_id AS member, a.username, e.role,
-    COALESCE(m.active, false) AS active, e.active AS "employeeActive"
+    COALESCE(m.active, false) AS active, e.active AS "employeeActive",
+    to_jsonb(e)->>'display_name' AS name, e.active AND m.id IS NULL AS "canCreate"
     FROM employee e LEFT JOIN member m ON (m.site, m.id) = (e.site, e.member_id)
     LEFT JOIN account a ON (a.site, a.member) = (m.site, m.id)
     WHERE e.site = $1 AND e.role <> 'ACCOUNT_ADMIN' ORDER BY e.id`, [user.site]);
@@ -212,10 +215,41 @@ export async function changeAccount(
 }
 
 export async function listGrants(db: PoolClient, user: User) {
-  const { rows } = await db.query(`SELECT id, member, equipment, starts_ms::double precision AS "startMs",
-    ends_ms::double precision AS "endMs", reason, revoked_ms::double precision AS "revokedMs"
-    FROM equipment_grant WHERE site = $1 ORDER BY created_ms, id`, [user.site]);
+  const { rows } = await db.query<{ id: string; member: string; equipment: string; startMs: number; endMs: number;
+    reason: string; revokedMs: number | null; code: string }>(`SELECT g.id, g.member, g.equipment,
+    g.starts_ms::double precision AS "startMs", g.ends_ms::double precision AS "endMs", g.reason,
+    g.revoked_ms::double precision AS "revokedMs", e.code
+    FROM equipment_grant g JOIN equipment e ON (e.site, e.id) = (g.site, g.equipment)
+    WHERE g.site = $1 ORDER BY g.created_ms, g.id`, [user.site]);
   return rows;
+}
+
+// Who may be given a vehicle: the same people createGrant and the official assignment accept.
+export async function assignableOperators(db: PoolClient, site: string) {
+  const { rows } = await db.query<{ id: string }>(`SELECT m.id FROM member m
+    JOIN employee e ON (e.site, e.id) = (m.site, m.employee) JOIN account a ON (a.site, a.member) = (m.site, m.id)
+    WHERE m.site = $1 AND m.role = 'OPERATOR' AND m.active AND e.active ORDER BY m.id`, [site]);
+  return rows.map(row => row.id);
+}
+
+// V03. A grant revoked before its end is revoked, also when the vehicle's departure ended it.
+function grantState(grant: { startMs: number; endMs: number; revokedMs: number | null }, at: number) {
+  if (grant.revokedMs !== null && grant.revokedMs < grant.endMs) return 'REVOKED';
+  if (at < grant.startMs) return 'UPCOMING';
+  return at < grant.endMs ? 'ACTIVE' : 'ENDED';
+}
+
+// The grants of the site with what the page needs to add one, each state judged by the server's time.
+export async function grantOverview(db: PoolClient, user: User) {
+  const items = await listGrants(db, user);
+  const { rows: [{ catalog }] } = await db.query("SELECT to_regclass('public.catalog_equipment') IS NOT NULL AS catalog");
+  const { rows: vehicles } = await db.query(`SELECT e.id, e.code${catalog ? ', c.name' : ''} FROM equipment e
+    ${catalog ? 'LEFT JOIN catalog_equipment c ON (c.site, c.equipment) = (e.site, e.id)' : ''}
+    WHERE e.site = $1 AND e.lifecycle = 'ACTIVE' ORDER BY e.code, e.id`, [user.site]);
+  const operators = await assignableOperators(db, user.site);
+  const nowMs = now();
+  return { items: items.map(grant => ({ ...grant, state: grantState(grant, nowMs) })), nowMs, operators, vehicles,
+    ...await memberNames(db, user.site, [...operators, ...items.map(grant => grant.member)]) };
 }
 
 export async function createGrant(

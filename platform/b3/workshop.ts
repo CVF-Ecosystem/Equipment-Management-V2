@@ -1,5 +1,6 @@
 import type { PoolClient } from 'pg';
 import type { User } from './http';
+import { memberNames } from './names';
 
 export async function workshopOverview(
   db: PoolClient, user: User, journalInstalled: boolean, reassignInstalled: boolean, inputInstalled: boolean,
@@ -69,5 +70,13 @@ export async function workshopOverview(
       JOIN account a ON (a.site, a.member) = (m.site, m.id)
       WHERE $2 AND m.site = $1 AND m.role = 'TECH' AND m.active AND e.active
     ), ARRAY[]::text[]) AS technicians`, [user.site, manager, user.member]);
-  return manager && reassignInstalled ? { ...overview, reassign: true } : overview;
+  // Only people the caller already sees here by their id: assignees, note writers and, for the manager,
+  // technicians to choose from and those in a ticket's history. A technician's list of choices is empty.
+  type Item = { assignee: string | null; notes?: { actor: string }[];
+    events?: { actor: string; previous?: string; assignee?: string }[] };
+  const names = await memberNames(db, user.site, [...overview.technicians, ...(overview.items as Item[]).flatMap(item => [
+    item.assignee, ...(item.notes ?? []).map(note => note.actor),
+    ...(item.events ?? []).flatMap(event => [event.actor, event.previous, event.assignee]),
+  ])]);
+  return { ...overview, ...names, ...(manager && reassignInstalled && { reassign: true }) };
 }

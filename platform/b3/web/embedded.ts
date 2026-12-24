@@ -29,6 +29,18 @@ export function useReveal(app: Embedded | undefined, selected: string, details: 
   }, [selected]);
 }
 
+// Arriving from a figure of the overview: the chosen item is brought into view once it is on screen,
+// and takes the keyboard focus, so that it is read out and the next key press continues from it.
+export function useShow(place: string) {
+  useEffect(() => {
+    const element = place ? document.querySelector<HTMLElement>(place) : null;
+    if (!element) return;
+    element.tabIndex = -1;
+    element.focus({preventScroll: true});
+    element.scrollIntoView();
+  }, [place]);
+}
+
 // Loads the page at once, since nobody signs in on it, and reports a change still waiting for its answer.
 export function useEmbedded(app: Embedded | undefined, load: () => unknown, pending = false) {
   useEffect(() => { if (app) load(); }, []);

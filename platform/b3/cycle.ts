@@ -3,6 +3,7 @@ import { hash, id, identifier, note, requireInput } from './http';
 import type { Result, User } from './http';
 import { ensureSessionCurrent } from './identity';
 import { nextService } from './maintenance-rules';
+import { memberNames } from './names';
 import { now } from './runtime';
 
 type Kind = 'SERVICE' | 'OVERHAUL';
@@ -102,7 +103,7 @@ export function parseCycleRequest(data: Record<string, unknown>): CycleRequest {
   }
 }
 
-function getDue(cycle: Omit<Cycle, 'id'>, today: string) {
+export function getDue(cycle: Omit<Cycle, 'id'>, today: string) {
   const { months, hours, completed, completedMeter, currentMeter, meterReview, confirmedElapsed, confirmedMeter } = cycle;
   const base = { today, completed, months: months ?? undefined, currentMeter };
   if (hours !== null && !meterReview && confirmedElapsed !== null && confirmedMeter !== null) {
@@ -117,7 +118,7 @@ function getDue(cycle: Omit<Cycle, 'id'>, today: string) {
   return nextService({ ...base, hours: hours ?? undefined, completedMeter, meterChanged: meterReview });
 }
 
-const cycleColumns = `c.id, c.equipment, c.system, c.kind, c.job, c.months, c.hours::float8,
+export const cycleColumns = `c.id, c.equipment, c.system, c.kind, c.job, c.months, c.hours::float8,
   c.completed::text, c.completed_meter::float8 AS "completedMeter", c.current_meter::float8 AS "currentMeter",
   c.confirmed_meter::float8 AS "confirmedMeter", c.confirmed_elapsed::float8 AS "confirmedElapsed",
   c.meter_review AS "meterReview", c.revision, c.repair_id AS "repairId"`;
@@ -148,12 +149,14 @@ export async function cycleOverview(db: PoolClient, user: User, carryInstalled: 
       ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items`,
   [user.site]);
 
-  return { today, ...view, items: view.items.map(cycle => {
+  const items = view.items.map(cycle => {
     const { completedMeter, meterReview, confirmedMeter, confirmedElapsed, ...item } = cycle;
     // A vehicle that left or was retired keeps its history here but is never due.
     const active = item.lifecycle === undefined || item.lifecycle === 'ACTIVE';
     return { ...item, ...(carryInstalled && { active }), due: active ? getDue(cycle, today) : null };
-  }) };
+  });
+  return { today, ...view, items, ...await memberNames(db, user.site,
+    view.items.flatMap(cycle => cycle.history.map(event => event.actor))) };
 }
 
 async function record(db: PoolClient, user: User, cycle: Cycle, action: History['action'], timestamp: number,

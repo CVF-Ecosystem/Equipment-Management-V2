@@ -43,6 +43,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
+    "B6_GUIDE_LOCAL V01-V04 accepted on synthetic loopback 2026-12-24. People and vehicles are chosen by name, temporary grants and a manager overview are in the app. Duplicate grants are blocked on the page only, the 30-day and 10 percent thresholds are trial assumptions, the receiving site is still typed.",
     "B6_SAFEGUARD_LOCAL U01-U03 accepted on synthetic loopback 2026-12-24. Backup and restore commands and a per-source login limit. Copies are not encrypted, a crafted copy can run code in the database, kept data has no cleanup command, thresholds are unmeasured, power loss and a full disk were not tried.",
     "B6_USABLE_LOCAL stage 3 S14-S16 accepted on synthetic loopback 2026-12-24. One app with one login, one start command with a schema ledger, end-to-end test and one command for all tests. No real phone, HTTPS, Safari or Firefox.",
     "B6_USABLE_LOCAL stage 2 S08-S13 accepted on synthetic loopback 2026-12-24. JPEG photos with metadata removed by the server, photo viewing, own tickets for the reporter, follow-up catalog imports, employee approval, .xlsx read in Chrome. No real phone, Safari or Firefox photos, no camera QR, expired unattached photo files stay on disk.",
@@ -59,6 +60,11 @@
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/reviews/B6/guide/RESULT.md",
+    "docs/reviews/B6/guide/REVIEW.md",
+    "platform/b3/overview.ts",
+    "tests/b6/guide.test.mjs",
+    "tests/b6/guide_ui.test.mjs",
     "docs/reviews/B6/safeguard/RESULT.md",
     "docs/reviews/B6/safeguard/REVIEW.md",
     "scripts/app/backup.mjs",

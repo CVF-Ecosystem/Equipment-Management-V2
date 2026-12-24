@@ -12,7 +12,7 @@ import {accounts, database, destroy, startApp, stopApp, trial} from './lib.mjs';
 const MENUS = {
   'A-NV11': ['Báo hỏng', 'Nháp', 'Phiếu của tôi'],
   'A-NV14': ['Việc của tôi', 'Nhật ký'],
-  'A-M': ['Điều phối', 'Kế hoạch', 'Lịch bảo dưỡng', 'Nhập theo nhóm', 'Danh mục', 'Xe', 'Mã QR'],
+  'A-M': ['Tổng quan', 'Điều phối', 'Kế hoạch', 'Lịch bảo dưỡng', 'Nhập theo nhóm', 'Danh mục', 'Xe', 'Giao xe tạm', 'Mã QR'],
   'A-D': ['Tài khoản', 'Duyệt nhân viên'],
 };
 const FAULT = 'Phanh kêu khi dừng xe nâng ở bãi số hai, cần kiểm tra sớm';
@@ -174,10 +174,10 @@ step('S16: the manager assigns, then hands the ticket to another technician', as
   await signIn('A-M');
   await open('flow');
   await page.click(`[data-ticket="${repair}"]`);
-  await pick('#technician', 'A-NV13');
+  await pick('#technician', 'Thợ sửa mẫu 13 (A-NV13)');
   await page.click('#assign');
   await page.see('Đã phân công', '#status');
-  await pick('#reassignee', 'A-NV14');
+  await pick('#reassignee', 'Thợ sửa mẫu 14 (A-NV14)');
   await page.fill('#reassign-reason', 'Người cũ nghỉ ca');
   await page.click('#reassign');
   await page.see('Đã đổi người làm', '#status');
@@ -337,6 +337,8 @@ step('late answers of an ended session neither show in nor close the next one', 
   await page.fill('#username', 'A-M');
   await page.fill('#password', passwords['A-M']);
   await page.click('#login');
+  // The manager now arrives at the overview; the list of tickets is read when its page is opened.
+  await page.click('[data-menu="flow"]');
   const late = await list.next();
   await signOut();
   await signIn('A-NV13');
@@ -415,7 +417,7 @@ step('a change without an answer keeps the menu until it is sent again', async (
   await open('flow');
   const id = (await rows(`SELECT id FROM repair WHERE state = 'REPORTED'`))[0].id;
   await page.click(`[data-ticket="${id}"]`);
-  await pick('#technician', 'A-NV13');
+  await pick('#technician', 'Thợ sửa mẫu 13 (A-NV13)');
   const net = await hold([{urlPattern: '*/v1/repairs/*/assign'}], () => 'fail');
   await page.click('#assign');
   await page.see('Chưa rõ kết quả', '#status');
@@ -445,7 +447,7 @@ step('a lost connection is said in Vietnamese, and a change on its way keeps the
   await open('flow');
   const id = (await rows(`SELECT id FROM repair WHERE state = 'ASSIGNED'`))[0].id;
   await page.click(`[data-ticket="${id}"]`);
-  await pick('#reassignee', 'A-NV14');
+  await pick('#reassignee', 'Thợ sửa mẫu 14 (A-NV14)');
   await page.fill('#reassign-reason', 'Đổi ca');
   const net = await hold([{urlPattern: '*/reassign'}]);
   await page.click('#reassign');
@@ -550,15 +552,28 @@ step('every manager page works inside the application', async () => {
 });
 
 step('the account administrator approves codes and sees accounts in everyday words', async () => {
+  const atWork = active => db.query(`UPDATE employee SET active = $1 WHERE site = 'A' AND id = 'NV30'`, [active]);
   await signIn('A-D');
   await open('accounts');
   await page.see('A-NV11', '#accounts');
   assert.ok(!(await page.text('#accounts')).includes('Chưa hoạt động'), 'switched-off trial accounts are not listed');
-  await page.fill('#employee', 'KHONG-CO');
+  // A person with a profile and no account yet: only such a person can be chosen for a new one.
+  await db.query(`INSERT INTO employee(site, id, member_id, role, display_name)
+    VALUES ('A', 'NV30', 'A-NV30', 'OPERATOR', 'Lái xe mẫu 30')`);
+  await open('approve');
+  await open('accounts');
+  await pick('#employee', 'Lái xe mẫu 30 (NV30)');
+  // Changed by someone else after being chosen.
+  await atWork(false);
   await page.fill('#new-username', 'thu');
   await page.fill('#new-password', 'mat-khau-thu');
   await page.click('#create-account');
   await page.see('Không tìm thấy nhân viên hoặc tài khoản này', '#status');
+  await atWork(true);
+  await open('approve');
+  await open('accounts');
+  await pick('#employee', 'Lái xe mẫu 30 (NV30)');
+  await page.fill('#new-password', 'mat-khau-thu');
   await page.fill('#new-username', 'tên có dấu');
   await page.click('#create-account');
   await page.see('chỉ gồm chữ không dấu', '#status');

@@ -1,10 +1,14 @@
 import React, { useState, useRef } from 'react';
 import {loginWait} from './loginWait';
 import {said, useEmbedded, type Embedded} from './embedded';
+import {person} from './text';
 type Session={site:string;member:string;role:string};
 type Equipment={id:string;code:string;lifecycle:string};
 type Repair={id:string;version:number;state:string};
-type Account={employee:string;member:string;username:string|null;role:string;active:boolean;employeeActive:boolean};
+type Account={employee:string;member:string;username:string|null;role:string;active:boolean;employeeActive:boolean;name:string|null;canCreate:boolean};
+// In the application people are chosen from these two lists instead of typing a code.
+const mayCreate=(a:Account)=>a.canCreate;
+const mayEdit=(a:Account)=>a.username!==null&&a.employeeActive;
 type Grant={id:string;member:string;equipment:string;startMs:number;endMs:number;reason:string;revokedMs:number|null};
 const labels:Record<string,string>={OPERATOR:'Vận hành',MANAGER:'Quản lý',TECH:'Kỹ thuật',ACCOUNT_ADMIN:'Quản trị tài khoản',REPORTED:'Mới báo hỏng',ASSIGNED:'Đã phân công',CLOSED:'Đã hoàn thành'};
 const key=()=>`web-${crypto.randomUUID()}`;
@@ -19,21 +23,25 @@ export function IdentityPage({app,section}:{app?:Embedded;section?:'accounts'|'a
  const [equipment,E]=useState<Equipment[]>([]),[eq,EQ]=useState(''),[repairs,R]=useState<Repair[]>([]),[selected,SEL]=useState(''),[summary,SUM]=useState<{open:number;closed:number}|null>(null),[accounts,A]=useState<Account[]>([]),[grants,G]=useState<Grant[]>([]);
  const [employee,EMP]=useState(''),[newUser,NU]=useState(''),[newPass,NP]=useState(''),[accountId,AI]=useState(''),[rename,RN]=useState(''),[member,M]=useState(''),[grantEquipment,GE]=useState(''),[start,ST]=useState(''),[end,EN]=useState(''),[reason,RE]=useState(''),[note,N]=useState(''),[work,W]=useState(''),[photo,P]=useState(''),[assignee,AS]=useState('');
  const [recovery,RC]=useState(false),[resetPass,RP]=useState('');
+ const [listed,LI]=useState(false);
  const [approving,AP]=useState(false),[newCode,NC]=useState(''),[newRole,NR]=useState('OPERATOR');
- const reset=()=>{RC(false);RP('');AP(false);NC('');NR('OPERATOR');epoch.current++;token.current='';retry.current={};S(null);E([]);EQ('');R([]);SEL('');SUM(null);A([]);G([]);EMP('');NU('');NP('');AI('');RN('');M('');GE('');ST('');EN('');RE('');N('');W('');P('');AS('');passSet('');};
+ const reset=()=>{LI(false);RC(false);RP('');AP(false);NC('');NR('OPERATOR');epoch.current++;token.current='';retry.current={};S(null);E([]);EQ('');R([]);SEL('');SUM(null);A([]);G([]);EMP('');NU('');NP('');AI('');RN('');M('');GE('');ST('');EN('');RE('');N('');W('');P('');AS('');passSet('');};
  async function request<T>(path:string,opts:RequestInit={}):Promise<T>{const requestEpoch=epoch.current;
  const headers=new Headers(opts.headers);
  if(token.current)headers.set('Authorization',`Bearer ${token.current}`);
  const response=await fetch(path,{...opts,headers});
  const body=await response.json().catch(()=>({}));
- if(!response.ok){if(response.status===401)app?.end();if(response.status===401&&token.current&&requestEpoch===epoch.current){reset();statusSet('Phiên đã hết hạn. Vui lòng đăng nhập lại.');}throw new Error(response.status===429?loginWait(response,body.code):(app?refusals[body.code]:body.message)||'Không thể hoàn tất yêu cầu.');}return body as T;}
+ if(!response.ok){const refused=(message:string)=>Object.assign(new Error(message),{status:response.status});if(response.status===401)app?.end();if(response.status===401&&token.current&&requestEpoch===epoch.current){reset();statusSet('Phiên đã hết hạn. Vui lòng đăng nhập lại.');}throw refused(response.status===429?loginWait(response,body.code):(app?refusals[body.code]:body.message)||'Không thể hoàn tất yêu cầu.');}return body as T;}
  async function post<T>(path:string,payload:unknown,business=false):Promise<T>{const body=JSON.stringify(payload), headers:Record<string,string>={'Content-Type':'application/json'};
  if(business){const old=retry.current[path];
  if(!old||old.body!==body)retry.current[path]={body,key:key()};headers['Idempotency-Key']=retry.current[path].key;}const result=await request<T>(path,{method:'POST',headers,body});delete retry.current[path];
  return result;}
- async function refresh(s:Session,preferred=''){const currentEpoch=epoch.current;
+ async function refresh(s:Session,preferred=''):Promise<Account[]|undefined>{const currentEpoch=epoch.current;
  if(s.role==='ACCOUNT_ADMIN'){const x=await request<{items:Account[];recovery?:boolean;approve?:boolean}>('/v2/accounts');
- if(currentEpoch===epoch.current){A(x.items);RC(!!x.recovery);AP(!!x.approve);}return;}const [list,totals,gs]=await Promise.all([request<{items:Equipment[]}>('/v1/equipment'),s.role==='MANAGER'?request<{open:number;closed:number}>('/v1/reports/summary'):Promise.resolve(null),s.role==='MANAGER'?request<{items:Grant[]}>('/v2/grants'):Promise.resolve({items:[]})]);
+ if(currentEpoch===epoch.current){A(x.items);LI(true);RC(!!x.recovery);AP(!!x.approve);
+  // A choice no longer offered is dropped rather than sent again.
+  if(app){EMP(old=>x.items.some(a=>a.employee===old&&mayCreate(a))?old:'');AI(old=>x.items.some(a=>a.member===old&&mayEdit(a))?old:'');}}
+ return x.items;}const [list,totals,gs]=await Promise.all([request<{items:Equipment[]}>('/v1/equipment'),s.role==='MANAGER'?request<{open:number;closed:number}>('/v1/reports/summary'):Promise.resolve(null),s.role==='MANAGER'?request<{items:Grant[]}>('/v2/grants'):Promise.resolve({items:[]})]);
  const chosen=list.items.some(x=>x.id===preferred)?preferred:list.items[0]?.id||'';
  const hist=chosen?await request<{items:Repair[]}>(`/v1/equipment/${encodeURIComponent(chosen)}/repairs`):{items:[]};
  if(currentEpoch!==epoch.current)return;E(list.items);EQ(chosen);R(hist.items);SEL(old=>hist.items.some(x=>x.id===old)?old:hist.items[0]?.id||'');SUM(totals);G(gs.items);}
@@ -60,6 +68,22 @@ export function IdentityPage({app,section}:{app?:Embedded;section?:'accounts'|'a
  });
  const current=repairs.find(x=>x.id===selected);
  const again=async(message:string,preferred=eq)=>{if(session)await refresh(session,preferred);statusSet(message);};
+ // One account change. When the server refuses it in the application, another session has usually changed
+ // the person: nothing was written, so read the lists again and say so. What else was typed is kept.
+ const change=(write:()=>Promise<unknown>,done:string,kept:(items:Account[])=>boolean)=>run(async()=>{
+  try{await write();}
+  catch(e){
+   const status=(e as {status?:number}).status;
+   if(!app||!session||!token.current||!status||status>=500||status===429)throw e;
+   const items=await refresh(session).catch(()=>undefined);
+   throw new Error(said(e)+' Chưa ghi gì.'+(items&&!kept(items)?' Người đã chọn không còn trong danh sách, hãy chọn lại.':''));
+  }
+  await again(done);
+ });
+ const creatable=(items:Account[])=>items.some(a=>a.employee===employee&&mayCreate(a));
+ const editable=(items:Account[])=>items.some(a=>a.member===accountId&&mayEdit(a));
+ // The old separate page types the codes; the application picks a person.
+ const unchosen=!!app&&!accountId;
  const upload=()=>run(async()=>{const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
  const form=new FormData();form.append('file',new Blob([bytes],{type:'image/png'}),'anh-thu.png');
  const result=await request<{id:string}>('/v1/photos',{method:'POST',headers:{'Idempotency-Key':key()},body:form});P(result.id);statusSet('Đã tải ảnh thử.');});
@@ -95,40 +119,53 @@ export function IdentityPage({app,section}:{app?:Embedded;section?:'accounts'|'a
 <div className="section-kicker">01 / NHÂN VIÊN</div>
 <h2>Cấp tài khoản</h2>
 <p>Chọn nhân viên chưa có tài khoản và đặt thông tin đăng nhập.</p>
+{app?<>
+<label htmlFor="employee">Nhân viên</label>
+<select id="employee" value={employee} onChange={e=>EMP(e.target.value)}>
+<option value="">Chọn người</option>
+{accounts.filter(mayCreate).map(a=><option key={a.employee} value={a.employee}>{person(a.name,a.employee)}</option>)}
+</select>
+{listed&&!accounts.some(mayCreate)&&<p className="none">Không còn nhân viên nào chưa có tài khoản. Muốn cấp cho người mới: {approving?'duyệt mã ở mục Duyệt nhân viên, rồi ':''}nhờ quản lý thêm hồ sơ ở mục Danh mục.</p>}
+</>:<>
 <label htmlFor="employee">Mã nhân viên</label>
 <input id="employee" value={employee} onChange={e=>EMP(e.target.value)}/>
+</>}
 <label htmlFor="new-username">Tên đăng nhập</label>
 <input id="new-username" value={newUser} onChange={e=>NU(e.target.value)}/>
 <label htmlFor="new-password">Mật khẩu ban đầu</label>
 <input id="new-password" type="password" value={newPass} onChange={e=>NP(e.target.value)}/>
-<button id="create-account" className="button primary" disabled={busy} onClick={()=>run(async()=>{await post('/v2/accounts',{employee,username:newUser,password:newPass});NP('');
- await again('Đã cấp tài khoản.');})}>Cấp tài khoản</button>
+<button id="create-account" className="button primary" disabled={busy||(!!app&&!employee)} onClick={()=>change(async()=>{await post('/v2/accounts',{employee,username:newUser,password:newPass});NP('');},'Đã cấp tài khoản.',creatable)}>Cấp tài khoản</button>
 <div id="accounts">{accounts.filter(a=>!app||a.employeeActive).map(a=>
 <div className="list-row" key={a.employee}>
-<strong>{a.member} · {a.employee}</strong>
+<strong>{app&&a.name?person(a.name,a.member):a.member} · {a.employee}</strong>
 <span>{a.username||'Chưa cấp'} · {labels[a.role]||a.role} · {a.active?'Đang hoạt động':'Chưa hoạt động'}</span>
 </div>)}</div>
 </section>
 <section className="card">
 <div className="section-kicker">02 / THAY ĐỔI</div>
 <h2>Quản lý tài khoản</h2>
-<label htmlFor="account-id">{app?'Mã thành viên (xem trong danh sách tài khoản)':'Mã thành viên'}</label>
+{app?<>
+<label htmlFor="account-id">Tài khoản của</label>
+<select id="account-id" value={accountId} onChange={e=>AI(e.target.value)}>
+<option value="">Chọn người</option>
+{accounts.filter(mayEdit).map(a=><option key={a.member} value={a.member}>{person(a.name,a.member)}{a.active?'':' · Đang khóa'}</option>)}
+</select>
+{listed&&!accounts.some(mayEdit)&&<p className="none">Chưa có tài khoản nào để sửa. Hãy cấp tài khoản ở khung phía trên trước.</p>}
+</>:<>
+<label htmlFor="account-id">Mã thành viên</label>
 <input id="account-id" value={accountId} onChange={e=>AI(e.target.value)}/>
+</>}
 <label htmlFor="rename">Tên đăng nhập mới</label>
 <input id="rename" value={rename} onChange={e=>RN(e.target.value)}/>
 <div className="session-actions">
-<button id="rename-account" className="button secondary" disabled={busy} onClick={()=>run(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/rename`,{username:rename});
- await again('Đã đổi tên đăng nhập.');})}>Đổi tên</button>
-<button id="lock-account" className="button dark" disabled={busy} onClick={()=>run(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/lock`,{});
- await again('Đã khóa tài khoản.');})}>Khóa tài khoản</button>
+<button id="rename-account" className="button secondary" disabled={busy||unchosen} onClick={()=>change(()=>post(`/v2/accounts/${encodeURIComponent(accountId)}/rename`,{username:rename}),'Đã đổi tên đăng nhập.',editable)}>Đổi tên</button>
+<button id="lock-account" className="button dark" disabled={busy||unchosen} onClick={()=>change(()=>post(`/v2/accounts/${encodeURIComponent(accountId)}/lock`,{}),'Đã khóa tài khoản.',editable)}>Khóa tài khoản</button>
 </div>
 {recovery&&<div className="recovery">
-<button id="unlock-account" className="button secondary" disabled={busy||!accountId} onClick={()=>run(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/unlock`,{});
- await again('Đã mở khóa tài khoản.');})}>Mở khóa</button>
+<button id="unlock-account" className="button secondary" disabled={busy||!accountId} onClick={()=>change(()=>post(`/v2/accounts/${encodeURIComponent(accountId)}/unlock`,{}),'Đã mở khóa tài khoản.',editable)}>Mở khóa</button>
 <label htmlFor="reset-password">Mật khẩu mới (từ 8 ký tự)</label>
 <input id="reset-password" type="password" autoComplete="new-password" value={resetPass} onChange={e=>RP(e.target.value)}/>
-<button id="set-password" className="button secondary" disabled={busy||!accountId||[...resetPass].length<8} onClick={()=>run(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/password`,{password:resetPass});RP('');
- await again('Đã đặt lại mật khẩu. Người này cần đăng nhập lại.');})}>Đặt lại mật khẩu</button>
+<button id="set-password" className="button secondary" disabled={busy||!accountId||[...resetPass].length<8} onClick={()=>change(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/password`,{password:resetPass});RP('');},'Đã đặt lại mật khẩu. Người này cần đăng nhập lại.',editable)}>Đặt lại mật khẩu</button>
 </div>}
 </section></>}{approving&&section!=='accounts'&&<section className="card approve">
 <div className="section-kicker">{app?'':'03 / '}NHÂN VIÊN MỚI</div>
