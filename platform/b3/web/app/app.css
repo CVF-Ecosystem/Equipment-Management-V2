@@ -1,0 +1,49 @@
+/* The frame around the pages. Its class names are used by no page, and its rules are written
+   more precisely than the pages' rules for plain buttons and fields, so no page restyles it. */
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f3f6f4; color: #173b38; }
+.app-signin { box-sizing: border-box; width: 100%; max-width: 440px; margin: 0 auto; padding: 32px 16px; }
+.app-signin h1 { font-size: 30px; margin: 0 0 20px; }
+.app-signin form { background: #fff; border: 1px solid #e0eae4; border-radius: 16px; padding: 24px; }
+.app-signin h2 { font-size: 21px; margin: 0; }
+.app-signin p { font-size: 15px; color: #35594d; }
+.app-signin label { display: block; font-size: 15px; font-weight: 650; margin-top: 16px; }
+.app-signin input, .app-signin button { box-sizing: border-box; display: block; width: 100%; min-height: 48px;
+  margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid #b7cbc1; border-radius: 9px; }
+.app-signin button { margin-top: 24px; background: #176b51; border-color: #176b51; color: #fff; font-weight: 700; cursor: pointer; }
+.app-signin button:disabled { opacity: .55; }
+
+nav.app-bar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; background: #123c38; color: #fff; padding: 12px max(16px, calc((100% - 1140px) / 2)); }
+nav.app-bar .app-who { min-width: 0; font-size: 14px; }
+nav.app-bar .app-who strong { display: block; font-size: 16px; letter-spacing: .02em; }
+nav.app-bar .app-who span { display: block; color: #cde5da; }
+nav.app-bar .app-leave { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.app-bar .app-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; width: 100%; }
+nav.app-bar button { box-sizing: border-box; width: auto; min-height: 44px; margin: 0; padding: 8px 12px; font: inherit;
+  font-size: 15px; font-weight: 650; border: 1px solid #6f978a; border-radius: 9px; background: transparent; color: #fff; cursor: pointer; }
+nav.app-bar button:hover:enabled { background: #285451; border-color: #9fc5b9; color: #fff; }
+nav.app-bar .app-menu button[aria-current] { background: #d8f3e5; border-color: #d8f3e5; color: #113f33; }
+nav.app-bar button:disabled { opacity: .5; cursor: default; }
+nav.app-bar button:focus-visible { outline: 3px solid #c6e9d5; }
+nav.app-bar p { width: 100%; margin: 0; font-size: 14px; color: #ffe9a8; }
+
+div.app-page [hidden] { display: none; }
+div.app-page main { margin-top: 24px; }
+/* The result of an action stays in sight, however far down the button was. */
+div.app-page #status { position: sticky; top: 0; z-index: 2; }
+div.app-page .detail, div.app-page .batch, div.app-page .grid section { scroll-margin-top: 90px; }
+div.app-page .ticket span { max-width: 100%; }
+div.app-page .actions label.pick { margin-top: 0; }
+div.app-page .content { padding-top: 24px; }
+div.app-page .workspace.single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+div.app-page input:not([type=checkbox]):not([type=radio]):not([type=file]), div.app-page select,
+div.app-page textarea, div.app-page button, div.app-page a[download] { min-height: 44px; }
+div.app-page button { min-width: 44px; }
+div.app-page label.check { min-height: 44px; min-width: 44px; }
+div.app-page small { font-size: 14px; }
+div.app-page .session-actions { margin-top: 12px; }
+div.app-page label.pick { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px;
+  margin-top: 16px; font-size: 15px; cursor: pointer; }
+div.app-page label.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  opacity: 0; cursor: pointer; }
+div.app-page label.pick:focus-within { outline: 3px solid #73c4b3; outline-offset: 2px; }

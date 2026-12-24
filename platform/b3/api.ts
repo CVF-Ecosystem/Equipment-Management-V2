@@ -3,6 +3,7 @@ import { Controller, Get, Module, Param, Post, Req, Res } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { randomBytes, randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
@@ -1117,6 +1118,13 @@ export async function start() {
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');
+  // With real accounts the home page is the one application. The synthetic demonstration keeps its own page.
+  if (sessionMode === 'identity' && existsSync(join(webRoot, 'app', 'index.html'))) {
+    app.use((request: IncomingMessage, _reply: unknown, next: () => void) => {
+      if (/^\/(index\.html)?(\?|$)/.test(request.url ?? '')) request.url = '/app/index.html';
+      next();
+    });
+  }
   app.useStaticAssets(webRoot, { dotfiles: 'deny' });
   limitRequestTime(app.getHttpServer());
   await app.listen(port, '127.0.0.1');

@@ -110,3 +110,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 24/12/2026 · Tạm dừng vì chủ dự án tắt máy. Chặng 2 đã viết mã, chưa commit, chưa rà. usable_lab lỗi trong lượt chạy song song, chưa rõ nguyên nhân. Cách làm tiếp ở mục Checkpoint cuối tệp bàn giao.
 
 24/12/2026 · Chặng 2 S08–S13 đạt sau rà độc lập, lỗi usable_lab do cách viết bài thử đã sửa. Xem docs/reviews/B6/usable/STAGE2_RESULT.md. Tiếp theo chặng 3 S14–S16.
+
+24/12/2026 · Chặng 3 S14–S16 đạt sau rà độc lập. Ứng dụng chạy bằng node scripts/app/app.mjs. Xem docs/reviews/B6/usable/STAGE3_RESULT.md. Tiếp theo xem lượt chạy trên GitHub, rồi chủ dự án dùng thử.

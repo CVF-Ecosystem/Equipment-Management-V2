@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B6_USABLE_LOCAL stage 3 (S14-S16) on synthetic local data, then independent review before commit. Stages 1 and 2 (S01-S13) accepted on 2026-12-24. Stage 3 must always install offline.sql. Owner delegated completion to a usable MVP. B7 J12/K08 design parked by owner. B6 P01-P04 require separate device and private network permission. No B7 integration, camera, real data or deployment.",
+  "nextAllowedMove": "Confirm the first GitHub run of tests.yml and repair Linux-only failures under B6_USABLE_LOCAL. Stages 1 to 3 (S01-S16) accepted on 2026-12-24, local MVP starts with node scripts/app/app.mjs on synthetic data. Then owner trial and separate permission for B6 P01-P04 (real phones, private network). Backup command and per-source login limit needed before real use. B7 J12/K08 design parked by owner. No B7 integration, camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

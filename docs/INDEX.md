@@ -139,6 +139,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Rà độc lập chặng 1: `docs/reviews/B6/usable/STAGE1_REVIEW.md`
 - B6 · Kết quả chặng 2 S08–S13: `docs/reviews/B6/usable/STAGE2_RESULT.md`
 - B6 · Rà độc lập chặng 2: `docs/reviews/B6/usable/STAGE2_REVIEW.md`
+- B6 · Kết quả chặng 3 S14–S16: `docs/reviews/B6/usable/STAGE3_RESULT.md`
+- B6 · Rà độc lập chặng 3: `docs/reviews/B6/usable/STAGE3_REVIEW.md`
 - B7 · Rà bảng quyền và ví dụ giao tiếp: `docs/reviews/B7/API_REVIEW.md`
 - B7 · Giao tiếp và quyền Checklist: `docs/specs/B7_CHECKLIST_API.md`
 - B7 · Mẫu yêu cầu và phản hồi: `docs/specs/B7_CHECKLIST_API.json`

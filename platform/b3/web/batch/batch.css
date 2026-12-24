@@ -10,7 +10,7 @@
   display:grid; gap:8px; align-items:end;
   grid-template-columns:1fr 1.55fr 1fr 1fr 40px;
 }
-.row-head { color:#536961; font-size:12px; font-weight:650; }
+.row-head { color:#536961; font-size:14px; font-weight:650; }
 .row-wrap { padding:12px 0; border-bottom:1px solid #dbe7e0; }
 .row-grid label { margin:0; }
 .row-grid input { margin:0; padding:9px 6px; }

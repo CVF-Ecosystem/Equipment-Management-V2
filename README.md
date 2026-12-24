@@ -6,6 +6,20 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 
 ![Người vận hành gửi ảnh báo hỏng, quản lý phân công, kỹ thuật viên sửa và đóng phiếu. Quản lý tra cứu lịch sử. Giao diện web kết nối với cơ sở dữ liệu qua API.](docs/images/overview.svg)
 
+## Chạy ứng dụng trên máy này
+
+Ứng dụng dùng dữ liệu mẫu và chỉ mở được trên chính máy đang chạy. Cần Node 24 và Docker Desktop.
+
+1. Cài một lần khi có mạng, từ thư mục gốc V2: `npm ci --prefix platform/b3` rồi `npm ci --prefix platform/b3/web/qr`.
+2. Mở Docker Desktop và đợi sẵn sàng.
+3. Chạy `node scripts/app/app.mjs`. Màn hình lệnh hiện bảng tài khoản mẫu, cũng lưu tại `platform/b3/.runtime/a00000000001/tai-khoan-mau.txt`.
+4. Mở http://127.0.0.1:8480/ và đăng nhập tại địa điểm **A**. **A-NV11** báo hỏng rồi gửi, **A-M** giao việc cho **A-NV13**, **A-NV13** ghi việc và đóng phiếu, **A-NV11** xem kết quả trong Phiếu của tôi.
+5. Dừng bằng Ctrl+C hoặc `node scripts/app/app.mjs stop`. Dữ liệu được giữ cho lần sau.
+
+Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật khẩu nằm ở đó. Chưa có lệnh sao lưu. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE3_RESULT.md)
+
+Chạy toàn bộ bài thử: `python -B tests/run_all.py --jobs 3`, khoảng 10 phút.
+
 ## Tiến độ sửa chữa và Checklist
 
 [Phụ lục lộ trình 1.1](docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md) cho phép thử riêng từng phần Checklist trên dữ liệu tự tạo trong khi chờ thiết bị B6. Các điều kiện nghiệm thu giữ nguyên.
@@ -265,6 +279,7 @@ Equipment-Management-V2/
 │       ├── plan/               Lập kế hoạch, chuyển loại và gia hạn phiếu
 │       └── qr/                 Tra cứu bằng ảnh QR
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
+│   ├── b6/                     Ứng dụng ghép và bộ cài
 │   └── b5/                     Tài khoản, Excel, QR, bàn giao và luồng sửa chữa B6
 ├── docs/
 │   ├── specs/                  Mô phỏng, hợp đồng API, lược đồ và ví dụ
@@ -273,7 +288,7 @@ Equipment-Management-V2/
 │   ├── roadmaps/               Lộ trình và tiêu chí nghiệm thu
 │   └── work_orders/            Phạm vi từng công việc và bản dự thảo
 ├── CVF_SESSION/                Nhật ký tiến độ và bàn giao
-├── scripts/                    Công cụ kiểm tra và tạo danh mục
+├── scripts/                    Công cụ kiểm tra, tạo danh mục và chạy ứng dụng (app/)
 └── IMPLEMENTATION_STATUS.json  Trạng thái triển khai và bằng chứng
 ```
 

@@ -29,7 +29,10 @@ export function downtime(rows:HistoryRow[],day:string){
   return total;
 }
 
-export function History({rows,manager,labels}:{rows:HistoryRow[];manager:boolean;labels:Record<string,string>}){
+// plain: name tickets by when they were opened, or by their order, instead of by the server's identifier.
+export function History({rows,manager,labels,plain}:{rows:HistoryRow[];manager:boolean;labels:Record<string,string>;plain?:boolean}){
+  const title=(row:HistoryRow,index:number)=>!plain?row.id:
+    row.openedMs!=null?'Phiếu mở lúc '+formatTime.format(row.openedMs):'Phiếu '+(rows.length-index);
   const [day,setDay]=useState('');
   const ms=manager?downtime(rows,day):null;
   const closed=rows.filter(r=>r.state==='CLOSED').length;
@@ -44,8 +47,8 @@ export function History({rows,manager,labels}:{rows:HistoryRow[];manager:boolean
       <strong id="downtime">{ms===null?'Cần đối soát thời gian':(ms/60000).toLocaleString('vi-VN',{maximumFractionDigits:3})+' phút dừng'}</strong>
       <small>{day?'Trong ngày đã chọn':'Tất cả các ngày'} · Chỉ tính phiếu đã đóng của xe này. Khoảng trùng tính một lần. Giờ Việt Nam.</small>
     </div>}
-    {rows.length?rows.map(x=><section key={x.id} className="history-entry" data-history={x.id}>
-      <p>{x.id} · {labels[x.state]||x.state}</p>
+    {rows.length?rows.map((x,i)=><section key={x.id} className="history-entry" data-history={x.id}>
+      <p>{title(x,i)} · {labels[x.state]||x.state}</p>
       {manager&&x.events?.map(ev=><div key={ev.version} data-event={ev.action}>
         <b>{actions[ev.action]||ev.action}</b> · {person(ev.name,ev.actor)}
         <time dateTime={new Date(ev.atMs).toISOString()}>{formatTime.format(ev.atMs)}</time>

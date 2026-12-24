@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {commit, read, unlock, type Draft, type Vault} from './store';
+import {commit, read, type Draft, type Vault} from './store';
+import {openQueue, vehicles} from './open';
 import {loginWait} from '../loginWait';
 import {preparePhoto} from './photo';
 import {MyRepairs} from './MyRepairs';
@@ -31,7 +32,12 @@ const stale = 'Danh sách đã thay đổi. Hãy cập nhật danh sách chờ.'
 const storage = 'Không lưu được trên máy. Kiểm tra dung lượng và quyền lưu trữ.';
 
 export type QueueStart = {token:string;session:Session;assets:Asset[];rows:Draft[]};
-type Props = {initial?: QueueStart; onExit?: (message:string)=>void};
+// Inside the one application it owns the sign-in, the header and which part is on screen.
+type Shell = {token:{current:string};section:'report'|'drafts'|'mine';onSaved:()=>void};
+type Props = {initial?: QueueStart; onExit?: (message:string)=>void; shell?: Shell};
+const titles = {report:'Báo hỏng thiết bị',drafts:'Phiếu nháp chờ gửi',mine:'Phiếu của tôi'};
+const hints = {report:'Chọn xe, mô tả tình trạng rồi lưu nháp để gửi.',drafts:'Phiếu đã lưu nằm ở đây. Khi có mạng, bấm Gửi phiếu.',
+  mine:'Theo dõi kết quả các phiếu bạn đã gửi.'};
 
 function ResolveDraft({busy,confirm}:{busy:boolean;confirm:(reason:string,reference:string)=>void}){
   const [editing,setEditing]=useState(false);
@@ -52,8 +58,9 @@ function ResolveDraft({busy,confirm}:{busy:boolean;confirm:(reason:string,refere
   </div>;
 }
 
-export function OperatorQueue({initial,onExit}:Props){
-  const token=useRef(initial?.token??'');
+export function OperatorQueue({initial,onExit,shell}:Props){
+  const own=useRef(initial?.token??''), token=shell?.token??own;
+  const shows=(part:Shell['section'])=>!shell||shell.section===part;
   const [site,setSite]=useState('A'), [name,setName]=useState(''), [password,setPassword]=useState('');
   const [session,setSession]=useState<Session|null>(initial?.session??null);
   const [assets,setAssets]=useState<Asset[]>(initial?.assets??[]), [vehicle,setVehicle]=useState(initial?.assets[0]?.id??'');
@@ -61,7 +68,8 @@ export function OperatorQueue({initial,onExit}:Props){
   const [photos,setPhotos]=useState<string[]>([]), [sent,setSent]=useState(0);
   const realInput=useRef(!!initial?.session.realInput);
   const [rows,setRows]=useState<Draft[]>(initial?.rows??[]), [cancel,setCancel]=useState('');
-  const [status,setStatus]=useState(initial?'Đã mở danh sách chờ. Chọn từng phiếu để gửi.':'Đăng nhập khi có mạng để mở danh sách chờ.');
+  // Inside the application the hint of the part on screen stands until there is something to report.
+  const [status,setStatus]=useState(shell?'':initial?'Đã mở danh sách chờ. Chọn từng phiếu để gửi.':'Đăng nhập khi có mạng để mở danh sách chờ.');
   const [busy,setBusy]=useState(false);
   const [online,setOnline]=useState(navigator.onLine);
   function clear(){
@@ -138,15 +146,6 @@ export function OperatorQueue({initial,onExit}:Props){
         e instanceof Error?e.message:'Chưa hoàn tất.');
     }finally{setBusy(false);}
   }
-  async function equipment(){
-    const list:Asset[]=[];
-    let cursor:string|undefined;
-    do{
-      const page:{items:Asset[];nextCursor?:string}=await call('/v1/equipment'+(cursor?'?cursor='+encodeURIComponent(cursor):''));
-      list.push(...page.items);cursor=page.nextCursor;
-    }while(cursor);
-    return list;
-  }
   async function load(vault:Vault){
     try{setRows(await read(vault));}
     catch{throw new Error('Không mở được danh sách chờ. Dữ liệu trên máy vẫn được giữ.');}
@@ -159,10 +158,8 @@ export function OperatorQueue({initial,onExit}:Props){
         token.current=(await call<{token:string}>('/v2/login',{site,username:name,password})).token;
         const user=await call<User>('/v2/session');
         if(user.role!=='OPERATOR')throw new Refusal(messages.ROLE);
-        const vault=await unlock(await call('/v2/offline-key',{}));
-        const list=await equipment();
-        await load(vault);
-        setSession({user,vault,realInput:realInput.current});setAssets(list);setVehicle(list[0]?.id||'');
+        const {vault,assets:list,rows:kept}=await openQueue(call);
+        setSession({user,vault,realInput:realInput.current});setAssets(list);setVehicle(list[0]?.id||'');setRows(kept);
         setStatus('Đã mở danh sách chờ. Chọn từng phiếu để gửi.');
       }catch(err){
         if(token.current)await call('/v2/logout',{}).catch(()=>{});
@@ -218,7 +215,7 @@ export function OperatorQueue({initial,onExit}:Props){
         ...(real?{photos:photos.map(jpeg=>({jpeg,key:crypto.randomUUID()}))}
           :{png:sample,photoKey:crypto.randomUUID()}),
         reportKey:crypto.randomUUID(),state:'draft'});
-      setText('');setPhoto(false);setPhotos([]);setStatus('Đã lưu nháp trên máy. Chưa gửi.');
+      setText('');setPhoto(false);setPhotos([]);setStatus('Đã lưu nháp trên máy. Chưa gửi.');shell?.onSaved();
     });
   }
   function send(draft:Draft){
@@ -232,7 +229,7 @@ export function OperatorQueue({initial,onExit}:Props){
       await advance({state:'sending',step:draft.state==='draft'?'checking':draft.step,message:undefined});
       let firstReport=false;
       try{
-        const allowed=await equipment();
+        const allowed=await vehicles(call);
         if(!allowed.some(x=>x.id===current.equipmentId))throw new VehicleUnavailable(messages.NOT_FOUND);
         async function upload(url:string,data:string,type:string,key:string){
           const form=new FormData();
@@ -286,7 +283,7 @@ export function OperatorQueue({initial,onExit}:Props){
     });
   }
   return <>
-    <header><div className="brand"><span className="mark brandmark">✳</span> THIẾT BỊ <small>/ HIỆN TRƯỜNG</small></div>
+    {!shell&&<header><div className="brand"><span className="mark brandmark">✳</span> THIẾT BỊ <small>/ HIỆN TRƯỜNG</small></div>
       <div className="account">{user.member} · {user.site}
         <button id="logout" disabled={busy} onClick={()=>run(async()=>{
           let message='Đã đăng xuất.';
@@ -295,13 +292,13 @@ export function OperatorQueue({initial,onExit}:Props){
           finally{clear();setStatus(message);onExit?.(message);}
         })}>Đăng xuất</button>
       </div>
-    </header>
+    </header>}
     <main>
-      <div className="intro"><div><div className="eyebrow">BÁO HỎNG</div><h1>Phiếu hiện trường</h1></div>
+      <div className="intro"><div><div className="eyebrow">BÁO HỎNG</div><h1>{shell?titles[shell.section]:'Phiếu hiện trường'}</h1></div>
       <span className={online?'signal':'signal off'}>{online?'Thiết bị có mạng':'Đang ngoại tuyến'}</span></div>
-      <p role="status" className="notice" id="status">{status}</p>
-      <div className="workspace">
-        <section className="card">
+      <p role="status" className="notice" id="status">{status||(shell&&hints[shell.section])}</p>
+      <div className={shell?'workspace single':'workspace'}>
+        <section className="card" hidden={!shows('report')}>
           <h2>Tạo phiếu</h2>
           <label>Thiết bị<select id="equipment" value={vehicle} disabled={busy} onChange={e=>setVehicle(e.target.value)}>
             {!vehicle&&<option value="">{assets.length?'Chọn lại xe':'Chưa được giao xe'}</option>}
@@ -322,7 +319,7 @@ export function OperatorQueue({initial,onExit}:Props){
           <button id="save" className="primary wide" disabled={busy||!vehicle||!text.trim()||(!real&&!photo)} onClick={save}>Lưu nháp</button>
           <p>Chỉ lưu trên trình duyệt này. Sau khi tải lại trang, cần có mạng để đăng nhập và mở nháp.</p>
         </section>
-        <section className="card">
+        <section className="card" hidden={!shows('drafts')}>
           <div className="heading"><h2>Danh sách chờ ({pending.length})</h2>
             <button id="reload" disabled={busy} onClick={()=>run(async()=>{await load(vault);setStatus('Đã cập nhật danh sách chờ.');})}>Cập nhật</button>
           </div>
@@ -358,7 +355,7 @@ export function OperatorQueue({initial,onExit}:Props){
           </div>}
         </section>
       </div>
-      {real&&<MyRepairs fresh={sent} load={photoBlob}
+      {real&&shows('mine')&&<MyRepairs fresh={sent} load={photoBlob}
         read={cursor=>call('/v2/my-repairs'+(cursor?'?cursor='+encodeURIComponent(cursor):''))}/>}
     </main>
   </>;
