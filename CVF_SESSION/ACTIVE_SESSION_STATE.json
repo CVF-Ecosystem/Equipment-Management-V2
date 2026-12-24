@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Confirm the first GitHub run of tests.yml and repair Linux-only failures under B6_USABLE_LOCAL. Stages 1 to 3 (S01-S16) accepted on 2026-12-24, local MVP starts with node scripts/app/app.mjs on synthetic data. Then owner trial and separate permission for B6 P01-P04 (real phones, private network). Backup command and per-source login limit needed before real use. B7 J12/K08 design parked by owner. No B7 integration, camera, real data or deployment.",
+  "nextAllowedMove": "Owner trial of the local MVP (node scripts/app/app.mjs, synthetic data). Stages 1 to 3 (S01-S16) accepted on 2026-12-24, all tests pass on Windows and on GitHub Ubuntu at f35c0c5. Next work: backup and restore command and per-source login limit, then B6 P01-P04 only after separate owner permission for real phones and private network. B7 J12/K08 design parked by owner. No B7 integration, camera, real data or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

@@ -4,7 +4,7 @@
 
 **24/12/2026 · REVIEW** — Chặng 3 (S14–S16) [đã đạt](../docs/reviews/B6/usable/STAGE3_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE3_REVIEW.md). Ứng dụng ghép chạy tại máy bằng một lệnh. Chặng 2 (S08–S13) [đã đạt](../docs/reviews/B6/usable/STAGE2_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE2_REVIEW.md). Chặng 1 (S01–S07) [đã đạt](../docs/reviews/B6/usable/STAGE1_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE1_REVIEW.md). Đánh giá độc lập bản a8f26b5 xác nhận luồng báo hỏng, giao việc, đóng phiếu chắc chắn trên máy, nhưng chưa thành một ứng dụng dùng được. Chủ dự án chọn [sửa các điểm chặn S01–S16](../docs/specs/B6_USABLE.md) trước. [Phạm vi](../docs/work_orders/B6_USABLE_LOCAL.md) chia ba chặng. Kết quả trước đó: [B6 đã rà 16 bộ bằng chứng](../docs/reviews/B6/LOCAL_COVERAGE.md) trên cùng máy. B7-C1 đã thử một đầu nhận trên mẫu từ gửi đến chốt kỳ, gồm tính giờ máy, lịch nguồn, phiên bản mẫu, đổi người phụ trách, thay đồng hồ, đối soát kỳ chốt và xử lý xung đột chỉ số. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Xem lượt chạy đầu trên GitHub, sửa lỗi riêng của Linux nếu có, rồi mời chủ dự án dùng thử. Thiết kế J12 và K08 tạm gác theo quyết định ngày 23/12/2026. P01–P04 chờ quyền thiết bị và mạng riêng.
+**Việc tiếp theo** — Chủ dự án dùng thử tại máy. Tiếp theo là sao lưu và giới hạn đăng nhập theo nguồn gửi. Thiết kế J12 và K08 tạm gác theo quyết định ngày 23/12/2026. P01–P04 chờ quyền thiết bị và mạng riêng.
 
 ## Tiến độ
 
@@ -502,6 +502,7 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 24/12/2026 | B6-C1, B6-C2 · B6_USABLE_LOCAL chặng 1 từ b8e706c | S01–S07 đạt trên mẫu tại máy, [kết quả](../docs/reviews/B6/usable/STAGE1_RESULT.md) và [rà độc lập](../docs/reviews/B6/usable/STAGE1_REVIEW.md). Người rà sửa một lỗi hàng chờ đăng nhập. Còn giới hạn theo nguồn gửi trước khi mở ra mạng. | H1–H3 không đổi | Nhóm sửa chữa mở chặng 2 S08–S13. |
 | 24/12/2026 | B5-C2, B6-C1, B6-C3 · B6_USABLE_LOCAL chặng 2 từ 615df12 | S08–S13 đạt trên mẫu tại máy, [kết quả](../docs/reviews/B6/usable/STAGE2_RESULT.md) và [rà độc lập](../docs/reviews/B6/usable/STAGE2_REVIEW.md). Người rà sửa bảy nhóm lỗi, gồm khóa chéo khi nhập cùng lúc nhận xe. Chưa thử điện thoại thật. | H1–H3 không đổi, T05 giữ hạn 24 giờ | Nhóm sửa chữa mở chặng 3 S14–S16. |
 | 24/12/2026 | B6-C1, B6-C2, B6-C3 · B6_USABLE_LOCAL chặng 3 từ 85de3c5 | S14–S16 đạt trên mẫu tại máy, 31 nhóm bài thử đạt. [Kết quả](../docs/reviews/B6/usable/STAGE3_RESULT.md) và [rà độc lập](../docs/reviews/B6/usable/STAGE3_REVIEW.md). Chưa có kết quả trên Linux, điện thoại thật và sao lưu. | H1–H3 không đổi | Điều phối xem lượt chạy trên GitHub, sau đó chủ dự án dùng thử. P01–P04 chờ quyền. |
+| 24/12/2026 | B6-C1 · tests.yml tại f35c0c5 | Toàn bộ bài thử [đạt trên GitHub](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51495136231) sau khi sửa cách bài thử dùng đồng hồ giả lập của Chrome. Ứng dụng không đổi. | H1–H3 không đổi | Chủ dự án dùng thử. P01–P04 chờ quyền. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 
