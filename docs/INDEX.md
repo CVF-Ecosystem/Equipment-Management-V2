@@ -155,6 +155,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Phạm vi W01–W06 tại máy: `docs/work_orders/B7_APP_LOCAL.md`
 - B7 · Rà phạm vi W01–W06: `docs/reviews/B7/app/PREPARATION.md`
 - B7 · Quy tắc Checklist giờ máy trong ứng dụng W01–W06: `docs/specs/B7_APP.md`
+- B7 · Kết quả chặng 1 của Checklist trong ứng dụng: `docs/reviews/B7/app/STAGE1_RESULT.md`
+- B7 · Rà độc lập chặng 1 của Checklist trong ứng dụng: `docs/reviews/B7/app/STAGE1_REVIEW.md`
 - B7 · Giao tiếp và quyền Checklist: `docs/specs/B7_CHECKLIST_API.md`
 - B7 · Mẫu yêu cầu và phản hồi: `docs/specs/B7_CHECKLIST_API.json`
 - B7 · Dữ liệu mẫu và đáp án K01–K09: `docs/specs/B7_CHECKLIST_CASES.json`

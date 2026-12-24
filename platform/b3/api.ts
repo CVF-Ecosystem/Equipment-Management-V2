@@ -34,6 +34,10 @@ import { appendRepairNote } from './journal';
 import { parsePlanRequest, planOverview, writePlan } from './plan';
 import { completeLinkedCycle, cycleOverview, parseCycleRequest, writeCycle } from './cycle';
 import { batchOverview, writeBatch } from './batch';
+import { BODY_LIMIT, checklistVehicles, formId, managerForm, parsePublish, parseSubmission, publishForm, submissionList,
+  submissionView, submitChecklist, vehicleForm } from './checklist';
+import { decideInBook, issuesView, parseDecision, periodsView } from './checklist-book';
+import type { Action } from './checklist-book';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
@@ -61,6 +65,7 @@ let reassignInstalled = false;
 let recoveryInstalled = false;
 let carryInstalled = false;
 let inputInstalled = false;
+let checklistInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -630,7 +635,8 @@ class IdentityController {
   figures(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'overview', 'MANAGER', async (db, user) => ({
       status: 200,
-      body: await managerOverview(db, user, { plan: planInstalled, cycle: cycleInstalled, life: lifeInstalled }),
+      body: await managerOverview(db, user,
+        { plan: planInstalled, cycle: cycleInstalled, life: lifeInstalled, checklist: checklistInstalled }),
     }));
   }
 
@@ -659,7 +665,7 @@ class IdentityController {
   cycle(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'cycle', 'MANAGER', async (db, user) => {
       requireInput(cycleInstalled, 404, 'NOT_FOUND');
-      return { status: 200, body: await cycleOverview(db, user, carryInstalled) };
+      return { status: 200, body: await cycleOverview(db, user, carryInstalled, checklistInstalled) };
     });
   }
 
@@ -776,6 +782,7 @@ class IdentityController {
     return identityBusiness(request, reply, 'identity_session', null, async (_db, user) => {
       if (offlineInstalled && user.role === 'OPERATOR') reply.setHeader('X-Operator-Queue', '1');
       if (inputInstalled) reply.setHeader('X-Real-Input', '1');
+      if (checklistInstalled && (user.role === 'OPERATOR' || user.role === 'MANAGER')) reply.setHeader('X-Checklist', '1');
       return { status: 200, body: sessionView(user) };
     });
   }
@@ -995,6 +1002,154 @@ class IdentityController {
   }
 }
 
+// A write that waited too long behind another one changed nothing and is safe to send again with its key.
+async function waiting<T>(work: () => Promise<T>) {
+  try {
+    return await work();
+  } catch (error) {
+    const code = (error as { code?: unknown }).code;
+    if (code === '55P03' || code === '57014' || code === '40P01') throw new Rejected(503, 'BUSY', 1);
+    throw error;
+  }
+}
+
+// Until checklist.sql is installed the Checklist is not there for anyone; after that the role is checked,
+// before any object is looked up.
+function admitChecklist(user: User, roles: Role[]) {
+  requireInput(checklistInstalled, 404, 'NOT_FOUND');
+  requireInput(roles.includes(user.role), 403, 'ROLE');
+}
+
+function checklistRead(request: IncomingMessage, reply: Reply, operation: string, roles: Role[],
+  work: (db: PoolClient, user: User) => Promise<object>) {
+  return business(request, reply, operation, async (db, user) => {
+    admitChecklist(user, roles);
+    return { status: 200, body: await work(db, user) };
+  }, { identity: true });
+}
+
+function checklistWrite<T>(request: IncomingMessage, reply: Reply, operation: string, roles: Role[], limit: number,
+  parse: (data: Body) => T, work: (db: PoolClient, user: User, input: T, key: string) => Promise<Result>) {
+  return submission(request, reply, operation, (user) => {
+    admitChecklist(user, roles);
+    noQuery(request);
+    const key = idempotencyKey(request);
+    return async () => ({ key, data: parse(await readJson(request, limit)) });
+  }, (db, user, { key, data }) => waiting(() => work(db, user, data, key)), { identity: true });
+}
+
+@Controller('v2/checklist')
+class ChecklistController {
+  @Get('assets')
+  assets(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_assets', ['OPERATOR', 'MANAGER'], (db, user) => {
+      noQuery(request);
+      return user.role === 'MANAGER' ? checklistVehicles(db, user, null, [])
+        : checklistVehicles(db, user, equipmentVisibility('$2', '$3', '$4'), [user.site, user.role, user.member, now()]);
+    });
+  }
+
+  @Get('form')
+  form(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_form', ['MANAGER'], async (db, user) => {
+      noQuery(request);
+      const view = await managerForm(db, user);
+      await ensureSessionCurrent(db, user);
+      return view;
+    });
+  }
+
+  @Post('forms/:id/versions')
+  publish(@Param('id') form: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistWrite(request, reply, 'checklist_publish', ['MANAGER'], BODY_LIMIT.publish, parsePublish,
+      (db, user, data, key) => publishForm(db, user, form, data, key));
+  }
+
+  @Get('assets/:equipment/form')
+  vehicle(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_vehicle', ['OPERATOR', 'MANAGER'], (db, user) => {
+      noQuery(request);
+      requireInput(identifier(equipment), 404, 'NOT_FOUND');
+      return vehicleForm(db, user, equipment, timestamp => equipmentAccess(db, user, equipment, true, timestamp));
+    });
+  }
+
+  @Post('assets/:equipment/submissions')
+  submit(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistWrite(request, reply, 'checklist_submit', ['OPERATOR'], BODY_LIMIT.submit, parseSubmission,
+      (db, user, data, key) => {
+        requireInput(identifier(equipment), 404, 'NOT_FOUND');
+        return submitChecklist(db, user, equipment, data, key,
+          timestamp => equipmentAccess(db, user, equipment, true, timestamp));
+      });
+  }
+
+  @Get('assets/:equipment/submissions')
+  submissions(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_submissions', ['OPERATOR', 'MANAGER'], (db, user) => {
+      requireInput(identifier(equipment), 404, 'NOT_FOUND');
+      return submissionList(db, user, equipment, query(request),
+        timestamp => equipmentAccess(db, user, equipment, true, timestamp));
+    });
+  }
+
+  @Get('submissions/:id')
+  one(@Param('id') id: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_submission', ['OPERATOR', 'MANAGER'], (db, user) => {
+      noQuery(request);
+      requireInput(identifier(id), 404, 'NOT_FOUND');
+      return submissionView(db, user, id, equipment => equipmentAccess(db, user, equipment, true, now()));
+    });
+  }
+
+  @Get('assets/:equipment/issues')
+  issues(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_issues', ['MANAGER'],
+      (db, user) => issuesView(db, user, equipment, query(request)));
+  }
+
+  @Get('assets/:equipment/periods')
+  periods(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return checklistRead(request, reply, 'checklist_periods', ['MANAGER'],
+      (db, user) => periodsView(db, user, equipment, query(request)));
+  }
+
+  private decide(request: IncomingMessage, reply: Reply, equipment: string, action: Action, target: string | null) {
+    return checklistWrite(request, reply, 'checklist_' + action.toLowerCase(), ['MANAGER'], BODY_LIMIT.decision,
+      data => parseDecision(action, data), (db, user, data, key) => {
+        requireInput(target === null || identifier(target), 404, 'NOT_FOUND');
+        return decideInBook(db, user, equipment, action, target, data, key, cycleInstalled);
+      });
+  }
+
+  @Post('assets/:equipment/issues/:issue/decisions')
+  resolve(@Param('equipment') equipment: string, @Param('issue') issue: string, @Req() request: IncomingMessage,
+    @Res() reply: Reply) {
+    return this.decide(request, reply, equipment, 'RESOLVE', issue);
+  }
+
+  @Post('assets/:equipment/submissions/:id/mark')
+  mark(@Param('equipment') equipment: string, @Param('id') id: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return this.decide(request, reply, equipment, 'MARK', id);
+  }
+
+  @Post('assets/:equipment/meter')
+  meter(@Param('equipment') equipment: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return this.decide(request, reply, equipment, 'METER', null);
+  }
+
+  @Post('assets/:equipment/periods/:day/close')
+  close(@Param('equipment') equipment: string, @Param('day') day: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return this.decide(request, reply, equipment, 'LOCK', day);
+  }
+
+  @Post('assets/:equipment/proposals/:proposal/decisions')
+  proposal(@Param('equipment') equipment: string, @Param('proposal') proposal: string, @Req() request: IncomingMessage,
+    @Res() reply: Reply) {
+    return this.decide(request, reply, equipment, 'DECIDE', proposal);
+  }
+}
+
 @Controller()
 class LocalController {
   @Get('health/live')
@@ -1093,7 +1248,7 @@ class LocalController {
   }
 }
 
-@Module({ controllers: [LocalController, IdentityController] })
+@Module({ controllers: [LocalController, IdentityController, ChecklistController] })
 class LocalModule {}
 
 export async function start() {
@@ -1108,6 +1263,7 @@ export async function start() {
         to_regclass('public.maintenance_template') IS NOT NULL AS batch,
         to_regclass('public.offline_owner') IS NOT NULL AS offline,
         to_regclass('public.employee_approval') IS NOT NULL AS input,
+        to_regclass('public.checklist_book') IS NOT NULL AS checklist,
         EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.repair')
           AND attname = 'reassignments') AS reassign,
         EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.account')
@@ -1126,6 +1282,7 @@ export async function start() {
     recoveryInstalled = schema.recovery;
     carryInstalled = schema.carry;
     inputInstalled = schema.input;
+    checklistInstalled = schema.checklist;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');

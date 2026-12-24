@@ -63,7 +63,7 @@ step('a run killed inside a file leaves nothing of it; two runs apply once; an e
 
   await t.test('killed in the middle of the last file', async () => {
     const db = await fresh();
-    assert.deepEqual(await migrate(db, B3, FILES.slice(0, -1)), all.slice(0, -1));
+    assert.deepEqual(await migrate(db, B3, FILES.slice(0, -2)), all.slice(0, -2));
     // input.sql creates its table, then waits here for the index on photo.
     const blocker = await connect();
     await blocker.query('BEGIN; LOCK TABLE photo IN ROW EXCLUSIVE MODE');
@@ -77,8 +77,8 @@ step('a run killed inside a file leaves nothing of it; two runs apply once; an e
       WHERE datname = 'b3_test' AND pid <> pg_backend_pid() AND state <> 'idle'`)).rows[0].n === 0, 'the dead run to end');
     assert.equal(await exists(db, 'employee_approval'), false);
     assert.equal(await exists(db, 'photo_repair_idx'), false);
-    assert.deepEqual(await ledger(db), all.slice(0, -1));
-    assert.deepEqual(await migrate(db, B3), ['input.sql']);
+    assert.deepEqual(await ledger(db), all.slice(0, -2));
+    assert.deepEqual(await migrate(db, B3), ['input.sql', 'checklist.sql']);
     assert.equal(await exists(db, 'employee_approval'), true);
     assert.deepEqual(await migrate(db, B3), []);
     assert.deepEqual(await ledger(db), all);
@@ -169,7 +169,7 @@ step('one command starts it, stop keeps the data, and a restart reuses it', asyn
   const connected = () => fetch(names.base + 'health/live').then(() => true, () => false);
   try {
     app = await startApp(names);
-    assert.match(app.text(), /Đã cài 14 tệp cơ sở dữ liệu/);
+    assert.match(app.text(), /Đã cài 15 tệp cơ sở dữ liệu/);
     assert.match(app.text(), new RegExp(names.base));
     // The passwords shown are the ones that work, and they are kept where Git does not look.
     const shown = [...app.text().matchAll(/Tên đăng nhập (\S+)\s+Mật khẩu (\S+)/g)].map(m => [m[1], m[2]]);

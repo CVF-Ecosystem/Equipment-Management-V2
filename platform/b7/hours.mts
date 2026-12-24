@@ -40,12 +40,27 @@ const local = new Intl.DateTimeFormat('sv-SE', {
   hour: '2-digit', hourCycle: 'h23',
 });
 
+// W03. Vietnam has been seven hours ahead of UTC without a change since 1975. From 1976 the day and hour come
+// from that offset, because asking Intl for each of thousands of readings took most of the time of a write.
+const FIXED_FROM = Date.parse('1976-01-01T00:00:00Z');
+const FIXED_UNTIL = Date.parse('9999-01-01T00:00:00Z');
+
+function localTime(ms: number) {
+  if (ms >= FIXED_FROM && ms < FIXED_UNTIL) {
+    const text = new Date(ms + 25_200_000).toISOString();
+    return { day: text.slice(0, 10), hour: Number(text.slice(11, 13)) };
+  }
+  const fields = Object.fromEntries(local.formatToParts(ms).map(p => [p.type, p.value]));
+  return { day: [fields.year, fields.month, fields.day].join('-'), hour: Number(fields.hour) };
+}
+
 export function calculate(scope: Scope, readings: readonly Reading[], decisions: readonly Resolution[] = []) {
   const {site, asset} = scope;
   const hasId = (s: string) => typeof s === 'string' && s.trim().length > 0;
   requireValue(hasId(site) && hasId(asset), 'scope');
   const ids = new Set<string>();
   const groups = new Map<number, Point[]>();
+  let earlyMark = Infinity;
   for (const r of readings) {
     if (r.site !== site || r.asset !== asset) continue;
     requireValue(hasId(r.id) && !ids.has(r.id), 'reading id');
@@ -54,9 +69,13 @@ export function calculate(scope: Scope, readings: readonly Reading[], decisions:
       (r.replaced === undefined || typeof r.replaced === 'boolean'), 'flags');
     const ms = millis(r.at);
     const milli = milliHours(r.value);
-    const fields = Object.fromEntries(local.formatToParts(ms).map(p => [p.type, p.value]));
-    if (!r.valid || Number(fields.hour) < 6) continue;
-    const day = [fields.year, fields.month, fields.day].join('-');
+    const {day, hour} = localTime(ms);
+    if (!r.valid) continue;
+    if (hour < 6) {
+      // Before 06:00 a reading is no daily point, but the replacement it reports still counts.
+      if (r.replaced) earlyMark = Math.min(earlyMark, ms);
+      continue;
+    }
     const group = groups.get(ms) ?? [];
     group.push({id:r.id, ms, day, milli, replaced:r.replaced === true});
     groups.set(ms, group);
@@ -75,6 +94,7 @@ export function calculate(scope: Scope, readings: readonly Reading[], decisions:
     const group = groups.get(ms)!;
     group.sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const {day} = group[0];
+    if (earlyMark < ms) meterHold = 'REPLACED';
     let point: Point | null = group[0];
     if (group.some(p => p.milli !== group[0].milli)) {
       // Bind the choice to the complete group, independent of arrival order.

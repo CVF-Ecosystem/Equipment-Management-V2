@@ -123,6 +123,8 @@ async function counted(now, today) {
     confirm: await ids(`${marks} SELECT id FROM d WHERE hours IS NOT NULL AND mark IS NULL AND $1::date IS NOT NULL`, [today]),
     approve: await ids(`${pending} AND ((kind = 'TRANSFER' AND target = 'A') OR (kind = 'RETIRE' AND source = 'A'))`),
     sent: await ids(`${pending} AND kind = 'TRANSFER' AND source = 'A'`),
+    // No checklist has been sent in this trial, so no vehicle waits for a reconciliation.
+    reconcile: [],
   };
 }
 
@@ -227,6 +229,7 @@ step('V04: each figure equals the database and the sample worked out by hand', a
     confirm: labelled(schedule, 'C8', 'C9'),
     approve: labelled(request, 'retire', 'in'),
     sent: labelled(request, 'out'),
+    reconcile: [],
   });
   assert.deepEqual(view.groups.review.map(row => [row.code, row.dueMs, row.review]), [['XN-12', null, true]]);
   const linked = view.groups.due.find(row => row.id === schedule.C1);

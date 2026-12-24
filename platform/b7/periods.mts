@@ -77,8 +77,23 @@ function total(scope: Scope, rows: readonly Period[]) {
   return rows.length && sum <= BigInt(Number.MAX_SAFE_INTEGER) ? format(sum) : null;
 }
 
+// W03. The rows of a stretch of days, found by halving: periods are kept in order of day, one for each day.
+// Going through all of them for every closed day made a write of a long history slow.
+function between<T extends Period>(rows: readonly T[], from: string, through: string) {
+  const firstAfter = (day: string, inclusive: boolean) => {
+    let low = 0, high = rows.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (rows[middle].day < day || (!inclusive && rows[middle].day === day)) low = middle + 1;
+      else high = middle;
+    }
+    return low;
+  };
+  return rows.slice(firstAfter(from, true), firstAfter(through, false));
+}
+
 function blockingConflictsBetween(result: Calculation, from: string, through: string) {
-  return result.periods.filter(period => !period.end && from <= period.day && period.day <= through)
+  return between(result.periods, from, through).filter(period => !period.end)
     .flatMap(period => {
       // The first unresolved group on a day without an anchor is the one holding the calculation.
       const conflict = result.conflicts.find(item => item.day === period.day && !item.resolved);
@@ -120,6 +135,68 @@ export class Periods {
     return copy;
   }
 
+  // The whole state as plain data, to keep one vehicle's periods between two requests. The receipt of a
+  // lock or decision points at its event, which is stored once. Not a copy: only read it, or write it out as text.
+  dump() {
+    const events = new Map(this.#state.events.map((event, index) => [event, index]));
+    return { scope: this.#scope, conflicts: this.#conflicts.dump(), meterRevision: this.#meterRevision,
+      anchor: this.#anchor, historicalReadings: this.#historicalReadings, frozen: this.#frozen,
+      meterDecisions: this.#meterDecisions, meterReceipts: [...this.#meterReceipts],
+      state: { current: this.#state.current, history: this.#state.history, proposals: this.#state.proposals,
+        events: this.#state.events, receipts: [...this.#state.receipts].map(([key, receipt]) =>
+          [key, receipt.content, events.get(receipt.event)!] as const) } };
+  }
+
+  // Takes the objects it is given; pass it a copy no one else holds, such as freshly parsed JSON.
+  static load(saved: ReturnType<Periods['dump']>) {
+    const copy = new Periods(saved.scope);
+    copy.#conflicts.load(saved.conflicts);
+    copy.#meterRevision = saved.meterRevision;
+    copy.#anchor = saved.anchor;
+    copy.#historicalReadings = saved.historicalReadings;
+    copy.#frozen = saved.frozen;
+    copy.#meterDecisions = saved.meterDecisions;
+    copy.#meterReceipts = new Map(saved.meterReceipts);
+    const { current, history, proposals, events, receipts } = saved.state;
+    copy.#state = { current, history, proposals, events, receipts: new Map(receipts.map(([key, content, index]) =>
+      [key, { content, event: events[index] }])) };
+    return copy;
+  }
+
+  // What still needs a manager. last is the newest daily point, the reading a meter confirmation would take;
+  // latest is that point only when nothing needs a manager; since is the last good point before a meter change,
+  // where the hours to be confirmed start; meterIssue is what the confirmation has to name.
+  summary() {
+    const live = this.#conflicts.calculation(this.#calculationAccess);
+    const { readings, anchor, confirmedAtAnchor } = this.#conflicts.dump();
+    const settled = new Set(confirmedAtAnchor);
+    const conflicts = live.conflicts.filter(item => !item.resolved).length;
+    const issue = meterIssue(this.#scope, live.periods, this.#meterRevision);
+    const meter = issue !== null;
+    // A mark counts until it is confirmed or taken back, also while no daily point can carry it yet.
+    const marks = readings.filter(item => item.replaced && !settled.has(item.id) &&
+      (!anchor || Date.parse(item.at) >= anchor.ms)).length;
+    const proposals = this.#state.proposals.filter(item => item.state === 'PENDING').length;
+    const review = conflicts > 0 || meter || marks > 0 || proposals > 0;
+    const last = live.periods.at(-1)?.end;
+    const since = live.periods.find(row => row.reason === 'DECREASE' || row.reason === 'REPLACED')?.start;
+    return { conflicts, meter, meterIssue: issue, marks, proposals, review, latest: last && !review ? { ...last } : null,
+      last: last ? { ...last } : null, since: since ? { ...since } : null };
+  }
+
+  // A manager marks an existing reading as a meter change, or takes a mistaken mark back.
+  mark(session: Session, id: string, replaced: boolean) {
+    if (!this.#authorized(session)) return denied;
+    if (this.#historicalReadings.some(item => item.id === id)) return { status: 'SETTLED' as const };
+    const conflicts = this.#conflicts.fork();
+    const response = conflicts.mark(id, replaced);
+    if (response.status !== 'ACCEPTED') return response;
+    this.#state = this.#recalculate(this.#combined(conflicts));
+    this.#conflicts = conflicts;
+    this.#meterRevision += 1;
+    return response;
+  }
+
   #authorized(session: Session) {
     return session.active && session.role === 'manager' && session.site === this.#scope.site;
   }
@@ -127,7 +204,7 @@ export class Periods {
   #basis(state: State, target: Version, result: Calculation) {
     const index = state.current.indexOf(target);
     const from = target.start!.day;
-    const proposed = result.periods.filter(row => from < row.day && row.day <= target.day);
+    const proposed = between(result.periods, from, target.day).filter(row => from < row.day);
     const conflicts = blockingConflictsBetween(result, from, target.day);
     const candidateTotal = total(this.#scope, proposed);
     const blocked = proposed.at(0)?.start?.day !== from || proposed.at(-1)?.day !== target.day ||
@@ -234,9 +311,12 @@ export class Periods {
   #recalculate(result: Calculation) {
     const next = structuredClone(this.#state);
     const closed = next.current.filter(row => row.state === 'CLOSED');
-    const open = result.periods.filter(row => !closed.some(lock => lock.start!.day < row.day && row.day <= lock.day));
+    const locked = new Set(closed.flatMap(lock => between(result.periods, lock.start!.day, lock.day)
+      .filter(row => lock.start!.day < row.day)));
+    const open = result.periods.filter(row => !locked.has(row));
+    const priors = new Map(next.current.map(item => [item.day, item]));
     next.current = closed.concat(open.map(row => {
-      const prior = next.current.find(item => item.day === row.day);
+      const prior = priors.get(row.day);
       return prior && samePeriod(prior, row) ? prior : remember(next, row);
     })).sort((a, b) => a.day.localeCompare(b.day));
     this.#updateProposals(next, result);

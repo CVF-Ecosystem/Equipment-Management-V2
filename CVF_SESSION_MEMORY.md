@@ -122,3 +122,7 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 24/12/2026 · U01–U03 đạt sau rà độc lập, xem docs/reviews/B6/safeguard/RESULT.md. Chủ dự án yêu cầu tự nối phần 2 rồi phần 3 khi phần trước đạt. Tiếp theo: chọn theo tên và trang tổng quan, Checklist giờ máy, báo cáo và Excel.
 
 24/12/2026 · V01–V04 đạt sau rà độc lập, xem docs/reviews/B6/guide/RESULT.md. Tiếp theo: Checklist giờ máy trong ứng dụng, rồi báo cáo và Excel.
+
+24/12/2026 · Điểm dừng khi chủ dự án tắt máy: chặng 1 của Checklist trong ứng dụng đã viết, chưa rà soát, chưa commit, có bản lưu tại refs/backup/b7-stage1-wip. Việc tiếp theo ở cuối handoff.
+
+24/12/2026 · Chặng 1 của Checklist trong ứng dụng đạt sau rà độc lập, xem docs/reviews/B7/app/STAGE1_RESULT.md. Tiếp theo: chặng 2 làm màn hình, rồi báo cáo và Excel.

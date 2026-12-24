@@ -68,7 +68,7 @@ step('running: the copy is the moment of the database, while pictures arrive and
   const manifest = await checkCopy(momentCopy);
   const photos = manifest.files.filter(item => item.path.startsWith('files/'));
   assert.deepEqual(photos.map(item => [item.path.slice(6, 38), item.sha256]).sort(), before.map(row => [row.id, row.digest]));
-  assert.equal(manifest.schema.length, 14);
+  assert.equal(manifest.schema.length, 15);
   assert.equal(await readFile(join(momentCopy, 'app.json'), 'utf8'), await readFile(join(names.home, 'app.json'), 'utf8'));
   // The application kept serving, and still does.
   assert.equal((await call(names, 'health/ready')).status, 200);

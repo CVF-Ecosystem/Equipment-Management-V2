@@ -8,6 +8,7 @@ export const FILES = [
   ['schema.sql', false], ['worker.sql', false], ['b5.sql', true], ['catalog.sql', true], ['import.sql', true],
   ['life.sql', true], ['journal.sql', true], ['plan.sql', true], ['cycle.sql', true], ['batch.sql', true],
   ['offline.sql', false], ['usable.sql', true], ['usable_cycle.sql', true], ['input.sql', true],
+  ['checklist.sql', true],
 ];
 const LOCK = 7_240_316;
 export class SchemaError extends Error {}

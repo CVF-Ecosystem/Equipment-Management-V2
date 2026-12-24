@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B7_APP_LOCAL (W01-W06 Checklist and machine hours in the app) on synthetic local data after pre-dispatch and dispatch commit. Stage 1 rules, tables, server and PostgreSQL tests, stage 2 screens and Chrome tests, independent review and commit after each. Then basic reports with Excel export. Owner asked on 2026-12-24 to continue part to part without confirmation and tests after the MVP is complete. Phone trial B6 P01-P04 is optional and later. No external Checklist source, camera, real data, network exposure, release or deployment.",
+  "nextAllowedMove": "Run stage 2 of B7_APP_LOCAL (screens of W01-W06 and Chrome tests in the combined app) on synthetic local data, then independent review before commit. Stage 1 (rules, tables, server, PostgreSQL tests) accepted on 2026-12-24 after independent review; confirm its GitHub run. Then basic reports with Excel export. Owner asked on 2026-12-24 to continue part to part without confirmation and tests after the MVP is complete. Phone trial B6 P01-P04 is optional and later. No external Checklist source, camera, real data, network exposure, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

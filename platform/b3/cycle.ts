@@ -25,7 +25,7 @@ type Cycle = Omit<Create, 'action' | 'reason'> & {
   id: string; revision: number; repairId: string | null; meterReview: boolean;
   confirmedMeter: number | null; confirmedElapsed: number | null;
 };
-type History = { revision: number; action: CycleRequest['action'] | 'COMPLETE' | 'TRANSFER_IN'; actor: string;
+type History = { revision: number; action: CycleRequest['action'] | 'COMPLETE' | 'TRANSFER_IN' | 'METER_CHANGE'; actor: string;
   atMs: number; reason: string; data: object };
 
 const RETRY_WINDOW_MS = 86_400_000;
@@ -123,12 +123,18 @@ export const cycleColumns = `c.id, c.equipment, c.system, c.kind, c.job, c.month
   c.confirmed_meter::float8 AS "confirmedMeter", c.confirmed_elapsed::float8 AS "confirmedElapsed",
   c.meter_review AS "meterReview", c.revision, c.repair_id AS "repairId"`;
 
-export async function cycleOverview(db: PoolClient, user: User, carryInstalled: boolean) {
+// W06. The same rule as currentStay in checklist-model.ts, for statements that read many books at once: a book
+// `b` is the present one of vehicle `e` when it belongs to the stay now open, or to the only stay it ever had.
+export const presentBook = `b.stay_ms = COALESCE((SELECT CASE WHEN l.ends_ms IS NULL THEN l.starts_ms ELSE -1 END
+  FROM life_period l WHERE l.site = e.site AND l.equipment = e.id ORDER BY l.starts_ms DESC LIMIT 1), 0)`;
+
+export async function cycleOverview(db: PoolClient, user: User, carryInstalled: boolean, checklistInstalled = false) {
   const today = vietnamDate(now());
   const { rows: [view] } = await db.query<{
     assets: { id: string; code: string }[];
     repairs: { id: string; equipment: string; description: string }[];
     items: (Cycle & { history: History[]; lifecycle?: string; code?: string })[];
+    checklist?: Record<string, { day: string; value: string }>;
   }>(`WITH cycles AS (
     SELECT ${cycleColumns}, ${carryInstalled ? `(SELECT jsonb_build_object('lifecycle', e.lifecycle, 'code', e.code)
       FROM equipment e WHERE (e.site, e.id) = (c.site, c.equipment)) AS vehicle,` : ''} COALESCE((SELECT jsonb_agg(jsonb_build_object(
@@ -146,7 +152,11 @@ export async function cycleOverview(db: PoolClient, user: User, carryInstalled: 
         AND NOT EXISTS (SELECT 1 FROM maintenance_cycle_link l WHERE (l.site, l.repair_id) = (r.site, r.id))
     ), '[]'::jsonb) AS repairs,
     COALESCE((SELECT jsonb_agg(to_jsonb(c) ${carryInstalled ? "- 'vehicle' || c.vehicle" : ''}
-      ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items`,
+      ORDER BY c.equipment, c.system, c.kind, c.id) FROM cycles c), '[]'::jsonb) AS items
+    ${checklistInstalled ? `, (SELECT jsonb_object_agg(b.equipment, jsonb_build_object('day', b.latest_day,
+      'value', b.latest_value)) FROM checklist_book b JOIN equipment e ON (e.site, e.id) = (b.site, b.equipment)
+      WHERE b.site = $1 AND e.lifecycle = 'ACTIVE' AND ${presentBook} AND NOT b.review AND b.latest_value IS NOT NULL
+    ) AS checklist` : ''}`,
   [user.site]);
 
   const items = view.items.map(cycle => {
@@ -155,7 +165,14 @@ export async function cycleOverview(db: PoolClient, user: User, carryInstalled: 
     const active = item.lifecycle === undefined || item.lifecycle === 'ACTIVE';
     return { ...item, ...(carryInstalled && { active }), due: active ? getDue(cycle, today) : null };
   });
-  return { today, ...view, items, ...await memberNames(db, user.site,
+  // W05. The figure the checklist book offers for each vehicle that waits for no decision. It is only shown:
+  // the schedule keeps the meter a manager confirmed.
+  const checklist = Object.fromEntries(Object.entries(view.checklist ?? {})
+    // A meter in the schedules has two decimals: the third is cut, never rounded up.
+    .map(([equipment, { day, value }]) => [equipment, { day, meter: Number(value.slice(0, -1)) }] as const)
+    .filter(([, { meter: figure }]) => figure <= 1_000_000_000));
+  delete view.checklist;
+  return { today, ...view, items, ...(Object.keys(checklist).length > 0 && { checklist }), ...await memberNames(db, user.site,
     view.items.flatMap(cycle => cycle.history.map(event => event.actor))) };
 }
 
@@ -269,6 +286,22 @@ export async function writeCycle(db: PoolClient, user: User, request: CycleReque
   await db.query(`INSERT INTO maintenance_cycle_request (site, actor, request_key, fingerprint, cycle_id, revision, retry_until_ms)
     VALUES ($1,$2,$3,$4,$5,$6,$7)`, [user.site, user.member, key, fingerprint, cycle.id, cycle.revision, timestamp + RETRY_WINDOW_MS]);
   return { status: 201, body: { id: cycle.id, revision: cycle.revision } };
+}
+
+// W05. A confirmed meter change sends every schedule counted in hours back to "confirm hours", in the
+// transaction that confirms it. Month-only schedules and ones already waiting are left as they are, and so
+// are the completion date, the interval, the stored meter and a linked ticket.
+export async function meterChanged(db: PoolClient, user: User, equipment: string, timestamp: number, reason: string,
+  cause: object) {
+  const { rows } = await db.query<Cycle>(`SELECT ${cycleColumns} FROM maintenance_cycle c
+    WHERE c.site = $1 AND c.equipment = $2 ORDER BY c.system, c.kind FOR UPDATE`, [user.site, equipment]);
+  const changed = rows.filter(cycle => cycle.hours !== null && !cycle.meterReview);
+  for (const before of changed) {
+    const after = { ...before, meterReview: true, revision: before.revision + 1 };
+    await update(db, user.site, after);
+    await record(db, user, after, 'METER_CHANGE', timestamp, reason, { cause, before, after });
+  }
+  return changed.length;
 }
 
 type Source = { site: string; equipment: string };

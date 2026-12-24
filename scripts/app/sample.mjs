@@ -26,9 +26,10 @@ const SITES = {
     vehicles: [['XN-21', 'NV11']]},
 };
 
-async function api(base, path, token, body) {
+async function api(base, path, token, body, key) {
   const response = await fetch(base + path, {method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
-    headers: {'Content-Type': 'application/json', ...(token && {Authorization: 'Bearer ' + token})}});
+    headers: {'Content-Type': 'application/json', ...(token && {Authorization: 'Bearer ' + token}),
+      ...(key && {'Idempotency-Key': key})}});
   const value = await response.json();
   if (!response.ok) throw new Error(`Không tạo được dữ liệu mẫu (${path}: ${value.code ?? response.status}).`);
   return value;
@@ -62,6 +63,14 @@ export async function addSample(client, base, passwords) {
       const member = `${site}-${code}`;
       if (!(await client.query('SELECT 1 FROM account WHERE site = $1 AND member = $2', [site, member])).rowCount) {
         await api(base, '/v2/accounts', admin, {employee: code, username: member, password: passwords[member]});
+      }
+    }
+    // A new install starts with the example checklist. An install that already has data is left without one.
+    if ((await client.query("SELECT to_regclass('public.checklist_form') IS NOT NULL AS installed")).rows[0].installed) {
+      const form = await api(base, '/v2/checklist/form', manager);
+      if (!form.formVersion) {
+        await api(base, `/v2/checklist/forms/${form.formId}/versions`, manager,
+          {expectedVersion: 0, reason: 'Mẫu câu hỏi ban đầu', questions: form.example}, 'sample-checklist-' + site);
       }
     }
     for (const token of [admin, manager]) await api(base, '/v2/logout', token, {});

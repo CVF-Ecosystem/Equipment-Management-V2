@@ -1,5 +1,5 @@
 import type { PoolClient } from 'pg';
-import { cycleColumns, getDue, vietnamDate } from './cycle';
+import { cycleColumns, getDue, presentBook, vietnamDate } from './cycle';
 import type { User } from './http';
 import { ensureSessionCurrent } from './identity';
 import { currentDeadline, planColumns } from './plan';
@@ -15,7 +15,8 @@ type Schedule = Parameters<typeof getDue>[0] & {
   id: string; code: string; system: string; job: string; kind: string; repairId: string | null;
 };
 type Request = { id: string; code: string; kind: 'TRANSFER' | 'RETIRE'; from: string; to: string | null };
-type Installed = { plan: boolean; cycle: boolean; life: boolean };
+type Reconcile = { id: string; code: string; conflicts: number; meter: boolean; marks: number; proposals: number };
+type Installed = { plan: boolean; cycle: boolean; life: boolean; checklist: boolean };
 
 function addDays(day: string, days: number) {
   return new Date(Date.parse(day + 'T00:00:00Z') + days * 86_400_000).toISOString().slice(0, 10);
@@ -38,7 +39,8 @@ export async function managerOverview(db: PoolClient, user: User, installed: Ins
   const atMs = now();
   const today = vietnamDate(atMs);
   // One statement on purpose: at READ COMMITTED, separate queries would see different moments.
-  const { rows: [data] } = await db.query<{ tickets: Ticket[]; schedules?: Schedule[]; requests?: Request[] }>(`
+  const { rows: [data] } = await db.query<{ tickets: Ticket[]; schedules?: Schedule[]; requests?: Request[];
+    reconcile?: Reconcile[] }>(`
     SELECT COALESCE((SELECT jsonb_agg(to_jsonb(t) - 'opened' ORDER BY t.opened, t.id) FROM (
       SELECT r.id, e.code, r.description, r.state, r.assignee, r.opened_ms AS opened,
         (SELECT to_jsonb(m)->>'display_name' FROM employee m
@@ -57,7 +59,12 @@ export async function managerOverview(db: PoolClient, user: User, installed: Ins
       SELECT q.id, e.code, q.kind, q.source AS "from", q.target AS "to" FROM life_request q
       JOIN equipment e ON (e.site, e.id) = (q.source, q.equipment)
       WHERE q.status = 'PENDING' AND (q.source = $1 OR q.target = $1)
-    ) w), '[]'::jsonb) AS requests` : ''}`, [user.site]);
+    ) w), '[]'::jsonb) AS requests` : ''}
+    ${installed.checklist ? `, COALESCE((SELECT jsonb_agg(to_jsonb(n) ORDER BY n.code, n.id) FROM (
+      SELECT e.id, e.code, b.conflicts, b.meter, b.marks, b.proposals FROM checklist_book b
+      JOIN equipment e ON (e.site, e.id) = (b.site, b.equipment)
+      WHERE b.site = $1 AND e.lifecycle = 'ACTIVE' AND b.review AND ${presentBook}
+    ) n), '[]'::jsonb) AS reconcile` : ''}`, [user.site]);
   // The statement may have waited: the sign-in must still be good when the figures leave.
   await ensureSessionCurrent(db, user);
 
@@ -96,6 +103,8 @@ export async function managerOverview(db: PoolClient, user: User, installed: Ins
       approve: requests.filter(mine),
       sent: requests.filter(request => request.kind === 'TRANSFER' && request.from === user.site),
     }),
+    // W04. Vehicles whose checklist figures wait for a manager.
+    ...(installed.checklist && { reconcile: data.reconcile ?? [] }),
   };
   return { atMs, today, thresholds: SOON, groups, ...(Object.keys(names).length > 0 && { names }) };
 }

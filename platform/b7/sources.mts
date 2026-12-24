@@ -131,7 +131,7 @@ function parseImportedTime(at: string) {
   return Number.isFinite(+date) && date.toISOString().slice(0, 10) === at.slice(0, 10) ? Date.parse(at) : NaN;
 }
 
-function normalizeAnswers(form: Form, rows: readonly Answer[], imported: boolean) {
+export function normalizeAnswers(form: Form, rows: readonly Answer[], imported: boolean) {
   const answers: Answer[] = [];
   const values = new Map<string, string | null>();
   if (!Array.isArray(rows)) return null;

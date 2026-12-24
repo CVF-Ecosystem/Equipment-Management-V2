@@ -62,7 +62,38 @@ export class Conflicts {
 
   receive(reading: Reading, fault?: 'before-commit') {
     if (reading.site !== this.#scope.site || reading.asset !== this.#scope.asset) return { status: 'OUT_OF_SCOPE' };
-    const readings = [...this.#readings, structuredClone(reading)];
+    return this.#replace([...this.#readings, structuredClone(reading)], fault);
+  }
+
+  // Marks an existing reading as a meter change, or takes a mistaken mark back. A mark changes the snapshot
+  // of a group of equal instants that holds the reading, so a decided group opens again.
+  mark(id: string, replaced: boolean) {
+    const reading = this.#readings.find(item => item.id === id);
+    if (!reading || (reading.replaced === true) === replaced) return { status: 'STALE' as const };
+    // What a meter confirmation settled stays settled. A reading that arrived at that instant later does not.
+    if (this.#anchor && (Date.parse(reading.at) < this.#anchor.ms || this.#confirmedAtAnchor.has(id))) {
+      return { status: 'SETTLED' as const };
+    }
+    const next = this.#readings.map(item => item === reading ? { ...item, replaced } : item);
+    return this.#replace(next) as { status: 'ACCEPTED' };
+  }
+
+  // The state as plain data. load() takes the objects it is given; pass it a copy no one else holds.
+  dump() {
+    return { anchor: this.#anchor, confirmedAtAnchor: [...this.#confirmedAtAnchor], readings: this.#readings,
+      groups: [...this.#groups], history: this.#history, receipts: [...this.#receipts] };
+  }
+
+  load(saved: ReturnType<Conflicts['dump']>) {
+    this.#anchor = saved.anchor;
+    this.#confirmedAtAnchor = new Set(saved.confirmedAtAnchor);
+    this.#readings = saved.readings;
+    this.#groups = new Map(saved.groups);
+    this.#history = saved.history;
+    this.#receipts = new Map(saved.receipts);
+  }
+
+  #replace(readings: Reading[], fault?: 'before-commit') {
     let calc: ReturnType<typeof calculate>;
     try {
       calc = calculate(this.#scope, readings);

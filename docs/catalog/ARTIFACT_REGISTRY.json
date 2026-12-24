@@ -1704,6 +1704,20 @@
       "path": "docs/reviews/B7/app/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B7 · Rà phạm vi W01–W06"
+    },
+    {
+      "id": "b7-app-stage1-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/app/STAGE1_RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả chặng 1 của Checklist trong ứng dụng"
+    },
+    {
+      "id": "b7-app-stage1-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/app/STAGE1_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập chặng 1 của Checklist trong ứng dụng"
     }
   ]
 }
