@@ -1613,6 +1613,27 @@
       "path": "docs/reviews/B6/usable/STAGE3_REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập chặng 3"
+    },
+    {
+      "id": "b6-safeguard-spec",
+      "family": "policy",
+      "path": "docs/specs/B6_SAFEGUARD.md",
+      "status": "ACTIVE",
+      "description": "B6 · Quy tắc sao lưu, khôi phục và giới hạn đăng nhập"
+    },
+    {
+      "id": "b6-safeguard-local",
+      "family": "policy",
+      "path": "docs/work_orders/B6_SAFEGUARD_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B6 · Phạm vi U01–U03 tại máy"
+    },
+    {
+      "id": "b6-safeguard-prep",
+      "family": "policy",
+      "path": "docs/reviews/B6/safeguard/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà phạm vi U01–U03"
     }
   ]
 }

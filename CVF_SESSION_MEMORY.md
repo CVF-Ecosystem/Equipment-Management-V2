@@ -114,3 +114,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 24/12/2026 · Chặng 3 S14–S16 đạt sau rà độc lập. Ứng dụng chạy bằng node scripts/app/app.mjs. Xem docs/reviews/B6/usable/STAGE3_RESULT.md. Tiếp theo xem lượt chạy trên GitHub, rồi chủ dự án dùng thử.
 
 24/12/2026 · Toàn bộ bài thử đạt trên GitHub tại f35c0c5. Chủ dự án dùng thử tại máy. Tiếp theo sao lưu và giới hạn đăng nhập theo nguồn gửi, P01–P04 chờ quyền.
+
+24/12/2026 · Chủ dự án đồng ý làm sao lưu, khôi phục và giới hạn đăng nhập theo nguồn gửi theo docs/work_orders/B6_SAFEGUARD_LOCAL.md, sau đó thử điện thoại thật qua kết nối riêng với dữ liệu mẫu. Loại máy và cách nối chưa chốt.

@@ -1,0 +1,58 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_SAFEGUARD_LOCAL.md",
+    "sha256": "d05a06b4cc0d79fd0def39a9232921840e16a499854d220b901aa9659bd0d64e",
+    "criteria": [
+      "B6-C1",
+      "B6-C3"
+    ]
+  },
+  "reviewer": "Opus 5.6 Medium, independent pre-build REVIEWER",
+  "authority": "Owner approved on 2026-12-24 backup and restore and a limit on login floods before a later phone trial. U01-U03 on synthetic local data at 127.0.0.1. No device, HTTPS, network exposure, real data, new packages, V1 changes, B7 integration, workspace update, release or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/safeguard/initial/pre-dispatch.json",
+    "sha256": "f548fbba2170ccd0f9594c226947c496775755c171a716aa6dd795a437884dfc"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_SAFEGUARD.md",
+    "sha256": "298293ff204e7e62d0a1182c66e4c2512a470c78a771a081931e9ed9559adaa7"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/safeguard/initial/pre-dispatch.json",
+    "sha256": "f548fbba2170ccd0f9594c226947c496775755c171a716aa6dd795a437884dfc"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_SAFEGUARD.md",
+      "sha256": "298293ff204e7e62d0a1182c66e4c2512a470c78a771a081931e9ed9559adaa7"
+    },
+    {
+      "path": "docs/specs/B6_USABLE.md",
+      "sha256": "be4293dd98334e74ac4dafd88d0e5c7c661ffdbf526ed8c770176a193813f3a1"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    },
+    {
+      "path": "docs/milestone-coverage-authority.json",
+      "sha256": "9edb5528b5f387a8beaba772bc748d630e1f360caeb71fbb1d4d3f94c7b33199"
+    },
+    {
+      "path": "docs/reviews/B6/usable/STAGE1_REVIEW.md",
+      "sha256": "67cf0c55568cdd0cb13bcc081d90ae605e8518cfb482c8d341c9d3e6f3158c7a"
+    },
+    {
+      "path": "docs/reviews/B6/usable/STAGE3_REVIEW.md",
+      "sha256": "a6c3de84648b963c62adfe30537d2c919390fb41e99d7c126645d82516569bc3"
+    },
+    {
+      "path": "docs/reviews/B6/safeguard/PREPARATION.md",
+      "sha256": "a67d8f421ef53fcf8651de633312403bffb65619b45fbddf482840abdf9bb798"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-APPL-01",
+  "decision": "ACCEPTED",
+  "reason": "U01-U03 reuse the existing launcher, schema ledger, photo digests, password queue and throttle with no new packages. The reviewer tightened the specification with observable outcomes, denial cases, one switch point for restore and concrete login limits. The limits are design choices not yet measured; application tests were not run at this stage."
+}
