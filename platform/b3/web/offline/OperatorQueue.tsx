@@ -1,11 +1,15 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {commit, read, unlock, type Draft, type Vault} from './store';
 import {loginWait} from '../loginWait';
+import {preparePhoto} from './photo';
+import {MyRepairs} from './MyRepairs';
 
 
 type User = {member:string;site:string;role:string};
 type Asset = {id:string;code:string};
-type Session = {user:User;vault:Vault};
+// realInput: the server takes photos from the device and lists the operator's own tickets.
+type Session = {user:User;vault:Vault;realInput?:boolean};
+const PHOTOS = 5;
 const sample = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC';
 const messages:Record<string,string> = {
   RETRY_EXPIRED:'Đã hết hạn gửi lại.', PHOTO_UNAVAILABLE:'Ảnh không còn khả dụng.',
@@ -13,10 +17,12 @@ const messages:Record<string,string> = {
   ROLE:'Tài khoản không được báo hỏng.', SESSION:'Phiên đã hết. Hãy đăng nhập lại.',
 };
 class Refusal extends Error {}
+// Refused for now only. The draft stays ready to send.
+class Later extends Error {}
 class VehicleUnavailable extends Refusal {}
 
 function conflictHint(draft:Draft, firstReportRejected:boolean){
-  if(firstReportRejected)return 'Máy chủ đã nhận ảnh và từ chối phiếu.';
+  if(firstReportRejected)return draft.photos?.length===0?'Máy chủ từ chối phiếu.':'Máy chủ đã nhận ảnh và từ chối phiếu.';
   if(draft.step==='checking')return 'Chưa gửi ảnh và phiếu.';
   if(draft.step==='photo')return 'Chưa rõ máy chủ đã nhận ảnh chưa. Chưa gửi phiếu.';
   return 'Có thể máy chủ đã nhận phiếu. Nhờ quản lý kiểm tra lịch sử xe trước khi lập lại.';
@@ -52,13 +58,15 @@ export function OperatorQueue({initial,onExit}:Props){
   const [session,setSession]=useState<Session|null>(initial?.session??null);
   const [assets,setAssets]=useState<Asset[]>(initial?.assets??[]), [vehicle,setVehicle]=useState(initial?.assets[0]?.id??'');
   const [text,setText]=useState(''), [photo,setPhoto]=useState(false);
+  const [photos,setPhotos]=useState<string[]>([]), [sent,setSent]=useState(0);
+  const realInput=useRef(!!initial?.session.realInput);
   const [rows,setRows]=useState<Draft[]>(initial?.rows??[]), [cancel,setCancel]=useState('');
   const [status,setStatus]=useState(initial?'Đã mở danh sách chờ. Chọn từng phiếu để gửi.':'Đăng nhập khi có mạng để mở danh sách chờ.');
   const [busy,setBusy]=useState(false);
   const [online,setOnline]=useState(navigator.onLine);
   function clear(){
     token.current=''; setSession(null); setAssets([]); setRows([]); setPassword('');
-    setVehicle(''); setText(''); setPhoto(false); setCancel('');
+    setVehicle(''); setText(''); setPhoto(false); setPhotos([]); setCancel(''); realInput.current=false;
   }
   useEffect(()=>{
     const network=()=>setOnline(navigator.onLine);
@@ -73,19 +81,53 @@ export function OperatorQueue({initial,onExit}:Props){
     };
   },[]);
   async function call<T>(url:string, body?:object, key?:string):Promise<T>{
-    const headers=new Headers();
+    const headers=new Headers(), used=token.current;
     if(token.current)headers.set('Authorization','Bearer '+token.current);
     if(key)headers.set('Idempotency-Key',key);
     if(body && !(body instanceof FormData))headers.set('Content-Type','application/json');
     const res=await fetch(url,{headers,method:body?'POST':'GET',
       body:body instanceof FormData?body:body?JSON.stringify(body):undefined});
-    if(res.status===401){clear();onExit?.(messages.SESSION);throw new Refusal(messages.SESSION);}
+    if(res.status===401){
+      // Tickets and pictures load on their own: a late answer to a session already left must not close the next one.
+      if(used===token.current){clear();onExit?.(messages.SESSION);}
+      throw new Refusal(messages.SESSION);
+    }
+    if(url==='/v2/session')realInput.current=res.headers.get('X-Real-Input')==='1';
     const result=await res.json();
+    if(res.status===429&&result.code==='PHOTO_LIMIT')throw new Later(
+      'Bạn đang có 50 ảnh chưa gắn vào phiếu. Ảnh cũ hết hạn sau 24 giờ, khi đó hãy gửi lại.');
     if(res.status===429)throw new Refusal(loginWait(res,result.code));
     if(res.status>=500)throw new TypeError();
     if(!res.ok&&url==='/v1/repairs'&&result.code==='NOT_FOUND')throw new VehicleUnavailable(messages.NOT_FOUND);
     if(!res.ok)throw new Refusal(messages[result.code]||'Không thể thực hiện yêu cầu.');
     return result;
+  }
+  async function photoBlob(id:string){
+    const used=token.current;
+    const res=await fetch('/v2/photos/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+used}});
+    if(res.status===401&&used===token.current){clear();onExit?.(messages.SESSION);}
+    if(!res.ok)throw new Error();
+    return res.blob();
+  }
+  async function pick(input:HTMLInputElement){
+    const files=Array.from(input.files??[]);
+    input.value='';
+    await run(async()=>{
+      const added=[...photos], unreadable:string[]=[];
+      let extra=0;
+      setStatus('Đang xử lý ảnh…');
+      for(const file of files){
+        if(added.length>=PHOTOS){extra++;continue;}
+        try{added.push(await preparePhoto(file));}
+        catch{unreadable.push(file.name);}
+      }
+      setPhotos(added);
+      setStatus([
+        unreadable.length?'Không đọc được ảnh: '+unreadable.join(', ')+'. Hãy chọn hoặc chụp ảnh khác. Nội dung đã nhập vẫn giữ.':'',
+        extra?`Mỗi phiếu tối đa ${PHOTOS} ảnh. Chưa thêm ${extra} ảnh.`:'',
+        `Đã có ${added.length} ảnh.`,
+      ].filter(Boolean).join(' '));
+    });
   }
   async function run(task:()=>Promise<void>){
     if(busy)return;
@@ -120,7 +162,7 @@ export function OperatorQueue({initial,onExit}:Props){
         const vault=await unlock(await call('/v2/offline-key',{}));
         const list=await equipment();
         await load(vault);
-        setSession({user,vault});setAssets(list);setVehicle(list[0]?.id||'');
+        setSession({user,vault,realInput:realInput.current});setAssets(list);setVehicle(list[0]?.id||'');
         setStatus('Đã mở danh sách chờ. Chọn từng phiếu để gửi.');
       }catch(err){
         if(token.current)await call('/v2/logout',{}).catch(()=>{});
@@ -141,6 +183,7 @@ export function OperatorQueue({initial,onExit}:Props){
     </form>
   </main>;
   const {user,vault}=session;
+  const real=!!session.realInput;
   const pending=rows.filter(d=>!d.resolution);
   const resolved=rows.filter(d=>d.resolution);
   function resolve(d:Draft,reason:string,reference:string){
@@ -169,11 +212,13 @@ export function OperatorQueue({initial,onExit}:Props){
   function save(){
     run(async()=>{
       const asset=assets.find(x=>x.id===vehicle);
-      if(!asset||!text.trim()||!photo)return;
+      if(!asset||!text.trim()||(!real&&!photo))return;
       await write(null,{id:crypto.randomUUID(),version:1,created:Date.now(),
-        equipmentId:asset.id,code:asset.code,description:text.trim(),png:sample,
-        photoKey:crypto.randomUUID(),reportKey:crypto.randomUUID(),state:'draft'});
-      setText('');setPhoto(false);setStatus('Đã lưu nháp trên máy. Chưa gửi.');
+        equipmentId:asset.id,code:asset.code,description:text.trim(),
+        ...(real?{photos:photos.map(jpeg=>({jpeg,key:crypto.randomUUID()}))}
+          :{png:sample,photoKey:crypto.randomUUID()}),
+        reportKey:crypto.randomUUID(),state:'draft'});
+      setText('');setPhoto(false);setPhotos([]);setStatus('Đã lưu nháp trên máy. Chưa gửi.');
     });
   }
   function send(draft:Draft){
@@ -189,24 +234,43 @@ export function OperatorQueue({initial,onExit}:Props){
       try{
         const allowed=await equipment();
         if(!allowed.some(x=>x.id===current.equipmentId))throw new VehicleUnavailable(messages.NOT_FOUND);
-        if(!current.photoId){
+        async function upload(url:string,data:string,type:string,key:string){
           const form=new FormData();
-          const bytes=Uint8Array.from(atob(current.png),c=>c.charCodeAt(0));
-          form.append('file',new Blob([bytes],{type:'image/png'}),'mau.png');
+          const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+          form.append('file',new Blob([bytes],{type}),type==='image/png'?'mau.png':'anh.jpg');
           await advance({step:'photo'});
-          const photo=await call<{id:string}>('/v1/photos',form,current.photoKey);
+          const photo=await call<{id:string}>(url,form,key);
           if(!photo.id)throw new TypeError();
-          firstReport=true;
-          await advance({photoId:photo.id,step:'report'});
+          return photo.id;
         }
+        // No report can have been sent while a picture was still missing.
+        const unreported=current.step!=='report';
+        for(const [i,p] of (current.photos??[]).entries()){
+          if(p.id)continue;
+          const id=await upload('/v2/photos',p.jpeg,'image/jpeg',p.key);
+          await advance({photos:current.photos!.map((x,j)=>j===i?{...x,id}:x)});
+        }
+        if(current.png&&!current.photoId){
+          const id=await upload('/v1/photos',current.png,'image/png',current.photoKey!);
+          await advance({photoId:id});
+        }
+        if(current.step!=='report')await advance({step:'report'});
+        firstReport=unreported;
+        const attachmentIds=current.photos?current.photos.map(p=>p.id!):[current.photoId!];
         const result=await call<{id:string}>('/v1/repairs',{equipmentId:current.equipmentId,
-          description:current.description,attachmentIds:[current.photoId]},current.reportKey);
+          description:current.description,attachmentIds},current.reportKey);
         if(!result.id)throw new TypeError();
         await write(current,null);
-        setStatus('Đã gửi báo hỏng. Mã phiếu '+result.id);
+        setSent(n=>n+1);
+        setStatus(real?'Đã gửi báo hỏng. Xem ở mục Phiếu của tôi.':'Đã gửi báo hỏng. Mã phiếu '+result.id);
       }catch(e){
         if(!token.current)throw e;
-        if(e instanceof Refusal){
+        if(e instanceof Later){
+          // No report was sent, and pictures already received expire before the user is told to retry. Start them again.
+          await advance({state:'draft',step:undefined,message:e.message,
+            photos:current.photos?.map(({jpeg})=>({jpeg,key:crypto.randomUUID()}))});
+          setStatus(e.message+' Bản nháp vẫn còn trên máy.');
+        }else if(e instanceof Refusal){
           let message=e.message;
           if(e instanceof VehicleUnavailable){
             setAssets(list=>list.filter(a=>a.id!==current.equipmentId));
@@ -245,8 +309,17 @@ export function OperatorQueue({initial,onExit}:Props){
           </select></label>
           <label>Mô tả tình trạng<textarea id="description" disabled={busy} value={text} maxLength={500}
             onChange={e=>setText(e.target.value)} placeholder="Nhập dấu hiệu bất thường"/></label>
-          <button id="photo" disabled={busy||photo} onClick={()=>setPhoto(true)}>{photo?'✓ Đã tạo ảnh mẫu':'＋ Tạo ảnh mẫu'}</button>
-          <button id="save" className="primary wide" disabled={busy||!vehicle||!text.trim()||!photo} onClick={save}>Lưu nháp</button>
+          {real?<>
+            <label className={busy||photos.length>=PHOTOS?'pick off-limit':'pick'}>＋ Chụp hoặc chọn ảnh
+              <input id="photos" type="file" accept="image/*" multiple disabled={busy||photos.length>=PHOTOS}
+                onChange={e=>pick(e.target)}/></label>
+            <p id="photo-hint">Đã chọn {photos.length}/{PHOTOS} ảnh. Ảnh được thu nhỏ và bỏ thông tin vị trí.</p>
+            {photos.length>0&&<div className="photos">{photos.map((jpeg,i)=><figure key={i} data-chosen={i}>
+              <img src={'data:image/jpeg;base64,'+jpeg} alt={'ảnh '+(i+1)}/>
+              <button disabled={busy} onClick={()=>setPhotos(list=>list.filter((_,j)=>j!==i))}>Bỏ ảnh</button>
+            </figure>)}</div>}
+          </>:<button id="photo" disabled={busy||photo} onClick={()=>setPhoto(true)}>{photo?'✓ Đã tạo ảnh mẫu':'＋ Tạo ảnh mẫu'}</button>}
+          <button id="save" className="primary wide" disabled={busy||!vehicle||!text.trim()||(!real&&!photo)} onClick={save}>Lưu nháp</button>
           <p>Chỉ lưu trên trình duyệt này. Sau khi tải lại trang, cần có mạng để đăng nhập và mở nháp.</p>
         </section>
         <section className="card">
@@ -259,8 +332,8 @@ export function OperatorQueue({initial,onExit}:Props){
               {d.state==='draft'?'Chưa gửi':d.state==='review'?'Cần đối soát':'Chưa rõ kết quả'}
             </span></div>
             <p>{d.description}</p>
-            <small>{new Date(d.created).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · 1 ảnh mẫu</small>
-            {d.message&&<p>{d.message} Liên hệ quản lý để đối soát.</p>}
+            <small>{new Date(d.created).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · {d.photos?d.photos.length+' ảnh':'1 ảnh mẫu'}</small>
+            {d.message&&<p>{d.message}{d.state==='review'&&' Liên hệ quản lý để đối soát.'}</p>}
             <div className="actions">
               {d.state==='review'&&<ResolveDraft busy={busy} confirm={(reason,ref)=>resolve(d,reason,ref)}/>}
               {d.state!=='review'&&<button className="primary" data-send disabled={busy} onClick={()=>send(d)}>
@@ -285,6 +358,8 @@ export function OperatorQueue({initial,onExit}:Props){
           </div>}
         </section>
       </div>
+      {real&&<MyRepairs fresh={sent} load={photoBlob}
+        read={cursor=>call('/v2/my-repairs'+(cursor?'?cursor='+encodeURIComponent(cursor):''))}/>}
     </main>
   </>;
 }

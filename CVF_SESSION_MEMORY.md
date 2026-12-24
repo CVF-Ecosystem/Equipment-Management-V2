@@ -106,3 +106,7 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 23/12/2026 · Chủ dự án giao đội phát triển tự hoàn tất dự án thành bản MVP, tự chuyển từ chặng 1 sang 2 và 3 khi từng chặng rà đạt, không chờ xác nhận. Điện thoại thật, mạng riêng, dữ liệu thật, triển khai và phát hành vẫn cần quyền riêng.
 
 24/12/2026 · Chặng 1 S01–S07 đạt sau rà độc lập. Xem docs/reviews/B6/usable/STAGE1_RESULT.md. Tiếp theo chặng 2 S08–S13 theo docs/work_orders/B6_USABLE_LOCAL.md.
+
+24/12/2026 · Tạm dừng vì chủ dự án tắt máy. Chặng 2 đã viết mã, chưa commit, chưa rà. usable_lab lỗi trong lượt chạy song song, chưa rõ nguyên nhân. Cách làm tiếp ở mục Checkpoint cuối tệp bàn giao.
+
+24/12/2026 · Chặng 2 S08–S13 đạt sau rà độc lập, lỗi usable_lab do cách viết bài thử đã sửa. Xem docs/reviews/B6/usable/STAGE2_RESULT.md. Tiếp theo chặng 3 S14–S16.

@@ -1,4 +1,8 @@
 (async () => {
+ if (accounts.catalogJourney === "input") {
+  const { runInput } = await import("/input-probe.js");
+  return runInput(accounts);
+ }
  if (accounts.catalogJourney === "usable") {
   const { runUsable } = await import("/usable-probe.js");
   return runUsable(accounts);

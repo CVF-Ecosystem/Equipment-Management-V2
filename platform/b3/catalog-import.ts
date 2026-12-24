@@ -28,7 +28,7 @@ export function trimCell(value: string) {
   return value.replace(/^[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g, '');
 }
 
-function code(value: string) {
+export function code(value: string) {
   return trimCell(value).toUpperCase();
 }
 
@@ -89,7 +89,59 @@ async function siteState(db: PoolClient, site: string, lock: 'SHARE' | 'UPDATE')
   return state;
 }
 
-async function validate(db: PoolClient, site: string, tables: Tables) {
+type Period = { start: number; end: number };
+type Vehicle = { id: string; active: boolean; pending: boolean; periods: Period[] };
+// What the site already has and a new file may refer to.
+type Known = {
+  groups: Set<string>;
+  vehicles: Map<string, Vehicle>;
+  people: Map<string, { role: string; active: boolean }>;
+};
+export type References = { life: boolean };
+
+async function knownRecords(db: PoolClient, site: string, tables: Tables, options: References): Promise<Known> {
+  const groups = await db.query<{ code: string }>(
+    'SELECT code FROM catalog_group WHERE site = $1 AND code = ANY($2::text[])',
+    [site, tables[3].map((row) => code(row[2]))]);
+  const vehicles = await db.query<{ code: string; id: string; active: boolean; pending: boolean }>(`
+    SELECT catalog_equipment_code(e.code) AS code, e.id, e.lifecycle = 'ACTIVE' AS active,
+      ${options.life ? "EXISTS (SELECT FROM life_request l WHERE l.asset = c.asset AND l.status = 'PENDING')" : 'false'} AS pending
+    FROM equipment e JOIN catalog_equipment c ON (c.site, c.equipment) = (e.site, e.id)
+    WHERE e.site = $1 AND catalog_equipment_code(e.code) = ANY($2::text[])`,
+  [site, tables[4].map((row) => code(row[0]))]);
+  const periods = await db.query<{ equipment: string; start: string; end: string }>(`
+    SELECT equipment, starts_ms AS start, ends_ms AS end FROM catalog_assignment
+    WHERE site = $1 AND equipment = ANY($2::text[]) ${options.life ? 'AND cancelled_ms IS NULL' : ''}`,
+  [site, vehicles.rows.map(({ id }) => id)]);
+  // A locked account cannot be given a vehicle, the same as in a manual assignment.
+  const people = await db.query<{ id: string; role: string; active: boolean }>(`
+    SELECT e.id, e.role, e.active AND COALESCE(m.active, true) AS active
+    FROM employee e LEFT JOIN member m ON (m.site, m.id) = (e.site, e.member_id)
+    WHERE e.site = $1 AND e.id = ANY($2::text[])`, [site, tables[4].map((row) => code(row[1]))]);
+  return {
+    groups: new Set(groups.rows.map((row) => row.code)),
+    vehicles: new Map(vehicles.rows.map((vehicle) => [vehicle.code, {
+      ...vehicle,
+      periods: periods.rows.filter(({ equipment }) => equipment === vehicle.id)
+        .map(({ start, end }) => ({ start: Number(start), end: Number(end) })),
+    }])),
+    people: new Map(people.rows.map((person) => [person.id, person])),
+  };
+}
+
+// Locks in the order a transfer and a reassignment take them: vehicle, people, then the catalog counter.
+async function lockReferences(db: PoolClient, site: string, tables: Tables) {
+  await db.query(`SELECT 1 FROM equipment WHERE site = $1 AND catalog_equipment_code(code) = ANY($2::text[])
+    ORDER BY id FOR SHARE`, [site, tables[4].map((row) => code(row[0]))]);
+  await db.query(`SELECT 1 FROM member m JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
+    WHERE e.site = $1 AND e.id = ANY($2::text[]) ORDER BY e.id FOR SHARE OF m, e`,
+  [site, tables[4].map((row) => code(row[1]))]);
+}
+
+async function validate(db: PoolClient, site: string, tables: Tables, references?: References) {
+  const known: Known = references
+    ? await knownRecords(db, site, tables, references)
+    : { groups: new Set(), vehicles: new Map(), people: new Map() };
   const approved = await db.query<{ code: string; role: string }>(
     'SELECT code, role FROM catalog_approved_employee WHERE site = $1', [site],
   );
@@ -121,18 +173,24 @@ async function validate(db: PoolClient, site: string, tables: Tables) {
         const assetId = equipmentId(key);
         if (!duplicate && equipmentIds.has(assetId)) errors.push(report(sheet, row, 0, 'Trùng mã định danh'));
         equipmentIds.add(assetId);
-        if (!codes[0].has(code(cells[2]))) errors.push(report(sheet, row, 2, 'Không có nhóm tương ứng'));
+        const group = code(cells[2]);
+        if (!codes[0].has(group) && !known.groups.has(group)) errors.push(report(sheet, row, 2, 'Không có nhóm tương ứng'));
       }
     }
   }
 
-  const periods = new Map<string, { start: number; end: number }[]>();
+  const periods = new Map<string, Period[]>();
   for (const [row, [asset, person, starts, ends]] of tables[4].entries()) {
     const key = code(asset);
     const employee = code(person);
-    if (!codes[3].has(key)) errors.push(report(4, row, 0, 'Không có xe tương ứng'));
-    if (!codes[2].has(employee)) errors.push(report(4, row, 1, 'Không có nhân viên tương ứng'));
-    else if (roles.get(employee) !== 'OPERATOR') errors.push(report(4, row, 1, 'Nhân viên cần vai trò vận hành'));
+    const vehicle = codes[3].has(key) ? undefined : known.vehicles.get(key);
+    if (!codes[3].has(key) && !vehicle) errors.push(report(4, row, 0, 'Không có xe tương ứng'));
+    else if (vehicle && !vehicle.active) errors.push(report(4, row, 0, 'Xe không còn hoạt động tại địa điểm'));
+    else if (vehicle?.pending) errors.push(report(4, row, 0, 'Xe đang chờ chuyển hoặc thanh lý'));
+    const holder = codes[2].has(employee) ? { role: roles.get(employee), active: true } : known.people.get(employee);
+    if (!holder) errors.push(report(4, row, 1, 'Không có nhân viên tương ứng'));
+    else if (holder.role !== 'OPERATOR') errors.push(report(4, row, 1, 'Nhân viên cần vai trò vận hành'));
+    else if (!holder.active) errors.push(report(4, row, 1, 'Nhân viên đã ngừng hoạt động hoặc tài khoản đang khóa'));
     const start = utc(starts);
     const end = utc(ends);
     if (!Number.isFinite(start)) errors.push(report(4, row, 2, 'Sai mốc UTC'));
@@ -142,17 +200,18 @@ async function validate(db: PoolClient, site: string, tables: Tables) {
       errors.push(report(4, row, 3, 'Kết thúc phải sau bắt đầu'));
       continue;
     }
-    const timeline = periods.get(key) ?? [];
+    // Periods already in force for the vehicle are never ended by an import.
+    const timeline = periods.get(key) ?? [...vehicle?.periods ?? []];
     if (timeline.some((period) => start < period.end && period.start < end)) {
       errors.push(report(4, row, 2, 'Trùng thời gian phân công xe'));
     }
     timeline.push({ start, end });
     periods.set(key, timeline);
   }
-  return { errors, roles };
+  return { errors, roles, known };
 }
 
-async function insertCatalog(db: PoolClient, site: string, tables: Tables, roles: Map<string, string>) {
+async function insertCatalog(db: PoolClient, site: string, tables: Tables, roles: Map<string, string>, known: Known) {
   const [groups, faultTypes, employees, equipment, assignments] = tables;
   const namedRows = (rows: string[][]) => JSON.stringify(rows.map(([value, name]) => [code(value), name]));
   await db.query(`
@@ -184,15 +243,16 @@ async function insertCatalog(db: PoolClient, site: string, tables: Tables, roles
       SELECT $1, cells->>0, cells->>1, (cells->>2)::bigint, (cells->>3)::bigint
       FROM jsonb_array_elements($2) AS entry(cells)
   `, [site, JSON.stringify(assignments.map(([asset, person, starts, ends]) => [
-    equipmentId(code(asset)), code(person), utc(starts), utc(ends),
+    // A vehicle that arrived by transfer has a local id of its own.
+    known.vehicles.get(code(asset))?.id ?? equipmentId(code(asset)), code(person), utc(starts), utc(ends),
   ]))]);
 }
 
-export async function previewImport(db: PoolClient, user: User, body: Record<string, unknown>) {
+export async function previewImport(db: PoolClient, user: User, body: Record<string, unknown>, references?: References) {
   const { tables, errors } = workbook(Object.keys(body).length === 1 ? body.tables : undefined);
   if (errors.length) return { status: 400, body: { code: 'IMPORT_INVALID', errors } };
   const state = await siteState(db, user.site, 'SHARE');
-  const validated = await validate(db, user.site, tables);
+  const validated = await validate(db, user.site, tables, references);
   if (validated.errors.length) return { status: 400, body: { code: 'IMPORT_INVALID', errors: validated.errors } };
   await ensureSessionCurrent(db, user);
   const previewId = id();
@@ -204,7 +264,11 @@ export async function previewImport(db: PoolClient, user: User, body: Record<str
   return { status: 200, body: { previewId, counts } };
 }
 
-export async function confirmImport(db: PoolClient, user: User, previewId: string, value: unknown) {
+export async function confirmImport(
+  db: PoolClient, user: User, previewId: string, value: unknown, references?: References,
+) {
+  const { tables, errors } = workbook(value);
+  if (references && !errors.length) await lockReferences(db, user.site, tables);
   const state = await siteState(db, user.site, 'UPDATE');
   await ensureSessionCurrent(db, user);
   const { rows: [preview] } = await db.query<Preview>(`
@@ -212,20 +276,24 @@ export async function confirmImport(db: PoolClient, user: User, previewId: strin
       FROM catalog_import_preview WHERE id = $1 AND site = $2 AND actor = $3
   `, [previewId, user.site, user.member]);
   requireInput(preview, 404, 'NOT_FOUND');
-  const { tables, errors } = workbook(value);
   requireInput(errors.length === 0 && hash(JSON.stringify(tables)) === preview.fingerprint, 409, 'CONFLICT');
   if (preview.confirmed_ms !== null) {
     requireInput(now() < Number(preview.confirmed_ms) + DAY_MS, 409, 'CONFLICT');
     return { status: 200, body: { counts: preview.counts, version: preview.confirmed_version } };
   }
   requireInput(preview.session_hash === user.sessionKey && preview.base_version === state.version, 409, 'CONFLICT');
-  const validated = await validate(db, user.site, tables);
+  const validated = await validate(db, user.site, tables, references);
   if (validated.errors.length) return { status: 409, body: { code: 'CONFLICT', errors: validated.errors } };
   try {
-    await insertCatalog(db, user.site, tables, validated.roles);
+    await insertCatalog(db, user.site, tables, validated.roles, validated.known);
   } catch (error) {
     if ((error as { code?: string }).code === '23505') throw new Rejected(409, 'CONFLICT');
     throw error;
+  }
+  if (references?.life) {
+    // A manager who opened one of these vehicles before this import must look again before assigning it.
+    await db.query('UPDATE catalog_equipment SET version = version + 1 WHERE site = $1 AND equipment = ANY($2::text[])',
+      [user.site, [...validated.known.vehicles.values()].map((vehicle) => vehicle.id)]);
   }
   await ensureSessionCurrent(db, user);
   const version = state.version + 1;
@@ -234,6 +302,28 @@ export async function confirmImport(db: PoolClient, user: User, previewId: strin
   await db.query('UPDATE catalog_import_preview SET confirmed_ms = $2, confirmed_version = $3 WHERE id = $1',
     [previewId, now(), version]);
   return { status: 200, body: { counts: preview.counts, version } };
+}
+
+// A code an account administrator allows a later import to create. It creates no employee and no account.
+export async function approveEmployee(db: PoolClient, user: User, requestId: string, employee: string, role: string) {
+  await ensureSessionCurrent(db, user);
+  const body = { code: employee, role };
+  const added = await db.query(`INSERT INTO catalog_approved_employee(site, code, role) VALUES ($1, $2, $3)
+    ON CONFLICT DO NOTHING`, [user.site, employee, role]);
+  if (!added.rowCount) {
+    const { rows: [approved] } = await db.query<{ role: string }>(
+      'SELECT role FROM catalog_approved_employee WHERE site = $1 AND code = $2', [user.site, employee]);
+    requireInput(approved.role === role, 409, 'CONFLICT');
+    return { status: 200, body };
+  }
+  // Import makes the member id from the code, so neither may be in use.
+  const member = `${user.site}-${employee}`;
+  const taken = await db.query(`SELECT 1 FROM employee WHERE site = $1 AND (id = $2 OR member_id = $3)
+    UNION ALL SELECT 1 FROM member WHERE site = $1 AND id = $3`, [user.site, employee, member]);
+  requireInput(!taken.rowCount, 409, 'CONFLICT');
+  await db.query(`INSERT INTO employee_approval(request_id, site, code, role, actor, occurred_ms)
+    VALUES ($1, $2, $3, $4, $5, $6)`, [requestId, user.site, employee, role, user.member, now()]);
+  return { status: 201, body };
 }
 
 export async function importStatus(db: PoolClient, user: User) {

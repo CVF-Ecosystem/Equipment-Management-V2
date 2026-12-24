@@ -244,6 +244,10 @@ Dùng môi trường B3 ở trên cùng Python 3.13, openpyxl 3.1.5 và et_xmlfi
 
 Chạy `python -B tests/b5/usable_lab.py` khi đã chuẩn bị môi trường B3. Bộ thử tự tạo dữ liệu mẫu rồi kiểm tra đổi người làm có lý do, mở khóa và đặt lại mật khẩu, tạm chặn khi nhập sai nhiều lần, lịch bảo dưỡng đi theo xe khi chuyển đơn vị. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE1_RESULT.md).
 
+### Ảnh thật, phiếu của tôi và tệp Excel
+
+Chạy `python -B tests/b5/input_lab.py` khi đã chuẩn bị môi trường B3. Bộ thử kiểm tra ảnh JPEG, quyền xem ảnh, trang Phiếu của tôi, duyệt nhân viên, nhập nối tiếp và đọc tệp .xlsx. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE2_RESULT.md).
+
 ## Cấu trúc thư mục chính
 
 ```text

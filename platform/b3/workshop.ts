@@ -1,7 +1,9 @@
 import type { PoolClient } from 'pg';
 import type { User } from './http';
 
-export async function workshopOverview(db: PoolClient, user: User, journalInstalled: boolean, reassignInstalled: boolean) {
+export async function workshopOverview(
+  db: PoolClient, user: User, journalInstalled: boolean, reassignInstalled: boolean, inputInstalled: boolean,
+) {
   const item = `to_jsonb(i) - 'opened_ms' - 'closed_ms'`;
   const journalItem = `${item} || jsonb_build_object('openedMs', i.opened_ms, 'notes', COALESCE((
     SELECT jsonb_agg(jsonb_build_object('id', n.id, 'actor', n.actor, 'atMs', n.at_ms, 'text', n.text)
@@ -28,15 +30,16 @@ export async function workshopOverview(db: PoolClient, user: User, journalInstal
       LEFT JOIN employee emp ON emp.site = ev.site AND emp.member_id = ev.actor
       WHERE ev.site = $1 AND ev.repair_id = i.id
     ), '[]'::jsonb))` : '';
+  const photoIds = inputInstalled ? `, COALESCE(p.ids, '{}') AS "photoIds"` : '';
   // Keep the queue and vehicle counts on the same PostgreSQL statement snapshot.
   const { rows: [overview] } = await db.query(`
     WITH photo_counts AS (
-      SELECT repair_id, count(*)::integer AS photos
+      SELECT repair_id, count(*)::integer AS photos, array_agg(id ORDER BY id) AS ids
       FROM photo WHERE site = $1 AND repair_id IS NOT NULL
       GROUP BY repair_id
     ), repair_items AS (
       SELECT r.id, r.equipment, e.code, r.description, r.assignee, r.state,
-        r.version, r.work, COALESCE(p.photos, 0) AS photos, r.opened_ms, r.closed_ms
+        r.version, r.work, COALESCE(p.photos, 0) AS photos, r.opened_ms, r.closed_ms ${photoIds}
       FROM repair r
       JOIN equipment e ON (e.site, e.id) = (r.site, r.equipment)
       LEFT JOIN photo_counts p ON p.repair_id = r.id

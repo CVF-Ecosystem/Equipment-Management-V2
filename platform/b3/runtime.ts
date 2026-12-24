@@ -50,12 +50,21 @@ export function now():number {
   }
   return Date.now()
 }
+const photoTypes = [['.png','image/png'],['.jpg','image/jpeg']]
+// The stored bytes and their type, only when they still have the recorded digest.
+export async function readPhotoFile(id:string,digest:string) {
+  if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) return
+  for(const [extension,type] of photoTypes){
+    const file = join(files,id+extension)
+    try {
+      if(await realpath(file)!==file) continue
+      const bytes = await readFile(file)
+      if(createHash('sha256').update(bytes).digest('hex')===digest) return {bytes,type}
+    } catch {}
+  }
+}
 export async function matches(id:string,digest:string) {
-  if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) return false
-  const file = join(files,id+'.png')
-  try {
-    return await realpath(file)===file && createHash('sha256').update(await readFile(file)).digest('hex')===digest
-  } catch { return false }
+  return !!await readPhotoFile(id,digest)
 }
 export async function verify() {
   await access(files,constants.R_OK|constants.W_OK)

@@ -13,8 +13,10 @@ import { describeError } from './diagnostics';
 import { limitRequestTime, readBytes, readJson } from './intake';
 import type { Body } from './intake';
 import { files, log, matches, now, pool, port, ready, sessionMode, webRoot } from './runtime';
+import { cleanJpeg } from './jpeg';
+import { ownRepairs, readRepairPhoto } from './operator';
 import { hash, id, identifier, note, Rejected, requireInput, transact } from './http';
-import type { BusinessRole, Result, Role, User } from './http';
+import type { BusinessRole, Download, Result, Role, User } from './http';
 import {
   changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
   listAccounts, listGrants, login, logout, revokeGrant, validNewPassword, validPassword,
@@ -23,7 +25,7 @@ import { admitPasswordWork, loginName, loginThrottle, newSecret } from './passwo
 import { resetPassword, unlockAccount } from './recovery';
 import { parseReassignment, reassignRepair } from './reassign';
 import { lockRequest, priorRequest } from './requests';
-import { confirmImport, importStatus, previewImport } from './catalog-import';
+import { approveEmployee, code as normalizeCode, confirmImport, importStatus, previewImport } from './catalog-import';
 import { change, decide, overview } from './life';
 import { workshopOverview } from './workshop';
 import { appendRepairNote } from './journal';
@@ -33,8 +35,11 @@ import { batchOverview, writeBatch } from './batch';
 
 const DAY_MS = 86_400_000;
 const PNG_LIMIT = 64 * 1024;
-const PNG_BODY_LIMIT = 68 * 1024;
 const PNG_PIXELS_LIMIT = 256 * 1024;
+const JPEG_LIMIT = 2 * 1024 * 1024;
+// Room for the multipart headers around the file.
+const PHOTO_ENVELOPE = 4 * 1024;
+const UNATTACHED_LIMIT = 50;
 // The largest allowed JSON workbook can contain 2,600 cells using escaped Unicode.
 const IMPORT_BODY_LIMIT = 7 * 1024 * 1024;
 
@@ -53,6 +58,7 @@ let offlineInstalled = false;
 let reassignInstalled = false;
 let recoveryInstalled = false;
 let carryInstalled = false;
+let inputInstalled = false;
 
 function query(request: IncomingMessage) {
   return new URL(request.url ?? '/', 'http://localhost').searchParams;
@@ -212,7 +218,7 @@ function checkPng(data: Buffer) {
   for (let offset = 0; offset < size; offset += stride) requireInput(pixels[offset] === 0, 415, 'TYPE');
 }
 
-async function readPhoto(request: IncomingMessage) {
+async function readUpload(request: IncomingMessage, mime: string, limit: number) {
   const type = parseMime(request.headers['content-type'] ?? '');
   requireInput(type?.essence === 'multipart/form-data', 415, 'TYPE');
   const boundary = type.params.get('boundary');
@@ -220,7 +226,7 @@ async function readPhoto(request: IncomingMessage) {
   const delimiter = `--${boundary}`;
   const start = Buffer.from(`${delimiter}\r\n`);
   const end = Buffer.from(`\r\n${delimiter}--`);
-  const body = await readBytes(request, PNG_BODY_LIMIT);
+  const body = await readBytes(request, limit + PHOTO_ENVELOPE);
   const raw = body.subarray(0, body.subarray(-2).equals(Buffer.from('\r\n')) ? -2 : body.length);
   requireInput(raw.subarray(0, start.length).equals(start) && raw.subarray(-end.length).equals(end));
   const part = raw.subarray(start.length, -end.length);
@@ -237,11 +243,10 @@ async function readPhoto(request: IncomingMessage) {
   const disposition = parseMime(`application/${headers.get('content-disposition') ?? ''}`);
   requireInput(disposition?.essence === 'application/form-data' && disposition.params.get('name') === 'file');
   requireInput(disposition.params.get('filename'));
-  requireInput(parseMime(headers.get('content-type') ?? '')?.essence === 'image/png', 415, 'TYPE');
+  requireInput(parseMime(headers.get('content-type') ?? '')?.essence === mime, 415, 'TYPE');
   const photo = part.subarray(headersEnd + 4);
   requireInput(photo.length > 0);
-  requireInput(photo.length <= PNG_LIMIT, 413, 'SIZE');
-  checkPng(photo);
+  requireInput(photo.length <= limit, 413, 'SIZE');
   return photo;
 }
 
@@ -251,15 +256,19 @@ function idempotencyKey(request: IncomingMessage) {
   return key;
 }
 
-async function execute(reply: Reply, operation: string, work: (requestId: string) => Promise<Result>) {
+async function execute(reply: Reply, operation: string, work: (requestId: string) => Promise<Result | Download>) {
   const requestId = randomUUID();
   const start = performance.now();
   let status: number;
-  let body: object;
+  let body: object = {};
+  let file: Download | undefined;
   reply.setHeader('X-Request-Id', requestId);
   reply.setHeader('Cache-Control', 'no-store');
   try {
-    ({ status, body } = await work(requestId));
+    const result = await work(requestId);
+    status = result.status;
+    if ('bytes' in result) file = result;
+    else body = result.body;
   } catch (error) {
     const rejection = error instanceof Rejected ? error : new Rejected(500, 'INTERNAL');
     if (rejection.status >= 500) log({ event: 'error', operation, requestId, ...describeError(error) });
@@ -271,7 +280,11 @@ async function execute(reply: Reply, operation: string, work: (requestId: string
     }
   }
   log({ event: 'http', operation, status, requestId, durationMs: Math.round(performance.now() - start) });
-  reply.status(status).json(body);
+  if (!file) return reply.status(status).json(body);
+  reply.statusCode = status;
+  reply.setHeader('Content-Type', file.type);
+  reply.setHeader('X-Content-Type-Options', 'nosniff');
+  reply.end(file.bytes);
 }
 
 async function entered(db: PoolClient, request: IncomingMessage, identity?: boolean, exclusive?: boolean) {
@@ -281,7 +294,7 @@ async function entered(db: PoolClient, request: IncomingMessage, identity?: bool
 
 async function business(
   request: IncomingMessage, reply: Reply, operation: string,
-  work: (db: PoolClient, user: User, requestId: string) => Promise<Result>,
+  work: (db: PoolClient, user: User, requestId: string) => Promise<Result | Download>,
   options: { identity?: boolean } = {},
 ) {
   await execute(reply, operation, (requestId) => transact(async (db) =>
@@ -308,30 +321,59 @@ async function submission<T>(
   });
 }
 
+// What arrived and what gets stored differ for JPEG: retries are matched on the first, the file on the second.
+type Upload = { key: string; received: Buffer; stored: Buffer; extension: 'png' | 'jpg' };
+
 function admitPhoto(request: IncomingMessage, user: User) {
   requireInput(user.role === 'OPERATOR', 403, 'ROLE');
   noQuery(request);
   const key = idempotencyKey(request);
-  return async () => ({ key, contents: await readPhoto(request) });
+  return async (): Promise<Upload> => {
+    const contents = await readUpload(request, 'image/png', PNG_LIMIT);
+    checkPng(contents);
+    return { key, received: contents, stored: contents, extension: 'png' };
+  };
 }
 
-async function photoUpload(db: PoolClient, user: User, key: string, contents: Buffer): Promise<Result> {
-  const fingerprint = hash(contents);
+function admitJpeg(request: IncomingMessage, user: User) {
+  requireInput(inputInstalled, 404, 'NOT_FOUND');
+  requireInput(user.role === 'OPERATOR', 403, 'ROLE');
+  noQuery(request);
+  const key = idempotencyKey(request);
+  return async (): Promise<Upload> => {
+    const received = await readUpload(request, 'image/jpeg', JPEG_LIMIT);
+    return { key, received, stored: cleanJpeg(received), extension: 'jpg' };
+  };
+}
+
+async function limitUnattached(db: PoolClient, user: User, timestamp: number) {
+  // Uploads with different keys must not all pass the count at once.
+  await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [`${user.site}:${user.member}:unattached`]);
+  const { rows: [{ total }] } = await db.query<{ total: number }>(`SELECT count(*)::integer AS total FROM photo
+    WHERE site = $1 AND owner = $2 AND repair_id IS NULL AND retry_until_ms > $3`, [user.site, user.member, timestamp]);
+  requireInput(total < UNATTACHED_LIMIT, 429, 'PHOTO_LIMIT');
+}
+
+async function photoUpload(db: PoolClient, user: User, { key, received, stored, extension }: Upload): Promise<Result> {
+  const fingerprint = hash(received);
   await lockRequest(db, user, 'photo', key);
   if (sessionMode === 'identity') await ensureSessionCurrent(db, user);
   const timestamp = now();
   const prior = await priorRequest(db, user, 'photo', key, fingerprint, timestamp);
   if (prior) {
-    requireInput(prior.photo_id && await matches(prior.photo_id, fingerprint), 409, 'PHOTO_UNAVAILABLE');
+    const { rows: [photo] } = await db.query<{ digest: string }>(
+      'SELECT digest FROM photo WHERE site = $1 AND id = $2', [user.site, prior.photo_id]);
+    requireInput(prior.photo_id && photo && await matches(prior.photo_id, photo.digest), 409, 'PHOTO_UNAVAILABLE');
     return { status: 200, body: prior.response };
   }
 
+  if (extension === 'jpg') await limitUnattached(db, user, timestamp);
   const photoId = id();
   const result = { id: photoId };
   // Write the immutable file first. An interruption can leave an unreferenced file for reconciliation.
-  await writeFile(join(files, `${photoId}.png`), contents, { flag: 'wx', flush: true });
+  await writeFile(join(files, `${photoId}.${extension}`), stored, { flag: 'wx', flush: true });
   await db.query(`INSERT INTO photo(site, id, owner, digest, retry_until_ms) VALUES ($1, $2, $3, $4, $5)`,
-    [user.site, photoId, user.member, fingerprint, timestamp + DAY_MS]);
+    [user.site, photoId, user.member, hash(stored), timestamp + DAY_MS]);
   await db.query(`INSERT INTO request_result(site, actor, operation, request_key, fingerprint, photo_id, response, retry_until_ms)
     VALUES ($1, $2, 'photo', $3, $4, $5, $6, $7)`,
     [user.site, user.member, key, fingerprint, photoId, result, timestamp + DAY_MS]);
@@ -490,7 +532,7 @@ function requireRole(request: IncomingMessage, user: User, role: Role | null) {
 
 async function identityBusiness(
   request: IncomingMessage, reply: Reply, operation: string, role: Role | null,
-  work: (db: PoolClient, user: User, requestId: string) => Promise<Result>,
+  work: (db: PoolClient, user: User, requestId: string) => Promise<Result | Download>,
 ) {
   return business(request, reply, operation, (db, user, requestId) => {
     requireRole(request, user, role);
@@ -517,8 +559,54 @@ async function requireCatalog(db: PoolClient) {
   requireInput(catalog.installed, 404, 'NOT_FOUND');
 }
 
+// Later imports may refer to what the site already has, once stage 2 is installed.
+function references() {
+  return inputInstalled ? { life: lifeInstalled } : undefined;
+}
+
 @Controller('v2')
 class IdentityController {
+  @Post('photos')
+  stageJpeg(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return submission(request, reply, 'photo_jpeg', (user) => admitJpeg(request, user), photoUpload, { identity: true });
+  }
+
+  @Get('photos/:id')
+  photo(@Param('id') photoId: string, @Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identityBusiness(request, reply, 'photo_read', null, async (db, user) => {
+      requireInput(inputInstalled, 404, 'NOT_FOUND');
+      return readRepairPhoto(db, user, photoId);
+    });
+  }
+
+  @Get('my-repairs')
+  myRepairs(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return business(request, reply, 'my_repairs', async (db, user) => {
+      requireInput(inputInstalled, 404, 'NOT_FOUND');
+      requireInput(user.role === 'OPERATOR', 403, 'ROLE');
+      const paging = paginate(request, user, 'my-repairs');
+      const rows = await ownRepairs(db, user, paging.cursor, paging.limit + 1);
+      return { status: 200, body: page(rows, paging, (row) => String(row.openedMs)) };
+    }, { identity: true });
+  }
+
+  @Post('employees/approve')
+  approve(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return identitySubmission(request, reply, 'employee_approve', 'ACCOUNT_ADMIN', (admin) => {
+      requireInput(inputInstalled, 404, 'NOT_FOUND');
+      return async () => {
+        const data = await readJson(request);
+        fields(data, 'code', 'role');
+        const { role } = data;
+        requireInput(typeof data.code === 'string' && (role === 'OPERATOR' || role === 'TECH'));
+        const code = normalizeCode(data.code);
+        // The member id made at import must also pass the account routes.
+        requireInput(identifier(code) && identifier(`${admin.site}-${code}`));
+        return { code, role };
+      };
+    }, async (db, user, { code, role }, requestId) => approveEmployee(db, user, requestId, code, role));
+  }
+
   @Post('offline-key')
   offlineKey(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identitySubmission(request, reply, 'offline_key', 'OPERATOR', () => {
@@ -607,7 +695,7 @@ class IdentityController {
       requireInput(user.role === 'MANAGER' || user.role === 'TECH', 403, 'ROLE');
       noQuery(request);
       await requireCatalog(db);
-      return { status: 200, body: await workshopOverview(db, user, journalInstalled, reassignInstalled) };
+      return { status: 200, body: await workshopOverview(db, user, journalInstalled, reassignInstalled, inputInstalled) };
     }, { identity: true });
   }
 
@@ -675,6 +763,7 @@ class IdentityController {
   session(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'identity_session', null, async (_db, user) => {
       if (offlineInstalled && user.role === 'OPERATOR') reply.setHeader('X-Operator-Queue', '1');
+      if (inputInstalled) reply.setHeader('X-Real-Input', '1');
       return { status: 200, body: sessionView(user) };
     });
   }
@@ -702,7 +791,8 @@ class IdentityController {
   @Get('accounts')
   accounts(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'accounts', 'ACCOUNT_ADMIN', async (db, user) => {
-      return { status: 200, body: { items: await listAccounts(db, user), ...(recoveryInstalled && { recovery: true }) } };
+      const items = await listAccounts(db, user);
+      return { status: 200, body: { items, ...(recoveryInstalled && { recovery: true }), ...(inputInstalled && { approve: true }) } };
     });
   }
 
@@ -869,7 +959,7 @@ class IdentityController {
       };
     }, async (db, user, data) => data === null
       ? { status: 400, body: { code: 'IMPORT_INVALID', errors: ['Dữ liệu xem trước không hợp lệ'] } }
-      : previewImport(db, user, data));
+      : previewImport(db, user, data, references()));
   }
 
   @Post('import/confirm')
@@ -880,7 +970,7 @@ class IdentityController {
     }, async (db, user, data) => {
       fields(data, 'previewId', 'tables');
       requireInput(typeof data.previewId === 'string' && data.previewId.length === 32 && /^[a-f0-9]{32}$/.test(data.previewId));
-      return confirmImport(db, user, data.previewId, data.tables);
+      return confirmImport(db, user, data.previewId, data.tables, references());
     });
   }
 
@@ -967,8 +1057,7 @@ class LocalController {
 
   @Post('v1/photos')
   stage(@Req() request: IncomingMessage, @Res() reply: Reply) {
-    return submission(request, reply, 'photo', (user) => admitPhoto(request, user),
-      (db, user, { key, contents }) => photoUpload(db, user, key, contents));
+    return submission(request, reply, 'photo', (user) => admitPhoto(request, user), photoUpload);
   }
 
   @Post('v1/repairs')
@@ -1006,6 +1095,7 @@ export async function start() {
         to_regclass('public.maintenance_cycle') IS NOT NULL AS cycle,
         to_regclass('public.maintenance_template') IS NOT NULL AS batch,
         to_regclass('public.offline_owner') IS NOT NULL AS offline,
+        to_regclass('public.employee_approval') IS NOT NULL AS input,
         EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.repair')
           AND attname = 'reassignments') AS reassign,
         EXISTS (SELECT FROM pg_attribute WHERE attrelid = to_regclass('public.account')
@@ -1023,6 +1113,7 @@ export async function start() {
     reassignInstalled = schema.reassign;
     recoveryInstalled = schema.recovery;
     carryInstalled = schema.carry;
+    inputInstalled = schema.input;
   }
   const app = await NestFactory.create<NestExpressApplication>(LocalModule, { bodyParser: false, logger: false, abortOnError: false });
   app.disable('x-powered-by');

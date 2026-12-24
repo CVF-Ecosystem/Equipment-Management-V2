@@ -13,7 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from http.client import HTTPConnection
-from threading import Barrier
+from threading import Barrier, Event
 
 from catalog import APP, DIST, HERE, b3, base
 from catalog_api import parallel
@@ -1382,19 +1382,22 @@ def transfer_races(lab):
             )
             lab.cycle(a, command(cycle["id"], cycle["revision"], "LINK", repairId=rid), f"rl{i}")
         request = book(lab, source, name, vehicle)
+        # Round 1 decides first, round 5 closes first, round 3 is an open race.
+        turn = Event()
 
         def side(k):
-            if k:
-                if not rid:
-                    return None
-                if i == 1:
-                    time.sleep(0.05)
-                return lab.call(
-                    f"repairs/{rid}/close", tech, {"version": 2, "work": "Xong"}, f"re{i}"
-                )
-            if rid and i != 1:
-                time.sleep(0.05)
-            return decision(lab, target, request, code=code, status=(200, 409))
+            if k and not rid:
+                return None
+            if i == (1 if k else 5):
+                assert turn.wait(30)
+            try:
+                if k:
+                    return lab.call(
+                        f"repairs/{rid}/close", tech, {"version": 2, "work": "Xong"}, f"re{i}"
+                    )
+                return decision(lab, target, request, code=code, status=(200, 409))
+            finally:
+                turn.set()
 
         accepted, _ = parallel(side)
         if "equipment" not in accepted:

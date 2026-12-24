@@ -4,6 +4,7 @@ import {History,type HistoryRow} from './History';
 import {loginWait} from '../loginWait';
 import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
 import {read,unlock} from '../offline/store';
+import {Photos} from '../Photos';
 import './flow.css';
 import '../offline/queue.css';
 
@@ -12,7 +13,7 @@ type TicketCommand={kind:'assign'|'close'|'reassign';id:string;key:string;body:o
 type User={site:string;member:string;role:string};
 type Equipment={id:string;code:string};
 type Note={id:string;actor:string;atMs:number;text:string};
-type Ticket={id:string;equipment:string;code:string;description:string;assignee:string|null;state:string;version:number;work:string|null;photos:number;openedMs?:number;notes?:Note[]};
+type Ticket={id:string;equipment:string;code:string;description:string;assignee:string|null;state:string;version:number;work:string|null;photos:number;photoIds?:string[];openedMs?:number;notes?:Note[]};
 type BatchItem={id:string;description:string;version:number;work:string;key:string;result:'waiting'|'unknown'|'success'|'error';message:string};
 type Asset={id:string;code:string;open:number;status:string};
 type Workshop={items:Ticket[];assets:Asset[];technicians:string[];reassign?:boolean};
@@ -26,7 +27,7 @@ const makeKey=()=>crypto.randomUUID();
 const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
 
 function App(){
- const queueEnabled=useRef(false);
+ const queueEnabled=useRef(false), realInput=useRef(false);
  const [queue,setQueue]=useState<QueueStart|null>(null);
  const [retry,setRetry]=useState<TicketCommand|null>(null);
  const [needsReload,setNeedsReload]=useState(false);
@@ -53,7 +54,7 @@ function App(){
   if(body && !(body instanceof FormData))headers.set('Content-Type','application/json');
   const response=await fetch(url,{method:body?'POST':'GET',headers,body:body?(body instanceof FormData?body:JSON.stringify(body)):undefined});
   if(response.status===401){clear();throw new Error(errors.SESSION);}
-  if(url==='/v2/session')queueEnabled.current=response.headers.get('X-Operator-Queue')==='1';
+  if(url==='/v2/session'){queueEnabled.current=response.headers.get('X-Operator-Queue')==='1';realInput.current=response.headers.get('X-Real-Input')==='1';}
   if(response.status>=500)throw new TypeError('Chưa nhận được kết quả từ máy chủ.');
   const value=await response.json();
   if(response.status===429)throw new Error(loginWait(response,value.code));
@@ -106,7 +107,7 @@ function App(){
            const vault=await unlock(await call('/v2/offline-key',{}));
            const assets=await allPages<Equipment>('/v1/equipment');
            const rows=await read(vault);
-           setQueue({token:token.current,session:{user:u,vault},assets,rows});
+           setQueue({token:token.current,session:{user:u,vault,realInput:realInput.current},assets,rows});
            setPassword('');
            return;
          }catch(err){
@@ -121,6 +122,14 @@ function App(){
        clear();throw err;
      }
    });
+ }
+ async function photoBlob(id:string){
+   const used=token.current;
+   const response=await fetch('/v2/photos/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+used}});
+   // A late answer to a session already left must not close the next one.
+   if(response.status===401&&used===token.current){clear();setStatus(errors.SESSION);}
+   if(!response.ok)throw new Error();
+   return response.blob();
  }
  function submit(){run(async()=>{
   if(!pending.current){pending.current={equipmentId,description:description.trim(),photoKey:makeKey(),reportKey:makeKey(),bytes:sample()};setLocked(true);}
@@ -368,6 +377,7 @@ function App(){
     </strong>
     </div>
     </div>
+    {!!ticket.photoIds?.length&&<Photos key={ticket.id} ids={ticket.photoIds} load={photoBlob}/>}
     {Array.isArray(ticket.notes)&&typeof ticket.openedMs==='number'&&<div className="journal"><h3>Nhật ký công việc</h3><p>Ngày mở: {localTime(ticket.openedMs)}</p>{ticket.notes.length?ticket.notes.map(n=><div className="note" key={n.id}><strong>{n.actor}</strong><time>{localTime(n.atMs)}</time><p>{n.text}</p></div>):<p>Chưa có nhật ký.</p>}{user.role==='TECH'&&ticket.state==='ASSIGNED'&&<><label>Nội dung nhật ký<textarea id="journal-text" disabled={controlsLocked} maxLength={500} value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Ghi lại công việc trong ngày"/></label><button id="journal-save" className="secondary wide" disabled={busy||unresolved||!!retry||needsReload||(!journalLocked&&!noteText.trim())} onClick={saveJournal}>{journalLocked?'Gửi lại nhật ký':'Lưu nhật ký'}</button></>}</div>}
     {ticket.work&&<p>
     <strong>Nội dung xử lý:</strong> {ticket.work}

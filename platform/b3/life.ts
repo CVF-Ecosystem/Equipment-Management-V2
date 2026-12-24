@@ -104,6 +104,9 @@ async function arrive(db:PoolClient,a:Asset,target:string,code:string,time:numbe
   const {rows:[old]}=await db.query(`SELECT c.equipment,e.code,e.lifecycle FROM catalog_equipment c
     JOIN equipment e ON (e.site,e.id)=(c.site,c.equipment) WHERE c.site=$1 AND c.asset=$2 FOR UPDATE OF c,e`,
     [target,a.asset]);
+  // An import holds this counter while it adds vehicles. Take it before adding one here, or the two wait
+  // for each other on the same new code.
+  await db.query('SELECT 1 FROM catalog_import_state WHERE site=$1 OR site=$2 ORDER BY site FOR UPDATE',[a.site,target]);
   const dest=old?.equipment ?? id();
   if(old){
     conflict(old.lifecycle==='TRANSFERRED' && old.code===code,'ORIGINAL_CODE_REQUIRED');

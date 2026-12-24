@@ -6,6 +6,7 @@ export type BusinessRole = 'OPERATOR' | 'MANAGER' | 'TECH';
 export type Role = BusinessRole | 'ACCOUNT_ADMIN';
 export type User = { site: string; member: string; role: Role; sessionKey: string };
 export type Result = { status: number; body: object };
+export type Download = { status: 200; bytes: Buffer; type: string };
 
 export class Rejected extends Error {
   constructor(readonly status: number, readonly code: string, readonly retryAfter?: number) {

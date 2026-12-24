@@ -18,7 +18,8 @@ function App(){
  const [equipment,E]=useState<Equipment[]>([]),[eq,EQ]=useState(''),[repairs,R]=useState<Repair[]>([]),[selected,SEL]=useState(''),[summary,SUM]=useState<{open:number;closed:number}|null>(null),[accounts,A]=useState<Account[]>([]),[grants,G]=useState<Grant[]>([]);
  const [employee,EMP]=useState(''),[newUser,NU]=useState(''),[newPass,NP]=useState(''),[accountId,AI]=useState(''),[rename,RN]=useState(''),[member,M]=useState(''),[grantEquipment,GE]=useState(''),[start,ST]=useState(''),[end,EN]=useState(''),[reason,RE]=useState(''),[note,N]=useState(''),[work,W]=useState(''),[photo,P]=useState(''),[assignee,AS]=useState('');
  const [recovery,RC]=useState(false),[resetPass,RP]=useState('');
- const reset=()=>{RC(false);RP('');epoch.current++;token.current='';retry.current={};S(null);E([]);EQ('');R([]);SEL('');SUM(null);A([]);G([]);EMP('');NU('');NP('');AI('');RN('');M('');GE('');ST('');EN('');RE('');N('');W('');P('');AS('');passSet('');};
+ const [approving,AP]=useState(false),[newCode,NC]=useState(''),[newRole,NR]=useState('OPERATOR');
+ const reset=()=>{RC(false);RP('');AP(false);NC('');NR('OPERATOR');epoch.current++;token.current='';retry.current={};S(null);E([]);EQ('');R([]);SEL('');SUM(null);A([]);G([]);EMP('');NU('');NP('');AI('');RN('');M('');GE('');ST('');EN('');RE('');N('');W('');P('');AS('');passSet('');};
  async function request<T>(path:string,opts:RequestInit={}):Promise<T>{const requestEpoch=epoch.current;
  const headers=new Headers(opts.headers);
  if(token.current)headers.set('Authorization',`Bearer ${token.current}`);
@@ -30,8 +31,8 @@ function App(){
  if(!old||old.body!==body)retry.current[path]={body,key:key()};headers['Idempotency-Key']=retry.current[path].key;}const result=await request<T>(path,{method:'POST',headers,body});delete retry.current[path];
  return result;}
  async function refresh(s:Session,preferred=''){const currentEpoch=epoch.current;
- if(s.role==='ACCOUNT_ADMIN'){const x=await request<{items:Account[];recovery?:boolean}>('/v2/accounts');
- if(currentEpoch===epoch.current){A(x.items);RC(!!x.recovery);}return;}const [list,totals,gs]=await Promise.all([request<{items:Equipment[]}>('/v1/equipment'),s.role==='MANAGER'?request<{open:number;closed:number}>('/v1/reports/summary'):Promise.resolve(null),s.role==='MANAGER'?request<{items:Grant[]}>('/v2/grants'):Promise.resolve({items:[]})]);
+ if(s.role==='ACCOUNT_ADMIN'){const x=await request<{items:Account[];recovery?:boolean;approve?:boolean}>('/v2/accounts');
+ if(currentEpoch===epoch.current){A(x.items);RC(!!x.recovery);AP(!!x.approve);}return;}const [list,totals,gs]=await Promise.all([request<{items:Equipment[]}>('/v1/equipment'),s.role==='MANAGER'?request<{open:number;closed:number}>('/v1/reports/summary'):Promise.resolve(null),s.role==='MANAGER'?request<{items:Grant[]}>('/v2/grants'):Promise.resolve({items:[]})]);
  const chosen=list.items.some(x=>x.id===preferred)?preferred:list.items[0]?.id||'';
  const hist=chosen?await request<{items:Repair[]}>(`/v1/equipment/${encodeURIComponent(chosen)}/repairs`):{items:[]};
  if(currentEpoch!==epoch.current)return;E(list.items);EQ(chosen);R(hist.items);SEL(old=>hist.items.some(x=>x.id===old)?old:hist.items[0]?.id||'');SUM(totals);G(gs.items);}
@@ -46,6 +47,16 @@ function App(){
  S(who);
  await refresh(who);statusSet('Đã đăng nhập. Sẵn sàng thao tác.');});};
  const logout=(all=false)=>run(async()=>{try{await post(all?'/v2/logout-all':'/v2/logout',{});}finally{reset();statusSet(all?'Đã đăng xuất khỏi mọi phiên.':'Đã đăng xuất.');}});
+ const approve=()=>run(async()=>{
+ try{await post('/v2/employees/approve',{code:newCode,role:newRole});}
+ catch(e){
+  const reason=e instanceof Error?e.message:'';
+  throw new Error(reason==='CONFLICT'?'Mã này đã được dùng hoặc đã duyệt với vai trò khác.'
+   :reason==='INVALID'?'Mã chỉ gồm chữ không dấu, số, gạch nối hoặc gạch dưới.':'Chưa duyệt được mã. Hãy thử lại.');
+ }
+ statusSet('Đã duyệt mã. Quản lý thêm hồ sơ bằng tệp nhập, sau đó cấp tài khoản.');
+ NC('');
+ });
  const current=repairs.find(x=>x.id===selected);
  const again=async(message:string,preferred=eq)=>{if(session)await refresh(session,preferred);statusSet(message);};
  const upload=()=>run(async()=>{const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQqsgEAAHDAQSZuF4JAAAAAElFTkSuQmCC'),c=>c.charCodeAt(0));
@@ -142,7 +153,19 @@ function App(){
 <button id="set-password" className="button secondary" disabled={busy||!accountId||[...resetPass].length<8} onClick={()=>run(async()=>{await post(`/v2/accounts/${encodeURIComponent(accountId)}/password`,{password:resetPass});RP('');
  await again('Đã đặt lại mật khẩu. Người này cần đăng nhập lại.');})}>Đặt lại mật khẩu</button>
 </div>}
-</section>
+</section>{approving&&<section className="card approve">
+<div className="section-kicker">03 / NHÂN VIÊN MỚI</div>
+<h2>Duyệt mã nhân viên</h2>
+<p>Mã được duyệt thì quản lý mới thêm được hồ sơ bằng tệp nhập. Bước này chưa tạo tài khoản.</p>
+<label htmlFor="approve-code">Mã nhân viên mới</label>
+<input id="approve-code" value={newCode} maxLength={60} autoComplete="off" onChange={e=>NC(e.target.value)}/>
+<label htmlFor="approve-role">Công việc</label>
+<select id="approve-role" value={newRole} onChange={e=>NR(e.target.value)}>
+<option value="OPERATOR">Vận hành</option>
+<option value="TECH">Kỹ thuật</option>
+</select>
+<button id="approve" className="button primary" disabled={busy||!newCode.trim()} onClick={approve}>Duyệt mã</button>
+</section>}
 </div>:<>
 <section id="summary" className="summary-grid">
 <div className="metric">

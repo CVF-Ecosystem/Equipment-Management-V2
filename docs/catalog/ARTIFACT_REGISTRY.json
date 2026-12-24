@@ -1585,6 +1585,20 @@
       "path": "docs/reviews/B6/usable/STAGE1_REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập chặng 1"
+    },
+    {
+      "id": "b6-usable-stage2-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/usable/STAGE2_RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả chặng 2 S08–S13"
+    },
+    {
+      "id": "b6-usable-stage2-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/usable/STAGE2_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập chặng 2"
     }
   ]
 }

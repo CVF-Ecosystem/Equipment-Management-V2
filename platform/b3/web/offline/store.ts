@@ -1,7 +1,11 @@
 export type Vault = { owner: string; key: CryptoKey };
 export type Draft = {
   id: string; version: number; created: number; equipmentId: string; code: string;
-  description: string; png: string; photoKey: string; reportKey: string; photoId?: string;
+  description: string; reportKey: string;
+  // Each picture keeps its own key and, once the server has it, its own id.
+  photos?: {jpeg: string; key: string; id?: string}[];
+  // Drafts made with the sample PNG, including those saved before real photos.
+  png?: string; photoKey?: string; photoId?: string;
   state: 'draft' | 'sending' | 'review'; message?: string;
   // Persist intent before each request. A missing step on an old retry is ambiguous.
   step?: 'checking' | 'photo' | 'report';

@@ -10,7 +10,7 @@
 [data-state="review"] .badge { background:#ffe6de; color:#8e2b0d; }
 article { border-top:1px solid #dce5dd; margin-top:20px; padding-top:20px; }
 article p { white-space:pre-wrap; }
-article small { color:#54716c; }
+article small { color:#54716c; font-size:14px; }
 article .actions { margin-top:14px; }
 .resolution { width:100%; min-width:0; }
 .resolution label { display:block; margin-top:12px; }
@@ -22,3 +22,19 @@ article .actions { margin-top:14px; }
 #save { margin:16px 0 0; }
 [data-discard] { color:#962e1f; border-color:#e7ada6; }
 @media(max-width:550px) { .actions button { width:100%; } }
+.pick { position:relative; display:flex; align-items:center; justify-content:center; min-height:48px; margin-top:16px;
+  border:1px solid #9fc2b1; border-radius:9px; font-size:15px; cursor:pointer; }
+.pick input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.pick:focus-within { outline:3px solid #c6e9d5; }
+.pick.off-limit { opacity:.5; }
+.photos { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.photos figure { margin:0; display:flex; flex-direction:column; gap:6px; width:104px; }
+.photos img { display:block; width:104px; height:104px; object-fit:cover; border-radius:8px; }
+.photos .photo { padding:0; border:1px solid #c9dbd2; border-radius:9px; line-height:0; min-width:44px; min-height:44px; }
+.photos .photo.large { flex-basis:100%; }
+.photos .photo.large img { width:100%; height:auto; max-height:80vh; object-fit:contain; }
+.photos figure button, #photo-hint + button, .mine .actions button, #mine-reload { min-height:44px; font-size:14px; }
+.photo-missing, #photo-hint { font-size:14px; }
+.mine { margin-top:20px; }
+.mine article .done { margin:8px 0 0; }
+.mine article small, .mine .badge { font-size:14px; }
