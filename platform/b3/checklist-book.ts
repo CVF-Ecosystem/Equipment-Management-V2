@@ -278,6 +278,8 @@ export async function issuesView(db: PoolClient, user: User, equipment: string, 
     marks: marks.map(reading),
     // A mark with no daily point after it yet cannot be confirmed, only taken back.
     waitingAnchor: marks.length > 0 && !meterIssue && !openGroups,
+    // Up to this instant the newest meter confirmation settled the hours for good.
+    confirmedMs: anchor?.ms ?? null,
     proposals: proposals.map(proposal => ({ id: proposal.id, revision: proposal.revision, day: proposal.day,
       delta: proposal.delta, canApprove: writable && !proposal.blocked, canReject: writable,
       old: period(found, proposal.old), proposed: proposal.proposed.map(row => period(found, row)) })),

@@ -157,7 +157,7 @@ async function hold(patterns, answer = () => 'keep') {
 
 // ---------------------------------------------------------------- V04
 
-const GROUPS = ['waiting', 'working', 'overdue', 'review', 'due', 'soon', 'confirm', 'approve', 'sent'];
+const GROUPS = ['waiting', 'working', 'overdue', 'review', 'due', 'soon', 'confirm', 'approve', 'sent', 'reconcile'];
 const tiles = () => page.evaluate(`Object.fromEntries([...document.querySelectorAll('[data-group]')]
   .map(b => [b.dataset.group, Number(b.querySelector('strong').innerText)]))`);
 const fresh = () => page.wait(`document.querySelector('main[data-loading="false"] [data-group]') !== null`, 'the figures');
@@ -173,7 +173,8 @@ step('V04: the manager arrives at the figures, and each number opens exactly its
   await fresh();
   assert.equal(await page.has('[data-menu="overview"][aria-current]'), true);
   const figures = await tiles();
-  assert.deepEqual(figures, {waiting: 1, working: 3, overdue: 1, review: 1, due: 1, soon: 1, confirm: 1, approve: 2, sent: 1});
+  assert.deepEqual(figures, {waiting: 1, working: 3, overdue: 1, review: 1, due: 1, soon: 1, confirm: 1, approve: 2, sent: 1,
+    reconcile: 0});
   assert.deepEqual(Object.keys(figures), GROUPS);
   for (const group of GROUPS) {
     await list(group);

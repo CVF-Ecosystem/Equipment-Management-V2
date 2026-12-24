@@ -46,7 +46,11 @@ export async function openBrowser() {
     if (message.method === 'Runtime.exceptionThrown') {
       errors.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
     }
-    listeners.get(message.method)?.(message.params);
+    // A request can be paused just as a test stops holding requests. Chrome then lets it go by itself and
+    // refuses the answer for it; any other failure of a listener still fails the test.
+    Promise.resolve(listeners.get(message.method)?.(message.params)).catch(error => {
+      if (error.message !== 'Fetch domain is not enabled') throw error;
+    });
   };
   const send = (method, params = {}) => new Promise((resolve, reject) => {
     waiting.set(++next, {resolve, reject});

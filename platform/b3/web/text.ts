@@ -14,3 +14,19 @@ export const vnTime = (ms: number) => format.format(ms);
 export const vnDay = (day: string) => day.split('-').reverse().join('/');
 // The value of a date and time field.
 export const toMs = (value: string) => value ? Date.parse(value + ':00+07:00') : NaN;
+// The value of a date and time field with seconds, on Vietnam's clock, and back. The field leaves the
+// seconds out when they are zero.
+export const vnInput = (ms: number) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 19);
+export const fromInput = (value: string) => value ? Date.parse((value.length === 16 ? value + ':00' : value) + '+07:00') : NaN;
+// Hours travel with a decimal point and are written and typed with a comma.
+export const hoursShown = (value: string) => value.replace('.', ',');
+// '' is no figure at all. undefined is something that would have to be guessed at, so it is not taken:
+// a point could be meant to group thousands.
+export function readHours(typed: string): string | null | undefined {
+  const text = typed.trim();
+  if (!text) return null;
+  const parts = /^(\d{1,13})(?:,(\d{1,3}))?$/.exec(text);
+  if (!parts) return undefined;
+  const value = `${BigInt(parts[1])}.${(parts[2] ?? '').padEnd(3, '0')}`;
+  return Number.isSafeInteger(Number(value.replace('.', ''))) ? value : undefined;
+}

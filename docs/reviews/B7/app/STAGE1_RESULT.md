@@ -22,6 +22,6 @@ Người rà sửa vài dòng có sẵn trong `platform/b7/hours.mts` và `perio
 ## Còn mở
 
 - Chưa có màn hình. W01–W06 chỉ đạt phần máy chủ, chặng 2 làm màn hình và bài thử Chrome.
-- Chưa chạy trên GitHub tại lúc ghi.
+- Trên GitHub (Ubuntu), lượt [46e2616](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51585923194) đạt toàn bộ, ghi thêm sau.
 - Nguồn ngoài, nhập tệp, K03, K04 và N1 vẫn mở. B7-C1 chưa đạt.
 - Chi phí mỗi lần ghi tăng theo số năm của sổ. Ở cỡ 5 năm, mỗi lần ghi giữ máy chủ khoảng 0,3 giây.

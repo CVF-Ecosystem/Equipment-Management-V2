@@ -14,6 +14,8 @@ import {QrPage} from '../qr/QrPage';
 import {IdentityPage} from '../IdentityPage';
 import {OverviewPage} from '../overview/OverviewPage';
 import {GrantPage} from '../grant/GrantPage';
+import {ChecklistPage} from '../checklist/ChecklistPage';
+import {HoursPage} from '../checklist/HoursPage';
 import './app.css';
 // Page styles use the same plain class names, so only those of the page on screen are applied.
 import flowCss from '../flow/flow.css?inline';
@@ -29,22 +31,24 @@ import lifeCss from '../life/life.css?inline';
 import qrCss from '../qr/qr.css?inline';
 import overviewCss from '../overview/overview.css?inline';
 import grantCss from '../grant/grant.css?inline';
+import checklistCss from '../checklist/checklist.css?inline';
 
 type User = Embedded['user'];
-type Session = {app: Embedded; expiresAt: number; queue?: QueueStart};
+type Session = {app: Embedded; expiresAt: number; checklist: boolean; queue?: QueueStart};
 type Entry = [id: string, label: string, css: string[]];
 
 // What each role can open. The server decides every permission again on each request.
 const menus: Record<string, {name: string; entries: Entry[]}> = {
   OPERATOR: {name: 'Vận hành', entries: [
     ['report', 'Báo hỏng', [operatorCss]], ['drafts', 'Nháp', [operatorCss]], ['mine', 'Phiếu của tôi', [operatorCss]],
+    ['checklist', 'Checklist', [operatorCss, checklistCss]],
   ]},
   TECH: {name: 'Kỹ thuật', entries: [
     ['work', 'Việc của tôi', [flowCss, queueCss]], ['journal', 'Nhật ký', [flowCss, queueCss]],
   ]},
   MANAGER: {name: 'Quản lý', entries: [
     ['overview', 'Tổng quan', [planCss, overviewCss]], ['flow', 'Điều phối', [flowCss, queueCss]], ['plan', 'Kế hoạch', [planCss]],
-    ['cycle', 'Lịch bảo dưỡng', [cycleCss]], ['batch', 'Nhập theo nhóm', [batchCss]],
+    ['cycle', 'Lịch bảo dưỡng', [cycleCss]], ['hours', 'Giờ máy', [planCss, checklistCss]], ['batch', 'Nhập theo nhóm', [batchCss]],
     ['import', 'Danh mục', [baseCss, identityCss, importCss]], ['life', 'Xe', [lifeCss]],
     ['grant', 'Giao xe tạm', [planCss, grantCss]],
     ['qr', 'Mã QR', [baseCss, identityCss, qrCss]],
@@ -53,6 +57,9 @@ const menus: Record<string, {name: string; entries: Entry[]}> = {
     ['accounts', 'Tài khoản', [baseCss, identityCss]], ['approve', 'Duyệt nhân viên', [baseCss, identityCss]],
   ]},
 };
+
+// Offered only when the server says the Checklist is installed.
+const CHECKLIST = ['checklist', 'hours'];
 
 const ENDED = 'Phiên đã hết. Hãy đăng nhập lại.';
 const UNREACHABLE = 'Không kết nối được máy chủ. Kiểm tra ứng dụng còn đang chạy rồi thử lại.';
@@ -109,6 +116,8 @@ function App() {
   const [visit, setVisit] = useState(0);
   const [held, setHeld] = useState(false);
   const [notice, setNotice] = useState('Đăng nhập bằng tài khoản được cấp.');
+  // The part of the fault reports last shown, kept while the Checklist is on screen.
+  const reporting = useRef<'report' | 'drafts' | 'mine'>('report');
 
   // Only the sign-in on screen can be ended, so a late answer for an earlier one changes nothing.
   function end(target: Session, message: string) {
@@ -138,7 +147,7 @@ function App() {
           throw new Refused('Không mở được danh sách chờ. Kiểm tra kết nối và quyền lưu trữ rồi đăng nhập lại.');
         }
       }
-      const next: Session = {expiresAt, queue, app: {
+      const next: Session = {expiresAt, queue, checklist: who.headers.get('X-Checklist') === '1', app: {
         token: {current: token}, user,
         end: () => end(next, ENDED),
         hold: pending => { if (live.current === next) setHeld(pending); },
@@ -195,6 +204,7 @@ function App() {
 
   if (!session) return <SignIn notice={notice} enter={enter}/>;
   const {app} = session, role = menus[app.user.role];
+  const entries = role.entries.filter(([id]) => session.checklist || !CHECKLIST.includes(id));
   const css = role.entries.find(([id]) => id === page)![2];
   return <>
     <style>{css.join('\n')}</style>
@@ -209,7 +219,7 @@ function App() {
           onClick={() => logout(session, true)}>Đăng xuất mọi máy</button>
       </div>
       <div className="app-menu">
-        {role.entries.map(([id, label]) => <button key={id} data-menu={id} aria-current={id === page ? 'page' : undefined}
+        {entries.map(([id, label]) => <button key={id} data-menu={id} aria-current={id === page ? 'page' : undefined}
           disabled={held && id !== page} onClick={() => open(id)}>{label}</button>)}
       </div>
       {held && <p id="app-held" role="status">Còn thao tác chưa rõ kết quả. Hãy gửi lại trước khi chuyển mục.</p>}
@@ -222,8 +232,17 @@ function App() {
   function content(current: Session, at: string) {
     const {app} = current;
     const start = target?.page === at ? target.id : undefined;
-    if (current.queue) return <OperatorQueue initial={current.queue} onExit={message => end(current, message)}
-      shell={{token: app.token, section: at as 'report' | 'drafts' | 'mine', visit, onSaved: () => setPage('drafts')}}/>;
+    if (current.queue) {
+      // Both stay on the page, only one is shown: a draft being typed and a Checklist being filled in are kept.
+      if (at !== 'checklist') reporting.current = at as typeof reporting.current;
+      return <>
+        <div hidden={at === 'checklist'}><OperatorQueue initial={current.queue} onExit={message => end(current, message)}
+          shell={{token: app.token, section: reporting.current, visit, onSaved: () => setPage('drafts')}}/></div>
+        {current.checklist && <div hidden={at !== 'checklist'}>
+          <ChecklistPage app={app} active={at === 'checklist'} visit={visit}/></div>}
+      </>;
+    }
+    if (at === 'hours') return <HoursPage key={at} app={app} start={start}/>;
     if (at === 'overview') return <OverviewPage key={at} app={app} visit={visit}
       go={(to, id) => { setTarget({page: to, id}); setPage(to); }}/>;
     if (at === 'grant') return <GrantPage key={at} app={app}/>;

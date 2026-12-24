@@ -1,0 +1,44 @@
+/* On top of the styles of the plan and the operator pages. */
+.checklist dt { font-weight: 700; margin-top: 10px; color: #294c43; }
+.checklist dd { margin: 2px 0 0; white-space: pre-wrap; }
+.checklist dt, .checklist dd, .checklist li, .checklist legend, .checklist summary { font-size: 15px; }
+.checklist summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #275f4e; font-weight: 700; }
+.checklist summary::before { content: '▸'; margin-right: 8px; }
+.checklist details[open] > summary::before { content: '▾'; }
+.checklist dd small { display: block; font-size: 14px; }
+.checklist .actions { margin-top: 12px; }
+.checklist .history > button, .checklist .operation > button, .checklist form > button#hr-add { margin-top: 10px; }
+.checklist .history small, .checklist .ticket small { display: block; }
+.checklist .hint, .checklist .meta { font-size: 14px; }
+.checklist .hint { margin-top: 20px; }
+.checklist .check { align-items: center; flex-wrap: wrap; min-height: 44px; }
+.checklist .check input { flex: none; }
+.checklist label.check { display: flex; gap: 10px; }
+.checklist textarea { min-height: 52px; }
+.checklist fieldset { border: 1px solid #ceded5; border-radius: 9px; margin: 12px 0 0; padding: 6px 12px; min-width: 0; }
+.checklist button.link { text-align: left; }
+.checklist .needs { color: #7a5200; font-weight: 700; }
+.checklist .parts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.checklist .parts button[aria-pressed="true"] { background: #e3f4ea; border-color: #2f8a66; }
+.checklist .questions { padding-left: 0; list-style: none; }
+.checklist .questions li { border: 1px solid #e0eae4; border-radius: 10px; padding: 0 14px 12px; margin-top: 12px; }
+.checklist .warning { color: #7a5200; background: #fff4dc; padding: 8px 10px; border-radius: 8px; }
+.checklist [tabindex="-1"]:focus { outline: 3px solid #c6e9d5; }
+.checklist #cl-status { position: sticky; top: 0; z-index: 2; }
+.checklist .card { scroll-margin-top: 90px; min-width: 0; }
+/* The plan page, on which the manager's page stands, has none of these. */
+.checklist .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.checklist .pair button { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+.checklist .due { background: #eef8f1; border-radius: 12px; padding: 15px; margin-top: 20px; }
+.checklist .due p { margin: 5px 0; color: #355a4d; font-size: 14px; }
+.checklist .due .warning { color: #7a5200; }
+.checklist .check input { width: 18px; height: 18px; margin: 0; }
+@media (max-width: 700px) { .checklist .pair { grid-template-columns: 1fr; } }
+/* A history entry here holds more than one line of heading: its blocks stay one under another. */
+.checklist .history div { display: block; }
+.checklist .history div.actions { display: flex; }
+.checklist .review { margin-top: 12px; }
+.checklist .history div.actions { justify-content: flex-start; }
+.checklist fieldset label.check { flex-wrap: nowrap; }
+
+.checklist .empty { margin-bottom: 12px; }

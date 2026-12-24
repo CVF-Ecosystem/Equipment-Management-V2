@@ -69,13 +69,18 @@ export function calculationOf(saved: Saved | null, reading: string | null) {
   if (!saved) return told('UNUSED', 'NOT_DAILY');
   if (saved.historicalReadings.some(item => item.id === reading)) return told('HELD', 'HISTORICAL');
   const { conflicts, state } = saved;
-  if (conflicts.anchor?.id === reading) return told('CALCULATED');
+  // The reading of every meter confirmation, not only the newest: the periods after it count from it.
+  if (saved.meterDecisions.some(decision => decision.anchor === reading)) return told('CALCULATED');
   if (conflicts.groups.some(([, group]) => group.issue.state === 'OPEN' &&
       group.issue.candidates.some(candidate => candidate.id === reading))) return told('HELD', 'CONFLICT');
   const raw = conflicts.readings.find(item => item.id === reading);
   if (raw?.replaced && !conflicts.confirmedAtAnchor.includes(reading) &&
       (!conflicts.anchor || Date.parse(raw.at) >= conflicts.anchor.ms)) return told('HELD', 'REPLACED');
   const end = state.current.find(row => row.end?.id === reading);
+  // A daily point passed over by a later meter confirmation keeps its held period, but nothing waits for it.
+  if (end && (end.reason === 'REPLACED' || end.reason === 'DECREASE') && conflicts.anchor && end.end!.ms < conflicts.anchor.ms) {
+    return told('UNUSED', 'METER_CHANGED');
+  }
   if (end) return end.reason && end.reason !== 'MISSING_START' ? told('HELD', end.reason) : told('CALCULATED');
   if (state.current.some(row => row.start?.id === reading)) return told('CALCULATED');
   if (state.proposals.some(proposal => proposal.state === 'PENDING' &&

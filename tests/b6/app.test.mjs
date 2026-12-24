@@ -10,9 +10,10 @@ import {openBrowser, until} from './browser.mjs';
 import {accounts, database, destroy, startApp, stopApp, trial} from './lib.mjs';
 
 const MENUS = {
-  'A-NV11': ['Báo hỏng', 'Nháp', 'Phiếu của tôi'],
+  'A-NV11': ['Báo hỏng', 'Nháp', 'Phiếu của tôi', 'Checklist'],
   'A-NV14': ['Việc của tôi', 'Nhật ký'],
-  'A-M': ['Tổng quan', 'Điều phối', 'Kế hoạch', 'Lịch bảo dưỡng', 'Nhập theo nhóm', 'Danh mục', 'Xe', 'Giao xe tạm', 'Mã QR'],
+  'A-M': ['Tổng quan', 'Điều phối', 'Kế hoạch', 'Lịch bảo dưỡng', 'Giờ máy', 'Nhập theo nhóm', 'Danh mục', 'Xe', 'Giao xe tạm',
+    'Mã QR'],
   'A-D': ['Tài khoản', 'Duyệt nhân viên'],
 };
 const FAULT = 'Phanh kêu khi dừng xe nâng ở bãi số hai, cần kiểm tra sớm';

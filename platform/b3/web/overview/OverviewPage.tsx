@@ -6,8 +6,9 @@ type Ticket = {id: string; code: string; description: string; assignee: string |
 type Schedule = {id: string; code: string; system: string; job: string; kind: string; date: string | null;
   meter: number | null; currentMeter: number | null; linked: boolean};
 type Request = {id: string; code: string; kind: 'TRANSFER' | 'RETIRE'; from: string; to: string | null};
+type Reconcile = {id: string; code: string; conflicts: number; meter: boolean; marks: number; proposals: number};
 type Groups = {waiting?: Ticket[]; working?: Ticket[]; overdue?: Ticket[]; review?: Ticket[];
-  due?: Schedule[]; soon?: Schedule[]; confirm?: Schedule[]; approve?: Request[]; sent?: Request[]};
+  due?: Schedule[]; soon?: Schedule[]; confirm?: Schedule[]; approve?: Request[]; sent?: Request[]; reconcile?: Reconcile[]};
 type Data = {atMs: number; thresholds: {days: number; hoursPercent: number}; groups: Groups; names?: Names};
 type Key = keyof Groups;
 
@@ -19,6 +20,7 @@ const sections: {title: string; page: string; groups: [Key, string, string][]}[]
     ['confirm', 'Chờ xác nhận giờ', 'cycle']]},
   {title: 'Xe chuyển và thanh lý', page: 'requests', groups: [['approve', 'Chờ nơi mình duyệt', 'life'],
     ['sent', 'Đã gửi, chờ nơi khác', 'life']]},
+  {title: 'Giờ máy', page: 'hours', groups: [['reconcile', 'Xe cần đối soát giờ máy', 'hours']]},
 ];
 const kinds: Record<string, string> = {SERVICE: 'Bảo dưỡng', OVERHAUL: 'Đại tu'};
 
@@ -83,11 +85,20 @@ export function OverviewPage({app, visit, go}: {app: Embedded; visit: number; go
     return {title: row.code, lines: [row.kind === 'RETIRE' ? 'Đề nghị thanh lý tại ' + row.from
       : `Đề nghị chuyển từ ${row.from} đến ${row.to}`]};
   }
+  function vehicle(row: Reconcile) {
+    return {title: row.code, lines: [
+      row.conflicts ? `${row.conflicts} nhóm chỉ số trùng thời điểm chưa quyết` : '',
+      row.meter ? 'Đồng hồ chờ xác nhận' : '',
+      row.marks ? `${row.marks} dấu thay đồng hồ` : '',
+      row.proposals ? `${row.proposals} đề nghị điều chỉnh chờ duyệt` : '',
+    ]};
+  }
   function rows(group: Key, page: string) {
     const list = data!.groups[group]!;
     if (!list.length) return <div className="empty">Không có mục nào.</div>;
     return list.map(row => {
-      const {title, lines} = 'description' in row ? ticket(row, group) : 'system' in row ? schedule(row, group) : request(row);
+      const {title, lines} = 'description' in row ? ticket(row, group) : 'system' in row ? schedule(row, group)
+        : 'conflicts' in row ? vehicle(row) : request(row);
       return <button className="row" key={row.id} data-row={row.id} onClick={() => go(page, row.id)}>
         <strong>{title}</strong>
         {lines.filter(Boolean).map(line => <span key={line}>{line}</span>)}

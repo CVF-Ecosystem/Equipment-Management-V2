@@ -158,6 +158,26 @@ step('W05d: a marked 3 at 14:00 needs a daily point before it can be confirmed, 
   assert.equal((await app.issues(early_)).meter.anchor.value, '101.000');
 });
 
+step('W05, W01: after two confirmations each reading says whether it was used, and none of them still waits', async () => {
+  const equipment = await app.vehicle('V6b');
+  const sent = [await put(equipment, 1, '100.000'), await put(equipment, 2, '5.000', '06:10', {meterChanged: true}),
+    await put(equipment, 3, '7.000')];
+  const told = async () => {
+    const {items} = await app.ok('A-NV11', submissions(equipment) + '?from=2030-03-01&through=2030-03-31');
+    return sent.map(({id}) => items.find(item => item.id === id)).map(item => [item.calculation, item.calculationReason]);
+  };
+  const used = ['CALCULATED', null], passed = ['UNUSED', 'METER_CHANGED'], waits = reason => ['HELD', reason];
+  assert.deepEqual(await told(), [used, waits('REPLACED'), waits('REPLACED')]);
+  await app.confirm(equipment, '4.000', '7.000');
+  assert.deepEqual(await told(), [used, passed, used]);
+  // The second change: the reading of the first confirmation is where day 4 counts from, so it stays used.
+  sent.push(await put(equipment, 4, '9.000'), await put(equipment, 5, '1.000'), await put(equipment, 6, '2.000'));
+  assert.deepEqual(await told(), [used, passed, used, used, waits('DECREASE'), waits('DECREASE')]);
+  await app.confirm(equipment, '3.000', '2.000');
+  assert.deepEqual(await told(), [used, passed, used, used, passed, used]);
+  assert.equal((await app.issues(equipment)).confirmedMs, vn(march(6)));
+});
+
 // ---------------------------------------------------------------- W05 đ: the same instant
 
 step('W05đ: 101 and a marked 101 at one instant wait; 101 and a marked 4 must be chosen between first', async () => {

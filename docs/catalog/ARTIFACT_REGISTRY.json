@@ -1718,6 +1718,20 @@
       "path": "docs/reviews/B7/app/STAGE1_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập chặng 1 của Checklist trong ứng dụng"
+    },
+    {
+      "id": "b7-app-stage2-result",
+      "family": "policy",
+      "path": "docs/reviews/B7/app/STAGE2_RESULT.md",
+      "status": "ACTIVE",
+      "description": "B7 · Kết quả chặng 2 của Checklist trong ứng dụng"
+    },
+    {
+      "id": "b7-app-stage2-review",
+      "family": "policy",
+      "path": "docs/reviews/B7/app/STAGE2_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà độc lập chặng 2 của Checklist trong ứng dụng"
     }
   ]
 }

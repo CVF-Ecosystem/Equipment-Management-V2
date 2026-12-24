@@ -1,15 +1,17 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {loginWait} from '../loginWait';
 import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
-import {namer, type Names} from '../text';
+import {namer, vnDay, type Names} from '../text';
 
 type User={member:string;site:string;role:string};
 type Event={revision:number;action:string;actor:string;atMs:number;reason:string;data:unknown};
 type Cycle={id:string;equipment:string;system:string;kind:string;job:string;months:number|null;hours:number|null;completed:string;currentMeter:number|null;revision:number;repairId:string|null;due:{date:string|null;meter:number|null;byDate:boolean;byHours:boolean;confirmHours:boolean;status:string}|null;history:Event[];active?:boolean;lifecycle?:string;code?:string};
-type Data={today:string;assets:{id:string;code:string}[];repairs:{id:string;equipment:string;description:string}[];items:Cycle[];names?:Names};
+type Data={today:string;assets:{id:string;code:string}[];repairs:{id:string;equipment:string;description:string}[];items:Cycle[];names?:Names;
+ // The newest Checklist reading of each vehicle that waits for no decision, cut to two decimals by the server.
+ checklist?:Record<string,{day:string;meter:number}>};
 type Request={body:object;key:string;message:string};
 const empty:Data={today:'',assets:[],repairs:[],items:[]};
-const labels:Record<string,string>={CREATE:'Tạo lịch',READ:'Ghi chỉ số',CONFIRM:'Xác nhận giờ',ADJUST:'Điều chỉnh chu kỳ',LINK:'Gắn phiếu',COMPLETE:'Hoàn thành',TRANSFER_IN:'Nhận theo xe chuyển đến'};
+const labels:Record<string,string>={CREATE:'Tạo lịch',READ:'Ghi chỉ số',CONFIRM:'Xác nhận giờ',ADJUST:'Điều chỉnh chu kỳ',LINK:'Gắn phiếu',COMPLETE:'Hoàn thành',TRANSFER_IN:'Nhận theo xe chuyển đến',METER_CHANGE:'Thay đồng hồ theo Checklist'};
 const departed=(x:{lifecycle?:string})=>x.lifecycle==='RETIRED'?'Xe đã thanh lý':'Xe đã chuyển đi';
 const errors:Record<string,string>={SESSION:'Phiên đã hết. Vui lòng đăng nhập lại.',ROLE:'Tài khoản không có quyền quản lý lịch.',STALE:'Dữ liệu đã thay đổi. Hãy tải lại.',STATE:'Không thể thực hiện với trạng thái hiện tại.',NOT_FOUND:'Không tìm thấy dữ liệu trong phạm vi được phép.',KEY_REUSED:'Nội dung không khớp. Cần đối soát.',RETRY_EXPIRED:'Đã hết hạn gửi lại. Cần đối soát.',DUPLICATE:'Đã có lịch cho thiết bị, phân hệ và loại việc này.',OPEN_REPAIR:'Phiếu đang mở. Không thể điều chỉnh chu kỳ hoặc gắn thêm phiếu.'};
 class ApiError extends Error{}
@@ -74,6 +76,14 @@ export function CyclePage({app,start}:{app?:Embedded;start?:string}){
     </em>
     </button>;
  const actionLocked=lockedControls||inactive;
+ // W05. Offered beside the input and only put into it: saving stays a separate action of the manager.
+ const offered=(vehicle:string,set:(value:string)=>void)=>{
+  const latest=view.checklist?.[vehicle];
+  return latest&&<div className="offered" data-offered>
+   <p>Checklist ghi mới nhất: <b>{String(latest.meter).replace('.',',')} giờ</b>, ngày {vnDay(latest.day)}.</p>
+   <button type="button" data-use disabled={lockedControls} onClick={()=>set(String(latest.meter))}>Đưa vào ô chỉ số</button>
+  </div>;
+ };
  const numeric=(v:string)=>v===''||Number.isFinite(Number(v));
  const field=(id:string,label:string,value:string,set:(s:string)=>void,type='text')=><label>{label}<input id={id} type={type} disabled={lockedControls} value={value} onChange={e=>set(e.target.value)} {...(type==='number'?{min:0,step:'any'}:{})}/></label>;
  useReveal(app,selected,'.detail');
@@ -153,6 +163,7 @@ export function CyclePage({app,start}:{app?:Embedded;start?:string}){
     {field('completed-meter','Chỉ số khi hoàn tất',completedMeter,setCompletedMeter,'number')}
     {field('current-meter','Chỉ số hiện tại',currentMeter,setCurrentMeter,'number')}
     </div>
+    {hours.trim()&&offered(equipment,setCurrentMeter)}
     {field('reason','Lý do tạo lịch',reason,setReason)}<button id="create" className="primary wide" disabled={lockedControls||!equipment||!system.trim()||!job.trim()||!completed||!reason.trim()||(!months&&!hours)||![months,hours,completedMeter,currentMeter].every(numeric)} onClick={create}>Tạo lịch →</button>
     </section>
  <div>
@@ -225,6 +236,7 @@ export function CyclePage({app,start}:{app?:Embedded;start?:string}){
     {field('reading','Chỉ số hiện tại (để trống nếu thiếu)',reading,setReading,'number')}
     {field('elapsed','Số giờ đã chạy trong kỳ',elapsed,setElapsed,'number')}
     </div>
+    {!inactive&&offered(item.equipment,setReading)}
     <label className="check">
     <input id="changed" type="checkbox" checked={changed} disabled={lockedControls} onChange={e=>setChanged(e.target.checked)}/> Đồng hồ đã thay</label>
     <div className="actions">

@@ -10,6 +10,7 @@ Needs Docker, Chrome (B3_BROWSER) and the installed packages of platform/b3 and 
 """
 
 import argparse
+import ast
 import os
 import queue
 import shutil
@@ -27,6 +28,19 @@ MODULES = ["platform/b3/node_modules", "platform/b3/web/qr/node_modules"]
 LIMIT = 900
 PYTHON = [sys.executable, "-B"]
 NODE_TEST = ["node", "--test", "--test-reporter=spec"]
+
+
+# These labs hold many separate trials, each with its own database, and are run one trial at a time:
+# together they come close to the time limit of one test.
+SPLIT = {"usable_lab", "input_lab"}
+
+
+def trials(path):
+    """The names in TRIALS of a lab, read without running it, so a new trial is not forgotten."""
+    for node in ast.parse(path.read_text(encoding="utf8")).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "TRIALS" for t in node.targets):
+            return [ast.literal_eval(key) for key in node.value.keys]
+    raise ValueError(f"No TRIALS in {path}")
 
 
 def tests():
@@ -49,7 +63,12 @@ def tests():
         ("b5/run", [PYTHON + ["tests/b5/run.py"]]),
         ("b5/catalog", [PYTHON + ["tests/b5/catalog.py"]]),
     ]
-    found += [(f"b5/{p.stem}", [PYTHON + [f"tests/b5/{p.name}"]]) for p in sorted((ROOT / "tests/b5").glob("*_lab.py"))]
+    for p in sorted((ROOT / "tests/b5").glob("*_lab.py")):
+        lab = PYTHON + [f"tests/b5/{p.name}"]
+        if p.stem in SPLIT:
+            found += [(f"b5/{p.stem}-{name}", [lab + ["--only", name]]) for name in trials(p)]
+        else:
+            found.append((f"b5/{p.stem}", [lab]))
     found += [(f"b6/{p.name[:-9]}", [NODE_TEST + [f"tests/b6/{p.name}"]]) for p in sorted((ROOT / "tests/b6").glob("*.test.mjs"))]
     return found
 
