@@ -187,6 +187,12 @@ def main():
                     text = "\n".join("      " + line for line in tail)
                     encoding = sys.stdout.encoding or "utf-8"
                     print(text.encode(encoding, errors="replace").decode(encoding), flush=True)
+                    if os.environ.get("GITHUB_ACTIONS") == "true":
+                        # Shown on the result page, which can be read without opening the log.
+                        short = "\n".join(tail)[-6000:]
+                        for char, code in (("%", "%25"), ("\r", "%0D"), ("\n", "%0A")):
+                            short = short.replace(char, code)
+                        print(f"::error title=FAIL {name}::" + short.encode(encoding, errors="replace").decode(encoding), flush=True)
 
     folders = []
     started = time.monotonic()
