@@ -18,7 +18,7 @@
 
 ## Còn mở
 
-- Chưa chạy trên GitHub cho chặng 2 tại lúc ghi. Chưa thử điện thoại thật, trình đọc màn hình.
+- Mã chặng 2 đạt trên GitHub ở [lượt chạy tại 7fe227e](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51616808685), lượt tại 82f31bc bị lần đẩy sau hủy. Chưa thử điện thoại thật, trình đọc màn hình.
 - Sổ 5 năm đã chốt hết: gửi lượt 640–680 ms, ca nặng nhất 887 ms. Phần dư dưới 1 giây ở ca này ít.
 - Khoảng ngày có thay đồng hồ không có tổng. Xác nhận đồng hồ không hoàn tác được và không hỏi lại lần hai.
 - Rời mục Giờ máy thì bản mẫu đang soạn mất. Đóng trang thì Checklist đang nhập mất.
