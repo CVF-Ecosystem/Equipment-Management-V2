@@ -4,7 +4,7 @@
 
 **24/12/2026 · REVIEW** — Sao lưu, khôi phục và giới hạn đăng nhập (U01–U03) [đã đạt](../docs/reviews/B6/safeguard/RESULT.md) và [được rà độc lập](../docs/reviews/B6/safeguard/REVIEW.md). Chặng 3 (S14–S16) [đã đạt](../docs/reviews/B6/usable/STAGE3_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE3_REVIEW.md). Ứng dụng ghép chạy tại máy bằng một lệnh. Chặng 2 (S08–S13) [đã đạt](../docs/reviews/B6/usable/STAGE2_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE2_REVIEW.md). Chặng 1 (S01–S07) [đã đạt](../docs/reviews/B6/usable/STAGE1_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE1_REVIEW.md). Đánh giá độc lập bản a8f26b5 xác nhận luồng báo hỏng, giao việc, đóng phiếu chắc chắn trên máy, nhưng chưa thành một ứng dụng dùng được. Chủ dự án chọn [sửa các điểm chặn S01–S16](../docs/specs/B6_USABLE.md) trước. [Phạm vi](../docs/work_orders/B6_USABLE_LOCAL.md) chia ba chặng. Kết quả trước đó: [B6 đã rà 16 bộ bằng chứng](../docs/reviews/B6/LOCAL_COVERAGE.md) trên cùng máy. B7-C1 đã thử một đầu nhận trên mẫu từ gửi đến chốt kỳ, gồm tính giờ máy, lịch nguồn, phiên bản mẫu, đổi người phụ trách, thay đồng hồ, đối soát kỳ chốt và xử lý xung đột chỉ số. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Hoàn tất MVP theo thứ tự: chọn theo tên và trang tổng quan, Checklist giờ máy (thiết kế J12 và K08 rồi ghép vào ứng dụng), báo cáo cơ bản và xuất Excel. Thử điện thoại là phần tùy chọn, làm sau. P01–P04 chờ quyền thiết bị và mạng riêng.
+**Việc tiếp theo** — [V01–V04](../docs/specs/B6_GUIDE.md): chọn theo tên, giao xe tạm và trang tổng quan của quản lý. Sau đó Checklist giờ máy (thiết kế J12 và K08 rồi ghép vào ứng dụng), báo cáo cơ bản và xuất Excel. Thử điện thoại là phần tùy chọn, làm sau. P01–P04 chờ quyền thiết bị và mạng riêng.
 
 ## Tiến độ
 
@@ -506,6 +506,7 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 24/12/2026 | B6-C1, B6-C3 · B6_SAFEGUARD_LOCAL tại b9d60d4 | Chủ dự án đồng ý làm sao lưu, khôi phục, giới hạn đăng nhập theo nguồn gửi, rồi thử điện thoại với dữ liệu mẫu. [Phạm vi](../docs/work_orders/B6_SAFEGUARD_LOCAL.md). | H1–H3 không đổi | Rà độc lập phạm vi, rồi thực hiện. Loại điện thoại và cách nối chờ chốt. |
 | 24/12/2026 | B6-C1, B6-C3, P01–P04 | Chủ dự án xếp thử điện thoại là phần tùy chọn, làm sau, và tự thử khi MVP xong. | H1–H3 không đổi | Xong U01–U03, rà phần còn thiếu của MVP và thiết kế J12/K08. |
 | 24/12/2026 | B6-C1, B6-C3 · B6_SAFEGUARD_LOCAL từ 7b02fa7 | U01–U03 đạt trên mẫu tại máy, 36 nhóm bài thử đạt. [Kết quả](../docs/reviews/B6/safeguard/RESULT.md) và [rà độc lập](../docs/reviews/B6/safeguard/REVIEW.md). Bản sao không mã hóa, chưa đáp ứng thay B9-C2. | H1–H3 không đổi | Điều phối lập phạm vi chọn theo tên và trang tổng quan. |
+| 24/12/2026 | B6-C1, B6-C2 · B6_GUIDE_LOCAL tại b204fad | Chủ dự án yêu cầu nối phần 2 khi phần 1 đạt. [Phạm vi](../docs/work_orders/B6_GUIDE_LOCAL.md). Ngưỡng sắp đến hạn 30 ngày và 10% giờ là giả định thử. | H1–H3 không đổi | Rà độc lập phạm vi, rồi thực hiện. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

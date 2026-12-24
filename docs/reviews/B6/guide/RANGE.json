@@ -1,0 +1,62 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B6_GUIDE_LOCAL.md",
+    "sha256": "1ecea79b8034a1c75839775822ec524a685707d227643f58453dbef86166c742",
+    "criteria": [
+      "B6-C1",
+      "B6-C2"
+    ]
+  },
+  "reviewer": "Opus 5.6 Medium, independent pre-build REVIEWER",
+  "authority": "Owner asked on 2026-12-24 to continue the MVP part by part without confirmation, part 2 after part 1 is accepted. V01-V04 pick lists by name, temporary vehicle grants in the app and a manager overview on synthetic local data at 127.0.0.1. No device, HTTPS, network exposure, real data, new packages, new tables, V1 changes, B7 integration, workspace update, release or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B6/guide/initial/pre-dispatch.json",
+    "sha256": "8e0f3926ebfb6fbe54bfbe64ad53e91d6348152ca99c5eeef4c44e04d3c0c29c"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B6_GUIDE.md",
+    "sha256": "3250e198bc6d8aa8327b5e431dc503fdc40257273613b7ddb34a918868e26976"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B6/guide/initial/pre-dispatch.json",
+    "sha256": "8e0f3926ebfb6fbe54bfbe64ad53e91d6348152ca99c5eeef4c44e04d3c0c29c"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B6_GUIDE.md",
+      "sha256": "3250e198bc6d8aa8327b5e431dc503fdc40257273613b7ddb34a918868e26976"
+    },
+    {
+      "path": "docs/specs/B6_USABLE.md",
+      "sha256": "be4293dd98334e74ac4dafd88d0e5c7c661ffdbf526ed8c770176a193813f3a1"
+    },
+    {
+      "path": "docs/specs/B6_JOURNAL.md",
+      "sha256": "2b1800f40d4c2d801a97ea3ed11c67e75ea7f46e746cc83870e441065c3ee9eb"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    },
+    {
+      "path": "docs/milestone-coverage-authority.json",
+      "sha256": "9edb5528b5f387a8beaba772bc748d630e1f360caeb71fbb1d4d3f94c7b33199"
+    },
+    {
+      "path": "docs/reviews/B6/usable/STAGE3_REVIEW.md",
+      "sha256": "a6c3de84648b963c62adfe30537d2c919390fb41e99d7c126645d82516569bc3"
+    },
+    {
+      "path": "docs/reviews/B6/safeguard/REVIEW.md",
+      "sha256": "7eea3f9b97233735be9674e74a25e2a6facf074087cddf498e1de3939bfed7bb"
+    },
+    {
+      "path": "docs/reviews/B6/guide/PREPARATION.md",
+      "sha256": "f33623b509ce27617d4d4bf8deebb70c0729c94b963c82d92f5ead396c313ef6"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "decision": "ACCEPTED",
+  "reason": "Trusted worktree scan at b204fad passed with 9 candidates and no deletions. Changes are continuity records, index and registry, IMPLEMENTATION_STATUS, the B6_GUIDE specification, its work order and files under docs/reviews/B6/guide. No platform, script or test file is changed."
+}

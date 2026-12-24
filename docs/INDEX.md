@@ -80,6 +80,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Kiểm tra báo hỏng, hoàn thành và lịch sử: `docs/reviews/B6/RESULT.md`
 - B6 · Rà độc lập luồng sửa chữa và phân trang: `docs/reviews/B6/REVIEW.md`
 - B6 · Từ báo hỏng có ảnh đến lịch sử và số liệu: `docs/specs/B6_FLOW.md`
+- B6 · Rà phạm vi V01–V04: `docs/reviews/B6/guide/PREPARATION.md`
+- B6 · Chọn theo tên và trang tổng quan V01–V04: `docs/specs/B6_GUIDE.md`
+- B6 · Lệnh giao việc V01–V04: `docs/work_orders/B6_GUIDE_LOCAL.md`
 - B6 · Thử F10–F13 tại máy: `docs/work_orders/B6_HISTORY_LOCAL.md`
 - B6 · Rà độc lập phạm vi F10–F13: `docs/reviews/B6/history/PREPARATION.md`
 - B6 · Kết quả xung đột và lịch sử: `docs/reviews/B6/history/RESULT.md`
