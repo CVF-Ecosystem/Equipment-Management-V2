@@ -116,3 +116,7 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 24/12/2026 · Toàn bộ bài thử đạt trên GitHub tại f35c0c5. Chủ dự án dùng thử tại máy. Tiếp theo sao lưu và giới hạn đăng nhập theo nguồn gửi, P01–P04 chờ quyền.
 
 24/12/2026 · Chủ dự án đồng ý làm sao lưu, khôi phục và giới hạn đăng nhập theo nguồn gửi theo docs/work_orders/B6_SAFEGUARD_LOCAL.md, sau đó thử điện thoại thật qua kết nối riêng với dữ liệu mẫu. Loại máy và cách nối chưa chốt.
+
+24/12/2026 · Chủ dự án xếp thử điện thoại là phần tùy chọn, làm sau. Ưu tiên việc cần để hoàn tất MVP, chủ dự án tự thử khi MVP xong. P01–P04 vẫn mở.
+
+24/12/2026 · U01–U03 đạt sau rà độc lập, xem docs/reviews/B6/safeguard/RESULT.md. Chủ dự án yêu cầu tự nối phần 2 rồi phần 3 khi phần trước đạt. Tiếp theo: chọn theo tên và trang tổng quan, Checklist giờ máy, báo cáo và Excel.

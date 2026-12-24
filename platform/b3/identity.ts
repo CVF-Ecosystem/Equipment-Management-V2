@@ -2,7 +2,8 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { hash, id, identifier, Rejected, requireInput, transact } from './http';
 import type { Role, User } from './http';
-import { admitPasswordWork, loginName, loginThrottle, newSecret, oneAtATime, passwordHash } from './passwords';
+import { admitPasswordWork, loginName, loginThrottle, newSecret, oneAtATime, passwordHash, refuseFor, sourceThrottle }
+  from './passwords';
 import type { Secret } from './passwords';
 import { now } from './runtime';
 
@@ -77,7 +78,7 @@ async function openSession(db: PoolClient, site: string, username: string, secre
   return { token, expiresAt };
 }
 
-async function attemptLogin(name: string, site: string, username: string, password: string) {
+async function attemptLogin(name: string, source: string, site: string, username: string, password: string) {
   const account = await transact(async (db) => (await db.query<Credentials>(`
     SELECT a.password_salt, a.password_hash
     FROM member m JOIN employee e ON (e.site, e.id) = (m.site, m.employee)
@@ -88,6 +89,7 @@ async function attemptLogin(name: string, site: string, username: string, passwo
   const digest = await passwordHash(password, salt);
   if (!(timingSafeEqual(digest, account?.password_hash ?? dummyHash) && account)) {
     loginThrottle.fail(name, now());
+    sourceThrottle.fail(source, now());
     throw new Rejected(401, 'SESSION');
   }
   const session = await transact((db) => openSession(db, site, username, { salt, digest }));
@@ -95,12 +97,23 @@ async function attemptLogin(name: string, site: string, username: string, passwo
   return session;
 }
 
-export async function login(site: string, username: string, password: string) {
-  // A name blocked meanwhile is refused before it takes a place in the shared queue.
+// Refuses a blocked name or source, telling the longer of the two waits.
+function refuseBlocked(name: string, source: string) {
+  const time = now();
+  refuseFor(Math.max(loginThrottle.left(name, time), sourceThrottle.left(source, time)));
+}
+
+export async function login(site: string, username: string, password: string, source: string) {
   const name = loginName(site, username);
+  refuseBlocked(name, source);
   return oneAtATime(name, async () => {
-    loginThrottle.check(name, now());
-    return admitPasswordWork(() => attemptLogin(name, site, username, password));
+    // Blocked meanwhile: refused before taking a place in the shared queue.
+    refuseBlocked(name, source);
+    return admitPasswordWork(async () => {
+      // Checked again when the turn comes, so requests sent together cannot run past the limit.
+      refuseBlocked(name, source);
+      return attemptLogin(name, source, site, username, password);
+    }, source);
   });
 }
 

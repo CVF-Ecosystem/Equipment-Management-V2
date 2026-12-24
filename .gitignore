@@ -13,3 +13,6 @@ __pycache__/
 /platform/b3/dist/
 /platform/b3/web-dist/
 /platform/b3/.env*
+
+# Copies made by app.mjs backup: passwords and photos
+/sao-luu/

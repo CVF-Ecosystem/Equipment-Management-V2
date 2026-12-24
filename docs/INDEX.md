@@ -129,6 +129,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B6 · Ghi nhận kết quả đối soát nháp: `docs/specs/B6_RESOLUTION.md`
 - B6 · Phạm vi U01–U03 tại máy: `docs/work_orders/B6_SAFEGUARD_LOCAL.md`
 - B6 · Rà phạm vi U01–U03: `docs/reviews/B6/safeguard/PREPARATION.md`
+- B6 · Kết quả U01–U03: `docs/reviews/B6/safeguard/RESULT.md`
+- B6 · Rà độc lập U01–U03: `docs/reviews/B6/safeguard/REVIEW.md`
 - B6 · Quy tắc sao lưu, khôi phục và giới hạn đăng nhập: `docs/specs/B6_SAFEGUARD.md`
 - B6 · Thử D09–D12 tại máy: `docs/work_orders/B6_SHELL_LOCAL.md`
 - B6 · Rà độc lập phạm vi D09–D12: `docs/reviews/B6/shell/PREPARATION.md`

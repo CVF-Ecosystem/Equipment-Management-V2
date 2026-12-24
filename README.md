@@ -16,9 +16,19 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 4. Mở http://127.0.0.1:8480/ và đăng nhập tại địa điểm **A**. **A-NV11** báo hỏng rồi gửi, **A-M** giao việc cho **A-NV13**, **A-NV13** ghi việc và đóng phiếu, **A-NV11** xem kết quả trong Phiếu của tôi.
 5. Dừng bằng Ctrl+C hoặc `node scripts/app/app.mjs stop`. Dữ liệu được giữ cho lần sau.
 
-Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật khẩu nằm ở đó. Chưa có lệnh sao lưu. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE3_RESULT.md)
+Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật khẩu nằm ở đó. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE3_RESULT.md)
 
-Chạy toàn bộ bài thử: `python -B tests/run_all.py --jobs 3`, khoảng 10 phút.
+### Sao lưu và khôi phục
+
+- Sao lưu, kể cả khi ứng dụng đang mở: `node scripts/app/app.mjs backup`. Bản sao nằm trong thư mục `sao-luu`. Muốn để nơi khác thì thêm đường dẫn thư mục ở cuối lệnh, ví dụ `node scripts/app/app.mjs backup "E:\Sao luu thiet bi"`.
+- Bản sao chứa mật khẩu và ảnh, không được mã hóa. Hãy chép sang ổ khác và giữ kín.
+- Khôi phục: chạy `node scripts/app/app.mjs stop`, rồi `node scripts/app/app.mjs restore "<thư mục bản sao>"`. Mọi người phải đăng nhập lại. Việc làm sau thời điểm của bản sao không có trong dữ liệu khôi phục.
+- Chỉ khôi phục bản sao do chính bạn tạo. Bản do người khác sửa có thể gây hại.
+- Dữ liệu trước khôi phục được giữ trên máy này. Ghi lại dòng "Muốn quay lại" trên màn hình. Phần giữ lại này không thay cho bản sao lưu.
+- Nếu bị ngắt giữa chừng, chạy lại lệnh hoặc mở ứng dụng. Máy tự làm nốt hoặc bỏ phần dở.
+- Một địa chỉ nhập sai mật khẩu 100 lần trong 15 phút thì bị dừng đăng nhập 5 phút. [Kết quả và giới hạn](docs/reviews/B6/safeguard/RESULT.md)
+
+Chạy toàn bộ bài thử: `python -B tests/run_all.py --jobs 3`, khoảng 17 phút.
 
 ## Tiến độ sửa chữa và Checklist
 

@@ -22,7 +22,7 @@ import {
   changeAccount, createAccount, createGrant, ensureSessionCurrent, identityUser, initializeAccounts,
   listAccounts, listGrants, login, logout, revokeGrant, validNewPassword, validPassword,
 } from './identity';
-import { admitPasswordWork, loginName, loginThrottle, newSecret } from './passwords';
+import { admitPasswordWork, loginName, loginThrottle, newSecret, sourceOf } from './passwords';
 import { resetPassword, unlockAccount } from './recovery';
 import { parseReassignment, reassignRepair } from './reassign';
 import { lockRequest, priorRequest } from './requests';
@@ -749,6 +749,8 @@ class IdentityController {
 
   @Post('login')
   signIn(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    // The address of the connection, taken before the body is read. Headers are never used.
+    const source = sourceOf(request.socket.remoteAddress);
     return execute(reply, 'login', async () => {
       requireInput(sessionMode === 'identity', 401, 'SESSION');
       noQuery(request);
@@ -756,7 +758,7 @@ class IdentityController {
       fields(data, 'site', 'username', 'password');
       requireInput(identifier(data.site) && identifier(data.username) && validPassword(data.password));
       const { site, username, password } = data;
-      return { status: 200, body: await login(site, username, password) };
+      return { status: 200, body: await login(site, username, password, source) };
     });
   }
 

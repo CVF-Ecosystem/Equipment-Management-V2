@@ -1634,6 +1634,20 @@
       "path": "docs/reviews/B6/safeguard/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B6 · Rà phạm vi U01–U03"
+    },
+    {
+      "id": "b6-safeguard-result",
+      "family": "policy",
+      "path": "docs/reviews/B6/safeguard/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B6 · Kết quả U01–U03"
+    },
+    {
+      "id": "b6-safeguard-review",
+      "family": "policy",
+      "path": "docs/reviews/B6/safeguard/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B6 · Rà độc lập U01–U03"
     }
   ]
 }

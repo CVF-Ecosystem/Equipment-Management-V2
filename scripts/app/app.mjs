@@ -1,87 +1,32 @@
 // Builds and runs the whole application on this machine, with sample data.
-//   node scripts/app/app.mjs         start; Ctrl+C stops it and keeps the data
-//   node scripts/app/app.mjs stop    stop it from another window
+//   node scripts/app/app.mjs                       start; Ctrl+C stops it and keeps the data
+//   node scripts/app/app.mjs stop                  stop it from another window
+//   node scripts/app/app.mjs backup [folder]       copy the data, running or not
+//   node scripts/app/app.mjs restore <folder>      put a copy back, application stopped
 import {spawn, spawnSync} from 'node:child_process';
-import {randomBytes} from 'node:crypto';
-import {existsSync, openSync, readFileSync, realpathSync} from 'node:fs';
-import {mkdir, readFile, rename, rm, writeFile} from 'node:fs/promises';
+import {existsSync, openSync, readFileSync} from 'node:fs';
+import {mkdir, rm, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {createServer} from 'node:net';
-import {dirname, join, relative} from 'node:path';
+import {join, relative} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {fileURLToPath, pathToFileURL} from 'node:url';
+import {pathToFileURL} from 'node:url';
+import {backup, recover, restore, restoreUnfinished, settled} from './backup.mjs';
+import {address, B3, checkDocker, checkNames, checkPackages, claim, compose, composeEnv, createSettings, databasePort,
+  files, HERE, holder, home, port, portTaken, Problem, project, reserve, ROOT, say, saved, secrets, volumeExists,
+  working} from './machine.mjs';
 import {migrate, SchemaError} from './schema.mjs';
 import {addSample, password, PEOPLE} from './sample.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = realpathSync(join(HERE, '..', '..'));
-const B3 = join(ROOT, 'platform', 'b3');
-// The tests run their own copy under other names. The person using the application keeps the defaults.
-const project = process.env.APP_PROJECT || 'v2app';
-const run = process.env.APP_RUN || 'a00000000001';
-const port = Number(process.env.APP_PORT || 8480);
-const home = join(B3, '.runtime', run);
-const files = join(home, 'test', 'files');
-const secrets = join(home, 'app.json');
 const stopFlag = join(home, 'stop');
-const address = `http://127.0.0.1:${port}/`;
-
-class Problem extends Error {}
-const say = text => console.log(text);
-
-function checkPackages() {
-  const needed = [...['typescript', 'vite', 'pg', 'react', '@nestjs/core'].map(name => join(B3, 'node_modules', name)),
-    ...['jsqr', 'qrcode-generator'].map(name => join(B3, 'web', 'qr', 'node_modules', name))];
-  if (needed.every(path => existsSync(join(path, 'package.json')))) return;
-  throw new Problem('Thiếu thư viện. Chạy hai lệnh này một lần (cần mạng), rồi chạy lại:\n'
-    + '  npm ci --prefix platform/b3\n  npm ci --prefix platform/b3/web/qr');
-}
-
-function docker(args, env) {
-  return spawnSync('docker', args, {encoding: 'utf8', env, windowsHide: true});
-}
-
-function checkDocker() {
-  const version = docker(['version', '--format', '{{.Server.Version}}']);
-  if (version.error) throw new Problem('Máy chưa có Docker. Hãy cài Docker Desktop rồi chạy lại.');
-  if (version.status) throw new Problem('Docker chưa chạy. Mở Docker Desktop, đợi báo đã sẵn sàng rồi chạy lại.');
-  const context = docker(['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}']);
-  const hosts = [process.env.DOCKER_HOST, context.stdout?.trim()].filter(Boolean);
-  if (hosts.some(host => !/^(npipe|unix):\/\//.test(host))) {
-    throw new Problem('Ứng dụng chỉ chạy với Docker trên chính máy này.');
-  }
-}
-
-// Keeps the port while the application is prepared, which also stops a second start.
-function reserve() {
-  return new Promise((resolve, reject) => {
-    const server = createServer(socket => socket.destroy());
-    server.once('error', () => reject(new Problem(`Cổng ${port} đang được dùng. Nếu ứng dụng đã mở ở cửa sổ khác, `
-      + `cứ dùng tại ${address}. Muốn dừng: node scripts/app/app.mjs stop. Nếu không phải, hãy tắt chương trình đang dùng cổng này.`)));
-    server.listen(port, '127.0.0.1', () => resolve(server));
-  });
-}
-
-async function saved() {
-  try { return JSON.parse(await readFile(secrets, 'utf8')); }
-  catch { throw new Problem(`Tệp mật khẩu ${secrets} bị hỏng. Hãy lấy lại bản lưu của tệp này. Ứng dụng không tự xóa dữ liệu.`); }
-}
 
 async function settings() {
   if (existsSync(secrets)) return saved();
-  const volume = docker(['volume', 'ls', '--quiet', '--filter', `name=^${project}_pg$`]);
-  if (volume.status !== 0) throw new Problem('Docker chưa trả lời. Mở lại Docker Desktop rồi chạy lại.');
-  if (volume.stdout.trim()) {
+  if (volumeExists()) {
     throw new Problem(`Đã có dữ liệu cũ (ổ Docker ${project}_pg) nhưng mất tệp mật khẩu ${secrets}.\n`
       + `Ảnh đã gửi cũng nằm trong thư mục ${home}.\n`
       + 'Ứng dụng không tự xóa. Hãy đưa thư mục đó về chỗ cũ, hoặc nhờ người quản trị máy xử lý ổ dữ liệu.');
   }
-  const value = {dbPassword: randomBytes(24).toString('hex'),
-    passwords: Object.fromEntries(PEOPLE.map(([, member]) => [member, password()]))};
-  // Put in place whole, so an interrupted first start never leaves half a file.
-  await writeFile(secrets + '.moi', JSON.stringify(value, null, 2), {mode: 0o600});
-  await rename(secrets + '.moi', secrets);
-  return value;
+  return createSettings();
 }
 
 function build() {
@@ -98,27 +43,24 @@ function build() {
   }
 }
 
-function composeEnv(dbPassword) {
-  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(B3_|B5_|PG|COMPOSE_)/.test(name)));
-  return {...env, B3_ENV: 'test', B3_DB_PASSWORD: dbPassword};
-}
-
-function compose(env, ...args) {
-  const result = docker(['compose', '--project-name', project, '--file', join(B3, 'compose.yaml'), ...args], env);
-  if (result.status !== 0) throw new Problem('Docker không làm được việc này:\n' + (result.stderr || '').slice(-1500));
-  return result.stdout.trim();
-}
-
 async function start() {
-  if (!/^[a-z0-9][a-z0-9_-]{0,50}$/.test(project) || !/^[a-f0-9]{12}$/.test(run)
-      || !(port >= 1024 && port <= 65535)) throw new Problem('APP_PROJECT, APP_RUN hoặc APP_PORT không hợp lệ.');
   checkPackages();
   checkDocker();
-  const reserved = await reserve();
+  // Held for as long as the application runs, so no restore or second start touches the data.
+  const lock = await claim('app');
+  if (!lock) {
+    const kind = await holder();
+    throw kind === 'backup' || kind === 'restore' ? working(kind) : portTaken();
+  }
+  const reserved = await reserve().catch(error => { lock.release(); throw error; });
   const servers = [];
   let env, started = false, asked = false, lost;
   const stop = () => { asked = true; };
   try {
+    if (restoreUnfinished()) {
+      started = true;
+      say(settled(await recover()));
+    }
     await mkdir(files, {recursive: true});
     await rm(stopFlag, {force: true});
     const {dbPassword, passwords} = await settings();
@@ -128,7 +70,7 @@ async function start() {
     env = composeEnv(dbPassword);
     started = true;
     compose(env, 'up', '--detach', '--wait');
-    const dbPort = compose(env, 'port', 'db', '5432').split(':').at(-1);
+    const dbPort = String(databasePort(env));
 
     const {Client} = createRequire(join(B3, 'package.json'))('pg');
     const client = new Client({host: '127.0.0.1', port: Number(dbPort), user: 'b3', password: dbPassword, database: 'b3_test'});
@@ -171,11 +113,15 @@ async function start() {
     await Promise.all(servers.map(child => child.exitCode !== null || child.signalCode !== null ? null
       : new Promise(resolve => { child.once('exit', resolve); child.kill(); })));
     if (started) {
+      // A copy being made uses the database until it is finished.
+      if (lock.busy()) say('Đang đợi lệnh sao lưu lấy xong dữ liệu…');
+      await lock.idle();
       say('Đang dừng…');
-      try { compose(env, 'stop'); say('Đã dừng. Dữ liệu được giữ lại cho lần sau.'); }
+      try { compose(env ?? composeEnv('unused'), 'stop'); say('Đã dừng. Dữ liệu được giữ lại cho lần sau.'); }
       catch (error) { say(error.message); }
       await rm(stopFlag, {force: true});
     }
+    lock.release();
     for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK']) process.off(signal, stop);
   }
 }
@@ -194,7 +140,7 @@ async function ready(lost, asked) {
 
 async function report(passwords) {
   const rows = PEOPLE.map(([site, member, role]) =>
-    `  Địa điểm ${site}   Tên đăng nhập ${member.padEnd(7)}  Mật khẩu ${passwords[member]}   ${role}`);
+    `  Địa điểm ${site}   Tên đăng nhập ${member.padEnd(7)}  Mật khẩu ${passwords[member] ?? '(không còn lưu)'}   ${role}`);
   const note = join(home, 'tai-khoan-mau.txt');
   const text = [`Địa chỉ: ${address}`, '', 'Tài khoản mẫu (mật khẩu đã đổi trong ứng dụng thì dùng mật khẩu mới):', ...rows, ''];
   await writeFile(note, '\uFEFF' + text.join('\r\n'), {mode: 0o600});
@@ -205,23 +151,46 @@ async function report(passwords) {
 
 async function stopRunning() {
   checkDocker();
+  const refuseDuringCopy = async () => {
+    const kind = await holder();
+    if (kind === 'backup' || kind === 'restore') throw working(kind);
+  };
+  await refuseDuringCopy();
   if (existsSync(home)) await writeFile(stopFlag, '');
-  // A running application notices the flag, ends its servers and stops the database itself.
-  for (let tries = 0; tries < 300; tries++) {
-    const server = await reserve().catch(() => null);
-    if (server) { await new Promise(resolve => server.close(resolve)); break; }
+  // A running application notices the flag, ends its servers, lets a copy finish and stops the database.
+  let lock;
+  for (let tries = 0; !(lock = await claim('stop')); tries++) {
+    await refuseDuringCopy();
+    if (tries > 9000) throw new Problem('Ứng dụng chưa dừng xong. Xem cửa sổ đang chạy ứng dụng.');
     await delay(200);
   }
-  // Stopping needs no password; the file only has to fill the setting in.
-  compose(composeEnv('unused'), 'stop');
-  await rm(stopFlag, {force: true});
+  try {
+    for (let tries = 0; tries < 300; tries++) {
+      const server = await reserve().catch(() => null);
+      if (server) { await new Promise(resolve => server.close(resolve)); break; }
+      await delay(200);
+    }
+    // Stopping needs no password; the file only has to fill the setting in.
+    compose(composeEnv('unused'), 'stop');
+    await rm(stopFlag, {force: true});
+  } finally {
+    lock.release();
+  }
   say('Đã dừng. Dữ liệu được giữ lại cho lần sau.');
 }
 
-const command = process.argv[2];
+const [command, argument, extra] = process.argv.slice(2);
+const commands = {
+  start: [start, 0, 0], stop: [stopRunning, 0, 0], backup: [backup, 0, 1], restore: [restore, 1, 1],
+};
 try {
-  if (command && command !== 'stop') throw new Problem('Dùng: node scripts/app/app.mjs  hoặc  node scripts/app/app.mjs stop');
-  await (command === 'stop' ? stopRunning() : start());
+  const [work, least, most] = commands[command ?? 'start'] ?? [];
+  const given = argument === undefined ? 0 : extra === undefined ? 1 : 2;
+  if (!work || command === 'start' || given < least || given > most) {
+    throw new Problem('Dùng: node scripts/app/app.mjs  [stop | backup [thư mục] | restore <thư mục bản sao>]');
+  }
+  checkNames();
+  await work(argument);
 } catch (error) {
   if (error instanceof Problem || error instanceof SchemaError) console.error(error.message);
   else console.error('Có lỗi ngoài dự kiến. Dữ liệu không bị xóa. Chạy lại, nếu vẫn lỗi thì gửi phần dưới cho người hỗ trợ:\n', error);
