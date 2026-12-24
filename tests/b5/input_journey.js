@@ -11,12 +11,10 @@
   const find=sel=>frame.contentDocument?.querySelector(sel);
   const all=sel=>[...frame.contentDocument.querySelectorAll(sel)];
   const get=sel=>{const el=find(sel);assert(el,'Missing '+sel);return el;};
-  // Chrome's virtual clock does not wait for picture decoding, but it does wait for a request.
-  const realTime=()=>fetch(location.href,{cache:'no-store'});
   const wait=async(label,test)=>{
     const until=Date.now()+20000;
     document.body.dataset.step=label;
-    while(Date.now()<until){if(test())return;await realTime();await sleep(10);}
+    while(Date.now()<until){if(test())return;await sleep(40);}
     throw new Error(label+' / '+find('#status')?.textContent);
   };
   const status=label=>wait(label,()=>find('#status')?.textContent.includes(label));

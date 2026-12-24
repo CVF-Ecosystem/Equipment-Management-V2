@@ -1,3 +1,12 @@
+// Every journey runs on Chrome's virtual clock. It stops for a request, but not while a picture is encoded
+// or decoded, and could then jump past a time limit or to the end of the run. One small request after another
+// keeps it close to real time until there is a verdict.
+(async () => {
+ while (!document.body.dataset.verdict) {
+  await fetch(location.href, { cache: "no-store" }).catch(() => {});
+  await new Promise((resolve) => setTimeout(resolve, 5));
+ }
+})();
 (async () => {
  if (accounts.catalogJourney === "input") {
   const { runInput } = await import("/input-probe.js");
