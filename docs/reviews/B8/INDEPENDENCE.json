@@ -1,0 +1,69 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B8_REPORT_LOCAL.md",
+    "sha256": "b36471f1b557c0129cf61554bb6578e9c2787465edf586851e69499921f8104f",
+    "criteria": [
+      "B8-C1"
+    ]
+  },
+  "reviewer": "Opus 5.6, independent pre-build REVIEWER",
+  "authority": "Owner asked on 2026-12-24 to continue the MVP part by part without confirmation, part 4 after part 3 is accepted. X01-X06 basic reports and one Excel export in the app on synthetic local data at 127.0.0.1, in one stage. No V1 comparison, H3 package, new packages or tables, device, HTTPS, network exposure, real data, V1 changes, workspace update, release or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B8/initial/pre-dispatch.json",
+    "sha256": "583168d30c68cd8075ef0312be877fe3b6557ddd7ee30a9a1f6dc454f34f8953"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B8_REPORT.md",
+    "sha256": "d7fd835bb1169bbad84a17fd17c73b6723b3bf950de53e8c6e5f4d495620f474"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B8/initial/pre-dispatch.json",
+    "sha256": "583168d30c68cd8075ef0312be877fe3b6557ddd7ee30a9a1f6dc454f34f8953"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B8_REPORT.md",
+      "sha256": "d7fd835bb1169bbad84a17fd17c73b6723b3bf950de53e8c6e5f4d495620f474"
+    },
+    {
+      "path": "docs/specs/B6_HISTORY.md",
+      "sha256": "3f77bd3071c550ddf2e87dcf9147cf5526a1b1fc0f201c72d8afd28c0a91cb95"
+    },
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/specs/B6_GUIDE.md",
+      "sha256": "3250e198bc6d8aa8327b5e431dc503fdc40257273613b7ddb34a918868e26976"
+    },
+    {
+      "path": "docs/specs/B7_APP.md",
+      "sha256": "d3bfcf37ab55f317fd997a94d9a969882305449000b32b6e475fa6683f22aa1e"
+    },
+    {
+      "path": "docs/specs/B1_B2_CONTRACT.md",
+      "sha256": "7f9a3fceabc48afcc918d721da7c0fcff374e6b824d94b142488d474857840f8"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    },
+    {
+      "path": "docs/milestone-coverage-authority.json",
+      "sha256": "9edb5528b5f387a8beaba772bc748d630e1f360caeb71fbb1d4d3f94c7b33199"
+    },
+    {
+      "path": "docs/reviews/B7/app/STAGE2_REVIEW.md",
+      "sha256": "7c7561184dbe4cca881730728310d79d6779ae9ba77d1d56bbc136808e4a8957"
+    },
+    {
+      "path": "docs/reviews/B8/PREPARATION.md",
+      "sha256": "fe1957b9a070ca8799cd3a136cfb94311715a957f8cf75c77d25d16550459abd"
+    }
+  ],
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "decision": "ACCEPTED",
+  "reason": "Opus 5.6 reviewed as an agent separate from the work order author and will not implement. This reviewer corrected the specification substantially and wrote the preparation review and the measuring prototype, which was removed, so the later code review should measure the application itself and not rest on these results. Pinned public core only, no supplemental pack used."
+}

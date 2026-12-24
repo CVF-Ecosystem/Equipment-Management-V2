@@ -227,6 +227,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - B7 · Kết quả thử lịch nguồn và phiên bản mẫu: `docs/reviews/B7/sources/RESULT.md`
 - B7 · Rà độc lập lịch nguồn và phiên bản mẫu: `docs/reviews/B7/sources/REVIEW.md`
 - B7 · Thử lịch nguồn và mẫu độc lập: `docs/specs/B7_SOURCES.md`
+- B8 · Phạm vi X01–X06 tại máy: `docs/work_orders/B8_REPORT_LOCAL.md`
+- B8 · Rà phạm vi X01–X06: `docs/reviews/B8/PREPARATION.md`
+- B8 · Quy tắc báo cáo cơ bản và xuất Excel X01–X06: `docs/specs/B8_REPORT.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Initial agent handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`

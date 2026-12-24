@@ -1732,6 +1732,27 @@
       "path": "docs/reviews/B7/app/STAGE2_REVIEW.md",
       "status": "ACTIVE",
       "description": "B7 · Rà độc lập chặng 2 của Checklist trong ứng dụng"
+    },
+    {
+      "id": "b8-report-spec",
+      "family": "policy",
+      "path": "docs/specs/B8_REPORT.md",
+      "status": "ACTIVE",
+      "description": "B8 · Quy tắc báo cáo cơ bản và xuất Excel X01–X06"
+    },
+    {
+      "id": "b8-report-local",
+      "family": "policy",
+      "path": "docs/work_orders/B8_REPORT_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B8 · Phạm vi X01–X06 tại máy"
+    },
+    {
+      "id": "b8-report-prep",
+      "family": "policy",
+      "path": "docs/reviews/B8/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B8 · Rà phạm vi X01–X06"
     }
   ]
 }

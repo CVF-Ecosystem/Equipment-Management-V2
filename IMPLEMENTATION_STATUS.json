@@ -5,6 +5,7 @@
   "currentPhase": "REVIEW",
   "completedCapabilities": ["B0-C1", "B0-C3", "B1-C1", "B2-C1", "B2-C2", "B3-C1", "B4-C1", "B5-C1"],
   "activeWorkOrders": [
+    "docs/work_orders/B8_REPORT_LOCAL.md",
     "docs/work_orders/B7_APP_LOCAL.md",
     "docs/work_orders/B6_GUIDE_LOCAL.md",
     "docs/work_orders/B6_SAFEGUARD_LOCAL.md",
