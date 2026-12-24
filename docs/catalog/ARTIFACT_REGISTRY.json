@@ -1683,6 +1683,27 @@
       "path": "docs/reviews/B6/guide/REVIEW.md",
       "status": "ACTIVE",
       "description": "B6 · Rà độc lập V01–V04"
+    },
+    {
+      "id": "b7-app-spec",
+      "family": "policy",
+      "path": "docs/specs/B7_APP.md",
+      "status": "ACTIVE",
+      "description": "B7 · Quy tắc Checklist giờ máy trong ứng dụng W01–W06"
+    },
+    {
+      "id": "b7-app-local",
+      "family": "policy",
+      "path": "docs/work_orders/B7_APP_LOCAL.md",
+      "status": "ACTIVE",
+      "description": "B7 · Phạm vi W01–W06 tại máy"
+    },
+    {
+      "id": "b7-app-prep",
+      "family": "policy",
+      "path": "docs/reviews/B7/app/PREPARATION.md",
+      "status": "ACTIVE",
+      "description": "B7 · Rà phạm vi W01–W06"
     }
   ]
 }

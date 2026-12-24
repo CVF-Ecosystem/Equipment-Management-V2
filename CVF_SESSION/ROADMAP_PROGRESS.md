@@ -4,7 +4,7 @@
 
 **24/12/2026 · REVIEW** — Chọn theo tên, giao xe tạm và trang tổng quan (V01–V04) [đã đạt](../docs/reviews/B6/guide/RESULT.md) và [được rà độc lập](../docs/reviews/B6/guide/REVIEW.md). Sao lưu, khôi phục và giới hạn đăng nhập (U01–U03) [đã đạt](../docs/reviews/B6/safeguard/RESULT.md) và [được rà độc lập](../docs/reviews/B6/safeguard/REVIEW.md). Chặng 3 (S14–S16) [đã đạt](../docs/reviews/B6/usable/STAGE3_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE3_REVIEW.md). Ứng dụng ghép chạy tại máy bằng một lệnh. Chặng 2 (S08–S13) [đã đạt](../docs/reviews/B6/usable/STAGE2_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE2_REVIEW.md). Chặng 1 (S01–S07) [đã đạt](../docs/reviews/B6/usable/STAGE1_RESULT.md) và [được rà độc lập](../docs/reviews/B6/usable/STAGE1_REVIEW.md). Đánh giá độc lập bản a8f26b5 xác nhận luồng báo hỏng, giao việc, đóng phiếu chắc chắn trên máy, nhưng chưa thành một ứng dụng dùng được. Chủ dự án chọn [sửa các điểm chặn S01–S16](../docs/specs/B6_USABLE.md) trước. [Phạm vi](../docs/work_orders/B6_USABLE_LOCAL.md) chia ba chặng. Kết quả trước đó: [B6 đã rà 16 bộ bằng chứng](../docs/reviews/B6/LOCAL_COVERAGE.md) trên cùng máy. B7-C1 đã thử một đầu nhận trên mẫu từ gửi đến chốt kỳ, gồm tính giờ máy, lịch nguồn, phiên bản mẫu, đổi người phụ trách, thay đồng hồ, đối soát kỳ chốt và xử lý xung đột chỉ số. Chưa xác nhận trên điện thoại thật, cài mới trọn bộ hay phát hành.
 
-**Việc tiếp theo** — Checklist giờ máy trong ứng dụng: phần tính toán và máy chủ trước, màn hình sau. Rồi báo cáo cơ bản và xuất Excel. Thử điện thoại là phần tùy chọn, làm sau. P01–P04 chờ quyền thiết bị và mạng riêng.
+**Việc tiếp theo** — [W01–W06](../docs/specs/B7_APP.md): Checklist giờ máy trong ứng dụng, chặng 1 phần tính và máy chủ, chặng 2 màn hình. Rồi báo cáo cơ bản và xuất Excel. Thử điện thoại là phần tùy chọn, làm sau. P01–P04 chờ quyền thiết bị và mạng riêng.
 
 ## Tiến độ
 
@@ -508,6 +508,7 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 24/12/2026 | B6-C1, B6-C3 · B6_SAFEGUARD_LOCAL từ 7b02fa7 | U01–U03 đạt trên mẫu tại máy, 36 nhóm bài thử đạt. [Kết quả](../docs/reviews/B6/safeguard/RESULT.md) và [rà độc lập](../docs/reviews/B6/safeguard/REVIEW.md). Bản sao không mã hóa, chưa đáp ứng thay B9-C2. | H1–H3 không đổi | Điều phối lập phạm vi chọn theo tên và trang tổng quan. |
 | 24/12/2026 | B6-C1, B6-C2 · B6_GUIDE_LOCAL tại b204fad | Chủ dự án yêu cầu nối phần 2 khi phần 1 đạt. [Phạm vi](../docs/work_orders/B6_GUIDE_LOCAL.md). Ngưỡng sắp đến hạn 30 ngày và 10% giờ là giả định thử. | H1–H3 không đổi | Rà độc lập phạm vi, rồi thực hiện. |
 | 24/12/2026 | B6-C1, B6-C2 · B6_GUIDE_LOCAL từ f8b0bd3 | V01–V04 đạt trên mẫu tại máy, 38 nhóm bài thử đạt. [Kết quả](../docs/reviews/B6/guide/RESULT.md) và [rà độc lập](../docs/reviews/B6/guide/REVIEW.md). U01–U03 đã đạt trên GitHub tại b204fad. | H1–H3 không đổi | Điều phối lập phạm vi Checklist trong ứng dụng. |
+| 24/12/2026 | B7-C1, B6-C2 · B7_APP_LOCAL tại 882c803 | Chủ dự án yêu cầu nối phần 3 khi phần 2 đạt. [Phạm vi](../docs/work_orders/B7_APP_LOCAL.md). Mở lại thiết kế J12 và K08. Chọn nguồn theo xe, nhập ngoài, K03 và K04 để mở. | H1–H3 không đổi | Rà độc lập phạm vi, rồi thực hiện hai chặng. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

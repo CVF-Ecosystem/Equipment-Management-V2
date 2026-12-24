@@ -1,0 +1,74 @@
+{
+  "action": {
+    "packet": "docs/work_orders/B7_APP_LOCAL.md",
+    "sha256": "0e2deaea8acfe4a2040be20896c603a65ac7ebf07cc1fee4e2cb226250c232f3",
+    "criteria": [
+      "B6-C2",
+      "B7-C1"
+    ]
+  },
+  "reviewer": "Opus 5.6 Medium, independent pre-build REVIEWER",
+  "authority": "Owner asked on 2026-12-24 to continue the MVP part by part without confirmation, part 3 after part 2 is accepted. W01-W06 internal Checklist and machine hours in the app on synthetic local data at 127.0.0.1, in two stages. No external source or import, device, HTTPS, network exposure, real data, new packages, V1 changes, workspace update, release or deployment.",
+  "sourceReceipt": {
+    "path": "docs/reviews/B7/app/initial/pre-dispatch.json",
+    "sha256": "128b8b2916295017d989170146ffdc6fe7ad461b271dc482f6e05c3d4de81f02"
+  },
+  "configuredInvocation": {
+    "path": "docs/specs/B7_APP.md",
+    "sha256": "d3bfcf37ab55f317fd997a94d9a969882305449000b32b6e475fa6683f22aa1e"
+  },
+  "initialReceipt": {
+    "path": "docs/reviews/B7/app/initial/pre-dispatch.json",
+    "sha256": "128b8b2916295017d989170146ffdc6fe7ad461b271dc482f6e05c3d4de81f02"
+  },
+  "reviewedInputs": [
+    {
+      "path": "docs/specs/B7_APP.md",
+      "sha256": "d3bfcf37ab55f317fd997a94d9a969882305449000b32b6e475fa6683f22aa1e"
+    },
+    {
+      "path": "docs/specs/B7_CHECKLIST_DESIGN.md",
+      "sha256": "9bd6bb678d219c77300cfed4ab3b8f1c0215b308412c7f1ffbab1aa829643434"
+    },
+    {
+      "path": "docs/specs/B7_CHECKLIST_DATA.md",
+      "sha256": "324331ec61bd260af72d9e9ab304a175b65534c2e0a74a177792fa98d9f938c5"
+    },
+    {
+      "path": "docs/specs/B7_CHECKLIST_API.md",
+      "sha256": "8aef7c5658acb596cae74b220cda7ffd603c20879e1e278ca72d70a8bfb56419"
+    },
+    {
+      "path": "docs/specs/B7_CHECKLIST_SCREENS.md",
+      "sha256": "c2617a692c90aed42074c66289bb56864b982febece0c709c78f5be9881681fb"
+    },
+    {
+      "path": "docs/specs/B6_CYCLE.md",
+      "sha256": "99fd77d94b987d476f9272e8bf9b4e51ab541439ca030dc366418366d30045bd"
+    },
+    {
+      "path": "docs/roadmaps/V2_PRODUCT_MASTER_ROADMAP.md",
+      "sha256": "84cd9020a4abfa9743f9140551777d3f604210b0bb598cc50e0727e75bb8412d"
+    },
+    {
+      "path": "docs/milestone-coverage-authority.json",
+      "sha256": "9edb5528b5f387a8beaba772bc748d630e1f360caeb71fbb1d4d3f94c7b33199"
+    },
+    {
+      "path": "docs/reviews/B7/LOCAL_COVERAGE.md",
+      "sha256": "719f9a83ed4a325ae8b76ea2328e6d1e8462027bd48b6b5a7c71532dc065d7ba"
+    },
+    {
+      "path": "docs/reviews/B6/guide/REVIEW.md",
+      "sha256": "d0e69aa8e8683adae8dcffa63fbe1cf85c4737673f83b3a2b8c1b575f92ea16b"
+    },
+    {
+      "path": "docs/reviews/B7/app/PREPARATION.md",
+      "sha256": "379a5541fda078f8717b7844e1a7b7589fc364b6278632bb4a1096f8dea5530f"
+    }
+  ],
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "decision": "ACCEPTED",
+  "reason": "Read-only check: sibling core HEAD equals the pinned ab5e9336, and the trusted runner invoked by this reviewer passed the installation control. The workspace doctor was not rerun in this review."
+}
