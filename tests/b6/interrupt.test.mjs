@@ -114,10 +114,11 @@ async function duringSwitch(afterKill) {
 
 step('killed during the switch, and the database then commits it: the new data', async () => {
   const before = await fromOld();
-  await duringSwitch(async ({release, watcher, switching}) => {
+  await duringSwitch(async ({release, watcher}) => {
     await release();
-    await until(async () => !await switching(), 'the database to finish');
-    assert.equal((await watcher.query("SELECT 1 FROM pg_database WHERE datname = 'b3_moi'")).rowCount, 0, 'committed');
+    // Two renames make up the switch: only the loaded database losing its name shows that it was committed.
+    await until(async () => (await watcher.query("SELECT 1 FROM pg_database WHERE datname = 'b3_moi'")).rowCount === 0,
+      'the database to commit the switch', 60_000);
   });
   await expectAfter('new', before, /đã làm nốt/);
 });

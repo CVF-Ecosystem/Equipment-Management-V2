@@ -21,7 +21,7 @@
 
 ## Còn mở
 
-- Kết quả trên GitHub (Linux) chỉ có sau khi đẩy lên.
+- Trên GitHub (Ubuntu), lượt [882c803](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51548078813) lỗi hai bài khôi phục bị ngắt của U02 trong tests/b6/interrupt.test.mjs, các nhóm khác không báo lỗi. Bài thử kiểm kết quả khi bước đổi tên thứ hai còn đang chạy, bài sau lỗi theo. Đã dựng lại đúng cả hai lỗi trên máy bằng cách làm chậm bước đó, bản sửa đạt cả khi làm chậm. Chỉ sửa bài thử, ứng dụng không đổi. Phần sửa do điều phối làm, chờ người rà phần 3 xem lại. Chưa có lượt đạt trên GitHub cho phần này tại lúc ghi.
 - Chặn giao trùng chỉ ở trang. Hai quản lý cùng giao vẫn có thể tạo hai quyền giống nhau.
 - Ngưỡng 30 ngày và 10% giờ là giả định thử.
 - Vẫn gõ địa điểm nhận xe và mã xe cũ khi xe quay lại.
