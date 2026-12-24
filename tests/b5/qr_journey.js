@@ -1,9 +1,12 @@
 // Browser C09 journey using synthetic accounts supplied in memory by the probe.
 (async () => {
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Chrome's virtual clock stops for a request but not while a picture is decoded, so without one
+  // the time limit can pass before the picture is ready.
+  const realTime = () => fetch('/qr/index.html', {cache: 'no-store'});
   const wait = async (label, predicate) => {
     const end = Date.now() + 20000;
-    while (Date.now() < end) { const result = predicate(); if (result) return result; await sleep(50); }
+    while (Date.now() < end) { const result = predicate(); if (result) return result; await realTime(); await sleep(10); }
     throw new Error(`Timed out: ${label}`);
   };
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
