@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {openTime} from '../../spans';
 import {person} from '../text';
 
 type Change={actor:string;name:string|null;atMs:number;version:number;action:string;
@@ -13,20 +14,7 @@ const formatTime=new Intl.DateTimeFormat('vi-VN',{
 
 export function downtime(rows:HistoryRow[],day:string){
   const start=day?Date.parse(day+'T00:00:00+07:00'):-Infinity;
-  const end=day?start+86400000:Infinity;
-  const spans:[number,number][]=[];
-  for(const row of rows){
-    if(row.state!=='CLOSED')continue;
-    const a=row.openedMs,b=row.closedMs;
-    if(a==null||b==null||!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a)return null;
-    if(b>start&&a<end)spans.push([Math.max(start,a),Math.min(end,b)]);
-  }
-  let total=0,last=-Infinity;
-  for(const [a,b] of spans.sort((x,y)=>x[0]-y[0])){
-    total+=Math.max(0,b-Math.max(a,last));
-    last=Math.max(last,b);
-  }
-  return total;
+  return openTime(rows,start,day?start+86400000:Infinity);
 }
 
 // plain: name tickets by when they were opened, or by their order, instead of by the server's identifier.

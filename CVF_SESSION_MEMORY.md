@@ -128,3 +128,5 @@ Khi cần chủ dự án chọn, ghi rõ **KHUYẾN NGHỊ** ngay trong phương
 24/12/2026 · Chặng 1 của Checklist trong ứng dụng đạt sau rà độc lập, xem docs/reviews/B7/app/STAGE1_RESULT.md. Tiếp theo: chặng 2 làm màn hình, rồi báo cáo và Excel.
 
 24/12/2026 · W01–W06 đạt cả máy chủ và màn hình sau rà độc lập, xem docs/reviews/B7/app/STAGE2_RESULT.md. Tiếp theo: báo cáo cơ bản và xuất Excel, rồi giao chủ dự án dùng thử.
+
+25/12/2026 · X01–X06 báo cáo và xuất Excel đạt sau rà độc lập, xem docs/reviews/B8/RESULT.md. Đủ bốn phần của MVP. Tiếp theo: thử lại cả ứng dụng rồi giao chủ dự án dùng thử.

@@ -11,7 +11,7 @@
 ## Kiểm tra
 
 - `python -B tests/run_all.py --jobs 3` trên mã cuối: 66 nhóm đạt, 0 lỗi, 34,3 phút. Mã và bài thử không đổi trong lúc chạy.
-- Lượt chạy đầy đủ trước đó đạt 48 trên 50 nhóm. Nhóm `b6/app` đạt đủ 20 bước nhưng Chrome trả lời muộn một yêu cầu sau khi bài thử ngừng giữ yêu cầu. Nhóm `b5/usable_lab` hết 900 giây khi các bước đã chạy đều đạt. Mã ứng dụng không đổi. Điều phối sửa `tests/b6/browser.mjs` để chỉ bỏ qua đúng câu trả lời muộn đó, và `tests/run_all.py` để chạy hai bài dài theo từng phần độc lập, nên 50 nhóm thành 66. Hai chỗ sửa này chưa qua người rà độc lập, chờ người rà phần báo cáo xem lại.
+- Lượt chạy đầy đủ trước đó đạt 48 trên 50 nhóm. Nhóm `b6/app` đạt đủ 20 bước nhưng Chrome trả lời muộn một yêu cầu sau khi bài thử ngừng giữ yêu cầu. Nhóm `b5/usable_lab` hết 900 giây khi các bước đã chạy đều đạt. Mã ứng dụng không đổi. Điều phối sửa `tests/b6/browser.mjs` để chỉ bỏ qua đúng câu trả lời muộn đó, và `tests/run_all.py` để chạy hai bài dài theo từng phần độc lập, nên 50 nhóm thành 66. Người rà phần báo cáo đã [xem lại và chấp nhận](../../B8/REVIEW.md) hai chỗ sửa này ngày 25/12/2026.
 - Năm nhóm bài thử Chrome mới, 54 bài, gồm chuỗi trọn từ ghi hai ngày đến thay đồng hồ, chốt kỳ và lịch bảo dưỡng chờ xác nhận, ở 390 và 1200 px, có bàn phím.
 - Người rà tìm và sửa ba lỗi mức trung bình cùng các lỗi mức thấp. Làm hỏng thử 19 quy tắc: 17 bị bài thử phát hiện, hai kiểu còn lại có lớp chặn khác theo mã.
 - Chặng 1 đạt trên GitHub tại [46e2616](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51585923194).

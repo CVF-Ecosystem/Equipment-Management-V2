@@ -1753,6 +1753,20 @@
       "path": "docs/reviews/B8/PREPARATION.md",
       "status": "ACTIVE",
       "description": "B8 · Rà phạm vi X01–X06"
+    },
+    {
+      "id": "b8-report-result",
+      "family": "policy",
+      "path": "docs/reviews/B8/RESULT.md",
+      "status": "ACTIVE",
+      "description": "B8 · Kết quả báo cáo cơ bản và xuất Excel"
+    },
+    {
+      "id": "b8-report-review",
+      "family": "policy",
+      "path": "docs/reviews/B8/REVIEW.md",
+      "status": "ACTIVE",
+      "description": "B8 · Rà độc lập báo cáo cơ bản và xuất Excel"
     }
   ]
 }

@@ -14,9 +14,9 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Run B8_REPORT_LOCAL (X01-X06 basic reports and Excel export, the last of four MVP parts) on synthetic local data after pre-dispatch and dispatch commit, then independent review before commit. Then check the whole app once more and hand the MVP to the owner with numbered steps. Owner asked on 2026-12-24 to continue part to part without confirmation and tests after the MVP is complete. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
+  "nextAllowedMove": "Confirm the GitHub run of B8_REPORT_LOCAL (X01-X06 accepted on 2026-12-25 after independent review, the last of four MVP parts), check the whole app once more through its start command and every control offered to the owner, then hand the MVP to the owner for trial with numbered steps in plain Vietnamese. Collect the owner's answers, then scope the next work. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-25"
 }

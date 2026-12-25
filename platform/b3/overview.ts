@@ -6,12 +6,12 @@ import { currentDeadline, planColumns } from './plan';
 import { now } from './runtime';
 
 // V04. Test assumptions, shown beside the figures until the owner settles them.
-const SOON = { days: 30, hoursPercent: 10 };
+export const SOON = { days: 30, hoursPercent: 10 };
 
 type Ticket = Parameters<typeof currentDeadline>[0] & {
   code: string; description: string; state: string; assignee: string | null; name: string | null;
 };
-type Schedule = Parameters<typeof getDue>[0] & {
+export type Schedule = Parameters<typeof getDue>[0] & {
   id: string; code: string; system: string; job: string; kind: string; repairId: string | null;
 };
 type Request = { id: string; code: string; kind: 'TRANSFER' | 'RETIRE'; from: string; to: string | null };
@@ -31,6 +31,15 @@ function soon(schedule: Schedule, due: ReturnType<typeof getDue>, today: string)
   if (schedule.hours === null || due.meter === null || schedule.currentMeter === null) return false;
   const left = Math.round(due.meter * 100) - Math.round(schedule.currentMeter * 100);
   return left * 100 <= Math.round(schedule.hours * 100) * SOON.hoursPercent;
+}
+
+// X04. Where one schedule of an active vehicle stands today, for the overview and the report alike. The three
+// groups are not exclusive: a schedule may wait for its hours to be confirmed and be due by date.
+export function standing(schedule: Schedule, today: string) {
+  const due = getDue(schedule, today);
+  const { id, code, system, job, kind, currentMeter, repairId } = schedule;
+  return { due: due.status === 'DUE', soon: soon(schedule, due, today), confirm: due.confirmHours,
+    row: { id, code, system, job, kind, date: due.date, meter: due.meter, currentMeter, linked: repairId !== null } };
 }
 
 // The manager's figures and the rows behind them, all from one moment of the data and one server time.
@@ -75,12 +84,7 @@ export async function managerOverview(db: PoolClient, user: User, installed: Ins
     const { id, code, description, state, assignee } = ticket;
     return { id, code, description, state, assignee, dueMs: deadline, review };
   });
-  const schedules = (data.schedules ?? []).map(schedule => {
-    const due = getDue(schedule, today);
-    const { id, code, system, job, kind, currentMeter, repairId } = schedule;
-    return { due, soon: soon(schedule, due, today),
-      row: { id, code, system, job, kind, date: due.date, meter: due.meter, currentMeter, linked: repairId !== null } };
-  });
+  const schedules = (data.schedules ?? []).map(schedule => standing(schedule, today));
   const requests = data.requests ?? [];
   // A transfer is decided by the site it goes to, a retirement by the site that holds the vehicle.
   const mine = (request: Request) => (request.kind === 'TRANSFER' ? request.to : request.from) === user.site;
@@ -95,9 +99,9 @@ export async function managerOverview(db: PoolClient, user: User, installed: Ins
       review: tickets.filter(ticket => ticket.review),
     }),
     ...(installed.cycle && {
-      due: schedules.filter(item => item.due.status === 'DUE').map(item => item.row),
+      due: schedules.filter(item => item.due).map(item => item.row),
       soon: schedules.filter(item => item.soon).map(item => item.row),
-      confirm: schedules.filter(item => item.due.confirmHours).map(item => item.row),
+      confirm: schedules.filter(item => item.confirm).map(item => item.row),
     }),
     ...(installed.life && {
       approve: requests.filter(mine),

@@ -69,7 +69,9 @@ def tests():
             found += [(f"b5/{p.stem}-{name}", [lab + ["--only", name]]) for name in trials(p)]
         else:
             found.append((f"b5/{p.stem}", [lab]))
-    found += [(f"b6/{p.name[:-9]}", [NODE_TEST + [f"tests/b6/{p.name}"]]) for p in sorted((ROOT / "tests/b6").glob("*.test.mjs"))]
+    for folder in ("b6", "b8"):
+        found += [(f"{folder}/{p.name[:-9]}", [NODE_TEST + [f"tests/{folder}/{p.name}"]])
+                  for p in sorted((ROOT / "tests" / folder).glob("*.test.mjs"))]
     return found
 
 
@@ -178,6 +180,8 @@ def main():
     logs = work / "logs"
     logs.mkdir()
     env = dict(os.environ)
+    # A test that measures time holds its limits only when it has the machine to itself.
+    env["V2_TEST_JOBS"] = str(min(args.jobs, len(selected)))
     if "B3_BROWSER" in env:
         env.setdefault("B4_BROWSER", env["B3_BROWSER"])
     pending = queue.Queue()

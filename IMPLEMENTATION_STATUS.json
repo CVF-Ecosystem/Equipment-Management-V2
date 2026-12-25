@@ -45,6 +45,7 @@
     "docs/work_orders/B2_PHOTO.md"
   ],
   "knownLimitations": [
+    "B8_REPORT_LOCAL X01-X06 accepted on synthetic loopback 2026-12-25. No V1 comparison, KPI, repeated faults, group reports or H3 package. 200 vehicles for one year take 3.5 s on AC; on battery 8-14 s, over the 10 s target. Several whole-site reports at once on a slow machine can be refused.",
     "B7_APP_LOCAL W01-W06 accepted on synthetic loopback 2026-12-24, server and screens. Internal source only: external source, import, K03, K04 and N1 stay open. A range with a confirmed meter change has no total. Worst write at five closed years 887 ms. No real phone or screen reader.",
     "B6_GUIDE_LOCAL V01-V04 accepted on synthetic loopback 2026-12-24. People and vehicles are chosen by name, temporary grants and a manager overview are in the app. Duplicate grants are blocked on the page only, the 30-day and 10 percent thresholds are trial assumptions, the receiving site is still typed.",
     "B6_SAFEGUARD_LOCAL U01-U03 accepted on synthetic loopback 2026-12-24. Backup and restore commands and a per-source login limit. Copies are not encrypted, a crafted copy can run code in the database, kept data has no cleanup command, thresholds are unmeasured, power loss and a full disk were not tried.",
@@ -63,6 +64,16 @@
     "Seven JSON routes sampled. Owner selected 24 hours for retries and draft use, no automatic deletion. Local synthetic PNG subset tested. 45/45 V2 tests passed including 5 dictionary and policy checks and 8 isolated mapping tests on one frozen source snapshot. Long-term retention settings, warnings and review workflows are design only. No operational file service or data migration. H2 0.1.0-draft.2 matched 24/24 synthetic cases, including T05c. No operational import."
   ],
   "evidence": [
+    "docs/reviews/B8/RESULT.md",
+    "docs/reviews/B8/REVIEW.md",
+    "platform/b3/report.ts",
+    "platform/b3/web/report/ReportPage.tsx",
+    "platform/b3/web/report/xlsx.ts",
+    "tests/b8/report.test.mjs",
+    "tests/b8/hours.test.mjs",
+    "tests/b8/excel.test.mjs",
+    "tests/b8/screen.test.mjs",
+    "tests/b8/timing.test.mjs",
     "docs/reviews/B7/app/STAGE2_RESULT.md",
     "docs/reviews/B7/app/STAGE2_REVIEW.md",
     "platform/b3/web/checklist/ChecklistPage.tsx",
@@ -278,5 +289,5 @@
     "docs/reviews/B2/source-mapping/worker-return.json",
     "docs/reviews/B2/source-mapping/reviewer-fast.json"
   ],
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-25"
 }

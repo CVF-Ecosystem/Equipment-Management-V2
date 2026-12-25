@@ -25,6 +25,9 @@ if (dbPort === port) throw Error('B3_DB_PORT')
 const password = required('B3_DB_PASSWORD')
 const root = resolve(__dirname,'..')
 export const webRoot = join(root,'web-dist')
+// X06. How long a report may calculate. Only a test with its own clock can shorten it, to reach the limit.
+export const reportLimitMs = env==='test' && process.env.B3_CLOCK==='fixture' && /^\d+$/.test(process.env.B3_REPORT_MS ?? '')
+  ? Number(process.env.B3_REPORT_MS) : 30_000
 export const files = required('B3_FILES')
 const run = dirname(dirname(files))
 if (!isAbsolute(files) || !/^[a-f0-9]{12}$/.test(basename(run))

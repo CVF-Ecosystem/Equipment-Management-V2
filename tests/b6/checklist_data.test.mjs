@@ -8,12 +8,12 @@ import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {after, before, test} from 'node:test';
-import {deflateSync} from 'node:zlib';
 import {addSample} from '../../scripts/app/sample.mjs';
 import {FILES} from '../../scripts/app/schema.mjs';
 import {Periods} from '../../platform/b7/periods.mts';
 import {until} from './browser.mjs';
-import {clock, DAY, helpers, HOUR, march, newKey, replayed, send, serve, vn} from './checklist_lib.mjs';
+import {build, hundredths, store} from './checklist_books.mjs';
+import {clock, DAY, helpers, march, newKey, replayed, send, serve, vn} from './checklist_lib.mjs';
 import {folderOf, ok, plant, tables} from './data.mjs';
 import {accounts, B3, compose, database, destroy, launch, ROOT, startApp, stopApp, trial} from './lib.mjs';
 
@@ -209,63 +209,6 @@ step('restart, backup and restore keep every book as it was', async () => {
 // ---------------------------------------------------------------- five years, two readings a day
 
 const FIVE_YEARS = 1826;
-const hundredths = milli => Math.floor(milli / 1000) + '.' + String(milli % 1000).padStart(3, '0');
-const readingId = n => 'R' + String(n).padStart(10, '0');
-
-// The saved state that receiving the readings one by one (and closing each day the day after) arrives at,
-// built directly: playing five years through platform/b7 takes several minutes. A small case is compared
-// below with the real thing, so the shape cannot drift.
-function build(asset, days, close, first) {
-  const readings = [], current = [], events = [], receipts = [], history = [];
-  const answers = ['Q1', 'Q2', 'Q3', 'Q4'].map(id => ({id, value: 'Đạt'}));
-  const entries = [];
-  let value = 1_000_000, count = 0, previous = null;
-  for (let day = 0; day < days; day++) {
-    for (const hour of [0, 9]) {
-      count++;
-      value += 4000 + (count % 7) * 125;
-      const ms = first + day * DAY + hour * HOUR, id = readingId(count);
-      readings.push({site: 'A', asset, id, at: new Date(ms).toISOString(), value: hundredths(value), valid: true});
-      entries.push({seq: count, kind: 'SUBMISSION', actor: 'A-NV11', at: ms, reading: id,
-        data: {formVersion: 1, answers, missing: [], meter: hundredths(value), meterChanged: false}});
-      if (hour) continue;
-      const date = new Date(ms + 7 * HOUR).toISOString().slice(0, 10);
-      const point = {id, ms, day: date, milli: value, replaced: false};
-      const row = {start: previous, end: point, day: date, hours: previous ? hundredths(value - previous.milli) : null,
-        reason: previous ? null : 'MISSING_START', over25: false, revision: 1, state: 'OPEN'};
-      history.push(row);
-      previous = point;
-      if (close && row.start && day < days - 1) {
-        const closedAt = ms + DAY, number = 2 * days + events.length + 1;
-        const closed = {...row, revision: 2, state: 'CLOSED', closedBy: 'A-M', closedAt};
-        current.push(closed);
-        history.push(closed);
-        events.push({action: 'LOCK', actor: 'A-M', at: closedAt, before: row, after: [closed]});
-        receipts.push([JSON.stringify(['lock', 'A-M', String(number)]), JSON.stringify([date, 1]), events.length - 1]);
-      } else current.push(row);
-    }
-  }
-  events.forEach((event, index) => entries.push({seq: 2 * days + index + 1, kind: 'LOCK', actor: 'A-M', at: event.at,
-    reading: null, data: {day: event.after[0].day, expectedRevision: 1}}));
-  const saved = {scope: {site: 'A', asset}, conflicts: {anchor: null, confirmedAtAnchor: [], readings, groups: [],
-    history: [], receipts: []}, meterRevision: count + 1, anchor: null, historicalReadings: [],
-  frozen: {periods: [], conflicts: []}, meterDecisions: [], meterReceipts: [],
-  state: {current, history, proposals: [], events, receipts}};
-  return {saved, entries, latest: {day: previous.day, value: hundredths(previous.milli)}};
-}
-
-async function store(equipment, built) {
-  const id = randomBytes(16).toString('hex'), text = JSON.stringify(built.saved);
-  await state.db.query(`INSERT INTO checklist_book(site, id, equipment, stay_ms, seq, state, latest_day, latest_value)
-    VALUES ('A', $1, $2, 0, $3, $4, $5, $6)`,
-  [id, equipment, built.entries.length, deflateSync(text), built.latest.day, built.latest.value]);
-  const rows = built.entries.map(entry => ({site: 'A', book: id, seq: entry.seq, kind: entry.kind, actor: entry.actor,
-    recorded_ms: entry.at, submission: entry.reading ? randomBytes(16).toString('hex') : null,
-    at_ms: entry.reading ? entry.at : null, reading: entry.reading, data: entry.data}));
-  await state.db.query(`INSERT INTO checklist_entry SELECT * FROM jsonb_populate_recordset(NULL::checklist_entry, $1::jsonb)`,
-    [JSON.stringify(rows)]);
-  return text.length;
-}
 
 const timed = async run => {
   const from = performance.now();
@@ -311,7 +254,7 @@ step('five years of two readings a day, all open and all closed: opening and wri
   const slow = [];
   for (const [equipment, close] of [['PO', false], ['PS', true]]) {
     await state.vehicle(equipment);
-    const size = await store(equipment, build(equipment, FIVE_YEARS, close, first));
+    const size = await store(state.db, equipment, build(equipment, FIVE_YEARS, close, first));
     const form = await published();
     const read = {
       'operator: form': () => state.ok('A-NV11', `v2/checklist/assets/${equipment}/form`),

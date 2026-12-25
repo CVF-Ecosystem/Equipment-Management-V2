@@ -16,6 +16,7 @@ import {OverviewPage} from '../overview/OverviewPage';
 import {GrantPage} from '../grant/GrantPage';
 import {ChecklistPage} from '../checklist/ChecklistPage';
 import {HoursPage} from '../checklist/HoursPage';
+import {ReportPage} from '../report/ReportPage';
 import './app.css';
 // Page styles use the same plain class names, so only those of the page on screen are applied.
 import flowCss from '../flow/flow.css?inline';
@@ -32,6 +33,7 @@ import qrCss from '../qr/qr.css?inline';
 import overviewCss from '../overview/overview.css?inline';
 import grantCss from '../grant/grant.css?inline';
 import checklistCss from '../checklist/checklist.css?inline';
+import reportCss from '../report/report.css?inline';
 
 type User = Embedded['user'];
 type Session = {app: Embedded; expiresAt: number; checklist: boolean; queue?: QueueStart};
@@ -48,7 +50,8 @@ const menus: Record<string, {name: string; entries: Entry[]}> = {
   ]},
   MANAGER: {name: 'Quản lý', entries: [
     ['overview', 'Tổng quan', [planCss, overviewCss]], ['flow', 'Điều phối', [flowCss, queueCss]], ['plan', 'Kế hoạch', [planCss]],
-    ['cycle', 'Lịch bảo dưỡng', [cycleCss]], ['hours', 'Giờ máy', [planCss, checklistCss]], ['batch', 'Nhập theo nhóm', [batchCss]],
+    ['cycle', 'Lịch bảo dưỡng', [cycleCss]], ['hours', 'Giờ máy', [planCss, checklistCss]], ['reports', 'Báo cáo', [planCss, reportCss]],
+    ['batch', 'Nhập theo nhóm', [batchCss]],
     ['import', 'Danh mục', [baseCss, identityCss, importCss]], ['life', 'Xe', [lifeCss]],
     ['grant', 'Giao xe tạm', [planCss, grantCss]],
     ['qr', 'Mã QR', [baseCss, identityCss, qrCss]],
@@ -243,6 +246,7 @@ function App() {
       </>;
     }
     if (at === 'hours') return <HoursPage key={at} app={app} start={start}/>;
+    if (at === 'reports') return <ReportPage key={at} app={app}/>;
     if (at === 'overview') return <OverviewPage key={at} app={app} visit={visit}
       go={(to, id) => { setTarget({page: to, id}); setPage(to); }}/>;
     if (at === 'grant') return <GrantPage key={at} app={app}/>;

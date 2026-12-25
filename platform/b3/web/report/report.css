@@ -1,0 +1,18 @@
+/* On top of the plan page's styles. A row of a report is a block of labelled values, so it reads on a phone and
+   on a computer without sideways scrolling. */
+.report .card { margin-bottom: 20px; min-width: 0; scroll-margin-top: 90px; }
+.report .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 14px; align-items: end; }
+.report .filters label { margin-top: 8px; min-width: 0; }
+.report .filters .primary { justify-self: start; margin-top: 8px; }
+.report .entry { border-top: 1px solid #e0eae4; padding: 14px 0 6px; }
+.report .entry strong { display: block; font-size: 16px; color: #143f36; overflow-wrap: anywhere; }
+.report .entry dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; margin: 8px 0 0; }
+.report .entry dl div { min-width: 0; }
+/* The plan page gives .wide a margin of its own. */
+.report .entry dl div.wide { grid-column: 1 / -1; margin-top: 0; }
+.report .entry dt { font-size: 14px; color: #4d665d; }
+.report .entry dd { margin: 2px 0 0; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.report .hint { font-size: 14px; color: #4d665d; }
+.report .counts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 12px 0; }
+.report .counts li { background: #eef8f1; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.report .counts strong { font-size: 22px; color: #143f36; }

@@ -14,6 +14,8 @@ V2 theo dõi một phiếu từ lúc người vận hành báo hỏng đến khi
 2. Mở Docker Desktop và đợi sẵn sàng.
 3. Chạy `node scripts/app/app.mjs`. Màn hình lệnh hiện bảng tài khoản mẫu, cũng lưu tại `platform/b3/.runtime/a00000000001/tai-khoan-mau.txt`.
 4. Mở http://127.0.0.1:8480/ và đăng nhập tại địa điểm **A**. **A-NV11** báo hỏng rồi gửi, **A-M** xem Tổng quan rồi giao việc cho **A-NV13**, **A-NV13** ghi việc và đóng phiếu, **A-NV11** xem kết quả trong Phiếu của tôi.
+   - **Checklist và Giờ máy**: **A-NV11** ghi giờ máy trong mục Checklist. **A-M** xem lượt, đối soát và chốt kỳ trong mục Giờ máy. [Kết quả và giới hạn](docs/reviews/B7/app/STAGE2_RESULT.md)
+   - **Báo cáo**: **A-M** chọn khoảng ngày, xem báo cáo rồi tạo tệp Excel. Báo cáo một năm cho 200 xe mất khoảng 4 giây khi máy cắm điện, có thể tới 14 giây khi dùng pin. [Kết quả và giới hạn](docs/reviews/B8/RESULT.md)
 5. Dừng bằng Ctrl+C hoặc `node scripts/app/app.mjs stop`. Dữ liệu được giữ cho lần sau.
 
 Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật khẩu nằm ở đó. [Kết quả và giới hạn](docs/reviews/B6/usable/STAGE3_RESULT.md)
@@ -28,14 +30,14 @@ Giữ nguyên thư mục `platform/b3/.runtime/a00000000001` vì ảnh và mật
 - Nếu bị ngắt giữa chừng, chạy lại lệnh hoặc mở ứng dụng. Máy tự làm nốt hoặc bỏ phần dở.
 - Một địa chỉ nhập sai mật khẩu 100 lần trong 15 phút thì bị dừng đăng nhập 5 phút. [Kết quả và giới hạn](docs/reviews/B6/safeguard/RESULT.md)
 
-Chạy toàn bộ bài thử: `python -B tests/run_all.py --jobs 3`, khoảng 17 phút.
+Chạy toàn bộ bài thử: `python -B tests/run_all.py --jobs 3`, khoảng 35 phút. Để máy cắm điện vì có bài đo thời gian.
 
 ## Tiến độ sửa chữa và Checklist
 
 [Phụ lục lộ trình 1.1](docs/roadmaps/V2_B7_LOCAL_SEQUENCE.md) cho phép thử riêng từng phần Checklist trên dữ liệu tự tạo trong khi chờ thiết bị B6. Các điều kiện nghiệm thu giữ nguyên.
 
 - [B6 đã thử trên máy](docs/reviews/B6/LOCAL_COVERAGE.md) với hai hồ sơ Chrome. Bốn ca P01–P04 còn chờ điện thoại thử và mạng riêng.
-- [B7 đã thử riêng phép tính giờ](docs/reviews/B7/hours/RESULT.md). [Thiết kế Checklist](docs/specs/B7_CHECKLIST_DESIGN.md) dành cho người vận hành ghi lượt và quản lý đối soát. Chưa có màn hình nhập để sử dụng.
+- [B7 đã thử riêng phép tính giờ](docs/reviews/B7/hours/RESULT.md). [Thiết kế Checklist](docs/specs/B7_CHECKLIST_DESIGN.md) dành cho người vận hành ghi lượt và quản lý đối soát. Màn hình đã có trong ứng dụng, mục Checklist và Giờ máy.
 - [Quy tắc chốt giờ máy](docs/specs/B7_CHECKLIST_DATA.md) và [mẫu hai lượt muộn](docs/specs/B7_K06B.json) minh họa khi nào cần ẩn tổng và đối soát lại.
 - [Bảng quyền Checklist](docs/specs/B7_CHECKLIST_API.md) và [31 ví dụ giao tiếp](docs/specs/B7_CHECKLIST_API.json) mô tả quyền theo xe, gửi lại và duyệt điều chỉnh.
 - [Bản vẽ màn hình Checklist](docs/specs/B7_CHECKLIST_SCREENS.md) mô tả cách ghi một lượt, xử lý chỉ số bất thường và xem hai kỳ lệch mốc. Đây là tài liệu thiết kế.
@@ -289,6 +291,7 @@ Equipment-Management-V2/
 │       ├── plan/               Lập kế hoạch, chuyển loại và gia hạn phiếu
 │       └── qr/                 Tra cứu bằng ảnh QR
 ├── tests/                      Kiểm tra phiếu, quyền, ảnh và dữ liệu
+│   ├── b8/                     Báo cáo và tệp Excel
 │   ├── b6/                     Ứng dụng ghép và bộ cài
 │   └── b5/                     Tài khoản, Excel, QR, bàn giao và luồng sửa chữa B6
 ├── docs/

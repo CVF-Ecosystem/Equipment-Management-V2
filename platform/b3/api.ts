@@ -32,6 +32,7 @@ import { workshopOverview } from './workshop';
 import { managerOverview } from './overview';
 import { appendRepairNote } from './journal';
 import { parsePlanRequest, planOverview, writePlan } from './plan';
+import { buildReport, parseReport, readReport, reportVehicles } from './report';
 import { completeLinkedCycle, cycleOverview, parseCycleRequest, writeCycle } from './cycle';
 import { batchOverview, writeBatch } from './batch';
 import { BODY_LIMIT, checklistVehicles, formId, managerForm, parsePublish, parseSubmission, publishForm, submissionList,
@@ -640,6 +641,40 @@ class IdentityController {
     }));
   }
 
+  // X01. Two short transactions with the calculation between them, so a long report holds no lock on the account:
+  // signing out or locking it does not wait, and the second one then refuses the answer.
+  @Get('report')
+  report(@Req() request: IncomingMessage, @Res() reply: Reply) {
+    return execute(reply, 'report', async () => {
+      const installed = { catalog: importInstalled, cycle: cycleInstalled, checklist: checklistInstalled };
+      const signedIn = async (db: PoolClient) => {
+        const user = await entered(db, request, true);
+        requireInput(user.role === 'MANAGER', 403, 'ROLE');
+        return user;
+      };
+      let answer: Result;
+      try {
+        const read = await transact(async (db) => {
+          const user = await signedIn(db);
+          const asked = parseReport(query(request));
+          return { user, asked, found: await readReport(db, user, asked, installed) };
+        });
+        answer = { status: 200, body: await buildReport(read.user, read.asked, read.found, installed,
+          () => request.socket.destroyed) };
+      } catch (error) {
+        const limit = reportLimit(error);
+        if (!limit) throw error;
+        answer = { status: 422, body: { code: limit, message: limit } };
+      }
+      return transact(async (db) => {
+        const user = await signedIn(db);
+        // Over a limit there are no figures, only the vehicles, so that one of them can be chosen.
+        return answer.status === 200 ? answer
+          : { status: answer.status, body: { ...answer.body, vehicles: await reportVehicles(db, user.site, installed.catalog) } };
+      });
+    });
+  }
+
   @Get('batch')
   batch(@Req() request: IncomingMessage, @Res() reply: Reply) {
     return identityBusiness(request, reply, 'batch', 'MANAGER', async (db, user) => {
@@ -1011,6 +1046,15 @@ async function waiting<T>(work: () => Promise<T>) {
     if (code === '55P03' || code === '57014' || code === '40P01') throw new Rejected(503, 'BUSY', 1);
     throw error;
   }
+}
+
+// X06. Too many tickets, or too long to calculate or to read: said as such, with no figures.
+function reportLimit(error: unknown) {
+  if (error instanceof Rejected) return error.code === 'REPORT_TICKETS' || error.code === 'REPORT_TIME' ? error.code : null;
+  const { code, message } = error as { code?: unknown; message?: unknown };
+  if (code === '57014' || message === 'Query read timeout') return 'REPORT_TIME';
+  if (code === '55P03' || code === '40P01') throw new Rejected(503, 'BUSY', 1);
+  return null;
 }
 
 // Until checklist.sql is installed the Checklist is not there for anyone; after that the role is checked,

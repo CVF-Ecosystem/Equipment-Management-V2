@@ -1,0 +1,28 @@
+# B8 · Kết quả báo cáo cơ bản và xuất Excel (X01–X06)
+
+25/12/2026 · Mẫu tự tạo trên một máy Windows, PostgreSQL trong Docker, Chrome, 127.0.0.1. [Đặc tả](../../specs/B8_REPORT.md) · [Rà độc lập](REVIEW.md) · [Rà phạm vi](PREPARATION.md)
+
+## Đã làm
+
+- Quản lý có mục Báo cáo: chọn khoảng ngày và một xe hoặc mọi xe, xem sửa chữa, giờ máy, bảo dưỡng.
+- Thiếu căn cứ thì ghi lý do, không ghi 0. Số giờ khớp trang Kỳ giờ máy, bảo dưỡng khớp Tổng quan, thời gian có phiếu mở dùng chung phép tính với lịch sử xe.
+- Nút tạo tệp Excel dùng đúng số đang hiện trên trang, không cài gói mới, không có ô công thức.
+- Quá 366 ngày, trên 10.000 phiếu hoặc tính quá 30 giây thì trang nói rõ lý do và không hiện số.
+
+## Kiểm tra
+
+- `python -B tests/run_all.py` trên mã cuối: 71 nhóm đạt, 0 lỗi, 46,7 phút. Mã và bài thử không đổi trong lúc chạy.
+- Năm tệp bài thử mới: máy chủ 13, giờ máy 5, Excel 3, màn hình Chrome 9, thời gian 1.
+- Người rà so 304 trường hợp sửa chữa với phép đếm từng phút viết riêng, tất cả khớp. Người rà sửa một lỗi mức trung bình trong mã: nhiều báo cáo cùng lúc làm người đang ghi phải đợi. Các chỗ sửa khác là bài thử và cách ghi.
+- Một lượt giao việc, không trả lại người làm lần nào.
+
+## Thời gian
+
+200 xe, một năm, 5.000 phiếu: cắm điện 3,5–3,6 giây, lượt ghi cùng lúc 0,11–0,14 giây. Dùng pin 8–14 giây và 0,68–1,09 giây, đo trước lần sửa cuối, vượt mức 10 giây và 1 giây.
+
+## Còn mở
+
+- Chưa đối chiếu V1, KPI, hư hỏng lặp và báo cáo theo nhóm. Tệp xuất không phải gói H3. B8-C1 chưa đạt.
+- Một lần bốn báo cáo cùng lúc bị từ chối sau 11,6 giây khi máy chậm bất thường, chưa tái hiện. Theo mã, khả năng là hết 4–5 giây chờ cơ sở dữ liệu. Trang chỉ báo quá lâu, không hiện số.
+- Chưa đo sổ 5 năm qua đường báo cáo sau khi hoàn tất, chưa thử điện thoại thật, trình đọc màn hình. Chưa chạy trên GitHub tại lúc ghi.
+- Hỏi chủ dự án khi thử cuối: phiếu chưa đóng có tính vào thời gian không, giờ hay phút, 366 ngày có đủ không, mẫu báo cáo đang nộp thiếu cột nào.

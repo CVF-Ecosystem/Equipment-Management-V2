@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { count, dayRange, exactly, hoursText, queryOf, reasonText } from './checklist';
 import { append, currentStay, hours, listBooks, lockBook, openModel, priorWrite, readBook, savedState,
   storeWrite } from './checklist-model';
-import type { Book, Model, Point, Row, Saved, Version } from './checklist-model';
+import type { Book, Model, Point, Range, Row, Saved, Session, Version } from './checklist-model';
 import { meterChanged, vietnamDate } from './cycle';
 import { hash, identifier, Rejected, requireInput } from './http';
 import type { Result, User } from './http';
@@ -155,7 +155,7 @@ async function openBook(db: PoolClient, user: User, equipment: string, params: U
   return { view, book, saved, model: openModel(user.site, equipment, saved), writable };
 }
 
-const manager = (user: User) => ({ id: user.member, site: user.site, role: 'manager', active: true });
+export const manager = (user: User) => ({ id: user.member, site: user.site, role: 'manager', active: true });
 
 // Which submission each reading of a book came from.
 async function sources(db: PoolClient, user: User, book: Book | undefined, readings: (string | null | undefined)[]) {
@@ -188,17 +188,16 @@ function period(found: Sources, row: Row) {
 
 const nextDay = (day: string) => new Date(Date.parse(day + 'T00:00:00Z') + 86_400_000).toISOString().slice(0, 10);
 
-export async function periodsView(db: PoolClient, user: User, equipment: string, params: URLSearchParams) {
-  queryOf(params, ['from', 'through', 'book']);
-  const range = dayRange(params);
-  const { view, book, saved, model, writable } = await openBook(db, user, equipment, params);
-  const session = manager(user);
-  const all = model.view(session, range);
+// What one book says of a range of days: the periods page shows it, and the report (X03) adds nothing of its own.
+export function periodFigures(saved: Saved | null, model: Model, session: Session, range: Range) {
   // The first daily point of a book is where counting begins, not a period with unknown hours.
   const first = saved?.state.current[0];
   const baseline = first && !first.start && first.reason === 'MISSING_START' &&
     first.day >= range.from && first.day <= range.through ? first.day : null;
-  const counted = baseline ? model.view(session, { from: nextDay(baseline), through: range.through }) : all;
+  // A view copies the whole calculation, tens of milliseconds for a year of readings: only one is made here (X06).
+  const counted = model.view(session, baseline ? { from: nextDay(baseline), through: range.through } : range);
+  // The periods of the whole range, the first point included: what a view of the range would list.
+  const rows = saved?.state.current.filter(row => row.day >= range.from && row.day <= range.through) ?? [];
   const pending = counted.proposals.filter(proposal => proposal.state === 'PENDING');
 
   const reasons = new Set<string>();
@@ -215,6 +214,17 @@ export async function periodsView(db: PoolClient, user: User, equipment: string,
     return { day, fromDay, elapsed: decision.elapsed, current: decision.current, reason: decision.reason,
       actor: decision.actor, recordedMs: decision.recorded };
   }).filter(item => item.day >= range.from && item.fromDay <= range.through);
+  return { rows, counted, baseline, reasons: [...reasons], confirmed };
+}
+
+export async function periodsView(db: PoolClient, user: User, equipment: string, params: URLSearchParams) {
+  queryOf(params, ['from', 'through', 'book']);
+  const range = dayRange(params);
+  const { view, book, saved, model, writable } = await openBook(db, user, equipment, params);
+  const session = manager(user);
+  const { counted, baseline, reasons, confirmed } = periodFigures(saved, model, session, range);
+  // The page also shows the row of the first point and the proposals of every day asked for.
+  const all = baseline ? model.view(session, range) : counted;
 
   const proposals = all.proposals.filter(proposal => proposal.state !== 'SUPERSEDED');
   const found = await sources(db, user, book, [...points(all.rows),
@@ -226,7 +236,7 @@ export async function periodsView(db: PoolClient, user: User, equipment: string,
     rows: all.rows.map((row: Version) => ({ ...period(found, row), revision: row.revision, state: row.state,
       ...(row.state === 'CLOSED' && { closedBy: row.closedBy, closedMs: row.closedAt }),
       canLock: writable && row.state === 'OPEN' && row.hours !== null })),
-    total: counted.verifiedTotal, needsReconciliation: counted.needsReconciliation, reasons: [...reasons],
+    total: counted.verifiedTotal, needsReconciliation: counted.needsReconciliation, reasons,
     proposals: proposals.map(proposal => ({ id: proposal.id, revision: proposal.revision, day: proposal.day,
       state: proposal.state, delta: proposal.delta, canApprove: writable && proposal.state === 'PENDING' && !proposal.blocked,
       canReject: writable && proposal.state === 'PENDING',

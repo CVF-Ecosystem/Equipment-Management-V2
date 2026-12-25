@@ -134,7 +134,7 @@ export async function lockBook(db: PoolClient, site: string, equipment: string, 
 // Some years of readings are megabytes of JSON, and a tenth of that compressed. Sending them to and from the
 // database as they are took a good part of the time of every write.
 const compress = promisify<string, { level: number }, Buffer>(deflate);
-export const savedState = (book: Book | undefined): Saved | null =>
+export const savedState = (book: Pick<Book, 'state'> | undefined): Saved | null =>
   book?.state ? JSON.parse(inflateSync(book.state).toString()) : null;
 
 // The model takes over the saved state it is given: beside a model that writes, do not use that state again.
