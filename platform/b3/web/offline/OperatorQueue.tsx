@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {commit, read, type Draft, type Vault} from './store';
 import {openQueue, vehicles} from './open';
 import {loginWait} from '../loginWait';
+import {useVehicleLabel} from '../embedded';
 import {preparePhoto} from './photo';
 import {MyRepairs} from './MyRepairs';
 
@@ -60,6 +61,7 @@ function ResolveDraft({busy,confirm}:{busy:boolean;confirm:(reason:string,refere
 
 export function OperatorQueue({initial,onExit,shell}:Props){
   const own=useRef(initial?.token??''), token=shell?.token??own;
+  const label=useVehicleLabel(shell?.token,shell?.visit);
   const shows=(part:Shell['section'])=>!shell||shell.section===part;
   const [site,setSite]=useState('A'), [name,setName]=useState(''), [password,setPassword]=useState('');
   const [session,setSession]=useState<Session|null>(initial?.session??null);
@@ -316,7 +318,7 @@ export function OperatorQueue({initial,onExit,shell}:Props){
           <h2>Tạo phiếu</h2>
           <label>Thiết bị<select id="equipment" value={vehicle} disabled={busy} onChange={e=>setVehicle(e.target.value)}>
             {!vehicle&&<option value="">{assets.length?'Chọn lại xe':'Chưa được giao xe'}</option>}
-            {assets.map(x=><option key={x.id} value={x.id}>{x.code}</option>)}
+            {assets.map(x=><option key={x.id} value={x.id}>{label(x)}</option>)}
           </select></label>
           <label>Mô tả tình trạng<textarea id="description" disabled={busy} value={text} maxLength={500}
             onChange={e=>setText(e.target.value)} placeholder="Nhập dấu hiệu bất thường"/></label>

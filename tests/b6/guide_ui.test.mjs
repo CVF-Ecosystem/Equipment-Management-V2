@@ -115,6 +115,11 @@ async function signOut() {
   await page.click('#app-logout');
   await page.wait(`!!document.querySelector('#login')`, 'the sign-in screen');
 }
+async function key(name) {
+  const event = {key: name, code: name, windowsVirtualKeyCode: 13};
+  await page.send('Input.dispatchKeyEvent', {type: 'keyDown', ...event, text: '\r', unmodifiedText: '\r'});
+  await page.send('Input.dispatchKeyEvent', {type: 'keyUp', ...event});
+}
 const options = select => page.evaluate(`[...document.querySelectorAll('${select} option')].map(o => o.textContent.trim())`);
 const chosen = select => page.evaluate(`document.querySelector('${select}').selectedOptions[0].textContent.trim()`);
 async function pick(select, label) {
@@ -583,14 +588,16 @@ step('V03: the driver sees a lent vehicle on reopening the report form, without 
   await send('v2/accounts/A-NV41/unlock', await signedIn('A-D'), {});
   await lend('XN-11');
   await signIn('A-NV41');
-  const offered = () => options('#equipment');
-  assert.deepEqual(await offered(), ['XN-11']);
+  const offered = () => options('#equipment'), named = code => `${code} · Xe nâng ${code}`;
+  await page.wait(`document.querySelector('#equipment').innerText.includes('·')`, 'the name of the vehicle');
+  assert.deepEqual(await offered(), [named('XN-11')]);
   await page.fill('#description', 'Đang gõ dở');
   await lend('XN-13');
   await open('drafts');
   await open('report');
-  await page.wait(`document.querySelectorAll('#equipment option').length === 2`, 'the lent vehicle');
-  assert.deepEqual([await offered(), await chosen('#equipment')], [['XN-11', 'XN-13'], 'XN-11']);
+  await page.wait(`document.querySelectorAll('#equipment option').length === 2
+    && document.querySelector('#equipment').innerText.includes(${quote(named('XN-13'))})`, 'the lent vehicle');
+  assert.deepEqual([await offered(), await chosen('#equipment')], [[named('XN-11'), named('XN-13')], named('XN-11')]);
   assert.equal(await page.evaluate(`document.querySelector('#description').value`), 'Đang gõ dở');
   await screen('van-hanh-xe-muon');
   // A list that cannot be read, or no network, leaves the old one.
@@ -600,11 +607,11 @@ step('V03: the driver sees a lent vehicle on reopening the report form, without 
   await open('drafts');
   await open('report');
   await page.evaluate(`fetch('/health/live').then(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))`);
-  assert.deepEqual(await offered(), ['XN-11', 'XN-13']);
+  assert.deepEqual(await offered(), [named('XN-11'), named('XN-13')]);
   await down.end();
   await page.send('Network.emulateNetworkConditions', {offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
   await page.click('[data-menu="report"]');
-  assert.deepEqual(await offered(), ['XN-11', 'XN-13']);
+  assert.deepEqual(await offered(), [named('XN-11'), named('XN-13')]);
   await page.send('Network.emulateNetworkConditions', {offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
   await page.click('[data-menu="report"]');
   await page.wait(`document.querySelectorAll('#equipment option').length === 3`, 'the newest list');
@@ -615,6 +622,77 @@ step('V03: the driver sees a lent vehicle on reopening the report form, without 
   await page.wait(`document.querySelectorAll('#equipment option').length === 3 && document.querySelector('#equipment').value === ''`,
     'the choice to be cleared');
   assert.equal(await chosen('#equipment'), 'Chọn lại xe');
+  await signOut();
+});
+
+step('V01: the manager reads the name beside the code wherever a vehicle is chosen, and the code alone without names', async () => {
+  await signIn('A-M');
+  const NAMED = 'XN-11 · Xe nâng XN-11';
+  for (const menu of ['plan', 'cycle', 'qr']) {
+    await open(menu);
+    await page.wait(`[...document.querySelectorAll('#equipment option')].some(o => o.textContent.trim() === ${quote(NAMED)})`,
+      'the names on ' + menu);
+    // The same vehicles as the page had, each with the value it had.
+    const listed = await page.evaluate(`[...document.querySelectorAll('#equipment option')].map(o => [o.value, o.textContent.trim()])`);
+    const known = Object.fromEntries((await db.query(`SELECT e.id, e.code, c.name FROM equipment e
+      LEFT JOIN catalog_equipment c ON (c.site, c.equipment) = (e.site, e.id) WHERE e.site = 'A' AND e.lifecycle = 'ACTIVE'`))
+      .rows.map(row => [row.id, row.name ? `${row.code} · ${row.name}` : row.code]));
+    assert.deepEqual(Object.fromEntries(listed), known, menu);
+    await screen('ten-xe-' + menu);
+  }
+  await open('flow');
+  await page.see(NAMED, '.asset-grid');
+  let refused = 0;
+  const lost = await hold([{urlPattern: '*/v2/checklist/assets'}], () => { refused++; return 'fail'; });
+  await open('plan');
+  await page.wait(`document.querySelectorAll('#equipment option').length > 0`, 'the vehicles');
+  await until(() => refused > 0, 'the names to be asked for');
+  await page.evaluate(`fetch('/health/live').then(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))`);
+  assert.ok((await options('#equipment')).includes('XN-11'));
+  assert.ok(!(await options('#equipment')).some(text => text.includes('·')));
+  await lost.end();
+  await signOut();
+});
+
+step('on a phone the long menu is folded behind one button, and works with the keyboard', async () => {
+  const shown = selector => page.evaluate(`!!document.querySelector(${quote(selector)})?.offsetParent`);
+  const height = () => page.evaluate(`document.querySelector('.app-bar').offsetHeight`);
+  const expanded = () => page.evaluate(`document.querySelector('#app-fold').getAttribute('aria-expanded')`);
+  await signIn('A-M');
+  await page.viewport(1200);
+  assert.deepEqual([await shown('#app-fold'), await shown('[data-menu="qr"]')], [false, true]);
+  await page.viewport(390);
+  assert.deepEqual([await shown('#app-fold'), await shown('[data-menu="qr"]'), await expanded()], [true, false, 'false']);
+  assert.equal(await page.text('#app-fold'), 'Thực đơn · Tổng quan');
+  const folded = await height();
+  await page.evaluate(`document.querySelector('#app-fold').focus()`);
+  await key('Enter');
+  await page.wait(`document.querySelector('#app-fold').getAttribute('aria-expanded') === 'true'`, 'the menu to open');
+  assert.equal(await shown('[data-menu="qr"]'), true);
+  assert.ok(await height() > folded + 100);
+  await screen('thuc-don-mo');
+  await page.viewport(390);
+  await page.click('[data-menu="plan"]');
+  await page.wait(`document.querySelector('#app-fold').innerText === 'Thực đơn · Kế hoạch'`, 'the page chosen');
+  assert.deepEqual([await shown('[data-menu="qr"]'), await expanded(), await page.evaluate('document.activeElement.id')],
+    [false, 'false', 'app-fold']);
+  await screen('thuc-don-gon');
+  // A figure of the overview leads to a page too, and folds the menu as well.
+  await page.viewport(390);
+  await page.click('#app-fold');
+  await page.click('[data-menu="overview"]');
+  await fresh();
+  await list('waiting');
+  await page.click('#app-fold');
+  assert.equal(await expanded(), 'true');
+  await page.click('[data-list="waiting"] [data-row]');
+  await page.wait(`!document.querySelector('[data-menu="overview"][aria-current]')`, 'the page of the ticket');
+  assert.deepEqual([await expanded(), await shown('[data-menu="qr"]')], ['false', false]);
+  await signOut();
+  // A short menu stays as it was.
+  await page.viewport(390);
+  await signIn('A-NV11');
+  assert.deepEqual([await page.has('#app-fold'), await shown('[data-menu="checklist"]')], [false, true]);
   await signOut();
 });
 

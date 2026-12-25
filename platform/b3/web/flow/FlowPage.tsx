@@ -4,7 +4,7 @@ import {loginWait} from '../loginWait';
 import {OperatorQueue, type QueueStart} from '../offline/OperatorQueue';
 import {openQueue} from '../offline/open';
 import {Photos} from '../Photos';
-import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, useVehicleLabel, type Embedded} from '../embedded';
 import {namer,type Names} from '../text';
 
 type TicketCommand={kind:'assign'|'close'|'reassign';id:string;key:string;body:object};
@@ -28,6 +28,7 @@ const sample=()=>Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd
 // journalOnly: the technician's journal entry of the menu, the same tickets with only their journal.
 // start: the ticket a figure of the overview led to.
 export function FlowPage({app,journalOnly,start}:{app?:Embedded;journalOnly?:boolean;start?:string}){
+ const label=useVehicleLabel(app?.user.role==='MANAGER'?app.token:undefined);
  const queueEnabled=useRef(false), realInput=useRef(false);
  const [queue,setQueue]=useState<QueueStart|null>(null);
  const [retry,setRetry]=useState<TicketCommand|null>(null);
@@ -443,7 +444,7 @@ export function FlowPage({app,journalOnly,start}:{app?:Embedded;journalOnly?:boo
     {view.assets.map(a=>
     <div className="asset" key={a.id}>
     <strong>
-    {a.code}
+    {label(a)}
     </strong>
     <span>
     {a.open} phiếu mở · {labels[a.status]||a.status}

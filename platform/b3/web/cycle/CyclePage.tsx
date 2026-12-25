@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {loginWait} from '../loginWait';
-import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, useVehicleLabel, type Embedded} from '../embedded';
 import {namer, vnDay, type Names} from '../text';
 
 type User={member:string;site:string;role:string};
@@ -28,6 +28,7 @@ function eventValues(data:unknown,plain:boolean):string {
 }
 // start: the schedule a figure of the overview led to.
 export function CyclePage({app,start}:{app?:Embedded;start?:string}){
+ const label=useVehicleLabel(app?.token);
  const own=useRef(''),token=app?.token??own,pending=useRef<Request|null>(null);
  const [site,setSite]=useState('A'),[username,setUsername]=useState(''),[password,setPassword]=useState(''),[user,setUser]=useState<User|null>(app?.user??null);
  const [view,setView]=useState<Data>(empty),[selected,setSelected]=useState(''),[busy,setBusy]=useState(false),[locked,setLocked]=useState(false),[status,setStatus]=useState(app?'Đang tải…':'Đăng nhập bằng tài khoản quản lý để bắt đầu.');
@@ -146,7 +147,7 @@ export function CyclePage({app,start}:{app?:Embedded;start?:string}){
     <label>Thiết bị<select id="equipment" disabled={lockedControls} value={equipment} onChange={e=>setEquipment(e.target.value)}>
     {view.assets.map(x=>
     <option key={x.id} value={x.id}>
-    {x.code}
+    {label(x)}
     </option>)}
     </select>
     </label>

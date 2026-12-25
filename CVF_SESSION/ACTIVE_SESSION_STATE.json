@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "The orchestrator tried the MVP in place of the owner on 2026-12-25 and keeps the listed defaults until the owner says otherwise (docs/reviews/B8/RESULT.md). Next candidate, after its own scope and review: show vehicle names beside codes on Report a fault, Plan, Maintenance schedule and QR, and a shorter manager menu on phones. If b6/checklist_data fails again on GitHub at database start after backup, find and fix the cause. Real Checklist questions and real data need the owner. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
+  "nextAllowedMove": "Vehicle names beside codes and the folded phone menu are done and reviewed (docs/reviews/B8/RESULT.md): confirm that the GitHub run of that commit passes. Then wait for the owner's trial result and answers; the listed defaults stay meanwhile. If b6/checklist_data fails again on GitHub at database start after backup, find and fix the cause. Real Checklist questions and real data need the owner. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",

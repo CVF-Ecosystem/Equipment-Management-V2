@@ -285,7 +285,11 @@ step('W06: access lost while filling in: the vehicle and what was typed for it l
   assert.equal(await page.has('[data-vehicle="T9"]'), false);
   assert.equal((await stored('T9')).length, 0);
   // Lost while another section was open: noticed when the Checklist is opened again.
-  await ui.vehicle('T2');
+  // Chosen without pressing the menu again: that would start a reading of the list, which could still be under way
+  // when the access ends and would then notice it first, in other words.
+  await page.click('[data-vehicle="T2"]');
+  await page.wait(`!!document.querySelector('#cl-at')?.value && document.querySelector('#cl-detail h2')
+    .innerText.startsWith('T2 ')`, 'the form of T2');
   await page.fill('#cl-meter', '61');
   await ui.open('report');
   await app.rows(`UPDATE catalog_assignment SET cancelled_ms = $1 WHERE equipment = 'T2'`, [NOW - 1000]);

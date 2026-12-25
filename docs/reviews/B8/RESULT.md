@@ -37,5 +37,15 @@
 25/12/2026, chủ dự án nhắn "tự là đi", điều phối hiểu là tự dùng thử và giữ các mặc định. Mở đủ 19 mục của bốn vai trên bản riêng, ở 390 và 1200 px: không lỗi trang, không cuộn ngang, không nút quá nhỏ.
 
 - Đã sửa cách ghi: ngày hiện tại ở Lịch bảo dưỡng theo ngày/tháng/năm, cột "Hệ thống" của báo cáo và tệp Excel thành "Phân hệ" như trang lập lịch, lời dẫn trang Mã QR. Không đổi số liệu hay máy chủ. Sáu nhóm bài thử liên quan đạt. Điều phối tự xem lại vì chỉ đổi chữ hiện trên màn hình, chưa có người rà riêng.
-- Để lại: Báo hỏng, Kế hoạch, Lịch bảo dưỡng và Mã QR chỉ hiện mã xe, chưa kèm tên, vì cần thêm dữ liệu máy chủ trả về. Thực đơn quản lý chiếm khoảng một phần tư màn hình điện thoại.
+- Hai điểm để lại lúc đó (chỉ hiện mã xe, thực đơn điện thoại dài) đã làm ở phần dưới.
 - Mặc định đang giữ: cột báo cáo như hiện có, mẫu 5 câu hỏi, phiếu chưa đóng không tính vào thời gian, hiện theo giờ, tối đa 366 ngày, người hết quyền trên xe không xem lại lượt cũ.
+
+## Tên xe và thực đơn điện thoại
+
+25/12/2026, chủ dự án nhắn "tiếp" sau khi được đề nghị hai việc này. Cùng phạm vi V01 của [B6_GUIDE](../../specs/B6_GUIDE.md), chỉ sửa trang và bài thử, không đổi máy chủ hay cơ sở dữ liệu.
+
+- Báo hỏng, Kế hoạch, Lịch bảo dưỡng, Mã QR và danh sách xe của Điều phối hiện `mã · tên`. Tên lấy từ đường đọc xe của Checklist, đúng phạm vi từng người. Không có tên thì hiện mã. Danh sách phiếu vẫn chỉ hiện mã.
+- Dưới 700 px, thực đơn trên 6 mục gọn thành một nút ghi tên mục đang mở, chọn mục hoặc mở từ Tổng quan thì gọn lại. Dùng được bằng bàn phím.
+- Bài `b6/checklist_ui_send` W06 lúc đạt lúc hỏng: quyền bị thu khi lần đọc danh sách trước còn dở, trang vẫn bỏ xe đúng nhưng dùng câu báo khác. Đã sửa trình tự bài thử, giữ nguyên điều kiện kiểm.
+- Người rà độc lập (Opus 5.6 Medium): ACCEPT, dựng lại được lỗi trình tự trên, làm hỏng thử năm kiểu đều bị bài thử phát hiện. Ba góp ý mức thấp. Điều phối sửa hai: thực đơn gọn lại khi mở từ Tổng quan, bài mất tên phải thấy yêu cầu bị chặn. Góp ý còn lại, đọc tên lại mỗi lần bấm thực đơn, giữ nguyên vì chi phí nhỏ. Hai sửa này chưa được rà lại.
+- 14 nhóm bài thử liên quan đạt sau khi sửa. Chưa chạy đủ 71 nhóm tại máy, GitHub chạy toàn bộ. Chưa thử điện thoại thật, trình đọc màn hình, tên xe rất dài.

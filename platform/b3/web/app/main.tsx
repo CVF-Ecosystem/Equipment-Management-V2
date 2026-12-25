@@ -118,6 +118,9 @@ function App() {
   // Counts presses of the menu, so that a page can read its data again when it is asked for again.
   const [visit, setVisit] = useState(0);
   const [held, setHeld] = useState(false);
+  // On a phone a long menu is folded away behind one button that names the page on screen.
+  const [unfolded, setUnfolded] = useState(false);
+  const fold = useRef<HTMLButtonElement>(null);
   const [notice, setNotice] = useState('Đăng nhập bằng tài khoản được cấp.');
   // The part of the fault reports last shown, kept while the Checklist is on screen.
   const reporting = useRef<'report' | 'drafts' | 'mine'>('report');
@@ -156,7 +159,7 @@ function App() {
         hold: pending => { if (live.current === next) setHeld(pending); },
       }};
       live.current = next;
-      setPage(menus[user.role].entries[0][0]); setTarget(null); setHeld(false); setSession(next);
+      setPage(menus[user.role].entries[0][0]); setTarget(null); setHeld(false); setUnfolded(false); setSession(next);
     } catch (error) {
       await post('/v2/logout', token, {}).catch(() => {});
       throw error;
@@ -208,6 +211,7 @@ function App() {
   if (!session) return <SignIn notice={notice} enter={enter}/>;
   const {app} = session, role = menus[app.user.role];
   const entries = role.entries.filter(([id]) => session.checklist || !CHECKLIST.includes(id));
+  const long = entries.length > 6;
   const css = role.entries.find(([id]) => id === page)![2];
   return <>
     <style>{css.join('\n')}</style>
@@ -221,7 +225,10 @@ function App() {
         <button id="app-logout-all" title="Dùng khi mất điện thoại hoặc quên đăng xuất ở máy khác"
           onClick={() => logout(session, true)}>Đăng xuất mọi máy</button>
       </div>
-      <div className="app-menu">
+      {long && <button id="app-fold" ref={fold} aria-expanded={unfolded} aria-controls="app-menu"
+        onClick={() => setUnfolded(!unfolded)}>{`${unfolded ? 'Đóng thực đơn' : 'Thực đơn'} · ${
+          entries.find(([id]) => id === page)![1]}`}</button>}
+      <div id="app-menu" className={!long ? 'app-menu' : unfolded ? 'app-menu long' : 'app-menu long folded'}>
         {entries.map(([id, label]) => <button key={id} data-menu={id} aria-current={id === page ? 'page' : undefined}
           disabled={held && id !== page} onClick={() => open(id)}>{label}</button>)}
       </div>
@@ -230,7 +237,12 @@ function App() {
     <div className="app-page" data-page={page}>{content(session, page)}</div>
   </>;
 
-  function open(id: string) { setTarget(null); setVisit(count => count + 1); setPage(id); }
+  function open(id: string) {
+    // The button pressed disappears with the folded menu, so the keyboard goes on from the one that stays.
+    if (unfolded && fold.current?.offsetParent) fold.current.focus();
+    setUnfolded(false);
+    setTarget(null); setVisit(count => count + 1); setPage(id);
+  }
 
   function content(current: Session, at: string) {
     const {app} = current;
@@ -248,7 +260,7 @@ function App() {
     if (at === 'hours') return <HoursPage key={at} app={app} start={start}/>;
     if (at === 'reports') return <ReportPage key={at} app={app}/>;
     if (at === 'overview') return <OverviewPage key={at} app={app} visit={visit}
-      go={(to, id) => { setTarget({page: to, id}); setPage(to); }}/>;
+      go={(to, id) => { setUnfolded(false); setTarget({page: to, id}); setPage(to); }}/>;
     if (at === 'grant') return <GrantPage key={at} app={app}/>;
     if (at === 'work' || at === 'journal' || at === 'flow') return <FlowPage key={at} app={app} journalOnly={at === 'journal'} start={start}/>;
     if (at === 'plan') return <PlanPage key={at} app={app} start={start}/>;

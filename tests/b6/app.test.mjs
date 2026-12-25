@@ -152,10 +152,11 @@ step('S16: the operator reports a fault with a real photo, saved while offline',
     x.fillRect(300, 300, 900, 500); return c.toDataURL('image/jpeg', 0.9); })()`);
   await writeFile(picture, Buffer.from(data.split(',')[1], 'base64'));
   await signIn('A-NV11');
+  await page.wait(`document.querySelector('#equipment')?.innerText.includes('·')`, 'the names of the vehicles');
   assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#equipment option')].map(o => o.textContent)`),
-    ['XN-11', 'XN-12']);
+    ['XN-11 · Xe nâng XN-11', 'XN-12 · Xe nâng XN-12']);
   await offline(true);
-  await saveDraft('XN-11', FAULT, picture);
+  await saveDraft('XN-11 · Xe nâng XN-11', FAULT, picture);
   await page.click('[data-send]');
   await page.see('Chưa rõ kết quả', '#status');
   await offline(false);
@@ -261,10 +262,11 @@ step('signing out releases the pictures and clears the screen', async () => {
 
 step('drafts survive signing out, and another account sees nothing of them', async () => {
   await signIn('A-NV11');
-  await saveDraft('XN-12', 'Nháp riêng của người thứ nhất');
+  await saveDraft('XN-12 · Xe nâng XN-12', 'Nháp riêng của người thứ nhất');
   await signOut();
   await signIn('A-NV12');
-  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#equipment option')].map(o => o.textContent)`), ['XN-13']);
+  await page.wait(`document.querySelector('#equipment')?.innerText.includes('·')`, 'the names of the vehicles');
+  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#equipment option')].map(o => o.textContent)`), ['XN-13 · Xe nâng XN-13']);
   assert.equal(await page.evaluate(`document.querySelector('#description').value`), '');
   await open('drafts');
   await page.see('Danh sách chờ (0)', '.app-page');
@@ -387,7 +389,7 @@ step('late answers of an ended session neither show in nor close the next one', 
 step('a report still on its way stops at sign-out, even if the server never hears of the sign-out', async () => {
   const text = 'Phiếu đang gửi dở khi đăng xuất';
   await signIn('A-NV11');
-  await saveDraft('XN-12', text, join(scratch, 'anh.jpg'));
+  await saveDraft('XN-12 · Xe nâng XN-12', text, join(scratch, 'anh.jpg'));
   // The photo answer is held, and the sign-out request is lost on the way.
   const net = await hold([{urlPattern: '*/v2/photos', requestStage: 'Response'}, {urlPattern: '*/v2/logout'}],
     paused => (paused.request.url.endsWith('/v2/logout') ? 'fail' : 'keep'));
@@ -500,7 +502,7 @@ step('signing out everywhere ends the other machine too, for every role, and say
 step('every manager page works inside the application', async () => {
   await signIn('A-M');
   await open('plan');
-  await pick('#equipment', 'XN-13');
+  await pick('#equipment', 'XN-13 · Xe nâng XN-13');
   await page.fill('#description', 'Kiểm tra hệ thống làm mát');
   await page.fill('#due', '2040-01-02T08:00');
   await page.fill('#reason', 'Lịch quý');
@@ -509,7 +511,7 @@ step('every manager page works inside the application', async () => {
   await screen('quan-ly-ke-hoach');
 
   await open('cycle');
-  await pick('#equipment', 'XN-13');
+  await pick('#equipment', 'XN-13 · Xe nâng XN-13');
   await page.fill('#system', 'Thủy lực');
   await page.fill('#job', 'Thay dầu thủy lực');
   await page.fill('#months', '6');
@@ -540,7 +542,7 @@ step('every manager page works inside the application', async () => {
   await screen('quan-ly-xe');
 
   await open('qr');
-  await pick('#equipment', 'XN-12');
+  await pick('#equipment', 'XN-12 · Xe nâng XN-12');
   await page.click('#generate');
   await page.see('Đã tạo ảnh QR', '#status');
   const code = join(scratch, 'qr.png');

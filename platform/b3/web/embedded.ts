@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 
 // What a page gets when it runs inside the one application, instead of with its own sign-in.
 export type Embedded = {
@@ -39,6 +39,26 @@ export function useShow(place: string) {
     element.focus({preventScroll: true});
     element.scrollIntoView();
   }, [place]);
+}
+
+// V01: a vehicle reads `code · name`. The names are the ones the Checklist gives this person, for the vehicles the
+// person may see. They only help reading: until they are here, or without them, the code stands alone as before.
+export function useVehicleLabel(token: Embedded['token'] | undefined, again?: unknown) {
+  const [names, setNames] = useState(new Map<string, string>());
+  useEffect(() => {
+    const used = token?.current;
+    if (!used) return;
+    let left = false;
+    fetch('/v2/checklist/assets', {headers: {Authorization: 'Bearer ' + used}})
+      .then(response => response.ok ? response.json() : null)
+      .then((value: {assets: {id: string; name: string | null}[]} | null) => {
+        if (value && !left && token.current === used) {
+          setNames(new Map(value.assets.flatMap(({id, name}) => name ? [[id, name] as const] : [])));
+        }
+      }).catch(() => {});
+    return () => { left = true; };
+  }, [again]);
+  return ({id, code}: {id: string; code: string}) => names.has(id) ? `${code} · ${names.get(id)}` : code;
 }
 
 // Loads the page at once, since nobody signs in on it, and reports a change still waiting for its answer.

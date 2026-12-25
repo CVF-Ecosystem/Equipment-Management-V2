@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {loginWait} from '../loginWait';
-import {said, useEmbedded, useReveal, useShow, type Embedded} from '../embedded';
+import {said, useEmbedded, useReveal, useShow, useVehicleLabel, type Embedded} from '../embedded';
 import {namer, toMs, type Names} from '../text';
 
 type User={site:string;member:string;role:string};
@@ -18,6 +18,7 @@ const dateLabel=(value:number|null)=>value===null?'Chưa có':new Date(value).to
 
 // start: the ticket a figure of the overview led to.
 export function PlanPage({app,start}:{app?:Embedded;start?:string}){
+ const label=useVehicleLabel(app?.token);
  const own=useRef(''), token=app?.token??own, pending=useRef<Request|null>(null);
  const [site,setSite]=useState('A'),[username,setUsername]=useState(''),[password,setPassword]=useState('');
  const [user,setUser]=useState<User|null>(app?.user??null),[view,setView]=useState<Data>(empty),[busy,setBusy]=useState(false),[locked,setLocked]=useState(false);
@@ -129,7 +130,7 @@ export function PlanPage({app,start}:{app?:Embedded;start?:string}){
     {!view.assets.length&&<option value="">Chưa có thiết bị</option>}
     {view.assets.map(x=>
     <option value={x.id} key={x.id}>
-    {x.code}
+    {label(x)}
     </option>)}
     </select>
     </label>

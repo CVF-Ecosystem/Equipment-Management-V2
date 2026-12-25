@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import jsQR from 'jsqr';
 import {loginWait} from '../loginWait';
-import {said, useEmbedded, type Embedded} from '../embedded';
+import {said, useEmbedded, useVehicleLabel, type Embedded} from '../embedded';
 import {vehicles, type Vehicle} from '../offline/open';
 
 type Session = { site: string; member: string; role: string };
@@ -12,6 +12,7 @@ const roleLabels: Record<string,string> = { OPERATOR:'Vận hành', MANAGER:'Qu�
 
 export function QrPage({app}:{app?:Embedded}) {
   const own = useRef(''), token = app?.token ?? own;
+  const label = useVehicleLabel(app?.user.role === 'MANAGER' ? app.token : undefined);
   // Inside the one application a manager picks the vehicle by its number instead of typing its identifier.
   const [assets, setAssets] = useState<Vehicle[]>([]);
   const generation = useRef(0);
@@ -125,7 +126,7 @@ export function QrPage({app}:{app?:Embedded}) {
     {session.role==='MANAGER'&&<section className="card"><div className="section-kicker">02 / TẠO MÃ</div><h2>Tạo ảnh QR thiết bị</h2><p>Tạo ảnh cho thiết bị đang hoạt động trong đơn vị hiện tại.</p><label htmlFor="equipment">{app?'Xe':'Mã thiết bị nội bộ'}</label>{app?<select id="equipment" value={equipment} disabled={busy} onChange={e=>{
       setEquipment(e.target.value);
       setQrCode('');
-    }}>{assets.map(x=><option key={x.id} value={x.id}>{x.code}</option>)}</select>:<input id="equipment" value={equipment} disabled={busy} onChange={e=>{
+    }}>{assets.map(x=><option key={x.id} value={x.id}>{label(x)}</option>)}</select>:<input id="equipment" value={equipment} disabled={busy} onChange={e=>{
       setEquipment(e.target.value);
       setQrCode('');
       setStatus('Chọn Tạo ảnh QR để tạo mã cho thiết bị này.');
