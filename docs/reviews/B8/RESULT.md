@@ -16,6 +16,10 @@
 - Người rà so 304 trường hợp sửa chữa với phép đếm từng phút viết riêng, tất cả khớp. Người rà sửa một lỗi mức trung bình trong mã: nhiều báo cáo cùng lúc làm người đang ghi phải đợi. Các chỗ sửa khác là bài thử và cách ghi.
 - Một lượt giao việc, không trả lại người làm lần nào.
 
+## Thử cả ứng dụng
+
+25/12/2026, điều phối chạy `node scripts/app/app.mjs` trên một bản riêng với dữ liệu mẫu, dùng Chrome: báo hỏng, giao việc, hoàn thành, hai lượt Checklist (100 rồi 104,5 cho 4,500 giờ), chốt kỳ, tạo lịch bảo dưỡng, báo cáo và tệp Excel mở bằng openpyxl khớp với trang. Sao lưu, dừng, mở lại thì dữ liệu còn nguyên. Không có lỗi trong trang. Bản riêng đã xóa. Phần khôi phục chỉ dựa vào bài thử tự động.
+
 ## Thời gian
 
 200 xe, một năm, 5.000 phiếu: cắm điện 3,5–3,6 giây, lượt ghi cùng lúc 0,11–0,14 giây. Dùng pin 8–14 giây và 0,68–1,09 giây, đo trước lần sửa cuối, vượt mức 10 giây và 1 giây.
@@ -24,5 +28,6 @@
 
 - Chưa đối chiếu V1, KPI, hư hỏng lặp và báo cáo theo nhóm. Tệp xuất không phải gói H3. B8-C1 chưa đạt.
 - Một lần bốn báo cáo cùng lúc bị từ chối sau 11,6 giây khi máy chậm bất thường, chưa tái hiện. Theo mã, khả năng là hết 4–5 giây chờ cơ sở dữ liệu. Trang chỉ báo quá lâu, không hiện số.
-- Chưa đo sổ 5 năm qua đường báo cáo sau khi hoàn tất, chưa thử điện thoại thật, trình đọc màn hình. Chưa chạy trên GitHub tại lúc ghi.
+- Chưa đo sổ 5 năm qua đường báo cáo sau khi hoàn tất, chưa thử điện thoại thật, trình đọc màn hình.
+- [Lượt GitHub tại 46ac737](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51705077509) hỏng một nhóm, `b6/checklist_data`, không thuộc phần báo cáo. Ngay sau lệnh sao lưu dừng cơ sở dữ liệu, lệnh mở lại thấy nó còn chạy rồi nó tắt. Bài cuối của nhóm hỏng theo. Nhóm này đạt trên máy và ở các lượt GitHub trước. Tắt rồi mở 34 lần liên tiếp tại máy không tái hiện, nên chưa xác định nguyên nhân, nghi Docker báo trạng thái chậm. Nếu gặp khi dùng thật thì chạy lại lệnh. Lặp lại thì phải sửa, không chỉ chạy lại.
 - Hỏi chủ dự án khi thử cuối: phiếu chưa đóng có tính vào thời gian không, giờ hay phút, 366 ngày có đủ không, mẫu báo cáo đang nộp thiếu cột nào.
