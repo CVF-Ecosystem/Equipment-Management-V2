@@ -38,7 +38,7 @@
 
 - Đã sửa cách ghi: ngày hiện tại ở Lịch bảo dưỡng theo ngày/tháng/năm, cột "Hệ thống" của báo cáo và tệp Excel thành "Phân hệ" như trang lập lịch, lời dẫn trang Mã QR. Không đổi số liệu hay máy chủ. Sáu nhóm bài thử liên quan đạt. Điều phối tự xem lại vì chỉ đổi chữ hiện trên màn hình, chưa có người rà riêng.
 - Hai điểm để lại lúc đó (chỉ hiện mã xe, thực đơn điện thoại dài) đã làm ở phần dưới.
-- Mặc định đang giữ: cột báo cáo như hiện có, mẫu 5 câu hỏi, phiếu chưa đóng không tính vào thời gian, hiện theo giờ, tối đa 366 ngày, người hết quyền trên xe không xem lại lượt cũ.
+- Mặc định đang giữ: cột báo cáo như hiện có, mẫu 5 câu hỏi, phiếu chưa đóng không tính vào thời gian (đã thay bằng luật H1-V1-20261225-01 ở phần dưới), hiện theo giờ, tối đa 366 ngày, người hết quyền trên xe không xem lại lượt cũ.
 
 ## Tên xe và thực đơn điện thoại
 
@@ -52,7 +52,7 @@
 
 ## Luật phiếu chưa đóng, H1-V1-20261225-01 · 0.1.0-draft.1
 
-25/12/2026, điều phối V1 đề nghị, điều phối V2 đồng ý có làm rõ. V1 chuyển lời chủ dự án "có cần thống nhất giữa V1 với V2 thì tự 2 bên chốt đi, ko hỏi tôi". Lời này đến qua phiên V1, chưa nhận trực tiếp ở phiên V2. **Chưa áp dụng vào báo cáo.** Khi áp dụng sẽ thay phần phiếu chưa đóng của F12 và X02, cần phạm vi, bài thử và rà độc lập.
+25/12/2026, điều phối V1 đề nghị, điều phối V2 đồng ý có làm rõ. V1 chuyển lời chủ dự án "có cần thống nhất giữa V1 với V2 thì tự 2 bên chốt đi, ko hỏi tôi". Lời này đến qua phiên V1, chưa nhận trực tiếp ở phiên V2. Lúc thống nhất chưa áp dụng, đã áp dụng cùng ngày, xem phần dưới.
 
 1. Đóng hay đang mở xét tại lúc chốt số. Phiếu đang mở tính đến mốc sớm hơn giữa cuối khoảng và lúc chốt, hiện riêng là "đang mở, tạm tính".
 2. Từng xe, cắt tại hai đầu khoảng: đã đóng là hợp các khoảng của phiếu đã đóng, tổng là hợp của mọi phiếu, đang mở là tổng trừ đã đóng. Giờ đóng thiếu hoặc ngược vẫn cần đối soát, ẩn giờ của xe đó.
@@ -61,3 +61,12 @@
 5. Đối soát H3 tách phần đã đóng và đang mở tại cùng `tai_ngay`, tính lại từ dòng phiếu. Bảng nối mã một-một làm ở B10-C1.
 
 V1 đã ghi cùng luật tại `docs/decisions/H1-V1-20261225-01.md`, commit c78bbc7 (chưa đẩy lúc nhận), SHA-256 da66658ad0839896784e21f9b50c1c77caab58a26570c06083c6a9cbc65a0c6c. V2 đã đọc, khớp ý. Ví dụ: kỳ 01/12 đến 01/01, chốt 25/12 10:00, phiếu đóng 20/12 08:00–18:00, phiếu mở từ 20/12 14:00: đã đóng 10 giờ, tổng 122 giờ, đang mở 112 giờ. Khi đối soát tách trước các xe có phiếu đóng thiếu giờ, giờ đóng trước giờ mở, hoặc giờ đóng sau `tai_ngay`, vì bộ xuất V1 tính khác.
+
+## Áp dụng luật phiếu chưa đóng vào báo cáo
+
+25/12/2026, trong phạm vi X02 và X05, sửa [bản quy tắc](../../specs/B8_REPORT.md). Không đổi cơ sở dữ liệu, quyền hay các đường đọc khác.
+
+- Mỗi xe có ba số trên trang và trong tệp Excel: giờ của phiếu đã đóng, giờ thêm của phiếu đang mở tạm tính, tổng. Ví dụ chung với V1 ra 10, 112 và 122 giờ. Trường `timeReason` của trả lời được thay bằng `totalMs`. Trang lịch sử từng xe vẫn chỉ tính phiếu đã đóng.
+- Người rà độc lập (Opus 5.6 Medium): ACCEPT. So với cách đếm viết riêng trên 200.000 trường hợp ngẫu nhiên, không lệch. Năm kiểu làm hỏng thử, bốn bị phát hiện, kiểu đổi chỗ tiêu đề cột thì chưa.
+- Điều phối làm cả bốn góp ý sau rà: bài thử kiểm tiêu đề cột, câu báo lệch 0,01 do làm tròn, quy tắc cho phiếu đóng sau lúc xem, sửa hồ sơ. Các sửa này chưa được rà lại.
+- Bài thử tại máy: báo cáo, Excel, màn hình, giờ máy, lịch sử và đo thời gian đạt. Chưa chạy đủ 71 nhóm tại máy. Chưa mở tệp mới bằng Excel thật. Chưa xác nhận tương thích H1 hay H3.

@@ -20,3 +20,10 @@ export function openTime(rows: readonly Span[], start: number, end: number) {
   }
   return total;
 }
+
+// H1-V1-20261225-01. The same with the tickets still open, each counted up to the moment of viewing: one opened at
+// that moment or later has no time yet. What this gives beyond openTime is the provisional part.
+export function openTimeSoFar(rows: readonly Span[], start: number, end: number, atMs: number) {
+  return openTime(rows.flatMap(row => row.state === 'CLOSED' ? [row]
+    : row.openedMs != null && row.openedMs >= atMs ? [] : [{ ...row, state: 'CLOSED', closedMs: atMs }]), start, end);
+}

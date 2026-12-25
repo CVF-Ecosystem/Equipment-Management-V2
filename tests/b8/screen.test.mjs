@@ -89,9 +89,12 @@ step('the menu opens the report of this month by itself, at both widths', async 
   await status('Số liệu lúc 09:00:00 20/03/2030 (giờ Việt Nam).');
   assert.match(await page.text('#rp-summary'), /Địa điểm A · 01\/03\/2030 đến 31\/03\/2030 · Mọi xe[\s\S]*số tới lúc xem/);
   assert.equal((await rowOf('repairs', 'R2'))[6], '6,00');
-  assert.equal((await rowOf('repairs', 'R3'))[6], 'Chưa tính');
-  assert.deepEqual([(await rowOf('repairs', 'R7'))[6], (await rowOf('repairs', 'R7'))[8]], ['Cần đối soát', '1']);
-  assert.equal((await rowOf('repairs', 'Cộng các xe'))[6], 'Không cộng giữa các xe');
+  // Still open, since 07:00 on 04/03: 16 days and 2 hours, given apart from the closed ones.
+  assert.deepEqual((await rowOf('repairs', 'R3')).slice(6, 10), ['0,00', '386,00', '386,00', '1']);
+  assert.deepEqual((await rowOf('repairs', 'R2')).slice(6, 10), ['6,00', '0,00', '6,00', '0']);
+  assert.deepEqual((await rowOf('repairs', 'R7')).slice(6), ['Cần đối soát', 'Cần đối soát', 'Cần đối soát', '0', '1']);
+  assert.deepEqual((await rowOf('repairs', 'Cộng các xe')).slice(6, 9), Array(3).fill('Không cộng giữa các xe'));
+  assert.match(await page.text('[data-table="repairs"]'), /Giờ thêm của phiếu đang mở, tạm tính[\s\S]*Tổng giờ có phiếu mở/);
   assert.match(await page.text('[data-table="repairs"]'), /không phải thời gian ngừng vận hành[\s\S]*không có phiếu trong khoảng: \d+/i);
   assert.equal((await rowOf('hours', 'H1'))[3], '3,000');
   assert.deepEqual((await rowOf('hours', 'B1')).slice(3, 5), ['Chưa hiện tổng giờ', 'mới có mốc đầu, chưa có giờ']);

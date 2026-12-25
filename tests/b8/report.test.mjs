@@ -128,28 +128,57 @@ step('X02: T04, overlaps, the ends of the range, unclosed and impossible times, 
   const day = await report('2030-01-01', '2030-01-01');
   assert.deepEqual([four(row(day, 'R1')), row(day, 'R1').timeMs], [[1, 0, 1, 0], 3 * HOUR]);
   // The one impossible ticket is listed for any range, in none of the numbers, and hides that vehicle's time.
-  assert.deepEqual([four(row(day, 'R7')), row(day, 'R7').review, row(day, 'R7').timeMs, row(day, 'R7').timeReason],
-    [[0, 0, 0, 0], 1, null, 'REVIEW']);
+  assert.deepEqual([four(row(day, 'R7')), row(day, 'R7').review, row(day, 'R7').timeMs, row(day, 'R7').totalMs],
+    [[0, 0, 0, 0], 1, null, null]);
   assert.equal(day.partial, false);
 
   const value = await report('2030-03-01', '2030-03-10');
-  const figures = code => [...four(row(value, code)), row(value, code).timeMs, row(value, code).timeReason,
+  const figures = code => [...four(row(value, code)), row(value, code).timeMs, row(value, code).totalMs,
     row(value, code).pending, row(value, code).review];
   assert.equal(row(value, 'R1'), undefined);
-  assert.deepEqual(figures('R2'), [0, 2, 2, 0, 6 * HOUR, null, 0, 0]);
-  assert.deepEqual(figures('R3'), [1, 0, 0, 1, 240 * HOUR, null, 0, 0]);
-  assert.deepEqual(figures('R4'), [1, 0, 1, 0, 0, null, 0, 0]);
+  assert.deepEqual(figures('R2'), [0, 2, 2, 0, 6 * HOUR, 6 * HOUR, 0, 0]);
+  assert.deepEqual(figures('R3'), [1, 0, 0, 1, 240 * HOUR, 240 * HOUR, 0, 0]);
+  assert.deepEqual(figures('R4'), [1, 0, 1, 0, 0, 0, 0, 0]);
   // Open at the end of the range although closed by now.
-  assert.deepEqual(figures('R5'), [0, 1, 0, 1, 144 * HOUR, null, 0, 0]);
-  assert.deepEqual(figures('R6'), [1, 2, 0, 3, null, 'PENDING', 3, 0]);
-  assert.deepEqual(figures('R7'), [0, 1, 1, 0, null, 'REVIEW', 0, 1]);
-  assert.deepEqual(figures('R8'), [0, 2, 1, 1, HOUR, null, 1, 0]);
+  assert.deepEqual(figures('R5'), [0, 1, 0, 1, 144 * HOUR, 144 * HOUR, 0, 0]);
+  // Only open tickets, the first from before the range: the whole range, all of it provisional.
+  assert.deepEqual(figures('R6'), [1, 2, 0, 3, 0, 240 * HOUR, 3, 0]);
+  assert.deepEqual(figures('R7'), [0, 1, 1, 0, null, null, 0, 1]);
+  assert.deepEqual(figures('R8'), [0, 2, 1, 1, HOUR, 169 * HOUR, 1, 0]);
   // 12:00 to the end of the range: the two overlap and the range cuts them.
-  assert.deepEqual(figures('R9'), [0, 2, 1, 1, 12 * HOUR, null, 0, 0]);
+  assert.deepEqual(figures('R9'), [0, 2, 1, 1, 12 * HOUR, 12 * HOUR, 0, 0]);
   assert.equal(value.repairs.tickets.filter(item => item.equipment === 'R6').length, 3);
   const [impossible] = value.repairs.tickets.filter(item => item.review);
   assert.deepEqual([impossible.equipment, impossible.closedMs - impossible.openedMs], ['R7', -HOUR]);
   balanced = value;
+});
+
+step('X02: tickets still open count up to the moment of viewing, apart from the closed ones (H1-V1-20261225-01)', async () => {
+  for (const code of ['P1', 'P2', 'P3', 'P4']) await app.vehicle(code, null);
+  // The example agreed with V1, moved to this clock: 10 closed hours, 14:00 to 18:00 shared, 122 in all.
+  await ticket('P1', vn('2030-03-15', '07:00'), vn('2030-03-15', '17:00'));
+  await ticket('P1', vn('2030-03-15', '13:00'));
+  // Inside a closed one from beginning to end, and two at once: nothing twice.
+  await ticket('P2', vn('2030-03-01', '00:00'), vn('2030-03-20', '08:30'));
+  await ticket('P2', vn('2030-03-19', '00:00'));
+  await ticket('P2', vn('2030-03-19', '12:00'), null, {state: 'REPORTED'});
+  // Opened later than the moment of viewing, as with a clock set back: no time, and none below zero.
+  await ticket('P3', NOW + 3_600_000);
+  // One vehicle needing reconciliation gives no figure, open ticket or not.
+  await ticket('P4', vn('2030-03-05', '10:00'), vn('2030-03-05', '09:00'));
+  await ticket('P4', vn('2030-03-06', '00:00'));
+  const value = await report('2030-03-01', '2030-03-31');
+  const until = value.atMs - NOW;
+  assert.ok(value.partial && until >= 0 && until < 10 * 60_000, String(until));
+  const times = (from, code) => [row(from, code).timeMs, row(from, code).totalMs, row(from, code).pending];
+  assert.deepEqual(times(value, 'P1'), [10 * HOUR, 122 * HOUR + until, 1]);
+  const closed = vn('2030-03-20', '08:30') - vn('2030-03-01', '00:00');
+  assert.deepEqual(times(value, 'P2'), [closed, closed + HOUR / 2 + until, 2]);
+  assert.deepEqual(times(value, 'P3'), [0, 0, 1]);
+  assert.deepEqual(times(value, 'P4'), [null, null, 1]);
+  // A range that has ended: to its end and no further, however long the ticket stays open.
+  assert.deepEqual(times(await report('2030-03-15', '2030-03-16'), 'P1'), [10 * HOUR, 41 * HOUR, 1]);
+  assert.deepEqual(times(await report('2030-03-16', '2030-03-16'), 'P1'), [0, 24 * HOUR, 1]);
 });
 
 step('X02: the four numbers balance and match a query written for the test, vehicle by vehicle and summed', async () => {

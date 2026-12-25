@@ -13,7 +13,7 @@ import { SOON, standing } from './overview';
 import type { Schedule } from './overview';
 import type { Report, ReportDone, ReportHoursRow, ReportRepairRow, ReportTicket, ReportVehicle } from './report-answer';
 import { now, pool, reportLimitMs } from './runtime';
-import { openTime } from './spans';
+import { openTime, openTimeSoFar } from './spans';
 
 const DAY_MS = 86_400_000;
 export const REPORT_LIMITS = { days: 366, tickets: 10_000 };
@@ -141,11 +141,9 @@ function repairs(found: Found, asked: Asked): Report['repairs'] {
     if (asked.equipment !== null && asked.equipment !== id) continue;
     const figures = counted(own, asked);
     for (const name of Object.keys(totals) as (keyof typeof totals)[]) totals[name] += figures[name];
-    // Only open tickets: nothing was measured, which is not the same as no time.
-    const timeReason = figures.review ? 'REVIEW' as const
-      : own.length && figures.pending === own.length ? 'PENDING' as const : null;
-    const timeMs = timeReason ? null : openTime(own, asked.starts, asked.ends);
-    rows.push({ equipment: id, code, lifecycle, ...figures, timeMs, timeReason });
+    rows.push({ equipment: id, code, lifecycle, ...figures,
+      timeMs: figures.review ? null : openTime(own, asked.starts, asked.ends),
+      totalMs: figures.review ? null : openTimeSoFar(own, asked.starts, asked.ends, asked.atMs) });
   }
   return { rows, totals, idle, tickets };
 }

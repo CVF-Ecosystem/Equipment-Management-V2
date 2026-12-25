@@ -30,18 +30,19 @@ function repairs(report: Report): Table {
   const {rows, totals} = report.repairs;
   const figures = (row: typeof totals) =>
     [whole(row.carried), whole(row.opened), whole(row.closed), whole(row.open)];
+  const time = ({timeMs, totalMs}: typeof rows[number]): Cell[] => timeMs === null || totalMs === null
+    ? ['Cần đối soát', 'Cần đối soát', 'Cần đối soát']
+    : [timeMs, totalMs - timeMs, totalMs].map(ms => ({number: ms / 3_600_000, digits: 2}));
   const lines: Cell[][] = rows.map(row => [row.code, lifecycles[row.lifecycle] ?? row.lifecycle, ...figures(row),
-    row.timeMs !== null ? {number: row.timeMs / 3_600_000, digits: 2}
-      : row.timeReason === 'PENDING' ? 'Chưa tính' : 'Cần đối soát',
-    whole(row.pending), whole(row.review)]);
+    ...time(row), whole(row.pending), whole(row.review)]);
   if (report.equipment === null && rows.length) {
-    lines.push(['Cộng các xe', 'Tất cả', ...figures(totals), 'Không cộng giữa các xe', whole(totals.pending),
-      whole(totals.review)]);
+    lines.push(['Cộng các xe', 'Tất cả', ...figures(totals), ...Array(3).fill('Không cộng giữa các xe'),
+      whole(totals.pending), whole(totals.review)]);
   }
   return {id: 'repairs', name: 'Sửa chữa theo xe', empty: 'Không có xe nào có phiếu trong khoảng ngày này.',
     columns: [['Xe', 14], ['Tình trạng xe', 16], ['Còn mở từ trước', 14], ['Mở trong khoảng', 14], ['Đóng trong khoảng', 14],
-      ['Còn mở lúc hết khoảng', 18], ['Giờ có phiếu mở (chỉ tính phiếu đã đóng)', 24],
-      ['Phiếu chưa đóng lúc xem, chưa tính giờ', 22], ['Phiếu cần đối soát', 14]],
+      ['Còn mở lúc hết khoảng', 18], ['Giờ của phiếu đã đóng', 24],
+      ['Giờ thêm của phiếu đang mở, tạm tính', 24], ['Tổng giờ có phiếu mở', 24], ['Phiếu chưa đóng lúc xem', 22], ['Phiếu cần đối soát', 14]],
     rows: lines};
 }
 
@@ -122,8 +123,9 @@ export function tables(report: Report) {
 
 // What goes with the figures: the filter, the moment, and what each figure means.
 export const notes = {
-  repairs: 'Giờ có phiếu mở chỉ tính phiếu đã đóng, khoảng trùng tính một lần, cắt tại hai đầu khoảng. ' +
-    'Đây không phải thời gian ngừng vận hành. Người xử lý và trạng thái phiếu là tại lúc xem.',
+  repairs: 'Giờ có phiếu mở cắt tại hai đầu khoảng, khoảng trùng tính một lần. Phiếu đang mở tạm tính tới lúc xem, ' +
+    'hoặc tới hết khoảng nếu khoảng đã kết thúc, và còn thay đổi cho đến khi đóng. Phần trùng với phiếu đã đóng chỉ nằm ở ' +
+    'cột phiếu đã đóng. Mỗi số làm tròn riêng nên cộng hai cột có thể lệch 0,01 so với tổng. Đây không phải thời gian ngừng vận hành. Người xử lý và trạng thái phiếu là tại lúc xem.',
   hours: 'Kỳ thuộc khoảng theo ngày cuối kỳ, nên kỳ đầu có thể bắt đầu trước ngày đầu của khoảng. Mỗi lần xe ở ' +
     'địa điểm là một dòng, không cộng các dòng với nhau. Giờ đã xác nhận khi thay đồng hồ không cộng vào tổng.',
   schedules: (report: Report) => 'Tình trạng tại lúc xem, không theo khoảng ngày. Một lịch có thể thuộc hai nhóm, ' +

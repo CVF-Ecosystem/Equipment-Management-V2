@@ -42,7 +42,7 @@ const ticket = (code, description, extra = {}) => ({id: code, equipment: code, c
   work: description, review: false, ...extra});
 const counts = {carried: 1, opened: 2, closed: 3, open: 0};
 const repair = (code, extra = {}) => ({equipment: code, code, lifecycle: 'ACTIVE', ...counts, timeMs: 1_200_000,
-  timeReason: null, pending: 0, review: 0, ...extra});
+  totalMs: 1_200_000, pending: 0, review: 0, ...extra});
 const stay = (code, extra = {}) => ({equipment: code, code, lifecycle: 'ACTIVE', book: 'b', stayMs: 0, current: true,
   total: '12.345', periods: 3, closed: 1, first: {day: '2030-01-01', atMs: vn('2030-01-01', '06:10'), value: '100.000'},
   last: {day: '2030-01-04', atMs: vn('2030-01-04', '06:10'), value: '112.345'}, reasons: [], held: [], confirmed: [], ...extra});
@@ -55,9 +55,9 @@ const FULL = {
   through: '2030-12-31', partial: false, equipment: null,
   vehicles: [{id: '001', code: '001', name: 'Xe 001', lifecycle: 'ACTIVE'}], names: {'A-M': 'Quản lý', 'A-NV13': '=Thợ'},
   repairs: {idle: 4, totals: {...counts, pending: 1, review: 1},
-    rows: [repair('001'), repair('=1+1', {timeMs: null, timeReason: 'PENDING', pending: 2, lifecycle: 'RETIRED'}),
-      repair('+84', {timeMs: null, timeReason: 'REVIEW', review: 1, lifecycle: 'TRANSFERRED'}),
-      repair('-2', {timeMs: 0}), repair('@SUM(A1)', {timeMs: 3 * 3_600_000})],
+    rows: [repair('001'), repair('=1+1', {timeMs: 0, totalMs: 5_400_000, pending: 2, lifecycle: 'RETIRED'}),
+      repair('+84', {timeMs: null, totalMs: null, review: 1, lifecycle: 'TRANSFERRED'}),
+      repair('-2', {timeMs: 0, totalMs: 0}), repair('@SUM(A1)', {timeMs: 3 * 3_600_000, totalMs: 10 * 3_600_000, pending: 1})],
     tickets: [ticket('001', '=1+1'), ticket('=HYPERLINK("x")', NASTY), ticket('_x0041_', '_x0041_ và _x005F_'),
       ticket('+1', 'a\u0000b\u0001c\u000bd\u001fe\ufffef\ud800g\ndòng hai\r\nvà\ttab 🚜'),
       ticket('-1', '-1', {closedMs: null, assignee: null, work: null, state: 'REPORTED'}),
@@ -106,16 +106,20 @@ test('X05: six sheets with frozen, wide columns; every cell of the kind it says,
   assert.match(told['Nhóm lịch'], /Đến hạn: 1; Sắp đến hạn: 1; Chờ xác nhận giờ: 1; Không thuộc nhóm nào: 3/);
   assert.equal(told['Dòng giờ máy'], '2 dòng có tổng giờ, 3 dòng chưa có.');
 
+  // The titles too: the same figures under another title would say something else.
+  assert.deepEqual(repairs.rows[0].map(cell => cell.v), ['Xe', 'Tình trạng xe', 'Còn mở từ trước', 'Mở trong khoảng',
+    'Đóng trong khoảng', 'Còn mở lúc hết khoảng', 'Giờ của phiếu đã đóng', 'Giờ thêm của phiếu đang mở, tạm tính',
+    'Tổng giờ có phiếu mở', 'Phiếu chưa đóng lúc xem', 'Phiếu cần đối soát']);
   assert.deepEqual(values(repairs), [
-    ['001', 'Đang hoạt động', 1, 2, 3, 0, 1_200_000 / 3_600_000, 0, 0],
-    ['=1+1', 'Đã thanh lý', 1, 2, 3, 0, 'Chưa tính', 2, 0],
-    ['+84', 'Đã chuyển đi', 1, 2, 3, 0, 'Cần đối soát', 0, 1],
-    ['-2', 'Đang hoạt động', 1, 2, 3, 0, 0, 0, 0],
-    ['@SUM(A1)', 'Đang hoạt động', 1, 2, 3, 0, 3, 0, 0],
-    ['Cộng các xe', 'Tất cả', 1, 2, 3, 0, 'Không cộng giữa các xe', 1, 1]]);
+    ['001', 'Đang hoạt động', 1, 2, 3, 0, 1_200_000 / 3_600_000, 0, 1_200_000 / 3_600_000, 0, 0],
+    ['=1+1', 'Đã thanh lý', 1, 2, 3, 0, 0, 1.5, 1.5, 2, 0],
+    ['+84', 'Đã chuyển đi', 1, 2, 3, 0, 'Cần đối soát', 'Cần đối soát', 'Cần đối soát', 0, 1],
+    ['-2', 'Đang hoạt động', 1, 2, 3, 0, 0, 0, 0, 0, 0],
+    ['@SUM(A1)', 'Đang hoạt động', 1, 2, 3, 0, 3, 7, 10, 1, 0],
+    ['Cộng các xe', 'Tất cả', 1, 2, 3, 0, 'Không cộng giữa các xe', 'Không cộng giữa các xe', 'Không cộng giữa các xe', 1, 1]]);
   assert.deepEqual(repairs.rows[1].slice(2, 8).map(cell => [cell.t, cell.f]).slice(0, 4),
     [['n', '#,##0'], ['n', '#,##0'], ['n', '#,##0'], ['n', '#,##0']]);
-  assert.equal(repairs.rows[1][6].f, '#,##0.00');
+  assert.deepEqual(repairs.rows[1].slice(6, 9).map(cell => cell.f), ['#,##0.00', '#,##0.00', '#,##0.00']);
 
   const listed = values(tickets);
   assert.deepEqual([listed[0][0], listed[0][1]], ['001', '=1+1']);
