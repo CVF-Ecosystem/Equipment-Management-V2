@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Confirm that the GitHub run after 46ac737 passes; if b6/checklist_data fails again in the same way, find and fix the cause instead of running again. The MVP was handed to the owner on 2026-12-25 with numbered trial steps: wait for the trial result and the three answers (missing report columns, real Checklist questions, open tickets in the time figure), then scope the next work. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
+  "nextAllowedMove": "Wait for the owner's trial of the MVP, handed over on 2026-12-25 with numbered steps, and the three answers (missing report columns, real Checklist questions, open tickets in the time figure), then scope the next work. GitHub passed at f2f4a79 with the same code as 46ac737; if b6/checklist_data fails again at database start after backup, find and fix the cause instead of running again. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
