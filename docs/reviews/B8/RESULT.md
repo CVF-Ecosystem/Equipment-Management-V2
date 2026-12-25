@@ -71,3 +71,5 @@ V1 đã ghi cùng luật tại `docs/decisions/H1-V1-20261225-01.md`, commit c78
 - Điều phối làm cả bốn góp ý sau rà: bài thử kiểm tiêu đề cột, câu báo lệch 0,01 do làm tròn, quy tắc cho phiếu đóng sau lúc xem, sửa hồ sơ. Các sửa này chưa được rà lại.
 - Bài thử tại máy: báo cáo, Excel, màn hình, giờ máy, lịch sử và đo thời gian đạt. Chưa chạy đủ 71 nhóm tại máy. Chưa xác nhận tương thích H1 hay H3.
 - Chủ dự án nhắn "bạn tự test đi". Điều phối thử trên bản riêng của ứng dụng tại ae72a7b, khổ điện thoại, dữ liệu mẫu: báo hai phiếu, phân công, đóng một, lùi giờ theo ví dụ chung với V1. Trang và tệp Excel cùng ra 10, 112 và 122 giờ, một ngày đã qua ra 24 giờ tạm tính, lịch sử vẫn 600 phút. Excel thật trên máy mở tệp, đọc đủ 6 trang tính. Tên xe, thực đơn gọn và 19 mục của bốn vai ở hai khổ không lỗi. Tắt rồi mở lại vẫn còn dữ liệu. Đã xóa bản thử.
+- [Lượt GitHub tại ae72a7b](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51721828545) đạt toàn bộ.
+- Để lại: trang Báo cáo và tệp Excel chỉ hiện mã xe, chưa kèm tên. Trả lời của máy chủ đã có tên trong `vehicles`.

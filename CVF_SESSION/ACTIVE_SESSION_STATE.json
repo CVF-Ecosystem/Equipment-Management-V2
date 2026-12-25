@@ -14,7 +14,7 @@
     "FREEZE"
   ],
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_V1_2026-12-12.md",
-  "nextAllowedMove": "Rule H1-V1-20261225-01 for open tickets is applied to the report and Excel file and reviewed (docs/reviews/B8/RESULT.md): confirm that the GitHub run of that commit passes. Then wait for the owner's trial result; the other listed defaults stay meanwhile. If b6/checklist_data fails again on GitHub at database start after backup, find and fix the cause. Availability ratio, its denominator and planned tickets stay open until KPI work. Real Checklist questions and real data need the owner. Phone trial B6 P01-P04 is optional and later. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
+  "nextAllowedMove": "Paused by the owner on 2026-12-25 after GitHub passed at ae72a7b; continue when the owner writes. First candidate: show vehicle names beside codes in the report page and Excel file (names are already in the answer), with tests and independent review. Needed from the owner for real use: real Checklist questions per site, permission for real vehicle and employee data, where the application will run, a trial on real phones. Defaults in docs/reviews/B8/RESULT.md stay meanwhile. If b6/checklist_data fails again on GitHub at database start after backup, find and fix the cause. No V1 comparison, external Checklist source, camera, real data, network exposure, release or deployment.",
   "parkedOperatorCheckpoint": null,
   "activeRole": "ORCHESTRATOR",
   "roleRoute": "SINGLE_AGENT_MULTI_ROLE_ALLOWED",
