@@ -31,3 +31,11 @@
 - Chưa đo sổ 5 năm qua đường báo cáo sau khi hoàn tất, chưa thử điện thoại thật, trình đọc màn hình.
 - [Lượt GitHub tại 46ac737](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51705077509) hỏng một nhóm, `b6/checklist_data`, không thuộc phần báo cáo. Ngay sau lệnh sao lưu dừng cơ sở dữ liệu, lệnh mở lại thấy nó còn chạy rồi nó tắt. Bài cuối của nhóm hỏng theo. Nhóm này đạt trên máy và ở các lượt GitHub trước. Tắt rồi mở 34 lần liên tiếp tại máy không tái hiện, nên chưa xác định nguyên nhân, nghi Docker báo trạng thái chậm. Nếu gặp khi dùng thật thì chạy lại lệnh. [Lượt sau tại f2f4a79](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51707486471), cùng mã ứng dụng và bài thử, đạt toàn bộ. Nguyên nhân vẫn chưa rõ. Lặp lại thì phải sửa, không chỉ chạy lại.
 - Hỏi chủ dự án khi thử cuối: phiếu chưa đóng có tính vào thời gian không, giờ hay phút, 366 ngày có đủ không, mẫu báo cáo đang nộp thiếu cột nào.
+
+## Dùng thử thay chủ dự án
+
+25/12/2026, chủ dự án nhắn "tự là đi", điều phối hiểu là tự dùng thử và giữ các mặc định. Mở đủ 19 mục của bốn vai trên bản riêng, ở 390 và 1200 px: không lỗi trang, không cuộn ngang, không nút quá nhỏ.
+
+- Đã sửa cách ghi: ngày hiện tại ở Lịch bảo dưỡng theo ngày/tháng/năm, cột "Hệ thống" của báo cáo và tệp Excel thành "Phân hệ" như trang lập lịch, lời dẫn trang Mã QR. Không đổi số liệu hay máy chủ. Sáu nhóm bài thử liên quan đạt. Điều phối tự xem lại vì chỉ đổi chữ hiện trên màn hình, chưa có người rà riêng.
+- Để lại: Báo hỏng, Kế hoạch, Lịch bảo dưỡng và Mã QR chỉ hiện mã xe, chưa kèm tên, vì cần thêm dữ liệu máy chủ trả về. Thực đơn quản lý chiếm khoảng một phần tư màn hình điện thoại.
+- Mặc định đang giữ: cột báo cáo như hiện có, mẫu 5 câu hỏi, phiếu chưa đóng không tính vào thời gian, hiện theo giờ, tối đa 366 ngày, người hết quyền trên xe không xem lại lượt cũ.

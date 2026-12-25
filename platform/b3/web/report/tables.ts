@@ -96,7 +96,7 @@ export function scheduleCounts(report: Report): [string, number][] {
 
 function schedules(report: Report): Table {
   return {id: 'schedules', name: 'Lịch bảo dưỡng', empty: 'Không có lịch bảo dưỡng nào của xe đang hoạt động.',
-    columns: [['Xe', 14], ['Hệ thống', 22], ['Loại', 12], ['Việc', 30], ['Tình trạng', 34], ['Hạn ngày', 18],
+    columns: [['Xe', 14], ['Phân hệ', 22], ['Loại', 12], ['Việc', 30], ['Tình trạng', 34], ['Hạn ngày', 18],
       ['Mốc giờ đến hạn', 18], ['Đồng hồ', 16], ['Phiếu đang gắn', 16]],
     rows: (report.maintenance?.schedules ?? []).map(row => [row.code, row.system, kinds[row.kind] ?? row.kind, row.job,
       groups(row), row.date ? {day: row.date} : 'Không theo tháng',
@@ -108,7 +108,7 @@ function schedules(report: Report): Table {
 function done(report: Report): Table {
   const who = namer(report.names);
   return {id: 'done', name: 'Bảo dưỡng đã làm', empty: 'Không có việc bảo dưỡng nào hoàn tất trong khoảng ngày này.',
-    columns: [['Xe', 14], ['Hệ thống', 22], ['Loại', 12], ['Việc', 30], ['Ngày hoàn tất', 16],
+    columns: [['Xe', 14], ['Phân hệ', 22], ['Loại', 12], ['Việc', 30], ['Ngày hoàn tất', 16],
       ['Nội dung đã làm', 46], ['Người ghi', 28]],
     rows: (report.maintenance?.done ?? []).map(item => [item.code, item.system, kinds[item.kind] ?? item.kind, item.job,
       {day: item.date}, item.work, who(item.actor)])};

@@ -142,7 +142,7 @@ export function CyclePage({app,start}:{app?:Embedded;start?:string}){
     <section className="card">
     <div className="eyebrow">LỊCH MỚI</div>
     <h2>Tạo lịch bảo dưỡng</h2>
-    <p>Ngày hiện tại: {view.today}. Không đặt chu kỳ mặc định.</p>
+    <p>Ngày hiện tại: {view.today.split('-').reverse().join('/')}. Không đặt chu kỳ mặc định.</p>
     <label>Thiết bị<select id="equipment" disabled={lockedControls} value={equipment} onChange={e=>setEquipment(e.target.value)}>
     {view.assets.map(x=>
     <option key={x.id} value={x.id}>
