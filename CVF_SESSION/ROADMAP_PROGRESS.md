@@ -43,7 +43,7 @@
 
 | Mã | Bên giao → bên nhận | Nội dung đối chiếu | Trạng thái tại V2 |
 |---|---|---|---|
-| H1 | R4-C1 → B1-C1 | Luật, đơn vị, múi giờ, ngoại lệ và đáp án | V1 đã thử quy tắc gia hạn riêng, chưa giao đủ H1. Ví dụ B1 tự dựng |
+| H1 | R4-C1 → B1-C1 | Luật, đơn vị, múi giờ, ngoại lệ và đáp án | V1 đã thử quy tắc gia hạn riêng, chưa giao đủ H1. Hai bên thống nhất luật phiếu chưa đóng H1-V1-20261225-01 0.1.0-draft.1, V2 chưa áp dụng. Ví dụ B1 tự dựng |
 | H2 | R6-C1 → B2-C1, B2-C2, B7-C1 | Khóa, kiểu, giá trị rỗng, lịch sử và phiên bản | Đã nhận H2-V1-20261212-01 0.1.0-draft.2. [24/24 khớp trên mẫu](../docs/reviews/B2/h2-draft2/results.txt). V1 ghi nhận cùng phiên bản và mã băm. V2 đã thử tách phiên bản nguồn và sự kiện nội bộ, giữ đơn vị khi mở phiếu. Đã đối chiếu khóa loại lỗi, chỉ số, yêu cầu và Checklist trên mẫu. Chưa xác nhận nhập dữ liệu vận hành. |
 | H3 | R10-C1 → B10-C1, B10-C2 | Gói xuất, nguồn, số dòng, tệp, sai lệch và chạy lặp | Đã đọc định dạng H3-V1-20261225-01 0.1.0-draft.1, chưa xác minh. Chưa nhập |
 
@@ -514,6 +514,7 @@ Nếu Original còn ghi chính, chủ dữ liệu cần xác nhận nguồn và 
 | 24/12/2026 | B8-C1 · B8_REPORT_LOCAL tại 82f31bc | Phần 4 của MVP. [Phạm vi](../docs/work_orders/B8_REPORT_LOCAL.md) và [rà phạm vi](../docs/reviews/B8/PREPARATION.md). Đối chiếu V1, KPI, hư hỏng lặp và báo cáo theo nhóm để mở. | H1–H3 chưa đối chiếu, tệp xuất không phải gói H3 | Ghi nhận quyền, kiểm tra trước giao rồi thực hiện. |
 | 25/12/2026 | B8-C1 · B8_REPORT_LOCAL từ 1c7428d | X01–X06 đạt trên mẫu tại máy, 71 nhóm bài thử đạt. [Kết quả](../docs/reviews/B8/RESULT.md) và [rà độc lập](../docs/reviews/B8/REVIEW.md). Dùng pin thì vượt mức thời gian. B7 chặng 2 đạt trên GitHub tại 7fe227e. | H1–H3 chưa đối chiếu, tệp xuất không phải gói H3 | Điều phối thử lại cả ứng dụng rồi giao chủ dự án. |
 | 25/12/2026 | B6-C1, B8-C1 · tên xe và thực đơn điện thoại, từ 0ced9e4 | 14 nhóm bài thử liên quan đạt, người rà độc lập chấp nhận. [Kết quả](../docs/reviews/B8/RESULT.md). GitHub đạt tại 0ced9e4. | H3-V1-20261225-01 0.1.0-draft.1: đã đọc DINH_DANG.md (SHA-256 749991b6e16c04a043cae491160bf03754f2e293e0f71f5f058708e9e95f8045), chưa xác minh. V2 đề nghị giữ kiểu id H2, V1 thêm bảng nối một-một cho mã hư hỏng, nhận `ma_thieu` là trường tùy chọn. Khác biệt: V1 tính phiếu đang mở vào giờ dừng, V2 không. | Điều phối xem lượt GitHub mới, rồi chờ chủ dự án dùng thử. |
+| 25/12/2026 | B1-C1, B8-C1 · luật phiếu chưa đóng, 82f1f16 | Hai điều phối thống nhất luật, [nội dung](../docs/reviews/B8/RESULT.md). Báo cáo chưa đổi. Mẫu số tỷ lệ sẵn sàng để mở. | H1-V1-20261225-01 0.1.0-draft.1: V2 đồng ý có làm rõ, chờ V1 ghi nhận. Chưa xác nhận tương thích H1, H3. | Điều phối lập phạm vi áp dụng, trừ khi chủ dự án muốn khác. |
 
 Ghi thêm một dòng sau mỗi lần bàn giao, kể cả khi dừng hoặc mở lại. Giữ lịch sử cũ.
 

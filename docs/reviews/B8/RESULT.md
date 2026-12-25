@@ -49,3 +49,13 @@
 - Bài `b6/checklist_ui_send` W06 lúc đạt lúc hỏng: quyền bị thu khi lần đọc danh sách trước còn dở, trang vẫn bỏ xe đúng nhưng dùng câu báo khác. Đã sửa trình tự bài thử, giữ nguyên điều kiện kiểm.
 - Người rà độc lập (Opus 5.6 Medium): ACCEPT, dựng lại được lỗi trình tự trên, làm hỏng thử năm kiểu đều bị bài thử phát hiện. Ba góp ý mức thấp. Điều phối sửa hai: thực đơn gọn lại khi mở từ Tổng quan, bài mất tên phải thấy yêu cầu bị chặn. Góp ý còn lại, đọc tên lại mỗi lần bấm thực đơn, giữ nguyên vì chi phí nhỏ. Hai sửa này chưa được rà lại.
 - 14 nhóm bài thử liên quan đạt sau khi sửa. Chưa chạy đủ 71 nhóm tại máy, GitHub chạy toàn bộ. Chưa thử điện thoại thật, trình đọc màn hình, tên xe rất dài.
+
+## Luật phiếu chưa đóng, H1-V1-20261225-01 · 0.1.0-draft.1
+
+25/12/2026, điều phối V1 đề nghị, điều phối V2 đồng ý có làm rõ. V1 chuyển lời chủ dự án "có cần thống nhất giữa V1 với V2 thì tự 2 bên chốt đi, ko hỏi tôi". Lời này đến qua phiên V1, chưa nhận trực tiếp ở phiên V2. **Chưa áp dụng vào báo cáo.** Khi áp dụng sẽ thay phần phiếu chưa đóng của F12 và X02, cần phạm vi, bài thử và rà độc lập.
+
+1. Đóng hay đang mở xét tại lúc chốt số. Phiếu đang mở tính đến mốc sớm hơn giữa cuối khoảng và lúc chốt, hiện riêng là "đang mở, tạm tính".
+2. Từng xe, cắt tại hai đầu khoảng: đã đóng là hợp các khoảng của phiếu đã đóng, tổng là hợp của mọi phiếu, đang mở là tổng trừ đã đóng. Giờ đóng thiếu hoặc ngược vẫn cần đối soát, ẩn giờ của xe đó.
+3. Phiếu mở từ kỳ trước có tính giờ, không tính là lần hỏng mới. Chỉ số chia cho số lần hỏng ghi "Không có lần hỏng mới", không ghi 0 hay 100%. V1 đang báo 100%, là khác luật có chủ đích.
+4. Tỷ lệ sẵn sàng khi làm sẽ dùng tổng ở mục 2. Mẫu số và việc tính phiếu kế hoạch còn để mở.
+5. Đối soát H3 tách phần đã đóng và đang mở tại cùng `tai_ngay`, tính lại từ dòng phiếu. Bảng nối mã một-một làm ở B10-C1.
