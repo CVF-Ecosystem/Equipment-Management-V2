@@ -48,7 +48,7 @@
 - Dưới 700 px, thực đơn trên 6 mục gọn thành một nút ghi tên mục đang mở, chọn mục hoặc mở từ Tổng quan thì gọn lại. Dùng được bằng bàn phím.
 - Bài `b6/checklist_ui_send` W06 lúc đạt lúc hỏng: quyền bị thu khi lần đọc danh sách trước còn dở, trang vẫn bỏ xe đúng nhưng dùng câu báo khác. Đã sửa trình tự bài thử, giữ nguyên điều kiện kiểm.
 - Người rà độc lập (Opus 5.6 Medium): ACCEPT, dựng lại được lỗi trình tự trên, làm hỏng thử năm kiểu đều bị bài thử phát hiện. Ba góp ý mức thấp. Điều phối sửa hai: thực đơn gọn lại khi mở từ Tổng quan, bài mất tên phải thấy yêu cầu bị chặn. Góp ý còn lại, đọc tên lại mỗi lần bấm thực đơn, giữ nguyên vì chi phí nhỏ. Hai sửa này chưa được rà lại.
-- 14 nhóm bài thử liên quan đạt sau khi sửa. Chưa chạy đủ 71 nhóm tại máy, GitHub chạy toàn bộ. Chưa thử điện thoại thật, trình đọc màn hình, tên xe rất dài.
+- 14 nhóm bài thử liên quan đạt sau khi sửa. Chưa chạy đủ 71 nhóm tại máy, [lượt GitHub tại 82f1f16](https://github.com/CVF-Ecosystem/Equipment-Management-V2/actions/runs/51718511550) đạt toàn bộ. Chưa thử điện thoại thật, trình đọc màn hình, tên xe rất dài.
 
 ## Luật phiếu chưa đóng, H1-V1-20261225-01 · 0.1.0-draft.1
 
@@ -59,3 +59,5 @@
 3. Phiếu mở từ kỳ trước có tính giờ, không tính là lần hỏng mới. Chỉ số chia cho số lần hỏng ghi "Không có lần hỏng mới", không ghi 0 hay 100%. V1 đang báo 100%, là khác luật có chủ đích.
 4. Tỷ lệ sẵn sàng khi làm sẽ dùng tổng ở mục 2. Mẫu số và việc tính phiếu kế hoạch còn để mở.
 5. Đối soát H3 tách phần đã đóng và đang mở tại cùng `tai_ngay`, tính lại từ dòng phiếu. Bảng nối mã một-một làm ở B10-C1.
+
+V1 đã ghi cùng luật tại `docs/decisions/H1-V1-20261225-01.md`, commit c78bbc7 (chưa đẩy lúc nhận), SHA-256 da66658ad0839896784e21f9b50c1c77caab58a26570c06083c6a9cbc65a0c6c. V2 đã đọc, khớp ý. Ví dụ: kỳ 01/12 đến 01/01, chốt 25/12 10:00, phiếu đóng 20/12 08:00–18:00, phiếu mở từ 20/12 14:00: đã đóng 10 giờ, tổng 122 giờ, đang mở 112 giờ. Khi đối soát tách trước các xe có phiếu đóng thiếu giờ, giờ đóng trước giờ mở, hoặc giờ đóng sau `tai_ngay`, vì bộ xuất V1 tính khác.
